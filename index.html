@@ -1454,190 +1454,6 @@ html.reveal-on .reveal.is-in { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) {
   .fc-inner { transition: none !important; }
 }
-
-/* ==========================================================================
-   動態與 3D：首頁立體書｜翻開一本琢學堂｜數字｜文字點亮｜書封傾斜
-   ========================================================================== */
-/* ---------- 首頁標題進場 ---------- */
-.hero h1 .line { display: block; overflow: hidden; padding-bottom: .08em; margin-bottom: -.08em; }
-.hero h1 .line > span { display: block; animation: lineUp 1.15s var(--ease) both; }
-.hero h1 .line:nth-child(2) > span { animation-delay: .12s; }
-@keyframes lineUp { from { transform: translate3d(0, 108%, 0); } to { transform: none; } }
-.hero-pill { animation: fadeUp .9s var(--ease) both; }
-.hero-lede { animation: fadeUp 1s var(--ease) .28s both; }
-.stage-grid { animation: fadeUp 1s var(--ease) .4s both; }
-.hero-all { animation: fadeUp 1s var(--ease) .52s both; }
-.hero-caption { animation: fadeUp 1s var(--ease) .9s both; }
-@keyframes fadeUp { from { opacity: 0; transform: translate3d(0, 18px, 0); } to { opacity: 1; transform: none; } }
-
-/* ---------- 首頁立體書 ---------- */
-.shelf-book { animation: sbIn 1.25s var(--ease) both; animation-delay: calc(.32s + var(--i, 0) * .11s); }
-@keyframes sbIn { from { opacity: 0; translate: 0 80px; } to { opacity: 1; translate: 0 0; } }
-.sb-float { display: block; perspective: 760px; animation: sbFloat 7s ease-in-out infinite; animation-delay: calc(var(--i, 0) * -1.7s); }
-@keyframes sbFloat { 0%, 100% { translate: 0 0; } 50% { translate: 0 -9px; } }
-.sb3d {
-  position: relative; display: block; transform-style: preserve-3d;
-  transform: rotateY(calc(-22deg + var(--px, 0) * 24deg)) rotateX(calc(5deg + var(--py, 0) * -12deg));
-}
-.sb3d::before { content: ''; position: absolute; inset: 0; transform: translateZ(-8px) rotateY(180deg); background: #E6E6E1; }
-.sb3d .mini-book { transform: translateZ(8px); }
-.sb-edge, .sb-spine, .sb-top, .sb-bottom { position: absolute; pointer-events: none; }
-.sb-edge { top: 1px; bottom: 1px; right: -8px; width: 16px; transform: rotateY(90deg); background: linear-gradient(90deg, rgba(0,0,0,.06), rgba(0,0,0,0) 40%), repeating-linear-gradient(90deg, #F8F8F4 0 1px, #CFCFC7 1px 2px); }
-.sb-spine { top: 0; bottom: 0; left: -8px; width: 16px; transform: rotateY(-90deg); background: linear-gradient(90deg, #1B2631, var(--accent) 60%, #1B2631); }
-.sb-top { left: 1px; right: 1px; top: -8px; height: 16px; transform: rotateX(90deg); background: repeating-linear-gradient(180deg, #F8F8F4 0 1px, #CFCFC7 1px 2px); }
-.sb-bottom { left: 1px; right: 1px; bottom: -8px; height: 16px; transform: rotateX(-90deg); background: repeating-linear-gradient(180deg, #F8F8F4 0 1px, #CFCFC7 1px 2px); }
-.shelf .mini-book::after { opacity: .9; background: radial-gradient(circle at var(--gx, 30%) var(--gy, 20%), rgba(255, 255, 255, .55) 0, rgba(255, 255, 255, 0) 45%), linear-gradient(115deg, rgba(22, 22, 22, 0) 55%, rgba(22, 22, 22, .07)); }
-.shelf-book:hover .sb3d .mini-book, .shelf-book:focus-visible .sb3d .mini-book { box-shadow: -1px 0 0 #E8E8E4, 22px 28px 40px -18px rgba(22, 22, 22, .5), 2px 3px 8px rgba(22, 22, 22, .08); }
-
-/* ---------- 翻開一本琢學堂 ---------- */
-.inside {
-  position: relative; color: #fff;
-  background: radial-gradient(ellipse 80% 60% at 38% 42%, #272727 0%, #161616 58%, #0F0F0F 100%);
-}
-.inside-sticky { padding: 88px 0 40px; }
-.inside-grid { display: grid; gap: 40px; align-items: center; }
-@media (min-width: 960px) { .inside-grid { grid-template-columns: 1.35fr .65fr; gap: 56px; } }
-.inside-stage { position: relative; display: grid; place-items: center; min-height: 340px; perspective: 1900px; }
-@media (min-width: 960px) { .inside-stage { min-height: 560px; } }
-
-.inside.is-scrolly .inside-track { height: 430vh; }
-@media (max-width: 959px) { .inside.is-scrolly .inside-track { height: 360vh; } }
-.inside.is-scrolly .inside-sticky {
-  position: sticky; top: var(--header-h); padding: 0; overflow: hidden;
-  height: calc(100vh - var(--header-h)); height: calc(100svh - var(--header-h));
-  display: flex; align-items: center;
-}
-.inside.is-scrolly .inside-grid { width: min(1200px, 100% - 40px); height: 100%; }
-@media (min-width: 768px) { .inside.is-scrolly .inside-grid { width: min(1200px, 100% - 64px); } }
-@media (max-width: 959px) {
-  .inside.is-scrolly .inside-grid { grid-template-rows: minmax(0, 1fr) auto; gap: 8px; padding: 18px 0 26px; align-items: stretch; }
-  .inside.is-scrolly .inside-stage { min-height: 0; height: 100%; }
-}
-@media (min-width: 960px) { .inside.is-scrolly .inside-stage { height: min(78vh, 640px); } .inside.is-static .inside-stage { position: sticky; top: calc(var(--header-h) + 48px); align-self: start; } }
-
-/* 書本本體 */
-.ob { --bw: 300px; --th: calc(var(--bw) * .045); position: relative; width: var(--bw); height: calc(var(--bw) * 1.414); font-size: calc(var(--bw) / 24); transform-style: preserve-3d; }
-.ob-rot { position: absolute; inset: 0; transform-style: preserve-3d; transform: rotateX(8deg); will-change: transform; }
-.ob-body { position: absolute; inset: 0; transform-style: preserve-3d; will-change: transform; }
-.ob-shadow {
-  position: absolute; inset: -6% -10% -10% -6%; transform-origin: 85% 50%;
-  transform: translateZ(calc(var(--th) * -1 - 2px));
-  background: radial-gradient(ellipse 50% 50% at 55% 56%, rgba(0, 0, 0, .7), rgba(0, 0, 0, .35) 45%, rgba(0, 0, 0, 0) 72%);
-}
-.ob-edge { position: absolute; pointer-events: none; }
-.ob-edge-b { left: 0; right: 0; height: var(--th); top: calc(100% - var(--th) / 2); transform: translateZ(calc(var(--th) / -2)) rotateX(-90deg); background: repeating-linear-gradient(180deg, #F3F3EE 0 1px, #CFCFC7 1px 2px); }
-.ob-edge-r { top: 0; bottom: 0; width: var(--th); left: calc(100% - var(--th) / 2); transform: translateZ(calc(var(--th) / -2)) rotateY(90deg); background: repeating-linear-gradient(90deg, #F3F3EE 0 1px, #CFCFC7 1px 2px); }
-.ob-base, .ob-face { position: absolute; inset: 0; overflow: hidden; }
-.ob-base { background: #FBFBF8; }
-.ob-leaf { position: absolute; inset: 0; transform-origin: 0 50%; transform-style: preserve-3d; will-change: transform; }
-.ob-leaf[data-leaf="0"] { transform: translateZ(3.6px); }
-.ob-leaf[data-leaf="1"] { transform: translateZ(2.4px); }
-.ob-leaf[data-leaf="2"] { transform: translateZ(1.2px); }
-.ob-face { -webkit-backface-visibility: hidden; backface-visibility: hidden; background: #FDFDFB; }
-.ob-back { transform: rotateY(180deg); }
-.ob-face::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: rgba(12, 12, 12, var(--shade, 0)); }
-
-/* 封面 */
-.ob-cover { background: #fff; color: var(--ink); box-shadow: inset 0 0 0 1px #DEDED9; }
-.obc-motif { position: absolute; left: 1.1em; right: .8em; top: .8em; height: 36%; background: repeating-linear-gradient(180deg, transparent 0 1.05em, rgba(43, 58, 74, .07) 1.05em 1.12em); }
-.obc-frame { position: absolute; inset: .8em .8em .8em 1.1em; border: 1px solid var(--ink); outline: 1px solid var(--ink); outline-offset: -.36em; }
-.obc-in { position: relative; z-index: 2; height: 100%; padding: 1.7em 1.6em 0 2em; display: flex; flex-direction: column; }
-.obc-top { display: flex; justify-content: space-between; font-family: var(--mono); font-size: .58em; letter-spacing: .16em; color: var(--muted); }
-.obc-logo { width: 2.7em; height: 2.7em; margin-top: 1.2em; }
-.obc-logo img { width: 100%; height: 100%; object-fit: contain; }
-.obc-en { margin-top: .9em; font-family: var(--mono); font-size: .56em; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
-.obc-title { margin-top: .4em; font-family: var(--serif); font-weight: 700; font-size: 2.05em; line-height: 1.38; letter-spacing: .06em; }
-.obc-sub { margin-top: .7em; font-size: .7em; letter-spacing: .2em; color: var(--charcoal); }
-.obc-band { position: absolute; left: 0; right: 0; bottom: 3em; z-index: 3; background: var(--accent); color: #fff; padding: .55em 1.4em .55em 2em; font-size: .68em; letter-spacing: .14em; }
-
-/* 內頁 */
-.pg { padding: 1.7em 1.5em 1.5em 1.9em; color: var(--ink); line-height: 1.6; text-align: left; }
-.pg.pg-left { padding: 1.7em 1.9em 1.5em 1.5em; }
-.pg::before { content: ''; position: absolute; top: 0; bottom: 0; width: 16%; left: 0; pointer-events: none; background: linear-gradient(90deg, rgba(0, 0, 0, .13), rgba(0, 0, 0, 0)); }
-.pg.pg-left::before { left: auto; right: 0; background: linear-gradient(270deg, rgba(0, 0, 0, .13), rgba(0, 0, 0, 0)); }
-.pg p, .pg ul, .pg ol, .pg dl, .pg table { position: relative; }
-.pg-run { display: flex; justify-content: space-between; gap: 1em; margin: 0 0 1.1em; padding-bottom: .55em; border-bottom: 1px solid #E2E2DE; font-family: var(--mono); font-size: .54em; letter-spacing: .08em; color: var(--muted); }
-.pg-k { margin: 1.2em 0 .3em; font-family: var(--mono); font-size: .56em; letter-spacing: .18em; color: var(--accent); }
-.pg-h { margin: 0 0 .75em; font-family: var(--serif); font-weight: 700; font-size: 1.12em; letter-spacing: .05em; line-height: 1.45; }
-.pg-p { margin: 0 0 1.1em; font-size: .74em; line-height: 1.9; color: var(--charcoal); }
-.pg-checks { list-style: none; margin: 0; padding: 0; display: grid; gap: .5em; }
-.pg-checks li { display: flex; align-items: center; gap: .8em; padding: .55em .7em; border: 1px solid #E2E2DE; font-size: .74em; font-weight: 500; }
-.pg-checks b { font-family: var(--mono); font-size: .85em; color: var(--accent); }
-.pg-sign { position: absolute !important; left: 1.5em; bottom: 1.4em; margin: 0; font-family: var(--serif); font-size: .64em; color: var(--muted); letter-spacing: .08em; }
-.pg-words { list-style: none; margin: 0; padding: 0; display: grid; }
-.pg-words li { display: grid; grid-template-columns: 1fr auto; column-gap: .6em; padding: .55em 0; border-bottom: 1px solid #ECECE8; }
-.pg-words b { font-family: var(--en); font-weight: 700; font-size: .92em; }
-.pg-words i { grid-row: 2; font-family: var(--en); font-style: normal; font-size: .7em; color: var(--muted); letter-spacing: .04em; }
-.pg-words u { text-decoration: none; color: var(--ink); font-weight: 700; border-bottom: 1px solid var(--ink); }
-.pg-words span { grid-row: 1 / span 2; grid-column: 2; align-self: center; font-size: .68em; color: var(--charcoal); }
-.pg-en { margin: 0 0 .9em; font-family: var(--en); font-size: .7em; line-height: 1.8; color: var(--charcoal); }
-.pg-en u { text-decoration: none; display: inline-block; min-width: 3.2em; text-align: center; border-bottom: 1px solid var(--ink); font-family: var(--mono); font-size: .9em; }
-.pg-opts { width: 100%; border-collapse: collapse; font-family: var(--en); font-size: .62em; }
-.pg-opts td { padding: .45em .3em; border-top: 1px solid #E2E2DE; }
-.pg-opts td:first-child { font-family: var(--mono); color: var(--muted); }
-.pg-ans { margin: 0; display: grid; gap: .55em; }
-.pg-ans div { display: grid; grid-template-columns: 3.4em 1fr; gap: .4em; padding: .5em .6em; background: #F4F4F1; }
-.pg-ans dt { font-family: var(--mono); font-weight: 600; font-size: .66em; color: var(--accent); }
-.pg-ans dd { margin: 0; font-size: .64em; line-height: 1.7; }
-.pg-tag { display: inline-block; margin: 0 0 .6em; padding: .25em .7em; background: var(--ink); color: #fff; font-size: .56em; letter-spacing: .06em; }
-.pg-note { margin: 0; padding: .5em .7em; border-left: 2px solid var(--accent); background: #F4F4F1; font-size: .6em; color: var(--charcoal); }
-.pg-up { width: 100%; border-collapse: collapse; font-family: var(--en); font-size: .6em; margin-top: .2em; }
-.pg-up td { padding: .45em .3em; border-top: 1px solid #E2E2DE; }
-.pg-up td:first-child { color: var(--muted); text-decoration: line-through; }
-.pg-up td:last-child { font-weight: 700; }
-.pg-num { position: absolute !important; right: 1.5em; bottom: 1.2em; margin: 0; font-family: var(--mono); font-size: .54em; color: var(--muted); }
-.pg-left .pg-num { right: auto; left: 1.5em; }
-
-/* 說明文字 */
-.inside-caps { display: grid; gap: 44px; align-content: center; }
-.inside-cap h2, .inside-cap h3 { margin: 0 0 16px; font-family: var(--serif); font-weight: 700; font-size: clamp(1.75rem, 3.4vw, 3.125rem); line-height: 1.32; letter-spacing: .05em; color: #fff; }
-.ic-k { margin: 0 0 14px; font-size: .8125rem; letter-spacing: .16em; color: rgba(255, 255, 255, .58); }
-.inside-cap p:not(.ic-k) { margin: 0; max-width: 22em; color: rgba(255, 255, 255, .74); line-height: 1.9; }
-.ic-link { margin-top: 20px; padding: 2px 0; background: none; border: 0; border-bottom: 1px solid rgba(255, 255, 255, .45); color: #fff; font-size: .96875rem; letter-spacing: .08em; cursor: pointer; transition: border-color .25s; }
-.ic-link:hover { border-color: #fff; }
-.inside-dots { display: none; }
-.inside.is-scrolly .inside-caps { gap: 0; }
-.inside.is-scrolly .inside-cap { grid-area: 1 / 1; opacity: 0; visibility: hidden; will-change: opacity, transform; }
-.inside.is-scrolly .inside-dots { grid-area: 2 / 1; display: flex; gap: 8px; margin-top: 30px; }
-.inside-dots i { width: 22px; height: 2px; background: rgba(255, 255, 255, .22); transition: width .45s var(--ease), background .45s; }
-.inside-dots i.on { width: 44px; background: #fff; }
-@media (max-width: 959px) {
-  .inside-cap h2, .inside-cap h3 { font-size: 1.5rem; margin-bottom: 8px; }
-  .inside-cap h2 br, .inside-cap h3 br { display: none; }
-  .ic-k { margin-bottom: 8px; font-size: .75rem; }
-  .inside.is-scrolly .inside-cap p:not(.ic-k) { font-size: .9375rem; line-height: 1.8; }
-  .ic-link { margin-top: 12px; }
-  .inside.is-scrolly .inside-dots { margin-top: 16px; }
-  .inside.is-scrolly .inside-caps { min-height: 190px; align-content: start; }
-}
-
-/* 數字 */
-.inside-stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 40px 24px; padding: 72px 0 96px; border-top: 1px solid rgba(255, 255, 255, .12); }
-@media (min-width: 900px) { .inside-stats { grid-template-columns: repeat(4, 1fr); padding: 96px 0 128px; } }
-.stat b { display: block; font-family: var(--mono); font-weight: 500; font-size: clamp(3rem, 6.4vw, 5rem); line-height: 1; letter-spacing: -.04em; color: #fff; font-variant-numeric: tabular-nums; }
-.stat span { display: block; margin-top: 16px; font-size: 1rem; color: rgba(255, 255, 255, .88); letter-spacing: .04em; }
-.stat small { display: block; margin-top: 4px; font-size: .8125rem; color: rgba(255, 255, 255, .5); }
-
-/* ---------- 關於琢學堂：逐字點亮 ---------- */
-.statement { margin: 0 0 80px; max-width: 30em; font-family: var(--serif); font-weight: 600; font-size: clamp(1.5rem, 3vw, 2.5rem); line-height: 1.78; letter-spacing: .05em; color: #fff; }
-@media (min-width: 960px) { .statement { margin-bottom: 104px; } }
-.statement.is-split .ch { color: rgba(255, 255, 255, .2); transition: color .4s ease; }
-.statement.is-split .ch.on { color: #fff; }
-
-/* ---------- 書封傾斜反光 ---------- */
-.mini-book::after {
-  content: ''; position: absolute; inset: 0; z-index: 8; pointer-events: none; opacity: 0; transition: opacity .45s var(--ease);
-  background:
-    radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), rgba(255, 255, 255, .7) 0, rgba(255, 255, 255, 0) 40%),
-    radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), rgba(22, 22, 22, 0) 30%, rgba(22, 22, 22, .12) 100%);
-}
-.mini-book.is-tilt { transition: transform .16s linear, box-shadow .3s; box-shadow: -1px 0 0 #E8E8E4, 22px 30px 40px -18px rgba(22, 22, 22, .5), 2px 3px 8px rgba(22, 22, 22, .08); }
-.mini-book.is-tilt::after { opacity: 1; }
-
-@media (prefers-reduced-motion: reduce) {
-  .sb-float, .shelf-book, .hero h1 .line > span { animation: none !important; }
-}
-@media print { .inside { display: none !important; } }
   </style>
 </head>
 
@@ -1690,13 +1506,13 @@ html.reveal-on .reveal.is-in { opacity: 1; transform: none; }
       <div class="container hero-grid">
         <div class="hero-copy">
           <p class="hero-pill"><span>國小・國中・高中英文｜108 課綱各版本適用</span></p>
-          <h1 id="heroTitle"><span class="line"><span>自己讀，</span></span><span class="line"><span>也讀得懂的講義。</span></span></h1>
+          <h1 id="heroTitle"><span class="line">自己讀，</span><span class="line">也讀得懂的講義。</span></h1>
           <p class="hero-lede">琢學堂的講義從題目、詳解到排版都是自己寫的。A4 黑白印刷，詳解一步一步寫清楚。現在有國小單字、國小與國中克漏字，以及國高中英文寫作，每一本都能先免費試閱 3 頁。</p>
           <div class="stage-grid" aria-label="依年級找講義">
             <a class="stage" href="#catalog" data-goto-cat="EL"><span class="stage-k">國小</span><span class="stage-d">單字・克漏字</span><span class="stage-n" data-count-cat="EL">2 本講義</span><span class="stage-ar" aria-hidden="true">→</span></a>
             <a class="stage" href="#catalog" data-goto-cat="JH"><span class="stage-k">國中</span><span class="stage-d">會考克漏字</span><span class="stage-n" data-count-cat="JH">1 本講義</span><span class="stage-ar" aria-hidden="true">→</span></a>
             <a class="stage" href="#catalog" data-goto-cat="MS"><span class="stage-k">國中～高中</span><span class="stage-d">英文寫作</span><span class="stage-n" data-count-cat="MS">1 本講義</span><span class="stage-ar" aria-hidden="true">→</span></a>
-            <a class="stage stage-free" href="#play"><span class="stage-k">免費練習</span><span class="stage-d">單字卡・克漏字</span><span class="stage-n">還能檢查作文</span><span class="stage-ar" aria-hidden="true">→</span></a>
+            <a class="stage stage-free" href="#play"><span class="stage-k">免費練習</span><span class="stage-d">單字卡・克漏字・作文體檢</span><span class="stage-n">不用登入，手機也能玩</span><span class="stage-ar" aria-hidden="true">→</span></a>
           </div>
           <a class="hero-all" href="#catalog" data-goto-cat="ALL">或看全部講義 →</a>
         </div>
@@ -1738,136 +1554,6 @@ html.reveal-on .reveal.is-in { opacity: 1; transform: none; }
           </div>
           <div class="finder-result" id="finderResult" aria-live="polite" hidden></div>
         </div>
-      </div>
-    </section>
-
-    <!-- ================= 區塊 2.7｜翻開一本琢學堂（捲動翻書） ================= -->
-    <section class="inside" id="inside" aria-labelledby="insideTitle">
-      <div class="inside-track" id="insideTrack">
-        <div class="inside-sticky">
-          <div class="container inside-grid">
-            <div class="inside-stage" id="insideStage" aria-hidden="true">
-              <div class="ob" id="openBook">
-                <div class="ob-rot">
-                  <div class="ob-body">
-                    <div class="ob-shadow"></div>
-                    <div class="ob-edge ob-edge-b"></div>
-                    <div class="ob-edge ob-edge-r"></div>
-                    <div class="ob-base pg">
-                      <p class="pg-run"><span>寫作分級實戰講義</span><span>UNIT 01</span></p>
-                      <p class="pg-tag">第二級｜高中初階・118 字</p>
-                      <p class="pg-en">Nowadays, generative AI tools like ChatGPT have become very popular among students. On the one hand, they work like helpful tutors that explain difficult ideas…</p>
-                      <p class="pg-tag">第三級｜高中進階・150 字</p>
-                      <p class="pg-en">The rapid proliferation of generative artificial intelligence has sparked fierce debate within secondary school classrooms…</p>
-                      <table class="pg-up"><tr><td>very helpful</td><td>work like helpful tutors</td></tr><tr><td>become lazy</td><td>breeds intellectual laziness</td></tr></table>
-                      <p class="pg-num">13</p>
-                    </div>
-                    <div class="ob-leaf" data-leaf="2">
-                      <div class="ob-face ob-front pg">
-                        <p class="pg-run"><span>國中克漏字 50 篇・詳解</span><span>P01</span></p>
-                        <p class="pg-h">答案與逐題解析</p>
-                        <dl class="pg-ans">
-                          <div><dt>(1) C</dt><dd>Since + 過去式，主句用現在完成式 has changed。</dd></div>
-                          <div><dt>(2) A</dt><dd>人 + spend + 時間 + V-ing。</dd></div>
-                          <div><dt>(3) B</dt><dd>if 條件句用現在式代替未來，主詞單數用 copies。</dd></div>
-                          <div><dt>(4) D</dt><dd>be used to + 原形動詞，「被用來做…」。</dd></div>
-                        </dl>
-                        <p class="pg-num">7</p>
-                      </div>
-                      <div class="ob-face ob-back pg pg-left">
-                        <p class="pg-run"><span>寫作分級實戰講義</span><span>UNIT 01</span></p>
-                        <p class="pg-h">AI 對學習的利與弊</p>
-                        <p class="pg-tag">第一級｜國中初階・77 字</p>
-                        <p class="pg-en">Many students use AI like ChatGPT to do homework today. On the one hand, AI is very helpful. It can explain hard math problems and check our English grammar quickly. On the other hand, some students become lazy because they just copy answers from AI.</p>
-                        <p class="pg-note">點題 → 好處 → 壞處 → 立場 → 收尾</p>
-                        <p class="pg-num">12</p>
-                      </div>
-                    </div>
-                    <div class="ob-leaf" data-leaf="1">
-                      <div class="ob-face ob-front pg">
-                        <p class="pg-run"><span>國小必背單字總整理</span><span>UNIT 01</span></p>
-                        <p class="pg-h">校園與教室</p>
-                        <ul class="pg-words">
-                          <li><b>school</b><i><u>sch</u><u>oo</u>l</i><span>(名) 學校</span></li>
-                          <li><b>teacher</b><i>t<u>each</u>·<u>er</u></i><span>(名) 老師</span></li>
-                          <li><b>student</b><i>st<u>u</u>·dent</i><span>(名) 學生</span></li>
-                          <li><b>pencil</b><i>pen·<u>c</u>il</i><span>(名) 鉛筆</span></li>
-                          <li><b>question</b><i><u>qu</u>es·<u>tion</u></i><span>(名) 問題</span></li>
-                        </ul>
-                        <p class="pg-num">3</p>
-                      </div>
-                      <div class="ob-face ob-back pg pg-left">
-                        <p class="pg-run"><span>國中克漏字 50 篇</span><span>P01</span></p>
-                        <p class="pg-h">生成式 AI 學習助手</p>
-                        <p class="pg-en">Since generative AI tools became popular last year, the way junior high students study <u>(1)</u> a lot. Today, when Leo meets a difficult math problem, he no longer <u>(2)</u> hours looking for answers in thick books.</p>
-                        <table class="pg-opts">
-                          <tr><td>(1)</td><td>changes</td><td>changed</td><td>has changed</td></tr>
-                          <tr><td>(2)</td><td>spends</td><td>takes</td><td>costs</td></tr>
-                        </table>
-                        <p class="pg-num">6</p>
-                      </div>
-                    </div>
-                    <div class="ob-leaf" data-leaf="0">
-                      <div class="ob-face ob-front ob-cover">
-                        <div class="obc-motif"></div>
-                        <div class="obc-frame"></div>
-                        <div class="obc-in">
-                          <div class="obc-top"><span>CRAFTSTUDY</span><span>EN</span></div>
-                          <div class="obc-logo" data-logo></div>
-                          <div class="obc-en">English Study Series</div>
-                          <div class="obc-title">琢學堂<br>英文講義</div>
-                          <div class="obc-sub">國小・國中・高中</div>
-                        </div>
-                        <div class="obc-band">原創題目・逐題詳解</div>
-                      </div>
-                      <div class="ob-face ob-back pg pg-left">
-                        <p class="pg-k">EDITOR'S NOTE</p>
-                        <p class="pg-h">編輯室的話</p>
-                        <p class="pg-p">每一本講義從命題、解析到版面，皆由編輯室獨立完成，出版前經過四道把關。</p>
-                        <ol class="pg-checks"><li><b>01</b>原創命題</li><li><b>02</b>全本實作</li><li><b>03</b>逐題驗算</li><li><b>04</b>排版校對</li></ol>
-                        <p class="pg-sign">琢學堂｜CraftStudy</p>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div class="inside-caps">
-              <div class="inside-cap" data-cap="0">
-                <p class="ic-k">翻開來看看</p>
-                <h2 id="insideTitle">一本講義裡，<br>有什麼？</h2>
-                <p>往下捲動，書會自己翻開，帶你看裡面長什麼樣子。</p>
-              </div>
-              <div class="inside-cap" data-cap="1">
-                <p class="ic-k">01・國小必背單字總整理</p>
-                <h3>先學規則，<br>再背單字。</h3>
-                <p>每個字都有發音切分、常用短語和用法提醒，底線標出要注意的發音。</p>
-                <button class="ic-link" type="button" data-preview="CS-EL-EN-V01">試閱這本 →</button>
-              </div>
-              <div class="inside-cap" data-cap="2">
-                <p class="ic-k">02・國中英文時事素養克漏字</p>
-                <h3>原創短文，<br>逐題詳解。</h3>
-                <p>50 篇 AI、氣候、運動主題的短文，每一題都寫出為什麼選這個答案。</p>
-                <button class="ic-link" type="button" data-preview="CS-JH-EN-W01">試閱這本 →</button>
-              </div>
-              <div class="inside-cap" data-cap="3">
-                <p class="ic-k">03・國高中英文寫作分級實戰講義</p>
-                <h3>同一題，<br>三個程度。</h3>
-                <p>國中、高中、進階三級範文並排，用字和句型怎麼升級，一看就懂。</p>
-                <button class="ic-link" type="button" data-preview="CS-MS-EN-T01">試閱這本 →</button>
-              </div>
-              <div class="inside-dots" aria-hidden="true"><i></i><i></i><i></i></div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="container inside-stats" id="insideStats">
-        <div class="stat"><b data-count="440">440</b><span>題克漏字<small>國小、國中各 220 題</small></span></div>
-        <div class="stat"><b data-count="120">120</b><span>個國小必背單字<small>10 個生活主題</small></span></div>
-        <div class="stat"><b data-count="16">16</b><span>個寫作單元<small>每題三級範文對照</small></span></div>
-        <div class="stat"><b data-count="3">3</b><span>頁免費試閱<small>每一本都能先看</small></span></div>
       </div>
     </section>
 
@@ -2180,11 +1866,10 @@ html.reveal-on .reveal.is-in { opacity: 1; transform: none; }
         <header class="section-head reveal">
           <h2 id="stdTitle">關於琢學堂</h2>
           <div class="section-desc">
+            <p class="about-lede">琢學堂專注於原創升學教材的編寫與排版。每一本講義從命題、解析到版面，皆由編輯室獨立完成，出版前經過四道把關，確認每一頁都經得起考場檢驗，才正式付印。</p>
             <p class="about-editor"><span>主編</span>國立臺灣師範大學 資訊工程學系</p>
           </div>
         </header>
-
-        <p class="about-lede statement" id="statement">琢學堂專注於原創升學教材的編寫與排版。每一本講義從命題、解析到版面，皆由編輯室獨立完成，出版前經過四道把關，確認每一頁都經得起考場檢驗，才正式付印。</p>
 
         <p class="std-kicker reveal">出版前的四道把關</p>
         <div class="standards-grid">
@@ -3520,8 +3205,7 @@ const PLAY_DATA = {
       shelf.innerHTML = books.map(function (p, k) {
         var d = k - mid;
         return '<button class="shelf-book" type="button" data-preview="' + esc(p.sku) + '" aria-label="免費試閱《' + esc(p.title) + '》" ' +
-          'style="--x:' + (k * 84) + 'px;--y:' + Math.round(Math.abs(d) * 18 + 8) + 'px;--r:' + (d * 5.5).toFixed(1) + 'deg;--z:' + (k + 1) + ';--i:' + k + '">' +
-          '<span class="sb-float"><span class="sb3d">' + miniBook(p) + '<span class="sb-edge"></span><span class="sb-spine"></span><span class="sb-top"></span><span class="sb-bottom"></span></span></span></button>';
+          'style="--x:' + (k * 84) + 'px;--y:' + Math.round(Math.abs(d) * 18 + 8) + 'px;--r:' + (d * 5.5).toFixed(1) + 'deg;--z:' + (k + 1) + '">' + miniBook(p) + '</button>';
       }).join('');
       shelf.style.setProperty('--w', ((n - 1) * 84 + 186) + 'px');
       paintLogos(shelf);
@@ -4659,199 +4343,6 @@ const PLAY_DATA = {
     render();
   }
 
-  /* ---------- 21. 動態效果共用 ---------- */
-  var RM = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-  var FINE = !!(window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches);
-  var HAS_IO = 'IntersectionObserver' in window;
-  function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
-  function seg(p, a, b) { return clamp((p - a) / (b - a), 0, 1); }
-  function easeIO(t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
-  function band(p, a, b, c, d) {
-    if (p <= a || p >= d) return 0;
-    if (p < b) return (p - a) / (b - a);
-    if (p <= c) return 1;
-    return 1 - (p - c) / (d - c);
-  }
-  // 只在元素出現在畫面時才跑的動畫迴圈
-  function inViewLoop(el, fn) {
-    var on = false, raf = 0;
-    function tick(now) { raf = 0; if (!on) return; fn(now); raf = requestAnimationFrame(tick); }
-    if (!HAS_IO) { on = true; raf = requestAnimationFrame(tick); return; }
-    new IntersectionObserver(function (es) {
-      on = es[0].isIntersecting;
-      if (on && !raf) raf = requestAnimationFrame(tick);
-    }, { rootMargin: '120px 0px' }).observe(el);
-  }
-
-  /* ---------- 22. 首頁立體書：跟著滑鼠轉、手機自動輕晃、往下捲時視差 ---------- */
-  function initHeroMotion() {
-    var hero = $('#hero'), shelf = $('#heroShelf'), vis = $('.hero-visual');
-    if (!hero || !shelf || RM) return;
-    var tx = 0, ty = 0, x = 0, y = 0, t0 = performance.now();
-    if (FINE) {
-      hero.addEventListener('pointermove', function (e) {
-        tx = clamp((e.clientX - innerWidth * 0.62) / (innerWidth * 0.45), -1, 1);
-        ty = clamp((e.clientY - innerHeight * 0.5) / (innerHeight * 0.5), -1, 1);
-      });
-      hero.addEventListener('pointerleave', function () { tx = 0; ty = 0; });
-    }
-    inViewLoop(hero, function (now) {
-      if (!FINE) { var s = (now - t0) / 1000; tx = Math.sin(s * 0.55) * 0.55; ty = Math.cos(s * 0.4) * 0.22; }
-      x += (tx - x) * 0.065; y += (ty - y) * 0.065;
-      shelf.style.setProperty('--px', x.toFixed(4));
-      shelf.style.setProperty('--py', y.toFixed(4));
-      shelf.style.setProperty('--gx', (30 + x * 38).toFixed(1) + '%');
-      shelf.style.setProperty('--gy', (22 + y * 30).toFixed(1) + '%');
-      if (vis && innerWidth >= 960) {
-        var sy = Math.min(window.scrollY || 0, innerHeight);
-        vis.style.transform = 'translate3d(0,' + (sy * 0.14).toFixed(1) + 'px,0)';
-      } else if (vis) vis.style.transform = '';
-    });
-  }
-
-  /* ---------- 23. 翻開一本琢學堂：捲動時書本立起、打開、翻頁 ---------- */
-  function initInside() {
-    var sec = $('#inside'), track = $('#insideTrack'), book = $('#openBook'), stage = $('#insideStage');
-    if (!sec || !track || !book || !stage) return;
-    paintLogos(sec);
-    var rot = $('.ob-rot', book), body = $('.ob-body', book), shadow = $('.ob-shadow', book);
-    var leaves = [0, 1, 2].map(function (i) { return $('[data-leaf="' + i + '"]', book); });
-    var caps = $$('.inside-cap', sec), dots = $$('.inside-dots i', sec);
-    var W = 300, px = 0, py = 0, tpx = 0, tpy = 0, last = -1, HH = 68;
-
-    function layout() {
-      var sw = stage.clientWidth, sh = stage.clientHeight || innerHeight * 0.6;
-      W = Math.floor(Math.min(320, (sw - 8) / 2.08, (sh - 30) / 1.414 / 1.04));
-      W = Math.max(130, W);
-      book.style.setProperty('--bw', W + 'px');
-      HH = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--header-h')) || 68;
-      last = -1;
-    }
-    function paint(p) {
-      var t0 = easeIO(seg(p, 0.02, 0.17));
-      var o = [easeIO(seg(p, 0.18, 0.32)), easeIO(seg(p, 0.46, 0.58)), easeIO(seg(p, 0.70, 0.82))];
-      var tEnd = easeIO(seg(p, 0.9, 1));
-      var rx = 58 - 50 * t0 + 5 * tEnd - py * 4;
-      var rz = 20 * (1 - t0);
-      var ry = px * 7 * t0;
-      var sc = 0.8 + 0.2 * t0 - 0.05 * tEnd;
-      var lift = 40 * (1 - t0);
-      rot.style.transform = 'translate3d(0,' + lift.toFixed(1) + 'px,0) rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg) rotateZ(' + rz.toFixed(2) + 'deg) scale(' + sc.toFixed(3) + ')';
-      body.style.transform = 'translate3d(' + (o[0] * W / 2).toFixed(1) + 'px,0,0)';
-      shadow.style.transform = 'scaleX(' + (1 + o[0]).toFixed(3) + ')';
-      shadow.style.opacity = (0.55 + 0.45 * t0).toFixed(3);
-      leaves.forEach(function (lf, i) {
-        if (!lf) return;
-        var t = o[i], zc = (3 - i) * 1.2, zt = (i + 1) * 1.2;
-        var z = zc + (zt - zc) * t + Math.sin(t * Math.PI) * W * 0.09;
-        lf.style.transform = 'translateZ(' + z.toFixed(2) + 'px) rotateY(' + (-180 * t).toFixed(2) + 'deg)';
-        lf.style.setProperty('--shade', (Math.sin(t * Math.PI) * 0.42).toFixed(3));
-        lf.classList.toggle('is-turned', t > 0.5);
-      });
-      var vis = [band(p, -1, 0, 0.11, 0.17), band(p, 0.25, 0.31, 0.43, 0.48), band(p, 0.55, 0.60, 0.67, 0.72), band(p, 0.79, 0.84, 2, 3)];
-      caps.forEach(function (c, i) {
-        var v = vis[i] || 0;
-        c.style.opacity = v.toFixed(3);
-        c.style.transform = 'translate3d(0,' + ((1 - v) * 26).toFixed(1) + 'px,0)';
-        c.style.visibility = v > 0.02 ? 'visible' : 'hidden';
-        c.classList.toggle('is-active', v > 0.6);
-      });
-      var k = p < 0.18 ? -1 : p < 0.5 ? 0 : p < 0.74 ? 1 : 2;
-      dots.forEach(function (d, i) { d.classList.toggle('on', i === k); });
-    }
-    function progress() {
-      var r = track.getBoundingClientRect();
-      var total = r.height - (innerHeight - HH);
-      return total > 0 ? clamp(-r.top / total, 0, 1) : 0;
-    }
-
-    if (RM) {
-      sec.classList.add('is-static');
-      layout(); paint(0.36);
-      caps.forEach(function (c) { c.style.opacity = 1; c.style.transform = 'none'; c.style.visibility = 'visible'; });
-      window.addEventListener('resize', function () { layout(); paint(0.36); caps.forEach(function (c) { c.style.opacity = 1; c.style.transform = 'none'; c.style.visibility = 'visible'; }); });
-      return;
-    }
-    sec.classList.add('is-scrolly');
-    layout();
-    paint(progress());
-    window.addEventListener('resize', function () { layout(); });
-    if (FINE) {
-      sec.addEventListener('pointermove', function (e) {
-        tpx = clamp((e.clientX / innerWidth) * 2 - 1, -1, 1);
-        tpy = clamp((e.clientY / innerHeight) * 2 - 1, -1, 1);
-      });
-      sec.addEventListener('pointerleave', function () { tpx = 0; tpy = 0; });
-    }
-    inViewLoop(track, function () {
-      px += (tpx - px) * 0.07; py += (tpy - py) * 0.07;
-      var p = progress();
-      if (Math.abs(p - last) > 0.0004 || Math.abs(tpx - px) > 0.002 || Math.abs(tpy - py) > 0.002) { paint(p); last = p; }
-    });
-  }
-
-  /* ---------- 24. 數字跳動 ---------- */
-  function initCounters() {
-    var nums = $$('[data-count]');
-    if (!nums.length || RM || !HAS_IO) return;
-    var io = new IntersectionObserver(function (es) {
-      es.forEach(function (en) {
-        if (!en.isIntersecting) return;
-        io.unobserve(en.target);
-        var el = en.target, to = +el.getAttribute('data-count'), start = performance.now(), dur = 1300 + Math.min(to, 400) * 1.5;
-        (function step(now) {
-          var t = Math.min(1, (now - start) / dur), e = t === 1 ? 1 : 1 - Math.pow(2, -10 * t);
-          el.textContent = String(Math.round(to * e));
-          if (t < 1) requestAnimationFrame(step);
-        })(start);
-      });
-    }, { threshold: 0.6 });
-    nums.forEach(function (n) { n.textContent = '0'; io.observe(n); });
-  }
-
-  /* ---------- 25. 關於琢學堂：文字隨捲動逐字點亮 ---------- */
-  function initStatement() {
-    var el = $('#statement');
-    if (!el || RM) return;
-    var text = el.textContent.trim();
-    el.innerHTML = '<span class="sr-only">' + esc(text) + '</span><span aria-hidden="true">' +
-      Array.from(text).map(function (ch) { return '<span class="ch">' + esc(ch) + '</span>'; }).join('') + '</span>';
-    el.classList.add('is-split');
-    var chs = $$('.ch', el), n = chs.length, lit = 0;
-    inViewLoop(el, function () {
-      var r = el.getBoundingClientRect(), vh = innerHeight;
-      var p = clamp((vh * 0.78 - r.top) / (r.height + vh * 0.3), 0, 1);
-      var k = Math.round(p * n);
-      if (k > lit) for (var i = lit; i < k; i++) chs[i].classList.add('on');
-      else if (k < lit) for (var j = k; j < lit; j++) chs[j].classList.remove('on');
-      lit = k;
-    });
-  }
-
-  /* ---------- 26. 書封 3D 傾斜＋反光（滑鼠） ---------- */
-  function initTilt() {
-    if (RM || !FINE) return;
-    var SEL = '.card-cover, .fr-book, [data-cta-book], #ctaBook';
-    document.addEventListener('pointermove', function (e) {
-      var c = e.target.closest ? e.target.closest(SEL) : null;
-      if (!c) return;
-      var bk = $('.mini-book', c);
-      if (!bk) return;
-      var r = c.getBoundingClientRect();
-      var x = clamp((e.clientX - r.left) / r.width, 0, 1) - 0.5, y = clamp((e.clientY - r.top) / r.height, 0, 1) - 0.5;
-      bk.classList.add('is-tilt');
-      bk.style.transform = 'perspective(760px) rotateY(' + (x * 18).toFixed(2) + 'deg) rotateX(' + (-y * 14).toFixed(2) + 'deg) translateZ(14px)';
-      bk.style.setProperty('--gx', ((x + 0.5) * 100).toFixed(1) + '%');
-      bk.style.setProperty('--gy', ((y + 0.5) * 100).toFixed(1) + '%');
-    }, { passive: true });
-    document.addEventListener('pointerout', function (e) {
-      var c = e.target.closest ? e.target.closest(SEL) : null;
-      if (!c || (e.relatedTarget && c.contains(e.relatedTarget))) return;
-      var bk = $('.mini-book', c);
-      if (bk) { bk.classList.remove('is-tilt'); bk.style.transform = ''; }
-    });
-  }
-
   /* ---------- 啟動 ---------- */
   safe('Logo', initLogo);
   safe('外部連結', initLinks);
@@ -4866,11 +4357,6 @@ const PLAY_DATA = {
   safe('聽音辨字', initListen);
   safe('克漏字挑戰', initCloze);
   safe('團購試算', initCalc);
-  safe('首頁立體書', initHeroMotion);
-  safe('翻開一本琢學堂', initInside);
-  safe('數字跳動', initCounters);
-  safe('文字點亮', initStatement);
-  safe('書封傾斜', initTilt);
   safe('常見問題', initFaq);
   safe('進場動畫', initReveal);
   safe('結構化資料', injectJsonLd);
