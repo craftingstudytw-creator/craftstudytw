@@ -1160,7 +1160,7 @@ html.reveal-on .reveal.is-in { opacity: 1; transform: none; }
 .finder { background: #fff; border: 1px solid var(--rule); box-shadow: var(--shadow-sm); padding: 28px 22px; display: grid; gap: 24px; }
 @media (min-width: 768px) { .finder { padding: 34px 36px; } }
 @media (min-width: 1080px) { .finder { grid-template-columns: 300px 1fr; column-gap: 48px; align-items: start; } .finder-result { grid-column: 1 / -1; } }
-.finder-head h2, .finder-head h3 { font-family: var(--serif); font-weight: 700; font-size: 1.5rem; letter-spacing: .05em; line-height: 1.45; margin: 0 0 6px; }
+.finder-head h2 { font-family: var(--serif); font-weight: 700; font-size: 1.5rem; letter-spacing: .05em; line-height: 1.45; margin: 0 0 6px; }
 .finder-head p { margin: 0; color: var(--muted); font-size: 1rem; }
 .finder-body { display: grid; gap: 20px; }
 .finder-k { display: flex; align-items: center; gap: 10px; margin: 0 0 10px; font-weight: 500; font-size: 1rem; }
@@ -1234,7 +1234,7 @@ html.reveal-on .reveal.is-in { opacity: 1; transform: none; }
 .fc-card:focus-visible .fc-face { outline: 2px solid var(--accent); outline-offset: 3px; }
 .fc-inner { position: absolute; inset: 0; transform-style: preserve-3d; transition: transform .6s var(--ease); }
 .fc-card.is-flipped .fc-inner { transform: rotateY(180deg); }
-.fc-card.is-enter { animation: fcIn .38s var(--ease); }
+.fc-card.is-enter .fc-inner { animation: fcIn .38s var(--ease); }
 @keyframes fcIn { from { opacity: .2; } to { opacity: 1; } }
 .fc-face {
   position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
@@ -1638,127 +1638,6 @@ html.reveal-on .reveal.is-in { opacity: 1; transform: none; }
   .sb-float, .shelf-book, .hero h1 .line > span { animation: none !important; }
 }
 @media print { .inside { display: none !important; } }
-
-
-/* ==========================================================================
-   v5：互動收進「免費練習」夾層｜翻開來看改成點擊翻頁
-   ========================================================================== */
-/* ---------- 導覽列與首頁入口 ---------- */
-.nav-tool {
-  display: inline-flex; align-items: center; gap: 8px; margin-left: 4px; padding: 7px 14px 7px 12px;
-  background: #fff; border: 1px solid var(--rule-strong); border-radius: 999px; cursor: pointer;
-  font-size: .9375rem; letter-spacing: .06em; color: var(--charcoal); transition: border-color .25s, color .25s, background .25s;
-}
-.nav-tool svg { width: 17px; height: 17px; }
-.nav-tool:hover { border-color: var(--ink); color: var(--ink); }
-.mobile-nav .m-tool {
-  display: flex; width: 100%; justify-content: space-between; align-items: center; padding: 16px 0;
-  background: none; border: 0; border-bottom: 1px solid var(--rule); font-size: 1.0625rem; letter-spacing: .06em; text-align: left; cursor: pointer;
-}
-.mobile-nav .m-tool .mono { font-family: var(--sans); font-size: .8125rem; color: var(--muted); letter-spacing: .04em; }
-.hero-links { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px 28px; margin-top: 18px; }
-.hero-links .hero-all { margin-top: 0; }
-.hero-help { padding: 0; background: none; border: 0; cursor: pointer; font: inherit; font-size: .96875rem; color: var(--charcoal); text-decoration: underline; text-underline-offset: .35em; }
-.hero-help:hover { color: var(--accent); }
-
-/* ---------- 翻開來看（不再釘住畫面） ---------- */
-.inside { padding: 88px 0 0; }
-@media (min-width: 960px) { .inside { padding-top: 112px; } }
-.inside-grid { gap: 28px; }
-.inside-stage { cursor: pointer; -webkit-tap-highlight-color: transparent; height: 340px; min-height: 0; }
-@media (min-width: 560px) { .inside-stage { height: 420px; } }
-@media (min-width: 960px) { .inside-stage { height: 580px; } }
-.inside-copy .ic-k { margin-bottom: 12px; }
-.inside-copy h2 { margin: 0 0 30px; font-family: var(--serif); font-weight: 700; font-size: clamp(1.875rem, 3.2vw, 2.875rem); line-height: 1.3; letter-spacing: .05em; color: #fff; }
-.inside-caps { display: grid; gap: 0; }
-.inside-cap { grid-area: 1 / 1; opacity: 0; visibility: hidden; transform: translate3d(0, 12px, 0); transition: opacity .5s var(--ease), transform .5s var(--ease), visibility .5s; }
-.inside-cap.is-active { opacity: 1; visibility: visible; transform: none; }
-.inside-cap .ic-k { color: rgba(255, 255, 255, .55); }
-.inside-cap h3 { margin: 0 0 10px; font-family: var(--serif); font-weight: 700; font-size: clamp(1.375rem, 2.1vw, 1.75rem); line-height: 1.4; letter-spacing: .05em; color: #fff; }
-.inside-cap h3 br { display: none; }
-.inside-cap p:not(.ic-k) { font-size: 1rem; }
-.inside-ctrl { display: flex; align-items: center; gap: 14px; margin-top: 30px; }
-.ic-arrow, .ic-next {
-  display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; background: transparent; color: #fff;
-  border: 1px solid rgba(255, 255, 255, .4); cursor: pointer; transition: border-color .25s, background .25s, color .25s, opacity .25s;
-}
-.ic-arrow { width: 46px; padding: 0; border-radius: 50%; }
-.ic-next { padding: 0 20px; border-radius: 999px; font-size: .9375rem; letter-spacing: .08em; }
-.ic-arrow svg, .ic-next svg { width: 18px; height: 18px; }
-.ic-arrow:hover, .ic-next:hover { border-color: #fff; background: #fff; color: var(--ink); }
-.ic-arrow:disabled { opacity: .3; cursor: default; background: transparent; color: #fff; border-color: rgba(255, 255, 255, .4); }
-.inside .inside-dots { display: flex; gap: 6px; margin: 0; }
-.inside-dots button { width: 26px; height: 24px; padding: 0; background: none; border: 0; cursor: pointer; position: relative; }
-.inside-dots button::before { content: ''; position: absolute; left: 0; right: 0; top: 11px; height: 2px; background: rgba(255, 255, 255, .25); transition: background .35s, left .35s var(--ease), right .35s var(--ease); }
-.inside-dots button[aria-current="true"]::before { background: #fff; left: -4px; right: -4px; }
-.inside-stats { margin-top: 88px; }
-@media (max-width: 959px) {
-  .inside-copy h2 { margin-bottom: 20px; }
-  .inside-ctrl { margin-top: 22px; }
-  .inside-stats { margin-top: 64px; }
-}
-
-/* ---------- 側邊標籤 ---------- */
-.side-tab {
-  position: fixed; right: 0; top: 50%; z-index: 55; display: none; align-items: center; gap: 10px;
-  padding: 18px 11px; background: var(--ink); color: #fff; border: 0; border-radius: 6px 0 0 6px; cursor: pointer;
-  writing-mode: vertical-rl; font-size: .9375rem; letter-spacing: .24em;
-  box-shadow: -10px 12px 28px -16px rgba(0, 0, 0, .55);
-  transform: translate(110%, -50%); transition: transform .5s var(--ease), background .25s;
-}
-.side-tab svg { width: 18px; height: 18px; transform: rotate(90deg); }
-.side-tab.is-visible { transform: translate(0, -50%); }
-.side-tab.is-visible:hover { background: var(--accent); transform: translate(-3px, -50%); }
-@media (min-width: 960px) { .side-tab { display: inline-flex; } }
-body.is-locked .side-tab { display: none; }
-
-/* ---------- 夾層本體 ---------- */
-.drawer { position: fixed; inset: 0; z-index: 150; }
-.drawer[hidden] { display: none; }
-.drawer-backdrop { position: absolute; inset: 0; background: rgba(22, 22, 22, .44); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); opacity: 0; transition: opacity .4s ease; }
-.drawer.is-open .drawer-backdrop { opacity: 1; }
-.drawer-panel {
-  position: absolute; top: 0; right: 0; bottom: 0; width: min(1080px, 100%); display: flex; flex-direction: column;
-  background: #fff; box-shadow: -30px 0 80px -30px rgba(0, 0, 0, .45);
-  transform: translate3d(100%, 0, 0); transition: transform .5s var(--ease);
-}
-.drawer.is-open .drawer-panel { transform: none; }
-@media (max-width: 767px) {
-  .drawer-panel { top: max(10px, env(safe-area-inset-top)); left: 0; width: 100%; border-radius: 16px 16px 0 0; overflow: hidden; transform: translate3d(0, 100%, 0); }
-  .drawer-head::before { content: ''; position: absolute; top: 8px; left: 50%; width: 40px; height: 4px; margin-left: -20px; border-radius: 4px; background: var(--rule-strong); }
-}
-.drawer-head { position: relative; display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; padding: 22px 20px 14px; border-bottom: 1px solid var(--rule); flex: none; }
-@media (min-width: 768px) { .drawer-head { padding: 26px 32px 18px; } }
-.drawer-head h2 { margin: 0; font-family: var(--serif); font-weight: 700; font-size: 1.375rem; letter-spacing: .06em; line-height: 1.4; }
-.drawer-head p { margin: 4px 0 0; font-size: .9375rem; color: var(--muted); line-height: 1.7; }
-.drawer-close { width: 44px; height: 44px; padding: 0; border-radius: 50%; }
-.drawer .play-tabs { display: flex; flex: none; overflow-x: auto; scrollbar-width: none; background: var(--paper); }
-.drawer .play-tabs::-webkit-scrollbar { display: none; }
-.drawer .play-tab { flex: 1 0 auto; min-width: 128px; min-height: 66px; padding: 12px 18px; border-right: 1px solid var(--rule) !important; border-bottom: 0 !important; }
-.drawer .play-tab:last-child { border-right: 0 !important; }
-.drawer .play-tab[aria-selected="true"]::after { bottom: 0; }
-.drawer-body { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; padding-bottom: env(safe-area-inset-bottom); }
-.drawer .play-panel { animation: frIn .35s var(--ease); }
-.drawer .finder { border: 0; box-shadow: none; padding: 0 0 32px; background: transparent; }
-@media (min-width: 1080px) { .drawer .finder { grid-template-columns: 260px 1fr; } }
-.drawer .finder-head h3 { margin: 0 0 6px; font-family: var(--serif); font-weight: 700; font-size: 1.375rem; letter-spacing: .05em; line-height: 1.45; }
-.panel-intro { margin: 0 0 18px; color: var(--muted); font-size: .96875rem; line-height: 1.85; }
-.drawer .tool { box-shadow: none; margin-bottom: 32px; }
-.drawer .tool-input { position: static !important; }
-.drawer .tool-cta { border-top: 1px solid var(--rule); }
-@media (prefers-reduced-motion: reduce) {
-  .drawer-panel, .drawer-backdrop, .side-tab { transition: none !important; }
-}
-@media print { .side-tab, .drawer { display: none !important; } }
-
-/* 翻卡：翻到一半才切換正反面（不依賴瀏覽器的背面隱藏，避免字反著透出來） */
-.fc-front { visibility: visible; transition: visibility 0s linear .3s; }
-.fc-back { visibility: hidden; transition: visibility 0s linear .3s; }
-.fc-card.is-flipped .fc-front { visibility: hidden; }
-.fc-card.is-flipped .fc-back { visibility: visible; }
-.fc-card.no-trans .fc-inner, .fc-card.no-trans .fc-face { transition: none !important; }
-.br-wide { display: none; }
-@media (min-width: 960px) { .br-wide { display: inline; } }
   </style>
 </head>
 
@@ -1782,10 +1661,10 @@ body.is-locked .side-tab { display: none; }
       </a>
       <nav class="main-nav" aria-label="主要導覽">
         <a href="#catalog" data-spy="catalog">全部教材</a>
+        <a href="#play" data-spy="play" data-spy-also="checker">免費練習</a>
         <a href="#plans" data-spy="plans">價格與團購</a>
         <a href="#standards" data-spy="standards">關於琢學堂</a>
         <a href="#faq" data-spy="faq">常見問題</a>
-        <button class="nav-tool" type="button" data-open-drawer="tabCards" aria-haspopup="dialog" aria-controls="practiceDrawer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="1.5"/><path d="M8 10h8M8 14h5"/></svg>免費練習</button>
       </nav>
       <a class="btn btn-solid header-cta" href="#" data-channel="line" target="_blank" rel="noopener noreferrer">加入官方 LINE</a>
       <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="mobileNav" aria-label="開啟選單"><span></span><span></span></button>
@@ -1793,10 +1672,10 @@ body.is-locked .side-tab { display: none; }
     <nav class="mobile-nav" id="mobileNav" aria-label="手機選單" hidden>
       <div class="container">
         <a class="m-link" href="#catalog">全部教材<span aria-hidden="true">→</span></a>
+        <a class="m-link" href="#play">免費練習<span aria-hidden="true">→</span></a>
         <a class="m-link" href="#plans">價格與團購<span aria-hidden="true">→</span></a>
         <a class="m-link" href="#standards">關於琢學堂<span aria-hidden="true">→</span></a>
         <a class="m-link" href="#faq">常見問題<span aria-hidden="true">→</span></a>
-        <button class="m-link m-tool" type="button" data-open-drawer="tabCards" aria-haspopup="dialog" aria-controls="practiceDrawer">免費練習<span class="mono">單字卡・克漏字・作文體檢</span></button>
         <div class="m-actions">
           <a class="btn btn-ghost" href="#" data-channel="shopee" target="_blank" rel="noopener noreferrer">蝦皮賣場</a>
           <a class="btn btn-solid" href="#" data-channel="line" target="_blank" rel="noopener noreferrer">加入官方 LINE</a>
@@ -1817,12 +1696,9 @@ body.is-locked .side-tab { display: none; }
             <a class="stage" href="#catalog" data-goto-cat="EL"><span class="stage-k">國小</span><span class="stage-d">單字・克漏字</span><span class="stage-n" data-count-cat="EL">2 本講義</span><span class="stage-ar" aria-hidden="true">→</span></a>
             <a class="stage" href="#catalog" data-goto-cat="JH"><span class="stage-k">國中</span><span class="stage-d">會考克漏字</span><span class="stage-n" data-count-cat="JH">1 本講義</span><span class="stage-ar" aria-hidden="true">→</span></a>
             <a class="stage" href="#catalog" data-goto-cat="MS"><span class="stage-k">國中～高中</span><span class="stage-d">英文寫作</span><span class="stage-n" data-count-cat="MS">1 本講義</span><span class="stage-ar" aria-hidden="true">→</span></a>
-            <a class="stage stage-free" href="#plans"><span class="stage-k">價格與團購</span><span class="stage-d" data-price-from>NT$ 349 起</span><span class="stage-n">團購 5 本免運</span><span class="stage-ar" aria-hidden="true">→</span></a>
+            <a class="stage stage-free" href="#play"><span class="stage-k">免費練習</span><span class="stage-d">單字卡・克漏字</span><span class="stage-n">還能檢查作文</span><span class="stage-ar" aria-hidden="true">→</span></a>
           </div>
-          <div class="hero-links">
-            <a class="hero-all" href="#catalog" data-goto-cat="ALL">看全部講義 →</a>
-            <button class="hero-all hero-help" type="button" data-open-drawer="tabFinder" aria-haspopup="dialog" aria-controls="practiceDrawer">不知道選哪本？點兩下幫你挑 →</button>
-          </div>
+          <a class="hero-all" href="#catalog" data-goto-cat="ALL">或看全部講義 →</a>
         </div>
 
         <div class="hero-visual">
@@ -1833,25 +1709,43 @@ body.is-locked .side-tab { display: none; }
 
     </section>
 
-    <!-- ================= 區塊 3｜全系列書目與線上試閱館 ================= -->
-    <section class="section" id="catalog" aria-labelledby="catalogTitle">
+    <!-- ================= 區塊 2.5｜選書小幫手 ================= -->
+    <section class="finder-band" id="finder" aria-labelledby="finderTitle">
       <div class="container">
-        <header class="section-head reveal">
-          <h2 id="catalogTitle">全部教材</h2>
-          <p class="section-desc">主力講義都能先免費翻 3 頁，看過字的大小、題目多寡和詳解怎麼寫，再決定要不要買。實體書在蝦皮買<span data-needs="pdf">，電子檔在 Portaly 買</span>，都不用註冊。</p>
-        </header>
-
-        <div class="filter-bar" id="filterBar" role="group" aria-label="依分類篩選書目"></div>
-        <div class="catalog-wrap" id="catalogGrid"></div>
-        <noscript><p class="catalog-empty">請開啟瀏覽器的 JavaScript 以瀏覽完整書目，或直接來信 craftingstudytw@gmail.com 洽詢。</p></noscript>
-
-        <p class="catalog-note">實體書在蝦皮官方賣場購買，可以超商取貨付款<span data-needs="pdf">；PDF 電子檔在 Portaly 付款後會自動寄出</span>。</p>
+        <div class="finder reveal">
+          <div class="finder-head">
+            <h2 id="finderTitle">不知道先讀哪一本？</h2>
+            <p>點兩下，直接告訴你從哪一本開始。</p>
+          </div>
+          <div class="finder-body">
+            <div class="finder-q" role="group" aria-labelledby="finderQ1">
+              <p class="finder-k" id="finderQ1"><span class="mono">1</span>現在幾年級？</p>
+              <div class="finder-opts" data-q="grade">
+                <button class="chip" type="button" data-v="el-mid" aria-pressed="false">國小中年級</button>
+                <button class="chip" type="button" data-v="el-high" aria-pressed="false">國小高年級</button>
+                <button class="chip" type="button" data-v="jh" aria-pressed="false">國中</button>
+                <button class="chip" type="button" data-v="sh" aria-pressed="false">高中</button>
+              </div>
+            </div>
+            <div class="finder-q" role="group" aria-labelledby="finderQ2">
+              <p class="finder-k" id="finderQ2"><span class="mono">2</span>最想加強哪一塊？</p>
+              <div class="finder-opts" data-q="goal">
+                <button class="chip" type="button" data-v="vocab" aria-pressed="false">單字與發音</button>
+                <button class="chip" type="button" data-v="read" aria-pressed="false">閱讀與文法</button>
+                <button class="chip" type="button" data-v="write" aria-pressed="false">英文寫作</button>
+              </div>
+            </div>
+          </div>
+          <div class="finder-result" id="finderResult" aria-live="polite" hidden></div>
+        </div>
       </div>
     </section>
 
-    <!-- ================= 區塊 3.5｜翻開來看（3D 書：進入畫面自動打開，按鈕或滑動翻頁） ================= -->
+    <!-- ================= 區塊 2.7｜翻開一本琢學堂（捲動翻書） ================= -->
     <section class="inside" id="inside" aria-labelledby="insideTitle">
-      <div class="container inside-grid">
+      <div class="inside-track" id="insideTrack">
+        <div class="inside-sticky">
+          <div class="container inside-grid">
             <div class="inside-stage" id="insideStage" aria-hidden="true">
               <div class="ob" id="openBook">
                 <div class="ob-rot">
@@ -1939,39 +1833,34 @@ body.is-locked .side-tab { display: none; }
               </div>
             </div>
 
-            <div class="inside-copy">
-              <p class="ic-k">翻開來看看</p>
-              <h2 id="insideTitle">一本講義裡，<br class="br-wide">有什麼？</h2>
-              <div class="inside-caps" aria-live="polite">
-                <div class="inside-cap" data-cap="1">
+            <div class="inside-caps">
+              <div class="inside-cap" data-cap="0">
+                <p class="ic-k">翻開來看看</p>
+                <h2 id="insideTitle">一本講義裡，<br>有什麼？</h2>
+                <p>往下捲動，書會自己翻開，帶你看裡面長什麼樣子。</p>
+              </div>
+              <div class="inside-cap" data-cap="1">
                 <p class="ic-k">01・國小必背單字總整理</p>
                 <h3>先學規則，<br>再背單字。</h3>
                 <p>每個字都有發音切分、常用短語和用法提醒，底線標出要注意的發音。</p>
                 <button class="ic-link" type="button" data-preview="CS-EL-EN-V01">試閱這本 →</button>
-                </div>
-                <div class="inside-cap" data-cap="2">
+              </div>
+              <div class="inside-cap" data-cap="2">
                 <p class="ic-k">02・國中英文時事素養克漏字</p>
                 <h3>原創短文，<br>逐題詳解。</h3>
                 <p>50 篇 AI、氣候、運動主題的短文，每一題都寫出為什麼選這個答案。</p>
                 <button class="ic-link" type="button" data-preview="CS-JH-EN-W01">試閱這本 →</button>
-                </div>
-                <div class="inside-cap" data-cap="3">
+              </div>
+              <div class="inside-cap" data-cap="3">
                 <p class="ic-k">03・國高中英文寫作分級實戰講義</p>
                 <h3>同一題，<br>三個程度。</h3>
                 <p>國中、高中、進階三級範文並排，用字和句型怎麼升級，一看就懂。</p>
                 <button class="ic-link" type="button" data-preview="CS-MS-EN-T01">試閱這本 →</button>
-                </div>
               </div>
-              <div class="inside-ctrl">
-                <button class="ic-arrow" type="button" id="insidePrev" aria-label="上一頁"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
-                <div class="inside-dots" role="group" aria-label="選擇頁面">
-                  <button type="button" data-spread="1" aria-label="第 1 頁：國小單字"></button>
-                  <button type="button" data-spread="2" aria-label="第 2 頁：國中克漏字"></button>
-                  <button type="button" data-spread="3" aria-label="第 3 頁：寫作範文"></button>
-                </div>
-                <button class="ic-next" type="button" id="insideNext"><span>翻下一頁</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
-              </div>
+              <div class="inside-dots" aria-hidden="true"><i></i><i></i><i></i></div>
             </div>
+          </div>
+        </div>
       </div>
 
       <div class="container inside-stats" id="insideStats">
@@ -1979,6 +1868,230 @@ body.is-locked .side-tab { display: none; }
         <div class="stat"><b data-count="120">120</b><span>個國小必背單字<small>10 個生活主題</small></span></div>
         <div class="stat"><b data-count="16">16</b><span>個寫作單元<small>每題三級範文對照</small></span></div>
         <div class="stat"><b data-count="3">3</b><span>頁免費試閱<small>每一本都能先看</small></span></div>
+      </div>
+    </section>
+
+    <!-- ================= 區塊 3｜全系列書目與線上試閱館 ================= -->
+    <section class="section" id="catalog" aria-labelledby="catalogTitle">
+      <div class="container">
+        <header class="section-head reveal">
+          <h2 id="catalogTitle">全部教材</h2>
+          <p class="section-desc">主力講義都能先免費翻 3 頁，看過字的大小、題目多寡和詳解怎麼寫，再決定要不要買。實體書在蝦皮買<span data-needs="pdf">，電子檔在 Portaly 買</span>，都不用註冊。</p>
+        </header>
+
+        <div class="filter-bar" id="filterBar" role="group" aria-label="依分類篩選書目"></div>
+        <div class="catalog-wrap" id="catalogGrid"></div>
+        <noscript><p class="catalog-empty">請開啟瀏覽器的 JavaScript 以瀏覽完整書目，或直接來信 craftingstudytw@gmail.com 洽詢。</p></noscript>
+
+        <p class="catalog-note">實體書在蝦皮官方賣場購買，可以超商取貨付款<span data-needs="pdf">；PDF 電子檔在 Portaly 付款後會自動寄出</span>。</p>
+      </div>
+    </section>
+
+    <!-- ================= 區塊 3.5｜免費練習（單字卡・聽音辨字・克漏字挑戰） ================= -->
+    <section class="section section-tint" id="play" aria-labelledby="playTitle">
+      <div class="container">
+        <header class="section-head reveal">
+          <h2 id="playTitle">免費練習</h2>
+          <p class="section-desc">題目都是從講義裡挑出來的，玩一輪就知道書裡在教什麼。不用登入，手機也能玩；發音用的是你手機或電腦內建的英文語音。</p>
+        </header>
+
+        <div class="play reveal">
+          <div class="play-tabs" role="tablist" aria-label="練習項目">
+            <button class="play-tab" type="button" role="tab" id="tabCards" aria-controls="panelCards" aria-selected="true"><b>單字卡</b><span>國小・3 個單元</span></button>
+            <button class="play-tab" type="button" role="tab" id="tabListen" aria-controls="panelListen" aria-selected="false" tabindex="-1"><b>聽音辨字</b><span>國小・易混淆字</span></button>
+            <button class="play-tab" type="button" role="tab" id="tabCloze" aria-controls="panelCloze" aria-selected="false" tabindex="-1"><b>克漏字挑戰</b><span>國小／國中</span></button>
+            <a class="play-tab play-tab-link" href="#checker"><b>作文體檢</b><span>國中・高中 <i aria-hidden="true">↓</i></span></a>
+          </div>
+
+          <!-- 單字卡 -->
+          <div class="play-panel" role="tabpanel" id="panelCards" aria-labelledby="tabCards">
+            <div class="fc-top">
+              <div class="fc-units" id="fcUnits" role="group" aria-label="選擇單元"></div>
+              <label class="fc-filter"><input type="checkbox" id="fcOnlyNew" /><span>只看還不熟的</span></label>
+            </div>
+            <div class="fc-layout">
+              <div class="fc-main">
+                <div class="fc-stage">
+                  <div class="fc-card" id="fcCard" role="button" tabindex="0" aria-label="翻面看中文">
+                    <div class="fc-inner">
+                      <div class="fc-face fc-front">
+                        <span class="fc-idx mono" id="fcIdx"></span>
+                        <p class="fc-word" id="fcWord" lang="en"></p>
+                        <p class="fc-syl" id="fcSyl" lang="en"></p>
+                        <p class="fc-hint">點卡片看中文</p>
+                      </div>
+                      <div class="fc-face fc-back" aria-hidden="true">
+                        <p class="fc-zh"><span class="fc-pos" id="fcPos"></span><span id="fcZh"></span></p>
+                        <p class="fc-phrase"><span class="en" id="fcPe" lang="en"></span><span id="fcPz"></span></p>
+                        <p class="fc-use" id="fcUse"></p>
+                      </div>
+                    </div>
+                    <span class="fc-known-tag" id="fcKnownTag" hidden>已會</span>
+                  </div>
+                  <button class="fc-say" id="fcSay" type="button" aria-label="播放發音"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg><span id="fcSayText">發音</span></button>
+                  <div class="fc-empty" id="fcEmpty" hidden>
+                    <p><b>這個單元都會了！</b>可以換下一個單元，或取消「只看還不熟的」再複習一次。</p>
+                    <button class="btn btn-ghost" type="button" id="fcNextUnit">換下一個單元</button>
+                  </div>
+                </div>
+                <div class="fc-controls">
+                  <button class="icon-btn" type="button" id="fcPrev" aria-label="上一張"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+                  <button class="btn btn-light fc-again" type="button" id="fcAgain">還不熟</button>
+                  <button class="btn btn-solid fc-know" type="button" id="fcKnow">我會了</button>
+                  <button class="icon-btn" type="button" id="fcNext" aria-label="下一張"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+                </div>
+                <p class="fc-keys only-lg">鍵盤也可以：空白鍵翻面，← → 換卡</p>
+              </div>
+              <aside class="fc-side">
+                <div class="fc-progress">
+                  <div class="meter-label"><span>這個單元</span><span class="mono" id="fcStat">0 / 12</span></div>
+                  <div class="meter-track"><div class="meter-fill" id="fcBar"></div></div>
+                </div>
+                <ol class="fc-list" id="fcList"></ol>
+                <button class="btn-text fc-reset" type="button" id="fcReset">清除這個單元的紀錄</button>
+              </aside>
+            </div>
+            <div class="tool-cta play-cta" data-cta="CS-EL-EN-V01">
+              <div data-cta-book></div>
+              <p>這裡是其中 3 個單元。<strong>《國小必背單字總整理》</strong>有 10 個生活主題 120 個字，另外收錄自然發音 8 大規則、15 組易混淆字和 40 個高頻小字。</p>
+              <div class="cta-btns">
+                <button class="btn btn-ghost" type="button" data-preview="CS-EL-EN-V01">免費試閱 3 頁</button>
+                <a class="btn btn-solid" href="#" data-buy="CS-EL-EN-V01" target="_blank" rel="noopener noreferrer">前往蝦皮購買</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- 聽音辨字 -->
+          <div class="play-panel" role="tabpanel" id="panelListen" aria-labelledby="tabListen" hidden>
+            <div class="ls-top">
+              <div class="seg" id="lsMode" role="group" aria-label="出題方式">
+                <button type="button" data-mode="audio" aria-pressed="true">聽發音選字</button>
+                <button type="button" data-mode="meaning" aria-pressed="false">看中文選字</button>
+              </div>
+              <p class="ls-status"><span class="mono" id="lsRound"></span><span id="lsScore"></span></p>
+            </div>
+            <div class="ls-stage" id="lsStage">
+              <div class="ls-prompt">
+                <button class="ls-play" type="button" id="lsPlay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg><span id="lsPlayText">播放題目</span></button>
+                <p class="ls-meaning" id="lsMeaning" hidden></p>
+                <p class="ls-ask" id="lsAsk">聽到的是哪一個字？</p>
+              </div>
+              <div class="ls-choices" id="lsChoices"></div>
+              <div class="ls-feedback" id="lsFeedback" aria-live="polite"></div>
+              <div class="ls-actions"><button class="btn btn-solid" type="button" id="lsNext" hidden>下一題</button></div>
+              <p class="ls-tip" id="lsTip">沒有聲音的話，手機請先關掉靜音，或改用「看中文選字」。</p>
+            </div>
+            <div class="play-end" id="lsEnd" hidden></div>
+            <div class="tool-cta play-cta" data-cta="CS-EL-EN-V01">
+              <div data-cta-book></div>
+              <p>這些字來自<strong>《國小必背單字總整理》</strong>附錄「15 組易混淆單字」，書裡每一組都標出嘴型和母音的差別。</p>
+              <div class="cta-btns">
+                <button class="btn btn-ghost" type="button" data-preview="CS-EL-EN-V01">免費試閱 3 頁</button>
+                <a class="btn btn-solid" href="#" data-buy="CS-EL-EN-V01" target="_blank" rel="noopener noreferrer">前往蝦皮購買</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- 克漏字挑戰 -->
+          <div class="play-panel" role="tabpanel" id="panelCloze" aria-labelledby="tabCloze" hidden>
+            <div class="cz-top">
+              <div class="seg" id="czLevel" role="group" aria-label="選擇程度"></div>
+              <ol class="cz-dots" id="czDots" aria-label="作答進度"></ol>
+            </div>
+            <div class="cz-grid">
+              <article class="cz-passage" id="czPassage"></article>
+              <div class="cz-q" id="czQ" aria-live="polite"></div>
+            </div>
+            <div class="play-end" id="czEnd" hidden></div>
+            <div class="tool-cta play-cta" id="czCta" data-cta="CS-EL-EN-W01">
+              <div data-cta-book></div>
+              <p id="czCtaText"></p>
+              <div class="cta-btns">
+                <button class="btn btn-ghost" type="button" data-preview="CS-EL-EN-W01" id="czCtaPreview">免費試閱 3 頁</button>
+                <a class="btn btn-solid" href="#" data-buy="CS-EL-EN-W01" target="_blank" rel="noopener noreferrer" id="czCtaBuy">前往蝦皮購買</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 區塊 4｜免費英文作文平庸字體檢機 ================= -->
+    <section class="section" id="checker" aria-labelledby="checkerTitle">
+      <div class="container">
+        <header class="section-head reveal">
+          <h2 id="checkerTitle">英文作文體檢</h2>
+          <p class="section-desc">把作文貼進來，會標出重複太多次的簡單字並附上替換說法，也會檢查 although…but、there have 這類常見錯誤。免費使用，不用登入。</p>
+        </header>
+
+        <div class="tool reveal">
+          <div class="tool-bar">
+            <p class="tool-name">作文體檢</p>
+            <p class="privacy">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="1"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+              文章只在你的瀏覽器裡分析，不會上傳
+            </p>
+          </div>
+
+          <div class="tool-grid">
+            <div class="tool-input">
+              <label class="tool-label" for="essay">貼上或輸入你的英文作文<span class="mono" id="liveCount">0 words</span></label>
+              <textarea id="essay" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off" placeholder="例如：Nowadays, many students use AI to do their homework. I think..."></textarea>
+              <div class="tool-actions">
+                <button class="btn btn-solid" type="button" id="fillSample">一鍵填入範例文章</button>
+                <button class="btn btn-ghost" type="button" id="clearEssay">清空</button>
+              </div>
+
+              <div class="marked">
+                <div class="marked-head">
+                  <span>原文標記預覽</span>
+                  <span class="legend"><span><i class="lg-weak"></i>平庸字</span><span><i class="lg-err"></i>台式英文</span></span>
+                </div>
+                <div class="marked-body" id="markedPreview"><span class="placeholder">輸入文章後，平庸字與台式英文會直接在這裡畫線標記。</span></div>
+              </div>
+            </div>
+
+            <div class="tool-report" id="report" aria-live="polite">
+              <section>
+                <h3 class="rp-title">字數</h3>
+                <div class="stat-grid">
+                  <div><b id="stWords">0</b><span>總字數</span></div>
+                  <div><b id="stSent">0</b><span>句子</span></div>
+                  <div><b id="stPara">0</b><span>段落</span></div>
+                  <div><b id="stAvg">0</b><span>平均句長</span></div>
+                </div>
+                <div class="meter">
+                  <div class="meter-label"><span>國中段考標準</span><span class="mono" id="m60Label">0 / 60 字</span></div>
+                  <div class="meter-track"><div class="meter-fill" id="m60"></div></div>
+                </div>
+                <div class="meter">
+                  <div class="meter-label"><span>學測作文標準</span><span class="mono" id="m120Label">0 / 120 字</span></div>
+                  <div class="meter-track"><div class="meter-fill" id="m120"></div></div>
+                </div>
+                <p class="rp-hint" id="lengthHint">國中段考約 60–85 字；學測作文至少 120 字、文分兩段。</p>
+              </section>
+
+              <section>
+                <h3 class="rp-title">重複的簡單字<span class="rp-count" id="weakCount"></span></h3>
+                <div id="weakOut"><p class="rp-empty">還沒有文章可以分析。</p></div>
+              </section>
+
+              <section>
+                <h3 class="rp-title">常見文法錯誤<span class="rp-count" id="errCount"></span></h3>
+                <div id="errOut"><p class="rp-empty">還沒有文章可以分析。</p></div>
+              </section>
+            </div>
+          </div>
+
+          <aside class="tool-cta" id="toolCta">
+            <div id="ctaBook"></div>
+            <p>想多練寫作，可以看<strong>《國高中英文寫作分級實戰講義》</strong>：16 個單元，每個題目都有國中、高中、進階三個程度的範文對照。</p>
+            <div class="cta-btns">
+              <button class="btn btn-ghost" type="button" data-preview="CS-MS-EN-T01">免費試閱 3 頁</button>
+              <a class="btn btn-solid" href="#" data-buy="CS-MS-EN-T01" target="_blank" rel="noopener noreferrer">前往蝦皮購買</a>
+            </div>
+          </aside>
+        </div>
       </div>
     </section>
 
@@ -2130,7 +2243,7 @@ body.is-locked .side-tab { display: none; }
               </div>
               <div class="faq-item">
                 <button class="faq-q" type="button" aria-expanded="false"><span class="q">第一本該怎麼選？國小和國中各有哪些？</span><span class="ic" aria-hidden="true"></span></button>
-                <div class="faq-a"><div><p>國小可以先用《國小必背單字總整理》把發音和 120 個必備單字打底，再用《國小克漏字 50 篇》練閱讀和文法；國中準備會考，從《國中克漏字 50 篇》開始；想練作文，《寫作分級實戰講義》每個單元都有國中、高中、進階三個程度的範文，可以從第一級往上練。每一本都能先在書目區免費試閱 3 頁，也可以按首頁的「不知道選哪本？」點兩下看建議。拿不定主意的話，<span data-line-text="歡迎透過官方 LINE 或來信">歡迎來信 craftingstudytw@gmail.com</span>，告訴我們年級和目前程度，我們幫你推薦。</p></div></div>
+                <div class="faq-a"><div><p>國小可以先用《國小必背單字總整理》把發音和 120 個必備單字打底，再用《國小克漏字 50 篇》練閱讀和文法；國中準備會考，從《國中克漏字 50 篇》開始；想練作文，《寫作分級實戰講義》每個單元都有國中、高中、進階三個程度的範文，可以從第一級往上練。每一本都能先在書目區免費試閱 3 頁，也可以用頁面上方的「選書小幫手」點兩下看建議。拿不定主意的話，<span data-line-text="歡迎透過官方 LINE 或來信">歡迎來信 craftingstudytw@gmail.com</span>，告訴我們年級和目前程度，我們幫你推薦。</p></div></div>
               </div>
               <div class="faq-item">
                 <button class="faq-q" type="button" aria-expanded="false"><span class="q">有附詳解嗎？自己讀看得懂嗎？</span><span class="ic" aria-hidden="true"></span></button>
@@ -2256,242 +2369,6 @@ body.is-locked .side-tab { display: none; }
       </div>
     </div>
   </footer>
-
-  <!-- ================= 免費練習夾層（側邊抽屜：選書、單字卡、聽音辨字、克漏字、作文體檢） ================= -->
-  <button class="side-tab" id="sideTab" type="button" data-open-drawer="tabCards" aria-haspopup="dialog" aria-controls="practiceDrawer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="1.5"/><path d="M8 10h8M8 14h5"/></svg><span>免費練習</span></button>
-  <div class="drawer" id="practiceDrawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" hidden>
-    <div class="drawer-backdrop" data-drawer-close></div>
-    <div class="drawer-panel">
-      <header class="drawer-head">
-        <div>
-          <h2 id="drawerTitle">免費練習</h2>
-          <p>題目都從講義裡挑出來，不用登入。關掉就回到剛剛看的地方。</p>
-        </div>
-        <button class="icon-btn drawer-close" type="button" data-drawer-close aria-label="關閉免費練習"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-      </header>
-      <div class="play-tabs" role="tablist" aria-label="練習項目">
-        <button class="play-tab" type="button" role="tab" id="tabFinder" aria-controls="panelFinder" aria-selected="false" tabindex="-1"><b>幫我選書</b><span>點兩下就知道</span></button>
-        <button class="play-tab" type="button" role="tab" id="tabCards" aria-controls="panelCards" aria-selected="true"><b>單字卡</b><span>國小・3 個單元</span></button>
-        <button class="play-tab" type="button" role="tab" id="tabListen" aria-controls="panelListen" aria-selected="false" tabindex="-1"><b>聽音辨字</b><span>國小・易混淆字</span></button>
-        <button class="play-tab" type="button" role="tab" id="tabCloze" aria-controls="panelCloze" aria-selected="false" tabindex="-1"><b>克漏字挑戰</b><span>國小／國中</span></button>
-        <button class="play-tab" type="button" role="tab" id="tabChecker" aria-controls="panelChecker" aria-selected="false" tabindex="-1"><b>作文體檢</b><span>國中・高中</span></button>
-      </div>
-      <div class="drawer-body" id="drawerBody">
-        <!-- 幫我選書 -->
-        <div class="play-panel" role="tabpanel" id="panelFinder" aria-labelledby="tabFinder" hidden>
-          <div class="finder" id="finder">
-          <div class="finder-head">
-            <h3 id="finderTitle">不知道先讀哪一本？</h3>
-            <p>點兩下，直接告訴你從哪一本開始。</p>
-          </div>
-          <div class="finder-body">
-            <div class="finder-q" role="group" aria-labelledby="finderQ1">
-              <p class="finder-k" id="finderQ1"><span class="mono">1</span>現在幾年級？</p>
-              <div class="finder-opts" data-q="grade">
-                <button class="chip" type="button" data-v="el-mid" aria-pressed="false">國小中年級</button>
-                <button class="chip" type="button" data-v="el-high" aria-pressed="false">國小高年級</button>
-                <button class="chip" type="button" data-v="jh" aria-pressed="false">國中</button>
-                <button class="chip" type="button" data-v="sh" aria-pressed="false">高中</button>
-              </div>
-            </div>
-            <div class="finder-q" role="group" aria-labelledby="finderQ2">
-              <p class="finder-k" id="finderQ2"><span class="mono">2</span>最想加強哪一塊？</p>
-              <div class="finder-opts" data-q="goal">
-                <button class="chip" type="button" data-v="vocab" aria-pressed="false">單字與發音</button>
-                <button class="chip" type="button" data-v="read" aria-pressed="false">閱讀與文法</button>
-                <button class="chip" type="button" data-v="write" aria-pressed="false">英文寫作</button>
-              </div>
-            </div>
-          </div>
-          <div class="finder-result" id="finderResult" aria-live="polite" hidden></div>
-          </div>
-        </div>
-
-          <!-- 單字卡 -->
-          <div class="play-panel" role="tabpanel" id="panelCards" aria-labelledby="tabCards">
-            <div class="fc-top">
-              <div class="fc-units" id="fcUnits" role="group" aria-label="選擇單元"></div>
-              <label class="fc-filter"><input type="checkbox" id="fcOnlyNew" /><span>只看還不熟的</span></label>
-            </div>
-            <div class="fc-layout">
-              <div class="fc-main">
-                <div class="fc-stage">
-                  <div class="fc-card" id="fcCard" role="button" tabindex="0" aria-label="翻面看中文">
-                    <div class="fc-inner">
-                      <div class="fc-face fc-front">
-                        <span class="fc-idx mono" id="fcIdx"></span>
-                        <p class="fc-word" id="fcWord" lang="en"></p>
-                        <p class="fc-syl" id="fcSyl" lang="en"></p>
-                        <p class="fc-hint">點卡片看中文</p>
-                      </div>
-                      <div class="fc-face fc-back" aria-hidden="true">
-                        <p class="fc-zh"><span class="fc-pos" id="fcPos"></span><span id="fcZh"></span></p>
-                        <p class="fc-phrase"><span class="en" id="fcPe" lang="en"></span><span id="fcPz"></span></p>
-                        <p class="fc-use" id="fcUse"></p>
-                      </div>
-                    </div>
-                    <span class="fc-known-tag" id="fcKnownTag" hidden>已會</span>
-                  </div>
-                  <button class="fc-say" id="fcSay" type="button" aria-label="播放發音"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg><span id="fcSayText">發音</span></button>
-                  <div class="fc-empty" id="fcEmpty" hidden>
-                    <p><b>這個單元都會了！</b>可以換下一個單元，或取消「只看還不熟的」再複習一次。</p>
-                    <button class="btn btn-ghost" type="button" id="fcNextUnit">換下一個單元</button>
-                  </div>
-                </div>
-                <div class="fc-controls">
-                  <button class="icon-btn" type="button" id="fcPrev" aria-label="上一張"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
-                  <button class="btn btn-light fc-again" type="button" id="fcAgain">還不熟</button>
-                  <button class="btn btn-solid fc-know" type="button" id="fcKnow">我會了</button>
-                  <button class="icon-btn" type="button" id="fcNext" aria-label="下一張"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
-                </div>
-                <p class="fc-keys only-lg">鍵盤也可以：空白鍵翻面，← → 換卡</p>
-              </div>
-              <aside class="fc-side">
-                <div class="fc-progress">
-                  <div class="meter-label"><span>這個單元</span><span class="mono" id="fcStat">0 / 12</span></div>
-                  <div class="meter-track"><div class="meter-fill" id="fcBar"></div></div>
-                </div>
-                <ol class="fc-list" id="fcList"></ol>
-                <button class="btn-text fc-reset" type="button" id="fcReset">清除這個單元的紀錄</button>
-              </aside>
-            </div>
-            <div class="tool-cta play-cta" data-cta="CS-EL-EN-V01">
-              <div data-cta-book></div>
-              <p>這裡是其中 3 個單元。<strong>《國小必背單字總整理》</strong>有 10 個生活主題 120 個字，另外收錄自然發音 8 大規則、15 組易混淆字和 40 個高頻小字。</p>
-              <div class="cta-btns">
-                <button class="btn btn-ghost" type="button" data-preview="CS-EL-EN-V01">免費試閱 3 頁</button>
-                <a class="btn btn-solid" href="#" data-buy="CS-EL-EN-V01" target="_blank" rel="noopener noreferrer">前往蝦皮購買</a>
-              </div>
-            </div>
-          </div>
-
-          <!-- 聽音辨字 -->
-          <div class="play-panel" role="tabpanel" id="panelListen" aria-labelledby="tabListen" hidden>
-            <div class="ls-top">
-              <div class="seg" id="lsMode" role="group" aria-label="出題方式">
-                <button type="button" data-mode="audio" aria-pressed="true">聽發音選字</button>
-                <button type="button" data-mode="meaning" aria-pressed="false">看中文選字</button>
-              </div>
-              <p class="ls-status"><span class="mono" id="lsRound"></span><span id="lsScore"></span></p>
-            </div>
-            <div class="ls-stage" id="lsStage">
-              <div class="ls-prompt">
-                <button class="ls-play" type="button" id="lsPlay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg><span id="lsPlayText">播放題目</span></button>
-                <p class="ls-meaning" id="lsMeaning" hidden></p>
-                <p class="ls-ask" id="lsAsk">聽到的是哪一個字？</p>
-              </div>
-              <div class="ls-choices" id="lsChoices"></div>
-              <div class="ls-feedback" id="lsFeedback" aria-live="polite"></div>
-              <div class="ls-actions"><button class="btn btn-solid" type="button" id="lsNext" hidden>下一題</button></div>
-              <p class="ls-tip" id="lsTip">沒有聲音的話，手機請先關掉靜音，或改用「看中文選字」。</p>
-            </div>
-            <div class="play-end" id="lsEnd" hidden></div>
-            <div class="tool-cta play-cta" data-cta="CS-EL-EN-V01">
-              <div data-cta-book></div>
-              <p>這些字來自<strong>《國小必背單字總整理》</strong>附錄「15 組易混淆單字」，書裡每一組都標出嘴型和母音的差別。</p>
-              <div class="cta-btns">
-                <button class="btn btn-ghost" type="button" data-preview="CS-EL-EN-V01">免費試閱 3 頁</button>
-                <a class="btn btn-solid" href="#" data-buy="CS-EL-EN-V01" target="_blank" rel="noopener noreferrer">前往蝦皮購買</a>
-              </div>
-            </div>
-          </div>
-
-          <!-- 克漏字挑戰 -->
-          <div class="play-panel" role="tabpanel" id="panelCloze" aria-labelledby="tabCloze" hidden>
-            <div class="cz-top">
-              <div class="seg" id="czLevel" role="group" aria-label="選擇程度"></div>
-              <ol class="cz-dots" id="czDots" aria-label="作答進度"></ol>
-            </div>
-            <div class="cz-grid">
-              <article class="cz-passage" id="czPassage"></article>
-              <div class="cz-q" id="czQ" aria-live="polite"></div>
-            </div>
-            <div class="play-end" id="czEnd" hidden></div>
-            <div class="tool-cta play-cta" id="czCta" data-cta="CS-EL-EN-W01">
-              <div data-cta-book></div>
-              <p id="czCtaText"></p>
-              <div class="cta-btns">
-                <button class="btn btn-ghost" type="button" data-preview="CS-EL-EN-W01" id="czCtaPreview">免費試閱 3 頁</button>
-                <a class="btn btn-solid" href="#" data-buy="CS-EL-EN-W01" target="_blank" rel="noopener noreferrer" id="czCtaBuy">前往蝦皮購買</a>
-              </div>
-            </div>
-          </div>
-
-        <!-- 作文體檢 -->
-        <div class="play-panel" role="tabpanel" id="panelChecker" aria-labelledby="tabChecker" hidden>
-          <p class="panel-intro">把作文貼進來，會標出重複太多次的簡單字並附上替換說法，也會檢查 although…but、there have 這類常見錯誤。</p>
-        <div class="tool">
-          <div class="tool-bar">
-            <p class="tool-name">作文體檢</p>
-            <p class="privacy">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="1"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
-              文章只在你的瀏覽器裡分析，不會上傳
-            </p>
-          </div>
-
-          <div class="tool-grid">
-            <div class="tool-input">
-              <label class="tool-label" for="essay">貼上或輸入你的英文作文<span class="mono" id="liveCount">0 words</span></label>
-              <textarea id="essay" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off" placeholder="例如：Nowadays, many students use AI to do their homework. I think..."></textarea>
-              <div class="tool-actions">
-                <button class="btn btn-solid" type="button" id="fillSample">一鍵填入範例文章</button>
-                <button class="btn btn-ghost" type="button" id="clearEssay">清空</button>
-              </div>
-
-              <div class="marked">
-                <div class="marked-head">
-                  <span>原文標記預覽</span>
-                  <span class="legend"><span><i class="lg-weak"></i>平庸字</span><span><i class="lg-err"></i>台式英文</span></span>
-                </div>
-                <div class="marked-body" id="markedPreview"><span class="placeholder">輸入文章後，平庸字與台式英文會直接在這裡畫線標記。</span></div>
-              </div>
-            </div>
-
-            <div class="tool-report" id="report" aria-live="polite">
-              <section>
-                <h3 class="rp-title">字數</h3>
-                <div class="stat-grid">
-                  <div><b id="stWords">0</b><span>總字數</span></div>
-                  <div><b id="stSent">0</b><span>句子</span></div>
-                  <div><b id="stPara">0</b><span>段落</span></div>
-                  <div><b id="stAvg">0</b><span>平均句長</span></div>
-                </div>
-                <div class="meter">
-                  <div class="meter-label"><span>國中段考標準</span><span class="mono" id="m60Label">0 / 60 字</span></div>
-                  <div class="meter-track"><div class="meter-fill" id="m60"></div></div>
-                </div>
-                <div class="meter">
-                  <div class="meter-label"><span>學測作文標準</span><span class="mono" id="m120Label">0 / 120 字</span></div>
-                  <div class="meter-track"><div class="meter-fill" id="m120"></div></div>
-                </div>
-                <p class="rp-hint" id="lengthHint">國中段考約 60–85 字；學測作文至少 120 字、文分兩段。</p>
-              </section>
-
-              <section>
-                <h3 class="rp-title">重複的簡單字<span class="rp-count" id="weakCount"></span></h3>
-                <div id="weakOut"><p class="rp-empty">還沒有文章可以分析。</p></div>
-              </section>
-
-              <section>
-                <h3 class="rp-title">常見文法錯誤<span class="rp-count" id="errCount"></span></h3>
-                <div id="errOut"><p class="rp-empty">還沒有文章可以分析。</p></div>
-              </section>
-            </div>
-          </div>
-
-          <aside class="tool-cta" id="toolCta">
-            <div id="ctaBook"></div>
-            <p>想多練寫作，可以看<strong>《國高中英文寫作分級實戰講義》</strong>：16 個單元，每個題目都有國中、高中、進階三個程度的範文對照。</p>
-            <div class="cta-btns">
-              <button class="btn btn-ghost" type="button" data-preview="CS-MS-EN-T01">免費試閱 3 頁</button>
-              <a class="btn btn-solid" href="#" data-buy="CS-MS-EN-T01" target="_blank" rel="noopener noreferrer">前往蝦皮購買</a>
-            </div>
-          </aside>
-        </div>
-        </div>
-      </div>
-    </div>
-  </div>
 
   <!-- ================= 浮動按鈕 ================= -->
   <div class="fab">
@@ -4075,9 +3952,7 @@ const PLAY_DATA = {
   function initPlans() {
     var prints = SHOWN.filter(function (p) { return p.format === 'print' && hasPrice(p) && !isSoon(p); });
     var from = $('#planSingleFrom');
-    var minP = prints.length ? Math.min.apply(null, prints.map(function (p) { return p.price; })) : 0;
-    if (from && minP) from.textContent = money(minP);
-    $$('[data-price-from]').forEach(function (el) { if (minP) el.textContent = money(minP) + ' 起'; });
+    if (from && prints.length) from.textContent = money(Math.min.apply(null, prints.map(function (p) { return p.price; })));
     var b = findItem('CS-JH-EN-B01');
     if (b && hasPrice(b)) {
       var now = $('#planBundleNow'), old = $('#planBundleOld'), save = $('#planBundleSave');
@@ -4250,7 +4125,6 @@ const PLAY_DATA = {
 
   /* ---------- 15. 免費練習：分頁 ---------- */
   var playTabs = { select: function () {} };
-  var drawerApi = { open: function () {}, close: function () {} };
   function initPlayTabs() {
     var list = $('.play-tabs');
     if (!list) return;
@@ -4265,8 +4139,6 @@ const PLAY_DATA = {
         if (panel) panel.hidden = !on;
         if (on && focus) t.focus();
       });
-      var db = $('#drawerBody');
-      if (db) db.scrollTop = 0;
       if (hooks[id]) hooks[id]();
     }
     playTabs = { select: select, on: function (id, fn) { hooks[id] = fn; } };
@@ -4281,13 +4153,18 @@ const PLAY_DATA = {
         if (n) { e.preventDefault(); select(n.id, true); }
       });
     });
-    // 夾層裡的連結：<button data-play-tab="tabCloze"> 直接切到指定練習
+    // 站內連結：<a href="#play" data-play-tab="tabCloze"> 直接打開指定練習
     document.addEventListener('click', function (e) {
       var a = e.target.closest ? e.target.closest('[data-play-tab]') : null;
       if (a) select(a.getAttribute('data-play-tab'));
     });
-    fillCtas($('#practiceDrawer'));
-    bindLinks($('#practiceDrawer'));
+    var m = /^#play-(cards|listen|cloze)$/.exec(location.hash || '');
+    if (m) {
+      select({ cards: 'tabCards', listen: 'tabListen', cloze: 'tabCloze' }[m[1]]);
+      setTimeout(function () { var s = $('#play'); if (s) s.scrollIntoView(); }, 60);
+    }
+    fillCtas($('#play'));
+    bindLinks($('#play'));
   }
 
   /* ---------- 16. 單字卡 ---------- */
@@ -4346,11 +4223,7 @@ const PLAY_DATA = {
         el.pz.textContent = w[5];
         el.use.textContent = w[6];
         el.tag.hidden = !isKnown(w);
-        // 換卡時直接回到正面，不做翻轉動畫（避免翻到一半看到反面的字）
-        card.classList.add('no-trans');
         setFlip(false);
-        void card.offsetWidth;
-        card.classList.remove('no-trans');
         card.classList.remove('is-enter'); void card.offsetWidth; card.classList.add('is-enter');
       }
       var n = ws.filter(isKnown).length;
@@ -4665,18 +4538,20 @@ const PLAY_DATA = {
       'el-high|write': ['CS-EL-EN-W01', '國小先多讀短文、熟悉句型，寫作會更順。琢學堂的寫作講義從國中開始，升國中再接著用。', '', 'tabCloze'],
       'jh|vocab': ['CS-JH-EN-W01', '國中單字題本還在準備中。這本克漏字每一篇都附核心字彙和搭配用法，可以邊練題邊背單字。', '《750 題國中核心單字測驗題本》籌備中，出版後會公告。', 'tabCloze'],
       'jh|read': ['CS-JH-EN-W01', '50 篇 AI、氣候、運動等時事短文，考時態、子句、花費動詞這些會考常見文法。每 5 篇限時 18 分鐘練配速。', '想同時練寫作，可以買雙冊套組更划算。', 'tabCloze'],
-      'jh|write': ['CS-MS-EN-T01', '16 個常考題目，每題都有國中、高中、進階三個程度的範文。國中段考先看第一級，照著寫就有架構。', '寫完可以先用「作文體檢」檢查一次。', 'tabChecker'],
-      'sh|vocab': ['CS-MS-EN-T01', '目前沒有高中單字書。這本的高中級與進階級範文用了大量升級用字，邊讀範文邊累積最實用。', '', 'tabChecker'],
+      'jh|write': ['CS-MS-EN-T01', '16 個常考題目，每題都有國中、高中、進階三個程度的範文。國中段考先看第一級，照著寫就有架構。', '寫完可以先用下面的「作文體檢」檢查一次。', 'checker'],
+      'sh|vocab': ['CS-MS-EN-T01', '目前沒有高中單字書。這本的高中級與進階級範文用了大量升級用字，邊讀範文邊累積最實用。', '', 'checker'],
       'sh|read': ['CS-JH-EN-W01', '目前沒有高中克漏字題本。如果時態、子句這些國中文法還不穩，用這本 50 篇快速補強，再銜接高中閱讀。', '', 'tabCloze'],
-      'sh|write': ['CS-MS-EN-T01', '學測作文至少 120 字、分兩段。這本的高中級、進階級範文直接示範段落怎麼排、用字怎麼升級。', '寫完可以先用「作文體檢」檢查一次。', 'tabChecker']
+      'sh|write': ['CS-MS-EN-T01', '學測作文至少 120 字、分兩段。這本的高中級、進階級範文直接示範段落怎麼排、用字怎麼升級。', '寫完可以先用下面的「作文體檢」檢查一次。', 'checker']
     };
-    var PLAY_LABEL = { tabCards: '先玩單字卡', tabCloze: '先試克漏字挑戰', tabListen: '先玩聽音辨字', tabChecker: '先用作文體檢' };
+    var PLAY_LABEL = { tabCards: '先玩單字卡', tabCloze: '先試克漏字挑戰', tabListen: '先玩聽音辨字', checker: '先用作文體檢' };
     function render() {
       if (!pick.grade || !pick.goal) { out.hidden = true; return; }
       var r = RULES[pick.grade + '|' + pick.goal];
       var p = r && findItem(r[0]);
       if (!p || p.show === false) { out.hidden = true; return; }
-      var playLink = '<button class="btn btn-text" type="button" data-play-tab="' + r[3] + '">' + PLAY_LABEL[r[3]] + ' →</button>';
+      var playLink = r[3] === 'checker'
+        ? '<a class="btn btn-text" href="#checker">' + PLAY_LABEL.checker + ' →</a>'
+        : '<a class="btn btn-text" href="#play" data-play-tab="' + r[3] + '">' + PLAY_LABEL[r[3]] + ' →</a>';
       out.innerHTML =
         '<div class="fr-book">' + miniBook(p) + '</div>' +
         '<div class="fr-copy"><span class="fr-k">建議先讀</span><h3>' + esc(p.title) + '</h3><p>' + esc(r[1]) + '</p>' +
@@ -4691,7 +4566,7 @@ const PLAY_DATA = {
       var wasHidden = out.hidden;
       out.hidden = false;
       out.classList.remove('is-in'); void out.offsetWidth; out.classList.add('is-in');
-      if (wasHidden) setTimeout(function () { out.scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: 'nearest' }); }, 60);
+      if (wasHidden && window.innerWidth < 900) setTimeout(function () { out.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }, 60);
     }
     $$('.finder-opts', wrap).forEach(function (g) {
       g.addEventListener('click', function (e) {
@@ -4834,133 +4709,84 @@ const PLAY_DATA = {
     });
   }
 
-  /* ---------- 23. 翻開來看：3D 書（進入畫面時自動打開一次，之後用按鈕、點書或滑動翻頁） ---------- */
+  /* ---------- 23. 翻開一本琢學堂：捲動時書本立起、打開、翻頁 ---------- */
   function initInside() {
-    var sec = $('#inside'), book = $('#openBook'), stage = $('#insideStage');
-    if (!sec || !book || !stage) return;
+    var sec = $('#inside'), track = $('#insideTrack'), book = $('#openBook'), stage = $('#insideStage');
+    if (!sec || !track || !book || !stage) return;
     paintLogos(sec);
-    var rot = $('.ob-rot', book), body = $('.ob-body', book), shadow = $('.ob-shadow', book), base = $('.ob-base', book);
-    var leaves = [0, 1, 2].map(function (i) {
-      var lf = $('[data-leaf="' + i + '"]', book);
-      return { el: lf, front: $('.ob-front', lf), back: $('.ob-back', lf) };
-    });
-    var caps = $$('.inside-cap', sec), dots = $$('[data-spread]', sec);
-    var prevBtn = $('#insidePrev'), nextBtn = $('#insideNext'), nextLabel = nextBtn ? $('span', nextBtn) : null;
-    // 每一個攤開頁在時間軸上的範圍（沿用 paint 的時間軸）
-    var SPREAD = [null, [0.32, 0.46], [0.58, 0.70], [0.82, 0.90]];
-    var W = 300, px = 0, py = 0, tpx = 0, tpy = 0;
-    var cur = 0, from = 0, to = 0, t0 = 0, dur = 1, spread = 1, opened = false, dirty = true;
+    var rot = $('.ob-rot', book), body = $('.ob-body', book), shadow = $('.ob-shadow', book);
+    var leaves = [0, 1, 2].map(function (i) { return $('[data-leaf="' + i + '"]', book); });
+    var caps = $$('.inside-cap', sec), dots = $$('.inside-dots i', sec);
+    var W = 300, px = 0, py = 0, tpx = 0, tpy = 0, last = -1, HH = 68;
 
     function layout() {
-      var sw = stage.clientWidth, sh = stage.clientHeight || 420;
-      W = Math.floor(Math.min(320, (sw - 8) / 2.08, (sh - 40) / 1.414 / 1.06));
+      var sw = stage.clientWidth, sh = stage.clientHeight || innerHeight * 0.6;
+      W = Math.floor(Math.min(320, (sw - 8) / 2.08, (sh - 30) / 1.414 / 1.04));
       W = Math.max(130, W);
       book.style.setProperty('--bw', W + 'px');
-      dirty = true;
+      HH = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--header-h')) || 68;
+      last = -1;
     }
-    function vis(el, on) { if (el) el.style.visibility = on ? '' : 'hidden'; }
     function paint(p) {
-      var t0e = easeIO(seg(p, 0.02, 0.17));
+      var t0 = easeIO(seg(p, 0.02, 0.17));
       var o = [easeIO(seg(p, 0.18, 0.32)), easeIO(seg(p, 0.46, 0.58)), easeIO(seg(p, 0.70, 0.82))];
-      var rx = 58 - 50 * t0e - py * 4;
-      var rz = 20 * (1 - t0e);
-      var ry = px * 7 * t0e;
-      var sc = 0.8 + 0.2 * t0e;
-      var lift = 40 * (1 - t0e);
+      var tEnd = easeIO(seg(p, 0.9, 1));
+      var rx = 58 - 50 * t0 + 5 * tEnd - py * 4;
+      var rz = 20 * (1 - t0);
+      var ry = px * 7 * t0;
+      var sc = 0.8 + 0.2 * t0 - 0.05 * tEnd;
+      var lift = 40 * (1 - t0);
       rot.style.transform = 'translate3d(0,' + lift.toFixed(1) + 'px,0) rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg) rotateZ(' + rz.toFixed(2) + 'deg) scale(' + sc.toFixed(3) + ')';
       body.style.transform = 'translate3d(' + (o[0] * W / 2).toFixed(1) + 'px,0,0)';
       shadow.style.transform = 'scaleX(' + (1 + o[0]).toFixed(3) + ')';
-      shadow.style.opacity = (0.55 + 0.45 * t0e).toFixed(3);
+      shadow.style.opacity = (0.55 + 0.45 * t0).toFixed(3);
       leaves.forEach(function (lf, i) {
+        if (!lf) return;
         var t = o[i], zc = (3 - i) * 1.2, zt = (i + 1) * 1.2;
         var z = zc + (zt - zc) * t + Math.sin(t * Math.PI) * W * 0.09;
-        lf.el.style.transform = 'translateZ(' + z.toFixed(2) + 'px) rotateY(' + (-180 * t).toFixed(2) + 'deg)';
-        lf.el.style.setProperty('--shade', (Math.sin(t * Math.PI) * 0.42).toFixed(3));
-        // 不靠瀏覽器的背面隱藏：轉過一半才顯示背面，被蓋住的頁面直接隱藏（避免封面字反著透出來）
-        vis(lf.front, t < 0.5 && (i === 0 || o[i - 1] > 0.001));
-        vis(lf.back, t >= 0.5 && (i === leaves.length - 1 || o[i + 1] < 0.999));
+        lf.style.transform = 'translateZ(' + z.toFixed(2) + 'px) rotateY(' + (-180 * t).toFixed(2) + 'deg)';
+        lf.style.setProperty('--shade', (Math.sin(t * Math.PI) * 0.42).toFixed(3));
+        lf.classList.toggle('is-turned', t > 0.5);
       });
-      vis(base, o[2] > 0.001);
+      var vis = [band(p, -1, 0, 0.11, 0.17), band(p, 0.25, 0.31, 0.43, 0.48), band(p, 0.55, 0.60, 0.67, 0.72), band(p, 0.79, 0.84, 2, 3)];
+      caps.forEach(function (c, i) {
+        var v = vis[i] || 0;
+        c.style.opacity = v.toFixed(3);
+        c.style.transform = 'translate3d(0,' + ((1 - v) * 26).toFixed(1) + 'px,0)';
+        c.style.visibility = v > 0.02 ? 'visible' : 'hidden';
+        c.classList.toggle('is-active', v > 0.6);
+      });
+      var k = p < 0.18 ? -1 : p < 0.5 ? 0 : p < 0.74 ? 1 : 2;
+      dots.forEach(function (d, i) { d.classList.toggle('on', i === k); });
     }
-    function ui() {
-      caps.forEach(function (c, i) { c.classList.toggle('is-active', i === spread - 1); c.setAttribute('aria-hidden', String(i !== spread - 1)); });
-      dots.forEach(function (d) { var on = +d.getAttribute('data-spread') === spread; d.setAttribute('aria-current', on ? 'true' : 'false'); });
-      if (prevBtn) prevBtn.disabled = spread <= 1;
-      if (nextLabel) nextLabel.textContent = spread >= 3 ? '回到第一頁' : '翻下一頁';
+    function progress() {
+      var r = track.getBoundingClientRect();
+      var total = r.height - (innerHeight - HH);
+      return total > 0 ? clamp(-r.top / total, 0, 1) : 0;
     }
-    function tweenTo(goal) {
-      from = cur; to = goal; t0 = performance.now();
-      dur = RM ? 1 : Math.max(650, Math.abs(goal - cur) / 0.12 * 950);
-      dirty = true;
-    }
-    function goSpread(k) {
-      k = clamp(k, 1, 3);
-      var r = SPREAD[k];
-      // 先跳到目前這一頁靜止區間的邊緣，按下去馬上開始翻，不會空等
-      if (to === cur) {
-        for (var j = 1; j <= 3; j++) {
-          var R = SPREAD[j];
-          if (cur >= R[0] - 1e-6 && cur <= R[1] + 1e-6) { if (r[0] > R[1]) cur = R[1]; else if (r[1] < R[0]) cur = R[0]; break; }
-        }
-      }
-      spread = k; opened = true; ui();
-      tweenTo(cur < r[0] ? r[0] : cur > r[1] ? r[1] : cur);
-    }
-    function next() { goSpread(spread >= 3 ? 1 : spread + 1); }
-    function prev() { goSpread(spread - 1); }
 
-    if (prevBtn) prevBtn.addEventListener('click', prev);
-    if (nextBtn) nextBtn.addEventListener('click', next);
-    dots.forEach(function (d) { d.addEventListener('click', function () { goSpread(+d.getAttribute('data-spread')); }); });
-    stage.addEventListener('click', function (e) {
-      if (swiped) return;
-      var r = stage.getBoundingClientRect();
-      if (!opened || e.clientX >= r.left + r.width / 2) next(); else prev();
-    });
-    var sx = 0, sy = 0, swiped = false;
-    stage.addEventListener('touchstart', function (e) { var t = e.touches[0]; sx = t.clientX; sy = t.clientY; swiped = false; }, { passive: true });
-    stage.addEventListener('touchend', function (e) {
-      var t = e.changedTouches[0], dx = t.clientX - sx, dy = t.clientY - sy;
-      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.4) { swiped = true; if (dx < 0) next(); else prev(); setTimeout(function () { swiped = false; }, 350); }
-    }, { passive: true });
-    var ctrl = $('.inside-ctrl', sec);
-    if (ctrl) ctrl.addEventListener('keydown', function (e) {
-      if (e.key === 'ArrowRight') { e.preventDefault(); next(); }
-      else if (e.key === 'ArrowLeft') { e.preventDefault(); prev(); }
-    });
-    if (FINE && !RM) {
+    if (RM) {
+      sec.classList.add('is-static');
+      layout(); paint(0.36);
+      caps.forEach(function (c) { c.style.opacity = 1; c.style.transform = 'none'; c.style.visibility = 'visible'; });
+      window.addEventListener('resize', function () { layout(); paint(0.36); caps.forEach(function (c) { c.style.opacity = 1; c.style.transform = 'none'; c.style.visibility = 'visible'; }); });
+      return;
+    }
+    sec.classList.add('is-scrolly');
+    layout();
+    paint(progress());
+    window.addEventListener('resize', function () { layout(); });
+    if (FINE) {
       sec.addEventListener('pointermove', function (e) {
         tpx = clamp((e.clientX / innerWidth) * 2 - 1, -1, 1);
         tpy = clamp((e.clientY / innerHeight) * 2 - 1, -1, 1);
       });
       sec.addEventListener('pointerleave', function () { tpx = 0; tpy = 0; });
     }
-    window.addEventListener('resize', layout);
-    layout();
-    ui();
-    if (RM || !HAS_IO) { cur = to = SPREAD[1][0]; opened = true; paint(cur); }
-    else {
-      paint(0);
-      // 書本進到畫面中間時，自動從桌上立起並打開到第一頁（只做一次）
-      var io = new IntersectionObserver(function (es) {
-        if (es[0].isIntersecting && !opened) { io.disconnect(); setTimeout(function () { if (!opened) goSpread(1); }, 250); }
-      }, { threshold: 0.45 });
-      io.observe(stage);
-    }
-    inViewLoop(sec, function (now) {
-      var moved = false;
-      if (FINE && !RM) {
-        var nx = px + (tpx - px) * 0.07, ny = py + (tpy - py) * 0.07;
-        if (Math.abs(nx - px) > 0.0005 || Math.abs(ny - py) > 0.0005) moved = true;
-        px = nx; py = ny;
-      }
-      if (cur !== to) {
-        var k = clamp((now - t0) / dur, 0, 1);
-        cur = from + (to - from) * k;
-        if (k >= 1) cur = to;
-        moved = true;
-      }
-      if (moved || dirty) { paint(cur); dirty = false; }
+    inViewLoop(track, function () {
+      px += (tpx - px) * 0.07; py += (tpy - py) * 0.07;
+      var p = progress();
+      if (Math.abs(p - last) > 0.0004 || Math.abs(tpx - px) > 0.002 || Math.abs(tpy - py) > 0.002) { paint(p); last = p; }
     });
   }
 
@@ -5026,74 +4852,6 @@ const PLAY_DATA = {
     });
   }
 
-  /* ---------- 27. 免費練習夾層（側邊抽屜） ---------- */
-  function initDrawer() {
-    var dr = $('#practiceDrawer');
-    if (!dr) return;
-    var panel = $('.drawer-panel', dr), bodyEl = $('#drawerBody'), side = $('#sideTab');
-    var opener = null, closeTimer = 0;
-    var HASH = { '#play': 'tabCards', '#practice': 'tabCards', '#play-cards': 'tabCards', '#play-listen': 'tabListen', '#play-cloze': 'tabCloze', '#checker': 'tabChecker', '#finder': 'tabFinder' };
-    var SLUG = { tabCards: '#play-cards', tabListen: '#play-listen', tabCloze: '#play-cloze', tabChecker: '#checker', tabFinder: '#finder' };
-    function isOpen() { return !dr.hidden && dr.classList.contains('is-open'); }
-    function setHash(h) { try { history.replaceState(null, '', location.pathname + location.search + (h || '')); } catch (e) { /* ignore */ } }
-    function open(tabId, from) {
-      var tab = document.getElementById(tabId || 'tabCards');
-      if (!tab || tab.hidden) tabId = 'tabCards';
-      var mn = $('#mobileNav'), mt = $('#menuToggle');
-      if (mn && !mn.hidden && mt) mt.click();
-      clearTimeout(closeTimer);
-      if (!isOpen()) {
-        opener = from || document.activeElement;
-        dr.hidden = false;
-        lockScroll(true);
-        void dr.offsetWidth;
-        dr.classList.add('is-open');
-      }
-      playTabs.select(tabId || 'tabCards');
-      setHash(SLUG[tabId] || '#play-cards');
-      setTimeout(function () { var t = $('.play-tab[aria-selected="true"]', dr); if (t) t.focus({ preventScroll: true }); }, RM ? 0 : 320);
-    }
-    function close() {
-      if (dr.hidden) return;
-      dr.classList.remove('is-open');
-      lockScroll(false);
-      setHash('');
-      closeTimer = setTimeout(function () { dr.hidden = true; }, RM ? 0 : 420);
-      if (opener && opener.focus && document.contains(opener)) { try { opener.focus({ preventScroll: true }); } catch (e) { /* ignore */ } }
-    }
-    drawerApi = { open: open, close: close };
-
-    document.addEventListener('click', function (e) {
-      var b = e.target.closest ? e.target.closest('[data-open-drawer]') : null;
-      if (b) { e.preventDefault(); open(b.getAttribute('data-open-drawer'), b); return; }
-      var a = e.target.closest ? e.target.closest('a[href^="#"]') : null;
-      if (a && HASH[a.getAttribute('href')]) { e.preventDefault(); open(HASH[a.getAttribute('href')], a); }
-    });
-    $$('[data-drawer-close]', dr).forEach(function (b) { b.addEventListener('click', close); });
-    document.addEventListener('keydown', function (e) {
-      if (!isOpen()) return;
-      var pv = $('#pvModal'), cm = $('#copyModal');
-      if ((pv && !pv.hidden) || (cm && !cm.hidden)) return; // 試閱視窗在上層時，先交給它處理
-      if (e.key === 'Escape') { e.preventDefault(); close(); }
-      else if (e.key === 'Tab') trapFocus(e, panel);
-    }, true); // 用捕獲階段先判斷：試閱視窗開著時只關試閱，不會連夾層一起關
-    // 手機：在標題列往下滑可以關閉
-    var head = $('.drawer-head', dr), sy = 0;
-    if (head) {
-      head.addEventListener('touchstart', function (e) { sy = e.touches[0].clientY; }, { passive: true });
-      head.addEventListener('touchend', function (e) { if (e.changedTouches[0].clientY - sy > 70) close(); }, { passive: true });
-    }
-    if (side && 'IntersectionObserver' in window) {
-      // 側邊標籤在首頁大圖之後才出現，不打擾第一眼
-      var hero = $('#hero');
-      if (hero) new IntersectionObserver(function (es) { side.classList.toggle('is-visible', !es[0].isIntersecting); }, { threshold: 0.25 }).observe(hero);
-      else side.classList.add('is-visible');
-    } else if (side) side.classList.add('is-visible');
-    function fromHash() { var t = HASH[location.hash]; if (t) open(t, null); }
-    window.addEventListener('hashchange', fromHash);
-    fromHash();
-  }
-
   /* ---------- 啟動 ---------- */
   safe('Logo', initLogo);
   safe('外部連結', initLinks);
@@ -5108,7 +4866,6 @@ const PLAY_DATA = {
   safe('聽音辨字', initListen);
   safe('克漏字挑戰', initCloze);
   safe('團購試算', initCalc);
-  safe('免費練習夾層', initDrawer);
   safe('首頁立體書', initHeroMotion);
   safe('翻開一本琢學堂', initInside);
   safe('數字跳動', initCounters);
