@@ -7,8 +7,8 @@
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta name="format-detection" content="telephone=no" />
 
-  <title>琢學堂｜CraftStudy — 116 會考英文・升學複習原創教材</title>
-  <meta name="description" content="琢學堂 CraftStudy 的原創升學講義：國中英文時事素養克漏字 50 篇、國高中英文寫作分級實戰講義。A4 黑白膠裝，詳解一步一步寫清楚，可以先免費試閱 3 頁，另有免費英文作文體檢。" />
+  <title>琢學堂｜CraftStudy — 國小到高中英文原創講義</title>
+  <meta name="description" content="琢學堂 CraftStudy 的原創英文講義：國小必背單字、國小與國中克漏字 50 篇、國高中英文寫作分級講義。A4 黑白膠裝，詳解一步一步寫清楚，每一本都能先免費試閱 3 頁，另有免費單字卡、克漏字練習和英文作文體檢。" />
   <link rel="canonical" href="https://craftstudytw.com/" />
   <meta name="theme-color" content="#F9F9F8" />
 
@@ -18,7 +18,7 @@
   <meta property="og:site_name" content="琢學堂｜CraftStudy" />
   <meta property="og:url" content="https://craftstudytw.com/" />
   <meta property="og:title" content="琢學堂｜CraftStudy — 升學複習・課外精進" />
-  <meta property="og:description" content="自己讀，也讀得懂的原創講義。國中會考英文克漏字、英文寫作分級講義，可以先免費試閱 3 頁，另有免費英文作文體檢。" />
+  <meta property="og:description" content="自己讀，也讀得懂的原創英文講義。國小單字、國小與國中克漏字、國高中英文寫作，每一本都能先免費試閱 3 頁。" />
   <meta property="og:image" content="https://craftstudytw.com/og-image.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
@@ -62,198 +62,183 @@ const SITE_CONFIG = {
 
 
 /* ─────────────────────────────────────────────────────────────────────
-   商品目錄 PRODUCTS：一個 { … } 就是一張商品卡片，由上到下依序顯示。
+   商品目錄 PRODUCTS：一個 { … } 就是一本書，由上到下依序顯示。
 
    ▸ 上架新書：複製任一本書從 { 到 }, 的整段，貼在你想要的位置，再改內容。
    ▸ 改價格：改 price（售價）與 priceOriginal（劃線原價，沒有就寫 null）。
-   ▸ 籌備中 → 開賣：把 status 改成 '現貨'、填上 price，buy 改成 'shopee'。
+     price 寫 null 的話，卡片會顯示「價格請見蝦皮賣場」，按鈕照樣能用。
+   ▸ 暫時下架：把 show 改成 false（資料會保留，之後改回 true 就重新出現）。
+   ▸ 籌備中 → 開賣：status 改成 '現貨'、填上 price、buy 改成 'shopee'。
 
    欄位說明：
-     sku           書號（CS-階段-科目-書種編號）；選物沒有書號就寫 null
+     show          true 顯示；false 隱藏
+     sku           書號（CS-階段-科目-書種編號）
      title         完整書名
-     category      篩選分類：'JH' 國中會考｜'MS' 國高中跨齡｜'SH' 高中學測｜'EXUN' 檢定與大學｜'SHOP' 品牌選物
+     category      分類：'EL' 國小｜'JH' 國中｜'MS' 國高中｜'SH' 高中｜'EXUN' 檢定與大學
      stageLabel    卡片上的分類文字
      subject       科目
      format        'print' 實體書｜'pdf' 電子檔｜'bundle' 套組｜'merch' 選物
-     status        狀態文字：'現貨'、'預購'、'PDF'、'籌備中'、'即將推出'…
-     spec          規格（開本、頁數）
-     points        1–2 句賣點
-     tags          關鍵字（目前不顯示在卡片上，留著不影響）
+     status        卡片左上角的小字：'現貨'、'預購'、'PDF'、'籌備中'…
+     points        一兩句介紹
+     facts         規格表：[ ['項目', '內容'], … ]
      priceOriginal 劃線原價；沒有就寫 null
-     price         售價；還沒定價就寫 null
-     buy           按鈕導向：'shopee' 蝦皮｜'portaly' Portaly｜'line' 加 LINE 預約通知
-     buyUrl        這本書的專屬購買連結（選填；留空就自動用上面設定的賣場首頁）
-     preview       true = 開放「免費線上試閱」（試閱內容在檔案最下方 SAMPLE_PAGES）
-     cover         書封模擬圖：en 英文副標、lines 書封上的書名（可分行）、band 書腰文字、motif 底紋
+     price         售價；還沒定價寫 null
+     buy           按鈕導向：'shopee' 蝦皮｜'portaly' Portaly｜'line' 預約通知
+     buyUrl        這本書的蝦皮商品頁連結（選填；留空就用上面設定的賣場首頁）
+     preview       true = 開放「免費試閱」（試閱內容在檔案下方 SAMPLE_PAGES）
+     cover         書封模擬圖：en 英文副標、lines 書封上的書名、band 書腰文字、motif 底紋
    ───────────────────────────────────────────────────────────────────── */
 
 const PRODUCTS = [
-  // ── A. 首波主力 ───────────────────────────────────────────────
+  // ── 國小 ─────────────────────────────────────────────────────
   {
+    show: true,
+    sku: 'CS-EL-EN-V01',
+    title: '國小必背單字總整理',
+    category: 'EL', stageLabel: '國小', subject: '英文單字',
+    format: 'print', status: '現貨',
+    points: '先學自然發音 8 個規則，再用 10 個生活主題背 120 個必備單字。每個字都有發音切分、常用短語和用法提醒。',
+    facts: [['適用', '國小學生'], ['內容', '自然發音 8 規則・10 主題 120 字'], ['附錄', '15 組易混淆字・40 個高頻小字'], ['規格', 'A4 黑白膠裝・約 15 頁']],
+    priceOriginal: null, price: null,
+    buy: 'shopee', buyUrl: '',
+    preview: true,
+    cover: { en: 'Elementary English Vocabulary', lines: ['國小必背', '單字總整理'], band: '自然發音・120 個必備單字', motif: 'lines' },
+  },
+  {
+    show: true,
+    sku: 'CS-EL-EN-W01',
+    title: '國小英文知識素養特訓｜克漏字 50 篇全真題本',
+    category: 'EL', stageLabel: '國小', subject: '英文閱讀',
+    format: 'print', status: '現貨',
+    points: '動物、美食、校園、自然、太空五個主題，50 篇知識短文共 220 題。每單元先看文法小抄再作答，書末有每一題的白話詳解。',
+    facts: [['適用', '國小中高年級'], ['內容', '50 篇知識短文・共 220 題'], ['題型', '三選一・小小博士挑戰題'], ['規格', 'A4 黑白膠裝・48 頁・附詳解']],
+    priceOriginal: null, price: null,
+    buy: 'shopee', buyUrl: '',
+    preview: true,
+    cover: { en: 'Elementary English Cloze', lines: ['國小英文知識素養', '克漏字 50 篇全真題本'], band: '50 篇・220 題・白話詳解', motif: 'dots' },
+  },
+
+  // ── 國中 ─────────────────────────────────────────────────────
+  {
+    show: true,
     sku: 'CS-JH-EN-W01',
     title: '國中英文時事素養克漏字 50 篇全真題本',
-    category: 'JH', stageLabel: '國中會考', subject: '英文',
+    category: 'JH', stageLabel: '國中會考', subject: '英文閱讀',
     format: 'print', status: '現貨',
-    spec: 'A4 黑白膠裝・約 40 頁',
     points: '50 篇原創時事短文，共 220 題，每個單元最後有 4 題比較難的挑戰題。書末附每一題的詳解和錯題訂正表。',
-    tags: ['逐題詳解', '錯題訂正表', 'A++ 魔王題'],
+    facts: [['適用', '國中七～九年級・會考'], ['內容', '50 篇時事短文・共 220 題'], ['題型', '四選一・A++ 挑戰題'], ['規格', 'A4 黑白膠裝・約 40 頁・附詳解']],
     priceOriginal: 380, price: 349,
     buy: 'shopee', buyUrl: '',
     preview: true,
     cover: { en: 'Junior High English Cloze', lines: ['國中英文時事素養', '克漏字 50 篇全真題本'], band: '全 220 題・逐題詳解', motif: 'lines' },
   },
+
+  // ── 國高中 ───────────────────────────────────────────────────
   {
+    show: true,
     sku: 'CS-MS-EN-T01',
     title: '國高中英文寫作分級實戰講義',
-    category: 'MS', stageLabel: '國高中跨齡', subject: '英文',
+    category: 'MS', stageLabel: '國中～高中', subject: '英文寫作',
     format: 'print', status: '現貨',
-    spec: 'A4 黑白膠裝・約 70 頁',
     points: '社會議題、個人經驗、書信、圖表四種題型，共 16 個單元。同一個題目寫成國中、高中、進階三個程度的範文，一看就知道差在哪裡。',
-    tags: ['三級對照範文', '平庸字升級表', '考場速查附錄'],
+    facts: [['適用', '國中段考～高中學測'], ['內容', '4 種題型・16 個單元'], ['特色', '每題都有三個程度的範文'], ['規格', 'A4 黑白膠裝・約 70 頁']],
     priceOriginal: 399, price: 359,
     buy: 'shopee', buyUrl: '',
     preview: true,
     cover: { en: 'Graded English Writing', lines: ['國高中英文', '寫作分級實戰講義'], band: '16 單元・三級範文對照', motif: 'lines' },
   },
+
+  // ── 套組（不顯示在書目，用在「價格與團購」的套組方案）──────────
   {
-    sku: 'CS-JH-MA-T02',
-    title: '國中會考數學｜全代數一冊通',
-    category: 'JH', stageLabel: '國中會考', subject: '數學',
-    format: 'print', status: '預購',
-    spec: 'A4 黑白膠裝・零幾何純算式版',
-    points: '只收代數，不用畫圖。12 章重點搭配基礎、素養、進階三層練習，詳解每一步都寫出來。',
-    tags: ['零幾何純算式', '分層刷題', '不跳步詳解'],
-    priceOriginal: 380, price: 349,
-    buy: 'shopee', buyUrl: '',
-    preview: true,
-    cover: { en: 'Junior High Algebra', lines: ['國中會考數學', '全代數一冊通'], band: '12 章純代數・分層刷題', motif: 'grid' },
-  },
-  {
+    show: false,
     sku: 'CS-JH-EN-B01',
-    title: '116 會考英文 A++ 雙冊優惠組',
-    category: 'JH', stageLabel: '國中會考', subject: '英文',
+    title: '國中英文雙冊套組（克漏字＋寫作）',
+    category: 'JH', stageLabel: '國中', subject: '英文',
     format: 'bundle', status: '現貨',
-    spec: '實體套組・W01 克漏字 ＋ T01 寫作講義',
     points: '克漏字題本加寫作講義，一起買比分開買便宜。',
-    tags: ['雙冊合購', '閱讀＋寫作'],
     priceOriginal: 779, price: 669,
     buy: 'shopee', buyUrl: '',
     preview: true,
     includes: ['CS-JH-EN-W01', 'CS-MS-EN-T01'],
-    cover: { en: 'English A++ Set', lines: ['116 會考英文', 'A++ 雙冊優惠組'], band: '克漏字 ＋ 寫作・雙冊合購', motif: 'lines' },
+    cover: { en: 'English Set', lines: ['國中英文', '雙冊套組'], band: '克漏字＋寫作', motif: 'lines' },
   },
 
-  // ── B. 精選電子檔 ─────────────────────────────────────────────
+  // ── 出版預告（籌備中，會以精簡列表顯示）────────────────────────
   {
-    sku: 'CS-UN-CS-G01',
-    title: '系統程式期中期末滿分精華筆記（SIC／SIC/XE）',
-    category: 'EXUN', stageLabel: '大學專業', subject: '資工',
-    format: 'pdf', status: 'PDF',
-    spec: 'PDF 電子檔・付款後自動發檔',
-    points: 'SIC 與 SIC/XE 架構、nixbpe 位移手算、Two-Pass Assembler 和 Object Program，期中期末前複習用。',
-    tags: ['資工必修', '期中期末'],
-    priceOriginal: null, price: 250,
-    buy: 'portaly', buyUrl: '',
-    preview: true,
-    cover: { en: 'System Programming Notes', lines: ['系統程式', '滿分精華筆記'], band: 'SIC ／ SIC/XE', motif: 'dots' },
+    show: true,
+    sku: 'CS-JH-MA-T02', title: '國中會考數學｜全代數一冊通',
+    category: 'JH', stageLabel: '國中會考', subject: '數學',
+    format: 'print', status: '籌備中', spec: 'A4 實體本・零幾何純算式',
+    points: '只收代數，不用畫圖，正在編寫中。',
+    priceOriginal: null, price: null, buy: 'line', buyUrl: '', preview: false,
+    cover: { en: 'Junior High Algebra', lines: ['國中會考數學', '全代數一冊通'], band: '籌備中', motif: 'grid' },
   },
   {
-    sku: 'CS-SH-EN-W01',
-    title: '高中英文中譯英 50 篇全真範例與超詳細解析',
-    category: 'SH', stageLabel: '高中學測', subject: '英文',
-    format: 'pdf', status: 'PDF',
-    spec: 'PDF 電子檔・付款後自動發檔',
-    points: '50 篇學測風格的中譯英，每一句都有「穩健寫法」和「進階寫法」兩個版本，附解析。',
-    tags: ['學測中譯英', '考前急救'],
-    priceOriginal: null, price: 199,
-    buy: 'portaly', buyUrl: '',
-    preview: true,
-    cover: { en: 'GSAT Translation', lines: ['高中英文中譯英', '50 篇全真範例'], band: '雙軌範例・超詳細解析', motif: 'lines' },
-  },
-
-  // ── C. 後續籌備書系（加入 LINE 預約通知）──────────────────────
-  {
-    sku: 'CS-JH-EN-G01', title: '國中會考英文終極滿分大禮包',
-    category: 'JH', stageLabel: '國中會考', subject: '英文',
-    format: 'print', status: '籌備中', spec: 'A4 實體本',
-    points: '會考英文總複習，正在編寫中。',
-    tags: ['總複習'], priceOriginal: null, price: null,
-    buy: 'line', buyUrl: '', preview: false,
-    cover: { en: 'English Complete Guide', lines: ['國中會考英文', '終極滿分大禮包'], band: '籌備中', motif: 'lines' },
-  },
-  {
+    show: true,
     sku: 'CS-JH-EN-W02', title: '750 題國中核心單字測驗題本',
-    category: 'JH', stageLabel: '國中會考', subject: '英文',
+    category: 'JH', stageLabel: '國中會考', subject: '英文單字',
     format: 'print', status: '籌備中', spec: 'A4 實體本',
-    points: '以題代背，用 750 題把國中核心單字練到熟。',
-    tags: ['核心單字'], priceOriginal: null, price: null,
-    buy: 'line', buyUrl: '', preview: false,
+    points: '以題代背，用 750 題把國中核心單字練熟。',
+    priceOriginal: null, price: null, buy: 'line', buyUrl: '', preview: false,
     cover: { en: 'Core Vocabulary 750', lines: ['750 題國中', '核心單字測驗題本'], band: '籌備中', motif: 'lines' },
   },
   {
-    sku: 'CS-JH-PC-G01', title: '國中理化雙語全範圍終極聖經',
+    show: true,
+    sku: 'CS-JH-EN-G01', title: '國中會考英文總複習',
+    category: 'JH', stageLabel: '國中會考', subject: '英文',
+    format: 'print', status: '籌備中', spec: 'A4 實體本',
+    points: '會考英文總複習，正在編寫中。',
+    priceOriginal: null, price: null, buy: 'line', buyUrl: '', preview: false,
+    cover: { en: 'English Complete Guide', lines: ['國中會考英文', '總複習'], band: '籌備中', motif: 'lines' },
+  },
+  {
+    show: true,
+    sku: 'CS-JH-PC-G01', title: '國中理化雙語全範圍總整理',
     category: 'JH', stageLabel: '國中會考', subject: '理化',
     format: 'print', status: '籌備中', spec: 'A4 實體本',
     points: '國中理化全範圍重點，中英雙語對照編排。',
-    tags: ['雙語理化'], priceOriginal: null, price: null,
-    buy: 'line', buyUrl: '', preview: false,
-    cover: { en: 'Bilingual Physics & Chemistry', lines: ['國中理化雙語', '全範圍終極聖經'], band: '籌備中', motif: 'dots' },
+    priceOriginal: null, price: null, buy: 'line', buyUrl: '', preview: false,
+    cover: { en: 'Bilingual Physics & Chemistry', lines: ['國中理化雙語', '全範圍總整理'], band: '籌備中', motif: 'dots' },
   },
   {
-    sku: 'CS-EX-EN-G01', title: '全民英檢初級終極通關聖經',
+    show: true,
+    sku: 'CS-EX-EN-G01', title: '全民英檢初級通關講義',
     category: 'EXUN', stageLabel: '語言檢定', subject: '英文',
     format: 'print', status: '籌備中', spec: '實體本／電子檔',
     points: '全民英檢初級聽說讀寫一冊整理。',
-    tags: ['全民英檢'], priceOriginal: null, price: null,
-    buy: 'line', buyUrl: '', preview: false,
-    cover: { en: 'GEPT Elementary', lines: ['全民英檢初級', '終極通關聖經'], band: '籌備中', motif: 'lines' },
+    priceOriginal: null, price: null, buy: 'line', buyUrl: '', preview: false,
+    cover: { en: 'GEPT Elementary', lines: ['全民英檢初級', '通關講義'], band: '籌備中', motif: 'lines' },
+  },
+
+  // ── 暫時不顯示（之後要上架，把 show 改成 true）──────────────────
+  {
+    show: false,
+    sku: 'CS-SH-EN-W01', title: '高中英文中譯英 50 篇全真範例與超詳細解析',
+    category: 'SH', stageLabel: '高中學測', subject: '英文',
+    format: 'pdf', status: 'PDF',
+    points: '50 篇學測風格的中譯英，每一句都有「穩健寫法」和「進階寫法」兩個版本，附解析。',
+    facts: [['適用', '高中學測'], ['內容', '50 篇中譯英・雙版本範例'], ['規格', 'PDF 電子檔']],
+    priceOriginal: null, price: 199, buy: 'portaly', buyUrl: '', preview: true,
+    cover: { en: 'GSAT Translation', lines: ['高中英文中譯英', '50 篇全真範例'], band: '雙版本範例・解析', motif: 'lines' },
   },
   {
+    show: false,
+    sku: 'CS-UN-CS-G01', title: '系統程式期中期末滿分精華筆記（SIC／SIC/XE）',
+    category: 'EXUN', stageLabel: '大學專業', subject: '資工',
+    format: 'pdf', status: 'PDF',
+    points: 'SIC 與 SIC/XE 架構、nixbpe 位移手算、Two-Pass Assembler 和 Object Program，期中期末前複習用。',
+    facts: [['適用', '大學資工必修'], ['內容', 'SIC/XE・組譯器・Loader'], ['規格', 'PDF 電子檔']],
+    priceOriginal: null, price: 250, buy: 'portaly', buyUrl: '', preview: true,
+    cover: { en: 'System Programming Notes', lines: ['系統程式', '滿分精華筆記'], band: 'SIC ／ SIC/XE', motif: 'dots' },
+  },
+  {
+    show: false,
     sku: 'CS-EX-EN-G02', title: '商用英文與多益 990 滿分聖經',
     category: 'EXUN', stageLabel: '語言檢定', subject: '英文',
     format: 'pdf', status: '籌備中', spec: 'PDF 電子檔',
     points: '商務情境搭配詞、書信改寫與多益題型拆解。',
-    tags: ['多益', '商用英文'], priceOriginal: null, price: null,
-    buy: 'line', buyUrl: '', preview: false,
+    priceOriginal: null, price: null, buy: 'line', buyUrl: '', preview: false,
     cover: { en: 'Business English & TOEIC', lines: ['商用英文與', '多益 990 滿分聖經'], band: '籌備中', motif: 'dots' },
-  },
-
-  // ── D. 品牌選物預告 ───────────────────────────────────────────
-  {
-    sku: null, code: 'SELECT 01', title: '琢學堂極簡書桌選物系列',
-    category: 'SHOP', stageLabel: '品牌選物', subject: '書桌文具',
-    format: 'merch', status: '即將推出', spec: '書桌機能文具',
-    points: '24 行英文作文稿紙本、幾何網格計算紙、考前倒數撕頁週計畫桌墊、磨砂 Logo L 夾、單字遮字書籤尺。',
-    tags: ['書桌文具'], priceOriginal: null, price: null,
-    buy: 'line', buyUrl: '', preview: false,
-    cover: { icon: 'desk' },
-  },
-  {
-    sku: null, code: 'SELECT 02', title: '考季儀式感禮盒',
-    category: 'SHOP', stageLabel: '品牌選物', subject: '考季禮盒',
-    format: 'merch', status: '即將推出', spec: '考前禮盒',
-    points: '透明考場文具組、厚磅帆布補習袋，考前送給考生的文具組合。',
-    tags: ['考季禮盒'], priceOriginal: null, price: null,
-    buy: 'line', buyUrl: '', preview: false,
-    cover: { icon: 'gift' },
-  },
-  {
-    sku: null, code: 'SELECT 03', title: '數位學習模板',
-    category: 'SHOP', stageLabel: '品牌選物', subject: '數位工具',
-    format: 'merch', status: '即將推出', spec: '數位檔案',
-    points: 'iPad GoodNotes 灰白電子手帳、Notion 升學複習追蹤模板，下載即用。',
-    tags: ['GoodNotes', 'Notion'], priceOriginal: null, price: null,
-    buy: 'line', buyUrl: '', preview: false,
-    cover: { icon: 'tablet' },
-  },
-  {
-    sku: null, code: 'SELECT 04', title: '英文作文單篇紅筆精批券',
-    category: 'SHOP', stageLabel: '品牌選物', subject: '寫作服務',
-    format: 'merch', status: '即將推出', spec: '單篇批改服務',
-    points: '一篇作文，一次完整紅筆批改：結構、文法與用字逐句給建議。',
-    tags: ['作文批改'], priceOriginal: null, price: null,
-    buy: 'line', buyUrl: '', preview: false,
-    cover: { icon: 'pen' },
   },
 ];
   </script>
@@ -459,8 +444,8 @@ button { font: inherit; color: inherit; }
 .section-desc { color: var(--muted); margin: 0; max-width: 34em; }
 
 /* ---------- Hero ---------- */
-.hero { padding: 48px 0 0; position: relative; overflow: hidden; }
-@media (min-width: 960px) { .hero { padding: 88px 0 0; } }
+.hero { padding: 44px 0 72px; position: relative; overflow: hidden; border-bottom: 1px solid var(--rule); }
+@media (min-width: 960px) { .hero { padding: 84px 0 104px; } }
 .hero-grid { display: grid; gap: 56px; align-items: center; }
 @media (min-width: 960px) { .hero-grid { grid-template-columns: 1.12fr .88fr; gap: 56px; } }
 .hero-pill {
@@ -596,8 +581,7 @@ button { font: inherit; color: inherit; }
 
 /* ---------- 商品卡片 ---------- */
 .catalog-grid { display: grid; gap: 28px; grid-template-columns: 1fr; }
-@media (min-width: 700px) { .catalog-grid { grid-template-columns: repeat(2, 1fr); } }
-@media (min-width: 1080px) { .catalog-grid { grid-template-columns: repeat(3, 1fr); gap: 32px; } }
+@media (min-width: 1080px) { .catalog-grid { grid-template-columns: repeat(2, 1fr); gap: 28px; } }
 .card {
   position: relative; display: flex; flex-direction: column; background: #fff; border: 1px solid var(--rule);
   transition: transform .5s var(--ease), box-shadow .5s var(--ease), border-color .5s var(--ease);
@@ -1105,6 +1089,555 @@ html.reveal-on .reveal.is-in { opacity: 1; transform: none; }
   .topbar, .site-header, .fab, .modal, .toast-wrap, .tool { display: none !important; }
   body { background: #fff; }
 }
+
+/* ===== v2：年級入口、書堆、橫式商品卡 ===== */
+.stage-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 34px; max-width: 34em; }
+.stage {
+  position: relative; display: flex; flex-direction: column; gap: 2px; min-height: 108px; padding: 16px 40px 14px 18px;
+  background: #fff; border: 1px solid var(--rule-strong); text-decoration: none; border-radius: 2px;
+  transition: border-color .25s, transform .35s var(--ease), box-shadow .35s var(--ease);
+}
+.stage:hover { border-color: var(--ink); transform: translateY(-2px); box-shadow: var(--shadow-sm); }
+.stage-k { font-family: var(--serif); font-weight: 700; font-size: 1.3125rem; line-height: 1.35; letter-spacing: .04em; }
+.stage-d { font-size: .96875rem; color: var(--charcoal); line-height: 1.5; }
+.stage-n { margin-top: auto; padding-top: 8px; font-size: .8125rem; color: var(--muted); }
+.stage-ar { position: absolute; right: 14px; top: 15px; color: var(--accent); transition: transform .3s var(--ease); }
+.stage:hover .stage-ar { transform: translateX(3px); }
+.stage-free { background: var(--accent); border-color: var(--accent); color: #fff; }
+.stage-free .stage-d { color: rgba(255, 255, 255, .92); }
+.stage-free .stage-n, .stage-free .stage-ar { color: rgba(255, 255, 255, .75); }
+.stage-free:hover { border-color: var(--ink); background: var(--ink); }
+.hero-all { display: inline-block; margin-top: 18px; font-size: .96875rem; color: var(--charcoal); text-underline-offset: .35em; }
+.hero-all:hover { color: var(--accent); }
+
+.shelf-wrap { position: relative; width: 100%; max-width: 460px; height: 340px; margin: 0 auto; }
+.shelf { position: absolute; left: 50%; top: 0; width: var(--w, 420px); height: 340px; transform: translateX(-50%); transform-origin: top center; }
+.shelf::after {
+  content: ''; position: absolute; left: -4%; right: -4%; bottom: 0; height: 40px; z-index: 0;
+  background: radial-gradient(closest-side, rgba(22, 22, 22, .16), transparent); filter: blur(3px);
+}
+.shelf-book {
+  position: absolute; left: var(--x); top: var(--y); z-index: var(--z); padding: 0; border: 0; background: none; cursor: pointer;
+  transform: rotate(var(--r)); transform-origin: 50% 100%; transition: transform .55s var(--ease);
+  -webkit-tap-highlight-color: transparent;
+}
+.shelf-book .mini-book { box-shadow: -1px 0 0 #E8E8E4, 16px 20px 32px -16px rgba(22, 22, 22, .45), 2px 3px 8px rgba(22, 22, 22, .08); }
+.shelf-book:hover, .shelf-book:focus-visible { transform: rotate(var(--r)) translateY(-18px); z-index: 20; }
+@media (max-width: 479px) {
+  .shelf-wrap { height: 256px; }
+  .shelf { transform: translateX(-50%) scale(.72); }
+}
+@media (max-width: 639px) {
+  .card-cover { padding: 30px 16px 22px; }
+  .card-cover .mini-book { transform: scale(.74); margin: -34px 0; }
+}
+@media (max-width: 359px) {
+  .shelf-wrap { height: 246px; }
+  .shelf { transform: translateX(-50%) scale(.7); }
+}
+.hero-visual .hero-caption { margin-top: 18px; }
+
+.stage-tag { font-size: .8125rem; font-weight: 500; color: var(--accent); letter-spacing: .04em; }
+.facts { margin: 4px 0 20px; border-top: 1px solid var(--rule); }
+.facts div { display: grid; grid-template-columns: 3.4em 1fr; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--rule); font-size: .9375rem; line-height: 1.6; }
+.facts dt { color: var(--muted); }
+.facts dd { margin: 0; color: var(--ink); }
+.price-row { margin: 0 0 16px; min-height: 0; }
+@media (min-width: 480px) and (max-width: 1079px) { .card-actions.two { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 640px) {
+  .card { display: grid; grid-template-columns: 230px 1fr; }
+  .card-cover { height: 100%; padding: 44px 20px 40px; border-bottom: 0; border-right: 1px solid var(--rule); }
+  .card-body { padding: 26px 28px 28px; }
+}
+@media (min-width: 1080px) and (max-width: 1199px) { .card { grid-template-columns: 214px 1fr; } .card-cover { padding-left: 14px; padding-right: 14px; } }
+
+/* ==========================================================================
+   互動區：選書小幫手｜免費練習（單字卡・聽音辨字・克漏字）｜團購試算
+   ========================================================================== */
+/* ---------- 選書小幫手 ---------- */
+.finder-band { padding: 0 0 72px; }
+@media (min-width: 960px) { .finder-band { padding-bottom: 96px; } }
+.finder { background: #fff; border: 1px solid var(--rule); box-shadow: var(--shadow-sm); padding: 28px 22px; display: grid; gap: 24px; }
+@media (min-width: 768px) { .finder { padding: 34px 36px; } }
+@media (min-width: 1080px) { .finder { grid-template-columns: 300px 1fr; column-gap: 48px; align-items: start; } .finder-result { grid-column: 1 / -1; } }
+.finder-head h2 { font-family: var(--serif); font-weight: 700; font-size: 1.5rem; letter-spacing: .05em; line-height: 1.45; margin: 0 0 6px; }
+.finder-head p { margin: 0; color: var(--muted); font-size: 1rem; }
+.finder-body { display: grid; gap: 20px; }
+.finder-k { display: flex; align-items: center; gap: 10px; margin: 0 0 10px; font-weight: 500; font-size: 1rem; }
+.finder-k .mono { display: inline-grid; place-items: center; width: 26px; height: 26px; border: 1px solid var(--ink); font-size: .8125rem; font-weight: 600; }
+.finder-opts { display: flex; flex-wrap: wrap; gap: 8px; }
+.finder-opts .chip { min-height: 48px; }
+.finder-result { display: grid; gap: 20px; padding-top: 24px; border-top: 1px solid var(--rule); }
+.finder-result.is-in { animation: frIn .5s var(--ease); }
+@keyframes frIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@media (min-width: 760px) { .finder-result { grid-template-columns: auto 1fr; column-gap: 28px; align-items: center; } .fr-actions { grid-column: 2; } }
+@media (min-width: 1080px) { .finder-result { grid-template-columns: auto 1fr auto; } .fr-actions { grid-column: 3; } }
+.fr-book .mini-book { width: 104px; }
+.fr-book .mini-book .mb-top, .fr-book .mini-book .mb-en, .fr-book .mini-book .mb-sku { display: none; }
+.fr-book .mini-book .mb-inner { padding: 10px 9px 0 13px; }
+.fr-book .mini-book .mb-logo { width: 20px; height: 20px; margin-top: 6px; }
+.fr-book .mini-book .mb-title { font-size: 9px; }
+.fr-book .mini-book .mb-band { font-size: 6px; padding: 3px 8px 3px 13px; bottom: 18px; }
+.fr-book .mini-book .mb-frame { inset: 5px 5px 5px 8px; outline-offset: -3px; }
+.fr-k { display: block; font-size: .8125rem; letter-spacing: .14em; color: var(--accent); margin-bottom: 2px; }
+.fr-copy h3 { font-family: var(--serif); font-weight: 700; font-size: 1.25rem; letter-spacing: .04em; line-height: 1.55; margin: 0 0 8px; }
+.fr-copy p { margin: 0; line-height: 1.85; }
+.fr-copy .fr-note { margin-top: 8px; font-size: .9375rem; color: var(--muted); }
+.fr-copy .fr-price { margin-top: 10px; display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.fr-copy .fr-price .price-now { font-size: 1.375rem; }
+.fr-actions { display: grid; gap: 10px; min-width: 220px; }
+.fr-actions .btn-text { justify-self: start; }
+@media (min-width: 1080px) { .fr-actions .btn-text { justify-self: center; } }
+
+/* ---------- 免費練習：分頁 ---------- */
+.play { background: #fff; border: 1px solid var(--rule); box-shadow: var(--shadow-sm); }
+.play-tabs { display: grid; grid-template-columns: repeat(2, 1fr); border-bottom: 1px solid var(--rule); }
+@media (min-width: 820px) { .play-tabs { grid-template-columns: repeat(4, 1fr); } }
+.play-tab {
+  position: relative; display: grid; gap: 2px; align-content: center; min-height: 76px; padding: 14px 18px;
+  background: var(--paper); border: 0; border-right: 1px solid var(--rule); border-bottom: 1px solid var(--rule);
+  text-align: left; text-decoration: none; cursor: pointer; transition: background .25s, color .25s;
+}
+@media (min-width: 820px) { .play-tab { border-bottom: 0; padding: 16px 24px; } .play-tab:last-child { border-right: 0; } }
+@media (max-width: 819px) { .play-tab:nth-child(2n) { border-right: 0; } .play-tab:nth-child(n+3) { border-bottom: 0; } }
+.play-tab b { font-family: var(--serif); font-weight: 700; font-size: 1.0625rem; letter-spacing: .06em; }
+.play-tab span { font-size: .875rem; color: var(--muted); letter-spacing: .03em; }
+.play-tab span i { font-style: normal; }
+.play-tab:hover { background: #fff; }
+.play-tab[aria-selected="true"] { background: #fff; }
+.play-tab[aria-selected="true"]::after { content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; background: var(--ink); }
+@media (max-width: 819px) { .play-tab[aria-selected="true"]::after { bottom: 0; } }
+.play-tab-link b::after { content: ''; }
+.play-panel { padding: 24px 20px 0; }
+@media (min-width: 768px) { .play-panel { padding: 32px 32px 0; } }
+.play-panel > .play-cta { margin: 28px -20px 0; }
+@media (min-width: 768px) { .play-panel > .play-cta { margin: 36px -32px 0; } }
+.play-cta .mini-book .mb-motif { left: 8px; right: 5px; top: 5px; }
+
+/* 分段切換鈕 */
+.seg { display: inline-flex; border: 1px solid var(--ink); }
+.seg button { min-height: 44px; padding: 0 18px; background: #fff; border: 0; border-right: 1px solid var(--ink); font-size: .96875rem; letter-spacing: .05em; cursor: pointer; transition: background .2s, color .2s; }
+.seg button:last-child { border-right: 0; }
+.seg button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+.seg button:not([aria-pressed="true"]):hover { background: var(--tint); }
+
+/* ---------- 單字卡 ---------- */
+.fc-top { display: flex; flex-wrap: wrap; gap: 14px 24px; justify-content: space-between; align-items: center; margin-bottom: 22px; }
+.fc-units { display: flex; flex-wrap: wrap; gap: 8px; }
+.fc-filter { display: inline-flex; align-items: center; gap: 10px; font-size: .96875rem; cursor: pointer; user-select: none; }
+.fc-filter input { width: 20px; height: 20px; accent-color: var(--ink); margin: 0; }
+.fc-layout { display: grid; gap: 28px; }
+@media (min-width: 960px) { .fc-layout { grid-template-columns: 1fr 300px; gap: 40px; } }
+.fc-stage { position: relative; perspective: 1400px; }
+.fc-card { position: relative; height: 300px; cursor: pointer; outline: none; -webkit-tap-highlight-color: transparent; }
+@media (min-width: 640px) { .fc-card { height: 340px; } }
+.fc-card:focus-visible .fc-face { outline: 2px solid var(--accent); outline-offset: 3px; }
+.fc-inner { position: absolute; inset: 0; transform-style: preserve-3d; transition: transform .6s var(--ease); }
+.fc-card.is-flipped .fc-inner { transform: rotateY(180deg); }
+.fc-card.is-enter .fc-inner { animation: fcIn .38s var(--ease); }
+@keyframes fcIn { from { opacity: .2; } to { opacity: 1; } }
+.fc-face {
+  position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+  padding: 28px 24px; background: #fff; border: 1px solid var(--rule-strong);
+  box-shadow: 0 1px 0 var(--rule), 0 18px 36px -24px rgba(22, 22, 22, .35);
+  -webkit-backface-visibility: hidden; backface-visibility: hidden; text-align: center;
+}
+.fc-front { background-image: repeating-linear-gradient(180deg, transparent 0 33px, rgba(43, 58, 74, .05) 33px 34px); }
+.fc-back { transform: rotateY(180deg); background: #FDFDFB; align-items: stretch; text-align: left; gap: 14px; }
+.fc-card.is-flipped .fc-front, .fc-card:not(.is-flipped) .fc-back { pointer-events: none; }
+.fc-idx { position: absolute; top: 18px; left: 22px; font-size: .8125rem; color: var(--muted); }
+.fc-word { margin: 0; font-family: var(--en); font-size: clamp(2.6rem, 9vw, 3.6rem); line-height: 1.15; letter-spacing: .01em; }
+.fc-syl { margin: 0; font-family: var(--en); font-size: 1.375rem; color: var(--muted); letter-spacing: .04em; }
+.fc-syl u { text-decoration: none; color: var(--ink); font-weight: 700; border-bottom: 2px solid var(--ink); }
+.fc-syl .dot { margin: 0 .08em; color: var(--rule-strong); }
+.fc-hint { position: absolute; bottom: 16px; margin: 0; font-size: .8125rem; color: var(--muted); letter-spacing: .1em; }
+.fc-zh { margin: 0; display: flex; align-items: baseline; gap: 10px; font-family: var(--serif); font-weight: 700; font-size: 1.75rem; line-height: 1.4; }
+.fc-pos { font-family: var(--sans); font-weight: 400; font-size: .9375rem; color: var(--muted); }
+.fc-phrase { margin: 0; display: grid; gap: 0; padding: 12px 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+.fc-phrase .en { font-family: var(--en); font-size: 1.25rem; }
+.fc-phrase span + span { font-size: .9375rem; color: var(--muted); }
+.fc-use { margin: 0; font-size: 1rem; line-height: 1.8; padding-left: 14px; border-left: 3px solid var(--accent); }
+.fc-known-tag { position: absolute; top: 16px; right: 18px; z-index: 2; padding: 2px 10px; font-size: .8125rem; letter-spacing: .1em; color: var(--accent); border: 1px solid var(--accent); background: #fff; pointer-events: none; }
+.fc-card.is-flipped .fc-known-tag { display: none; }
+.fc-say {
+  position: absolute; z-index: 3; right: 14px; bottom: 14px; display: inline-flex; align-items: center; gap: 6px;
+  min-height: 42px; padding: 0 14px; background: var(--ink); color: #fff; border: 0; font-size: .9375rem; letter-spacing: .06em; cursor: pointer;
+  transition: background .2s;
+}
+.fc-say:hover { background: var(--accent); }
+.fc-say svg { width: 18px; height: 18px; }
+.fc-empty { display: grid; gap: 16px; place-items: center; text-align: center; min-height: 300px; padding: 28px; border: 1px dashed var(--rule-strong); background: var(--paper); }
+.fc-empty p { margin: 0; max-width: 26em; }
+.fc-controls { display: grid; grid-template-columns: 50px 1fr 1fr 50px; gap: 10px; margin-top: 16px; }
+.fc-controls .icon-btn { width: 50px; height: 50px; }
+.fc-controls .btn { min-height: 50px; padding: .6em .8em; }
+.fc-keys { margin: 12px 0 0; font-size: .875rem; color: var(--muted); text-align: center; }
+.fc-side { display: grid; gap: 16px; align-content: start; }
+.fc-progress .meter-label { font-size: .9375rem; }
+.fc-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
+@media (min-width: 560px) and (max-width: 959px) { .fc-list { grid-template-columns: repeat(3, 1fr); } }
+.fc-list button {
+  width: 100%; display: grid; grid-template-columns: 1fr auto; grid-template-rows: auto auto; column-gap: 8px; align-items: center;
+  padding: 7px 10px; background: #fff; border: 1px solid var(--rule); text-align: left; cursor: pointer; transition: border-color .2s, background .2s;
+}
+.fc-list button:hover { border-color: var(--ink); }
+.fc-list button[aria-current="true"] { border-color: var(--ink); box-shadow: inset 3px 0 0 var(--ink); }
+.fc-list .en { font-family: var(--en); font-size: 1rem; line-height: 1.3; }
+.fc-list .zh { grid-row: 2; font-size: .78125rem; color: var(--muted); line-height: 1.4; }
+.fc-list i { grid-row: 1 / span 2; grid-column: 2; width: 18px; height: 18px; border: 1px solid var(--rule-strong); border-radius: 50%; }
+.fc-list .is-known { background: var(--paper); }
+.fc-list .is-known i { background: var(--accent); border-color: var(--accent); box-shadow: inset 0 0 0 3px #fff; }
+.fc-reset { justify-self: start; font-size: .875rem; color: var(--muted); }
+
+/* ---------- 聽音辨字 ---------- */
+.ls-top, .cz-top { display: flex; flex-wrap: wrap; gap: 14px 24px; justify-content: space-between; align-items: center; margin-bottom: 24px; }
+.ls-status { margin: 0; display: flex; gap: 18px; font-size: .96875rem; }
+.ls-status .mono { color: var(--muted); }
+.ls-stage { max-width: 720px; margin: 0 auto; text-align: center; }
+.ls-prompt { display: grid; justify-items: center; gap: 10px; margin-bottom: 22px; }
+.ls-play {
+  display: inline-flex; align-items: center; gap: 10px; min-height: 60px; padding: 0 28px; border: 0; background: var(--ink); color: #fff;
+  font-size: 1.0625rem; letter-spacing: .08em; cursor: pointer; transition: background .2s;
+}
+.ls-play:hover { background: var(--accent); }
+.ls-play svg { width: 22px; height: 22px; }
+.ls-meaning { margin: 0; font-family: var(--serif); font-weight: 700; font-size: 2rem; }
+.ls-ask { margin: 0; color: var(--muted); }
+.ls-choices { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.ls-choice {
+  position: relative; display: grid; justify-items: center; gap: 2px; padding: 22px 12px; background: #fff; border: 1px solid var(--rule-strong);
+  cursor: pointer; transition: border-color .2s, background .2s, transform .15s;
+}
+.ls-choice:hover:not(:disabled) { border-color: var(--ink); transform: translateY(-2px); }
+.ls-choice .mono { font-size: .8125rem; color: var(--muted); }
+.ls-choice b { font-family: var(--en); font-weight: 400; font-size: clamp(1.9rem, 7vw, 2.5rem); line-height: 1.2; }
+.ls-choice:disabled { cursor: default; }
+.ls-choice.is-right { border-color: var(--accent); background: var(--accent-soft); box-shadow: inset 0 0 0 1px var(--accent); }
+.ls-choice.is-wrong { border-color: var(--warn); background: var(--warn-soft); }
+.ls-choice.is-right::after, .ls-choice.is-wrong::after { position: absolute; top: 10px; right: 12px; font-size: .875rem; font-weight: 700; }
+.ls-choice.is-right::after { content: '✓'; color: var(--accent); }
+.ls-choice.is-wrong::after { content: '✕'; color: var(--warn); }
+.ls-feedback:not(:empty) { margin-top: 18px; padding: 18px 20px; background: var(--paper); border: 1px solid var(--rule); text-align: left; animation: frIn .35s var(--ease); }
+.ls-verdict { margin: 0 0 10px; font-weight: 700; }
+.ls-verdict.ok { color: var(--accent); }
+.ls-verdict.ng { color: var(--warn); }
+.ls-verdict b { font-family: var(--en); font-size: 1.125rem; }
+.ls-pair { list-style: none; margin: 0 0 10px; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 20px; }
+.ls-pair li { display: inline-flex; align-items: center; gap: 8px; }
+.ls-pair b { font-family: var(--en); font-weight: 400; font-size: 1.25rem; }
+.ls-pair span { color: var(--muted); font-size: .9375rem; }
+.ls-mini-say { display: inline-grid; place-items: center; width: 34px; height: 34px; border: 1px solid var(--rule-strong); background: #fff; cursor: pointer; }
+.ls-mini-say:hover { border-color: var(--ink); }
+.ls-mini-say svg { width: 16px; height: 16px; }
+.ls-why { margin: 0; font-size: .96875rem; line-height: 1.8; }
+.ls-actions { margin-top: 16px; min-height: 50px; }
+.ls-actions .btn { min-width: 160px; }
+.ls-tip { margin: 14px 0 0; font-size: .875rem; color: var(--muted); }
+
+/* ---------- 練習結果 ---------- */
+.play-end { max-width: 640px; margin: 8px auto 0; padding: 32px 24px; text-align: center; border: 1px solid var(--rule); background: var(--paper); animation: frIn .45s var(--ease); }
+.pe-score { margin: 0; display: flex; justify-content: center; align-items: baseline; gap: 8px; font-family: var(--mono); }
+.pe-score b { font-size: 3.5rem; font-weight: 600; line-height: 1; }
+.pe-score span { font-size: 1.25rem; color: var(--muted); }
+.pe-msg { margin: 12px 0 0; font-family: var(--serif); font-weight: 600; font-size: 1.125rem; }
+.pe-sub { margin: 10px 0 0; font-size: .9375rem; color: var(--muted); }
+.pe-sub b { font-family: var(--en); font-weight: 400; color: var(--ink); }
+.pe-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 22px; }
+
+/* ---------- 克漏字挑戰 ---------- */
+.cz-dots { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.cz-dots button { width: 38px; height: 38px; border: 1px solid var(--rule-strong); background: #fff; font-family: var(--mono); font-size: .875rem; cursor: pointer; transition: border-color .2s, background .2s; }
+.cz-dots button:hover { border-color: var(--ink); }
+.cz-dots button[aria-current="step"] { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+.cz-dots .is-right { background: var(--accent); border-color: var(--accent); color: #fff; }
+.cz-dots .is-wrong { background: var(--warn); border-color: var(--warn); color: #fff; }
+.cz-dots .is-bonus:not(.is-right):not(.is-wrong) { color: var(--accent); }
+.cz-grid { display: grid; gap: 24px; }
+@media (min-width: 980px) { .cz-grid { grid-template-columns: 1.1fr .9fr; gap: 36px; align-items: start; } }
+.cz-passage { padding: 24px 22px; background: var(--paper); border: 1px solid var(--rule); transition: opacity .3s; }
+@media (min-width: 980px) { .cz-passage { position: sticky; top: calc(var(--header-h) + 16px); } }
+.cz-passage.is-dim { opacity: .55; }
+.cz-head { display: grid; gap: 2px; margin-bottom: 14px; padding-bottom: 12px; border-bottom: 1px solid var(--rule); }
+.cz-head .mono { font-size: .78125rem; color: var(--muted); letter-spacing: .04em; }
+.cz-head b { font-family: var(--serif); font-size: 1.1875rem; letter-spacing: .04em; }
+.cz-head i { font-family: var(--en); color: var(--muted); }
+.cz-text { margin: 0; font-family: var(--en); font-size: 1.1875rem; line-height: 2.15; }
+.cz-blank {
+  display: inline-flex; align-items: baseline; gap: 4px; margin: 0 2px; padding: 0 6px; background: #fff; border: 1px solid var(--rule-strong);
+  font: inherit; line-height: 1.5; cursor: pointer; transition: border-color .2s, background .2s;
+}
+.cz-blank .n { font-family: var(--mono); font-size: .75rem; color: var(--muted); }
+.cz-blank .f { color: var(--muted); }
+.cz-blank:hover, .cz-blank.is-current { border-color: var(--ink); }
+.cz-blank.is-current { box-shadow: 0 0 0 2px var(--ink); }
+.cz-blank.is-right { background: var(--accent-soft); border-color: var(--accent); }
+.cz-blank.is-right .f { color: var(--accent); font-weight: 700; }
+.cz-blank.is-wrong { background: var(--warn-soft); border-color: var(--warn); }
+.cz-blank.is-wrong .f { color: var(--warn); text-decoration: line-through; }
+.cz-vocab { margin: 16px 0 0; padding-top: 12px; border-top: 1px dashed var(--rule-strong); font-size: .875rem; color: var(--muted); line-height: 1.9; }
+.cz-vocab b { color: var(--ink); margin-right: 8px; }
+.cz-q { display: grid; gap: 14px; align-content: start; }
+.cz-qh { margin: 0; display: flex; align-items: center; gap: 10px; font-weight: 500; }
+.cz-qh em { font-style: normal; font-size: .8125rem; letter-spacing: .1em; padding: 2px 10px; background: var(--ink); color: #fff; }
+.cz-stem { margin: 0; font-family: var(--en); font-size: 1.1875rem; line-height: 1.9; padding: 14px 16px; background: var(--paper); border-left: 3px solid var(--ink); }
+.cz-opts { display: grid; gap: 8px; }
+.cz-opt {
+  display: flex; align-items: center; gap: 14px; min-height: 54px; padding: 10px 16px; background: #fff; border: 1px solid var(--rule-strong);
+  text-align: left; font-family: var(--en); font-size: 1.125rem; cursor: pointer; transition: border-color .2s, background .2s;
+}
+.cz-opt .mono { font-size: .875rem; color: var(--muted); }
+.cz-opt:hover:not(:disabled) { border-color: var(--ink); background: var(--paper); }
+.cz-opt:disabled { cursor: default; }
+.cz-opt:disabled:not(.is-right):not(.is-wrong) { opacity: .55; }
+.cz-opt.is-right { border-color: var(--accent); background: var(--accent-soft); box-shadow: inset 3px 0 0 var(--accent); }
+.cz-opt.is-wrong { border-color: var(--warn); background: var(--warn-soft); box-shadow: inset 3px 0 0 var(--warn); }
+.cz-fb { padding: 16px 18px; border: 1px solid var(--rule); background: var(--paper); animation: frIn .35s var(--ease); }
+.cz-fb b { display: block; margin-bottom: 4px; }
+.cz-fb.ok b { color: var(--accent); }
+.cz-fb.ng b { color: var(--warn); }
+.cz-fb p { margin: 0; line-height: 1.85; }
+.cz-nav .btn { min-width: 160px; }
+.cz-count { margin: 0; font-size: .8125rem; color: var(--muted); }
+
+/* ---------- 團購試算 ---------- */
+.calc { margin-top: 40px; background: #fff; border: 1px solid var(--rule); box-shadow: var(--shadow-sm); }
+.calc-head { padding: 24px 22px 18px; border-bottom: 1px solid var(--rule); }
+@media (min-width: 768px) { .calc-head { padding: 28px 32px 20px; display: flex; justify-content: space-between; align-items: baseline; gap: 24px; } }
+.calc-head h3 { margin: 0; font-family: var(--serif); font-weight: 700; font-size: 1.375rem; letter-spacing: .05em; }
+.calc-head p { margin: 4px 0 0; color: var(--muted); font-size: .96875rem; }
+.calc-grid { display: grid; }
+@media (min-width: 900px) { .calc-grid { grid-template-columns: 1fr 380px; } .calc-sum { border-left: 1px solid var(--rule); } }
+.calc-rows { list-style: none; margin: 0; padding: 8px 22px; }
+@media (min-width: 768px) { .calc-rows { padding: 8px 32px; } }
+.calc-row { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--rule); }
+.calc-row:last-child { border-bottom: 0; }
+.calc-info { display: grid; gap: 2px; min-width: 0; }
+.calc-info b { font-weight: 500; line-height: 1.55; }
+.calc-info span { font-family: var(--mono); font-size: .875rem; color: var(--muted); }
+.calc-row.is-off .calc-info b { color: var(--muted); }
+.calc-row.is-off .calc-info span { font-family: var(--sans); }
+.calc-tbd { color: var(--muted); padding-right: 40px; }
+.calc-off-note { padding: 14px 0 6px; font-size: .875rem; color: var(--muted); line-height: 1.8; }
+.stepper { flex: none; display: inline-flex; border: 1px solid var(--ink); }
+.stepper button { width: 44px; height: 44px; border: 0; background: #fff; font-size: 1.25rem; cursor: pointer; transition: background .2s; }
+.stepper button:hover:not(:disabled) { background: var(--tint); }
+.stepper button:disabled { color: var(--rule-strong); cursor: default; }
+.stepper input {
+  width: 52px; height: 44px; border: 0; border-left: 1px solid var(--rule-strong); border-right: 1px solid var(--rule-strong);
+  text-align: center; font-family: var(--mono); font-size: 1.0625rem; background: #fff; -moz-appearance: textfield; appearance: textfield;
+}
+.stepper input::-webkit-outer-spin-button, .stepper input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.calc-sum { padding: 26px 22px 24px; background: #FDFDFC; border-top: 1px solid var(--rule); }
+@media (min-width: 900px) { .calc-sum { border-top: 0; padding: 28px 30px; } }
+.calc-track { position: relative; height: 8px; margin: 6px 0 34px; background: var(--tint); border: 1px solid var(--rule); }
+.calc-fill { height: 100%; width: 0; background: var(--ink); transition: width .45s var(--ease), background .3s; }
+.calc-fill.is-done { background: var(--accent); }
+.calc-mark { position: absolute; top: 12px; transform: translateX(-50%); font-size: .75rem; color: var(--muted); white-space: nowrap; }
+.calc-mark:last-child { transform: translateX(-100%); }
+.calc-mark i { position: absolute; top: -17px; left: 50%; width: 1px; height: 12px; background: var(--ink); }
+.calc-mark:last-child i { left: auto; right: 0; }
+.calc-next { margin: 0 0 14px; font-size: .96875rem; line-height: 1.8; }
+.calc-next b { color: var(--accent); }
+.calc-lines { margin: 0 0 20px; }
+.calc-lines div { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; font-size: .96875rem; }
+.calc-lines dt { color: var(--muted); }
+.calc-lines dd { margin: 0; font-family: var(--mono); }
+.calc-lines .is-muted dd { font-family: var(--sans); color: var(--muted); font-size: .875rem; }
+.calc-lines .calc-total { margin-top: 6px; padding-top: 12px; border-top: 1px solid var(--ink); }
+.calc-lines .calc-total dt { color: var(--ink); font-weight: 500; }
+.calc-lines .calc-total dd { font-size: 1.375rem; font-weight: 600; }
+.calc-actions { display: grid; gap: 10px; }
+.calc-actions .is-disabled { opacity: .5; }
+.calc-actions .btn:disabled { opacity: .45; cursor: default; }
+.calc-note { margin: 14px 0 0; font-size: .8125rem; color: var(--muted); line-height: 1.7; }
+
+@media (prefers-reduced-motion: reduce) {
+  .fc-inner { transition: none !important; }
+}
+
+/* ==========================================================================
+   動態與 3D：首頁立體書｜翻開一本琢學堂｜數字｜文字點亮｜書封傾斜
+   ========================================================================== */
+/* ---------- 首頁標題進場 ---------- */
+.hero h1 .line { display: block; overflow: hidden; padding-bottom: .08em; margin-bottom: -.08em; }
+.hero h1 .line > span { display: block; animation: lineUp 1.15s var(--ease) both; }
+.hero h1 .line:nth-child(2) > span { animation-delay: .12s; }
+@keyframes lineUp { from { transform: translate3d(0, 108%, 0); } to { transform: none; } }
+.hero-pill { animation: fadeUp .9s var(--ease) both; }
+.hero-lede { animation: fadeUp 1s var(--ease) .28s both; }
+.stage-grid { animation: fadeUp 1s var(--ease) .4s both; }
+.hero-all { animation: fadeUp 1s var(--ease) .52s both; }
+.hero-caption { animation: fadeUp 1s var(--ease) .9s both; }
+@keyframes fadeUp { from { opacity: 0; transform: translate3d(0, 18px, 0); } to { opacity: 1; transform: none; } }
+
+/* ---------- 首頁立體書 ---------- */
+.shelf-book { animation: sbIn 1.25s var(--ease) both; animation-delay: calc(.32s + var(--i, 0) * .11s); }
+@keyframes sbIn { from { opacity: 0; translate: 0 80px; } to { opacity: 1; translate: 0 0; } }
+.sb-float { display: block; perspective: 760px; animation: sbFloat 7s ease-in-out infinite; animation-delay: calc(var(--i, 0) * -1.7s); }
+@keyframes sbFloat { 0%, 100% { translate: 0 0; } 50% { translate: 0 -9px; } }
+.sb3d {
+  position: relative; display: block; transform-style: preserve-3d;
+  transform: rotateY(calc(-22deg + var(--px, 0) * 24deg)) rotateX(calc(5deg + var(--py, 0) * -12deg));
+}
+.sb3d::before { content: ''; position: absolute; inset: 0; transform: translateZ(-8px) rotateY(180deg); background: #E6E6E1; }
+.sb3d .mini-book { transform: translateZ(8px); }
+.sb-edge, .sb-spine, .sb-top, .sb-bottom { position: absolute; pointer-events: none; }
+.sb-edge { top: 1px; bottom: 1px; right: -8px; width: 16px; transform: rotateY(90deg); background: linear-gradient(90deg, rgba(0,0,0,.06), rgba(0,0,0,0) 40%), repeating-linear-gradient(90deg, #F8F8F4 0 1px, #CFCFC7 1px 2px); }
+.sb-spine { top: 0; bottom: 0; left: -8px; width: 16px; transform: rotateY(-90deg); background: linear-gradient(90deg, #1B2631, var(--accent) 60%, #1B2631); }
+.sb-top { left: 1px; right: 1px; top: -8px; height: 16px; transform: rotateX(90deg); background: repeating-linear-gradient(180deg, #F8F8F4 0 1px, #CFCFC7 1px 2px); }
+.sb-bottom { left: 1px; right: 1px; bottom: -8px; height: 16px; transform: rotateX(-90deg); background: repeating-linear-gradient(180deg, #F8F8F4 0 1px, #CFCFC7 1px 2px); }
+.shelf .mini-book::after { opacity: .9; background: radial-gradient(circle at var(--gx, 30%) var(--gy, 20%), rgba(255, 255, 255, .55) 0, rgba(255, 255, 255, 0) 45%), linear-gradient(115deg, rgba(22, 22, 22, 0) 55%, rgba(22, 22, 22, .07)); }
+.shelf-book:hover .sb3d .mini-book, .shelf-book:focus-visible .sb3d .mini-book { box-shadow: -1px 0 0 #E8E8E4, 22px 28px 40px -18px rgba(22, 22, 22, .5), 2px 3px 8px rgba(22, 22, 22, .08); }
+
+/* ---------- 翻開一本琢學堂 ---------- */
+.inside {
+  position: relative; color: #fff;
+  background: radial-gradient(ellipse 80% 60% at 38% 42%, #272727 0%, #161616 58%, #0F0F0F 100%);
+}
+.inside-sticky { padding: 88px 0 40px; }
+.inside-grid { display: grid; gap: 40px; align-items: center; }
+@media (min-width: 960px) { .inside-grid { grid-template-columns: 1.35fr .65fr; gap: 56px; } }
+.inside-stage { position: relative; display: grid; place-items: center; min-height: 340px; perspective: 1900px; }
+@media (min-width: 960px) { .inside-stage { min-height: 560px; } }
+
+.inside.is-scrolly .inside-track { height: 430vh; }
+@media (max-width: 959px) { .inside.is-scrolly .inside-track { height: 360vh; } }
+.inside.is-scrolly .inside-sticky {
+  position: sticky; top: var(--header-h); padding: 0; overflow: hidden;
+  height: calc(100vh - var(--header-h)); height: calc(100svh - var(--header-h));
+  display: flex; align-items: center;
+}
+.inside.is-scrolly .inside-grid { width: min(1200px, 100% - 40px); height: 100%; }
+@media (min-width: 768px) { .inside.is-scrolly .inside-grid { width: min(1200px, 100% - 64px); } }
+@media (max-width: 959px) {
+  .inside.is-scrolly .inside-grid { grid-template-rows: minmax(0, 1fr) auto; gap: 8px; padding: 18px 0 26px; align-items: stretch; }
+  .inside.is-scrolly .inside-stage { min-height: 0; height: 100%; }
+}
+@media (min-width: 960px) { .inside.is-scrolly .inside-stage { height: min(78vh, 640px); } .inside.is-static .inside-stage { position: sticky; top: calc(var(--header-h) + 48px); align-self: start; } }
+
+/* 書本本體 */
+.ob { --bw: 300px; --th: calc(var(--bw) * .045); position: relative; width: var(--bw); height: calc(var(--bw) * 1.414); font-size: calc(var(--bw) / 24); transform-style: preserve-3d; }
+.ob-rot { position: absolute; inset: 0; transform-style: preserve-3d; transform: rotateX(8deg); will-change: transform; }
+.ob-body { position: absolute; inset: 0; transform-style: preserve-3d; will-change: transform; }
+.ob-shadow {
+  position: absolute; inset: -6% -10% -10% -6%; transform-origin: 85% 50%;
+  transform: translateZ(calc(var(--th) * -1 - 2px));
+  background: radial-gradient(ellipse 50% 50% at 55% 56%, rgba(0, 0, 0, .7), rgba(0, 0, 0, .35) 45%, rgba(0, 0, 0, 0) 72%);
+}
+.ob-edge { position: absolute; pointer-events: none; }
+.ob-edge-b { left: 0; right: 0; height: var(--th); top: calc(100% - var(--th) / 2); transform: translateZ(calc(var(--th) / -2)) rotateX(-90deg); background: repeating-linear-gradient(180deg, #F3F3EE 0 1px, #CFCFC7 1px 2px); }
+.ob-edge-r { top: 0; bottom: 0; width: var(--th); left: calc(100% - var(--th) / 2); transform: translateZ(calc(var(--th) / -2)) rotateY(90deg); background: repeating-linear-gradient(90deg, #F3F3EE 0 1px, #CFCFC7 1px 2px); }
+.ob-base, .ob-face { position: absolute; inset: 0; overflow: hidden; }
+.ob-base { background: #FBFBF8; }
+.ob-leaf { position: absolute; inset: 0; transform-origin: 0 50%; transform-style: preserve-3d; will-change: transform; }
+.ob-leaf[data-leaf="0"] { transform: translateZ(3.6px); }
+.ob-leaf[data-leaf="1"] { transform: translateZ(2.4px); }
+.ob-leaf[data-leaf="2"] { transform: translateZ(1.2px); }
+.ob-face { -webkit-backface-visibility: hidden; backface-visibility: hidden; background: #FDFDFB; }
+.ob-back { transform: rotateY(180deg); }
+.ob-face::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: rgba(12, 12, 12, var(--shade, 0)); }
+
+/* 封面 */
+.ob-cover { background: #fff; color: var(--ink); box-shadow: inset 0 0 0 1px #DEDED9; }
+.obc-motif { position: absolute; left: 1.1em; right: .8em; top: .8em; height: 36%; background: repeating-linear-gradient(180deg, transparent 0 1.05em, rgba(43, 58, 74, .07) 1.05em 1.12em); }
+.obc-frame { position: absolute; inset: .8em .8em .8em 1.1em; border: 1px solid var(--ink); outline: 1px solid var(--ink); outline-offset: -.36em; }
+.obc-in { position: relative; z-index: 2; height: 100%; padding: 1.7em 1.6em 0 2em; display: flex; flex-direction: column; }
+.obc-top { display: flex; justify-content: space-between; font-family: var(--mono); font-size: .58em; letter-spacing: .16em; color: var(--muted); }
+.obc-logo { width: 2.7em; height: 2.7em; margin-top: 1.2em; }
+.obc-logo img { width: 100%; height: 100%; object-fit: contain; }
+.obc-en { margin-top: .9em; font-family: var(--mono); font-size: .56em; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.obc-title { margin-top: .4em; font-family: var(--serif); font-weight: 700; font-size: 2.05em; line-height: 1.38; letter-spacing: .06em; }
+.obc-sub { margin-top: .7em; font-size: .7em; letter-spacing: .2em; color: var(--charcoal); }
+.obc-band { position: absolute; left: 0; right: 0; bottom: 3em; z-index: 3; background: var(--accent); color: #fff; padding: .55em 1.4em .55em 2em; font-size: .68em; letter-spacing: .14em; }
+
+/* 內頁 */
+.pg { padding: 1.7em 1.5em 1.5em 1.9em; color: var(--ink); line-height: 1.6; text-align: left; }
+.pg.pg-left { padding: 1.7em 1.9em 1.5em 1.5em; }
+.pg::before { content: ''; position: absolute; top: 0; bottom: 0; width: 16%; left: 0; pointer-events: none; background: linear-gradient(90deg, rgba(0, 0, 0, .13), rgba(0, 0, 0, 0)); }
+.pg.pg-left::before { left: auto; right: 0; background: linear-gradient(270deg, rgba(0, 0, 0, .13), rgba(0, 0, 0, 0)); }
+.pg p, .pg ul, .pg ol, .pg dl, .pg table { position: relative; }
+.pg-run { display: flex; justify-content: space-between; gap: 1em; margin: 0 0 1.1em; padding-bottom: .55em; border-bottom: 1px solid #E2E2DE; font-family: var(--mono); font-size: .54em; letter-spacing: .08em; color: var(--muted); }
+.pg-k { margin: 1.2em 0 .3em; font-family: var(--mono); font-size: .56em; letter-spacing: .18em; color: var(--accent); }
+.pg-h { margin: 0 0 .75em; font-family: var(--serif); font-weight: 700; font-size: 1.12em; letter-spacing: .05em; line-height: 1.45; }
+.pg-p { margin: 0 0 1.1em; font-size: .74em; line-height: 1.9; color: var(--charcoal); }
+.pg-checks { list-style: none; margin: 0; padding: 0; display: grid; gap: .5em; }
+.pg-checks li { display: flex; align-items: center; gap: .8em; padding: .55em .7em; border: 1px solid #E2E2DE; font-size: .74em; font-weight: 500; }
+.pg-checks b { font-family: var(--mono); font-size: .85em; color: var(--accent); }
+.pg-sign { position: absolute !important; left: 1.5em; bottom: 1.4em; margin: 0; font-family: var(--serif); font-size: .64em; color: var(--muted); letter-spacing: .08em; }
+.pg-words { list-style: none; margin: 0; padding: 0; display: grid; }
+.pg-words li { display: grid; grid-template-columns: 1fr auto; column-gap: .6em; padding: .55em 0; border-bottom: 1px solid #ECECE8; }
+.pg-words b { font-family: var(--en); font-weight: 700; font-size: .92em; }
+.pg-words i { grid-row: 2; font-family: var(--en); font-style: normal; font-size: .7em; color: var(--muted); letter-spacing: .04em; }
+.pg-words u { text-decoration: none; color: var(--ink); font-weight: 700; border-bottom: 1px solid var(--ink); }
+.pg-words span { grid-row: 1 / span 2; grid-column: 2; align-self: center; font-size: .68em; color: var(--charcoal); }
+.pg-en { margin: 0 0 .9em; font-family: var(--en); font-size: .7em; line-height: 1.8; color: var(--charcoal); }
+.pg-en u { text-decoration: none; display: inline-block; min-width: 3.2em; text-align: center; border-bottom: 1px solid var(--ink); font-family: var(--mono); font-size: .9em; }
+.pg-opts { width: 100%; border-collapse: collapse; font-family: var(--en); font-size: .62em; }
+.pg-opts td { padding: .45em .3em; border-top: 1px solid #E2E2DE; }
+.pg-opts td:first-child { font-family: var(--mono); color: var(--muted); }
+.pg-ans { margin: 0; display: grid; gap: .55em; }
+.pg-ans div { display: grid; grid-template-columns: 3.4em 1fr; gap: .4em; padding: .5em .6em; background: #F4F4F1; }
+.pg-ans dt { font-family: var(--mono); font-weight: 600; font-size: .66em; color: var(--accent); }
+.pg-ans dd { margin: 0; font-size: .64em; line-height: 1.7; }
+.pg-tag { display: inline-block; margin: 0 0 .6em; padding: .25em .7em; background: var(--ink); color: #fff; font-size: .56em; letter-spacing: .06em; }
+.pg-note { margin: 0; padding: .5em .7em; border-left: 2px solid var(--accent); background: #F4F4F1; font-size: .6em; color: var(--charcoal); }
+.pg-up { width: 100%; border-collapse: collapse; font-family: var(--en); font-size: .6em; margin-top: .2em; }
+.pg-up td { padding: .45em .3em; border-top: 1px solid #E2E2DE; }
+.pg-up td:first-child { color: var(--muted); text-decoration: line-through; }
+.pg-up td:last-child { font-weight: 700; }
+.pg-num { position: absolute !important; right: 1.5em; bottom: 1.2em; margin: 0; font-family: var(--mono); font-size: .54em; color: var(--muted); }
+.pg-left .pg-num { right: auto; left: 1.5em; }
+
+/* 說明文字 */
+.inside-caps { display: grid; gap: 44px; align-content: center; }
+.inside-cap h2, .inside-cap h3 { margin: 0 0 16px; font-family: var(--serif); font-weight: 700; font-size: clamp(1.75rem, 3.4vw, 3.125rem); line-height: 1.32; letter-spacing: .05em; color: #fff; }
+.ic-k { margin: 0 0 14px; font-size: .8125rem; letter-spacing: .16em; color: rgba(255, 255, 255, .58); }
+.inside-cap p:not(.ic-k) { margin: 0; max-width: 22em; color: rgba(255, 255, 255, .74); line-height: 1.9; }
+.ic-link { margin-top: 20px; padding: 2px 0; background: none; border: 0; border-bottom: 1px solid rgba(255, 255, 255, .45); color: #fff; font-size: .96875rem; letter-spacing: .08em; cursor: pointer; transition: border-color .25s; }
+.ic-link:hover { border-color: #fff; }
+.inside-dots { display: none; }
+.inside.is-scrolly .inside-caps { gap: 0; }
+.inside.is-scrolly .inside-cap { grid-area: 1 / 1; opacity: 0; visibility: hidden; will-change: opacity, transform; }
+.inside.is-scrolly .inside-dots { grid-area: 2 / 1; display: flex; gap: 8px; margin-top: 30px; }
+.inside-dots i { width: 22px; height: 2px; background: rgba(255, 255, 255, .22); transition: width .45s var(--ease), background .45s; }
+.inside-dots i.on { width: 44px; background: #fff; }
+@media (max-width: 959px) {
+  .inside-cap h2, .inside-cap h3 { font-size: 1.5rem; margin-bottom: 8px; }
+  .inside-cap h2 br, .inside-cap h3 br { display: none; }
+  .ic-k { margin-bottom: 8px; font-size: .75rem; }
+  .inside.is-scrolly .inside-cap p:not(.ic-k) { font-size: .9375rem; line-height: 1.8; }
+  .ic-link { margin-top: 12px; }
+  .inside.is-scrolly .inside-dots { margin-top: 16px; }
+  .inside.is-scrolly .inside-caps { min-height: 190px; align-content: start; }
+}
+
+/* 數字 */
+.inside-stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 40px 24px; padding: 72px 0 96px; border-top: 1px solid rgba(255, 255, 255, .12); }
+@media (min-width: 900px) { .inside-stats { grid-template-columns: repeat(4, 1fr); padding: 96px 0 128px; } }
+.stat b { display: block; font-family: var(--mono); font-weight: 500; font-size: clamp(3rem, 6.4vw, 5rem); line-height: 1; letter-spacing: -.04em; color: #fff; font-variant-numeric: tabular-nums; }
+.stat span { display: block; margin-top: 16px; font-size: 1rem; color: rgba(255, 255, 255, .88); letter-spacing: .04em; }
+.stat small { display: block; margin-top: 4px; font-size: .8125rem; color: rgba(255, 255, 255, .5); }
+
+/* ---------- 關於琢學堂：逐字點亮 ---------- */
+.statement { margin: 0 0 80px; max-width: 30em; font-family: var(--serif); font-weight: 600; font-size: clamp(1.5rem, 3vw, 2.5rem); line-height: 1.78; letter-spacing: .05em; color: #fff; }
+@media (min-width: 960px) { .statement { margin-bottom: 104px; } }
+.statement.is-split .ch { color: rgba(255, 255, 255, .2); transition: color .4s ease; }
+.statement.is-split .ch.on { color: #fff; }
+
+/* ---------- 書封傾斜反光 ---------- */
+.mini-book::after {
+  content: ''; position: absolute; inset: 0; z-index: 8; pointer-events: none; opacity: 0; transition: opacity .45s var(--ease);
+  background:
+    radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), rgba(255, 255, 255, .7) 0, rgba(255, 255, 255, 0) 40%),
+    radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), rgba(22, 22, 22, 0) 30%, rgba(22, 22, 22, .12) 100%);
+}
+.mini-book.is-tilt { transition: transform .16s linear, box-shadow .3s; box-shadow: -1px 0 0 #E8E8E4, 22px 30px 40px -18px rgba(22, 22, 22, .5), 2px 3px 8px rgba(22, 22, 22, .08); }
+.mini-book.is-tilt::after { opacity: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  .sb-float, .shelf-book, .hero h1 .line > span { animation: none !important; }
+}
+@media print { .inside { display: none !important; } }
   </style>
 </head>
 
@@ -1128,7 +1661,7 @@ html.reveal-on .reveal.is-in { opacity: 1; transform: none; }
       </a>
       <nav class="main-nav" aria-label="主要導覽">
         <a href="#catalog" data-spy="catalog">全部教材</a>
-        <a href="#checker" data-spy="checker">作文體檢</a>
+        <a href="#play" data-spy="play" data-spy-also="checker">免費練習</a>
         <a href="#plans" data-spy="plans">價格與團購</a>
         <a href="#standards" data-spy="standards">關於琢學堂</a>
         <a href="#faq" data-spy="faq">常見問題</a>
@@ -1139,7 +1672,7 @@ html.reveal-on .reveal.is-in { opacity: 1; transform: none; }
     <nav class="mobile-nav" id="mobileNav" aria-label="手機選單" hidden>
       <div class="container">
         <a class="m-link" href="#catalog">全部教材<span aria-hidden="true">→</span></a>
-        <a class="m-link" href="#checker">作文體檢<span aria-hidden="true">→</span></a>
+        <a class="m-link" href="#play">免費練習<span aria-hidden="true">→</span></a>
         <a class="m-link" href="#plans">價格與團購<span aria-hidden="true">→</span></a>
         <a class="m-link" href="#standards">關於琢學堂<span aria-hidden="true">→</span></a>
         <a class="m-link" href="#faq">常見問題<span aria-hidden="true">→</span></a>
@@ -1156,45 +1689,186 @@ html.reveal-on .reveal.is-in { opacity: 1; transform: none; }
     <section class="hero" id="hero" aria-labelledby="heroTitle">
       <div class="container hero-grid">
         <div class="hero-copy">
-          <p class="hero-pill"><span>國中會考英文・108 課綱各版本適用</span></p>
-          <h1 id="heroTitle"><span class="line">自己讀，</span><span class="line">也讀得懂的講義。</span></h1>
-          <p class="hero-lede">琢學堂的講義從題目、詳解到排版都是自己寫的。A4 黑白印刷，詳解一步一步寫清楚，目前以國中會考英文為主。主力講義都能先免費試閱 3 頁。</p>
-          <div class="hero-cta">
-            <a class="btn btn-solid btn-lg" href="#catalog" data-goto-cat="ALL">看全部教材</a>
+          <p class="hero-pill"><span>國小・國中・高中英文｜108 課綱各版本適用</span></p>
+          <h1 id="heroTitle"><span class="line"><span>自己讀，</span></span><span class="line"><span>也讀得懂的講義。</span></span></h1>
+          <p class="hero-lede">琢學堂的講義從題目、詳解到排版都是自己寫的。A4 黑白印刷，詳解一步一步寫清楚。現在有國小單字、國小與國中克漏字，以及國高中英文寫作，每一本都能先免費試閱 3 頁。</p>
+          <div class="stage-grid" aria-label="依年級找講義">
+            <a class="stage" href="#catalog" data-goto-cat="EL"><span class="stage-k">國小</span><span class="stage-d">單字・克漏字</span><span class="stage-n" data-count-cat="EL">2 本講義</span><span class="stage-ar" aria-hidden="true">→</span></a>
+            <a class="stage" href="#catalog" data-goto-cat="JH"><span class="stage-k">國中</span><span class="stage-d">會考克漏字</span><span class="stage-n" data-count-cat="JH">1 本講義</span><span class="stage-ar" aria-hidden="true">→</span></a>
+            <a class="stage" href="#catalog" data-goto-cat="MS"><span class="stage-k">國中～高中</span><span class="stage-d">英文寫作</span><span class="stage-n" data-count-cat="MS">1 本講義</span><span class="stage-ar" aria-hidden="true">→</span></a>
+            <a class="stage stage-free" href="#play"><span class="stage-k">免費練習</span><span class="stage-d">單字卡・克漏字</span><span class="stage-n">還能檢查作文</span><span class="stage-ar" aria-hidden="true">→</span></a>
           </div>
-          <nav class="hero-toc" aria-label="快速前往">
-            <p class="hero-toc-title">你可能在找</p>
-            <a href="#catalog" data-goto-cat="JH"><span class="t">國中會考教材<small>克漏字、英文寫作、數學</small></span><span class="ar" aria-hidden="true">→</span></a>
-            <a href="#checker"><span class="t">免費英文作文體檢<small>貼上作文就能檢查</small></span><span class="ar" aria-hidden="true">→</span></a>
-            <a href="#plans"><span class="t">價格與團購<small>單本 349 元起，10 本以上打 9 折</small></span><span class="ar" aria-hidden="true">→</span></a>
-            <a href="#faq"><span class="t">付款與出貨<small>可以超商取貨付款</small></span><span class="ar" aria-hidden="true">→</span></a>
-          </nav>
+          <a class="hero-all" href="#catalog" data-goto-cat="ALL">或看全部講義 →</a>
         </div>
 
         <div class="hero-visual">
-          <button class="book3d" id="heroBook" type="button" aria-label="免費試閱《國中英文時事素養克漏字 50 篇全真題本》">
-            <span class="book3d-inner">
-              <span class="book3d-back"></span>
-              <span class="book3d-spine"></span>
-              <span class="book3d-pages"></span>
-              <span class="book3d-cover">
-                <span class="cover-frame"></span>
-                <span class="cover-content">
-                  <span class="cover-top"><span>CRAFTSTUDY PRESS</span><span>JH · EN</span></span>
-                  <span class="cover-logo" data-logo></span>
-                  <span class="cover-en">Junior High English Cloze</span>
-                  <span class="cover-title">國中英文<br />時事素養克漏字<br />50 篇全真題本</span>
-                </span>
-                <span class="cover-vert">國中會考適用・108 課綱</span>
-                <span class="cover-band">全 220 題<span class="only-lg">・A++ 魔王挑戰</span>・逐題詳解</span>
-                <span class="cover-sku"><span>NO. CS-JH-EN-W01</span><span>琢學堂</span></span>
-              </span>
-            </span>
-          </button>
-          <p class="hero-caption"><span class="mono">NO. CS-JH-EN-W01</span><span>點擊封面・免費試閱 3 頁</span></p>
+          <div class="shelf-wrap"><div class="shelf" id="heroShelf" aria-label="主力講義"></div></div>
+          <p class="hero-caption">點書封，直接免費試閱 3 頁</p>
         </div>
       </div>
 
+    </section>
+
+    <!-- ================= 區塊 2.5｜選書小幫手 ================= -->
+    <section class="finder-band" id="finder" aria-labelledby="finderTitle">
+      <div class="container">
+        <div class="finder reveal">
+          <div class="finder-head">
+            <h2 id="finderTitle">不知道先讀哪一本？</h2>
+            <p>點兩下，直接告訴你從哪一本開始。</p>
+          </div>
+          <div class="finder-body">
+            <div class="finder-q" role="group" aria-labelledby="finderQ1">
+              <p class="finder-k" id="finderQ1"><span class="mono">1</span>現在幾年級？</p>
+              <div class="finder-opts" data-q="grade">
+                <button class="chip" type="button" data-v="el-mid" aria-pressed="false">國小中年級</button>
+                <button class="chip" type="button" data-v="el-high" aria-pressed="false">國小高年級</button>
+                <button class="chip" type="button" data-v="jh" aria-pressed="false">國中</button>
+                <button class="chip" type="button" data-v="sh" aria-pressed="false">高中</button>
+              </div>
+            </div>
+            <div class="finder-q" role="group" aria-labelledby="finderQ2">
+              <p class="finder-k" id="finderQ2"><span class="mono">2</span>最想加強哪一塊？</p>
+              <div class="finder-opts" data-q="goal">
+                <button class="chip" type="button" data-v="vocab" aria-pressed="false">單字與發音</button>
+                <button class="chip" type="button" data-v="read" aria-pressed="false">閱讀與文法</button>
+                <button class="chip" type="button" data-v="write" aria-pressed="false">英文寫作</button>
+              </div>
+            </div>
+          </div>
+          <div class="finder-result" id="finderResult" aria-live="polite" hidden></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 區塊 2.7｜翻開一本琢學堂（捲動翻書） ================= -->
+    <section class="inside" id="inside" aria-labelledby="insideTitle">
+      <div class="inside-track" id="insideTrack">
+        <div class="inside-sticky">
+          <div class="container inside-grid">
+            <div class="inside-stage" id="insideStage" aria-hidden="true">
+              <div class="ob" id="openBook">
+                <div class="ob-rot">
+                  <div class="ob-body">
+                    <div class="ob-shadow"></div>
+                    <div class="ob-edge ob-edge-b"></div>
+                    <div class="ob-edge ob-edge-r"></div>
+                    <div class="ob-base pg">
+                      <p class="pg-run"><span>寫作分級實戰講義</span><span>UNIT 01</span></p>
+                      <p class="pg-tag">第二級｜高中初階・118 字</p>
+                      <p class="pg-en">Nowadays, generative AI tools like ChatGPT have become very popular among students. On the one hand, they work like helpful tutors that explain difficult ideas…</p>
+                      <p class="pg-tag">第三級｜高中進階・150 字</p>
+                      <p class="pg-en">The rapid proliferation of generative artificial intelligence has sparked fierce debate within secondary school classrooms…</p>
+                      <table class="pg-up"><tr><td>very helpful</td><td>work like helpful tutors</td></tr><tr><td>become lazy</td><td>breeds intellectual laziness</td></tr></table>
+                      <p class="pg-num">13</p>
+                    </div>
+                    <div class="ob-leaf" data-leaf="2">
+                      <div class="ob-face ob-front pg">
+                        <p class="pg-run"><span>國中克漏字 50 篇・詳解</span><span>P01</span></p>
+                        <p class="pg-h">答案與逐題解析</p>
+                        <dl class="pg-ans">
+                          <div><dt>(1) C</dt><dd>Since + 過去式，主句用現在完成式 has changed。</dd></div>
+                          <div><dt>(2) A</dt><dd>人 + spend + 時間 + V-ing。</dd></div>
+                          <div><dt>(3) B</dt><dd>if 條件句用現在式代替未來，主詞單數用 copies。</dd></div>
+                          <div><dt>(4) D</dt><dd>be used to + 原形動詞，「被用來做…」。</dd></div>
+                        </dl>
+                        <p class="pg-num">7</p>
+                      </div>
+                      <div class="ob-face ob-back pg pg-left">
+                        <p class="pg-run"><span>寫作分級實戰講義</span><span>UNIT 01</span></p>
+                        <p class="pg-h">AI 對學習的利與弊</p>
+                        <p class="pg-tag">第一級｜國中初階・77 字</p>
+                        <p class="pg-en">Many students use AI like ChatGPT to do homework today. On the one hand, AI is very helpful. It can explain hard math problems and check our English grammar quickly. On the other hand, some students become lazy because they just copy answers from AI.</p>
+                        <p class="pg-note">點題 → 好處 → 壞處 → 立場 → 收尾</p>
+                        <p class="pg-num">12</p>
+                      </div>
+                    </div>
+                    <div class="ob-leaf" data-leaf="1">
+                      <div class="ob-face ob-front pg">
+                        <p class="pg-run"><span>國小必背單字總整理</span><span>UNIT 01</span></p>
+                        <p class="pg-h">校園與教室</p>
+                        <ul class="pg-words">
+                          <li><b>school</b><i><u>sch</u><u>oo</u>l</i><span>(名) 學校</span></li>
+                          <li><b>teacher</b><i>t<u>each</u>·<u>er</u></i><span>(名) 老師</span></li>
+                          <li><b>student</b><i>st<u>u</u>·dent</i><span>(名) 學生</span></li>
+                          <li><b>pencil</b><i>pen·<u>c</u>il</i><span>(名) 鉛筆</span></li>
+                          <li><b>question</b><i><u>qu</u>es·<u>tion</u></i><span>(名) 問題</span></li>
+                        </ul>
+                        <p class="pg-num">3</p>
+                      </div>
+                      <div class="ob-face ob-back pg pg-left">
+                        <p class="pg-run"><span>國中克漏字 50 篇</span><span>P01</span></p>
+                        <p class="pg-h">生成式 AI 學習助手</p>
+                        <p class="pg-en">Since generative AI tools became popular last year, the way junior high students study <u>(1)</u> a lot. Today, when Leo meets a difficult math problem, he no longer <u>(2)</u> hours looking for answers in thick books.</p>
+                        <table class="pg-opts">
+                          <tr><td>(1)</td><td>changes</td><td>changed</td><td>has changed</td></tr>
+                          <tr><td>(2)</td><td>spends</td><td>takes</td><td>costs</td></tr>
+                        </table>
+                        <p class="pg-num">6</p>
+                      </div>
+                    </div>
+                    <div class="ob-leaf" data-leaf="0">
+                      <div class="ob-face ob-front ob-cover">
+                        <div class="obc-motif"></div>
+                        <div class="obc-frame"></div>
+                        <div class="obc-in">
+                          <div class="obc-top"><span>CRAFTSTUDY</span><span>EN</span></div>
+                          <div class="obc-logo" data-logo></div>
+                          <div class="obc-en">English Study Series</div>
+                          <div class="obc-title">琢學堂<br>英文講義</div>
+                          <div class="obc-sub">國小・國中・高中</div>
+                        </div>
+                        <div class="obc-band">原創題目・逐題詳解</div>
+                      </div>
+                      <div class="ob-face ob-back pg pg-left">
+                        <p class="pg-k">EDITOR'S NOTE</p>
+                        <p class="pg-h">編輯室的話</p>
+                        <p class="pg-p">每一本講義從命題、解析到版面，皆由編輯室獨立完成，出版前經過四道把關。</p>
+                        <ol class="pg-checks"><li><b>01</b>原創命題</li><li><b>02</b>全本實作</li><li><b>03</b>逐題驗算</li><li><b>04</b>排版校對</li></ol>
+                        <p class="pg-sign">琢學堂｜CraftStudy</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="inside-caps">
+              <div class="inside-cap" data-cap="0">
+                <p class="ic-k">翻開來看看</p>
+                <h2 id="insideTitle">一本講義裡，<br>有什麼？</h2>
+                <p>往下捲動，書會自己翻開，帶你看裡面長什麼樣子。</p>
+              </div>
+              <div class="inside-cap" data-cap="1">
+                <p class="ic-k">01・國小必背單字總整理</p>
+                <h3>先學規則，<br>再背單字。</h3>
+                <p>每個字都有發音切分、常用短語和用法提醒，底線標出要注意的發音。</p>
+                <button class="ic-link" type="button" data-preview="CS-EL-EN-V01">試閱這本 →</button>
+              </div>
+              <div class="inside-cap" data-cap="2">
+                <p class="ic-k">02・國中英文時事素養克漏字</p>
+                <h3>原創短文，<br>逐題詳解。</h3>
+                <p>50 篇 AI、氣候、運動主題的短文，每一題都寫出為什麼選這個答案。</p>
+                <button class="ic-link" type="button" data-preview="CS-JH-EN-W01">試閱這本 →</button>
+              </div>
+              <div class="inside-cap" data-cap="3">
+                <p class="ic-k">03・國高中英文寫作分級實戰講義</p>
+                <h3>同一題，<br>三個程度。</h3>
+                <p>國中、高中、進階三級範文並排，用字和句型怎麼升級，一看就懂。</p>
+                <button class="ic-link" type="button" data-preview="CS-MS-EN-T01">試閱這本 →</button>
+              </div>
+              <div class="inside-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="container inside-stats" id="insideStats">
+        <div class="stat"><b data-count="440">440</b><span>題克漏字<small>國小、國中各 220 題</small></span></div>
+        <div class="stat"><b data-count="120">120</b><span>個國小必背單字<small>10 個生活主題</small></span></div>
+        <div class="stat"><b data-count="16">16</b><span>個寫作單元<small>每題三級範文對照</small></span></div>
+        <div class="stat"><b data-count="3">3</b><span>頁免費試閱<small>每一本都能先看</small></span></div>
+      </div>
     </section>
 
     <!-- ================= 區塊 3｜全系列書目與線上試閱館 ================= -->
@@ -1202,19 +1876,148 @@ html.reveal-on .reveal.is-in { opacity: 1; transform: none; }
       <div class="container">
         <header class="section-head reveal">
           <h2 id="catalogTitle">全部教材</h2>
-          <p class="section-desc">主力講義都能先免費翻 3 頁，看過字的大小、題目多寡和詳解怎麼寫，再決定要不要買。實體書在蝦皮買，電子檔在 Portaly 買，都不用註冊。</p>
+          <p class="section-desc">主力講義都能先免費翻 3 頁，看過字的大小、題目多寡和詳解怎麼寫，再決定要不要買。實體書在蝦皮買<span data-needs="pdf">，電子檔在 Portaly 買</span>，都不用註冊。</p>
         </header>
 
         <div class="filter-bar" id="filterBar" role="group" aria-label="依分類篩選書目"></div>
         <div class="catalog-wrap" id="catalogGrid"></div>
         <noscript><p class="catalog-empty">請開啟瀏覽器的 JavaScript 以瀏覽完整書目，或直接來信 craftingstudytw@gmail.com 洽詢。</p></noscript>
 
-        <p class="catalog-note">實體書在蝦皮官方賣場購買，可以超商取貨付款；PDF 電子檔在 Portaly 付款後會自動寄出。</p>
+        <p class="catalog-note">實體書在蝦皮官方賣場購買，可以超商取貨付款<span data-needs="pdf">；PDF 電子檔在 Portaly 付款後會自動寄出</span>。</p>
+      </div>
+    </section>
+
+    <!-- ================= 區塊 3.5｜免費練習（單字卡・聽音辨字・克漏字挑戰） ================= -->
+    <section class="section section-tint" id="play" aria-labelledby="playTitle">
+      <div class="container">
+        <header class="section-head reveal">
+          <h2 id="playTitle">免費練習</h2>
+          <p class="section-desc">題目都是從講義裡挑出來的，玩一輪就知道書裡在教什麼。不用登入，手機也能玩；發音用的是你手機或電腦內建的英文語音。</p>
+        </header>
+
+        <div class="play reveal">
+          <div class="play-tabs" role="tablist" aria-label="練習項目">
+            <button class="play-tab" type="button" role="tab" id="tabCards" aria-controls="panelCards" aria-selected="true"><b>單字卡</b><span>國小・3 個單元</span></button>
+            <button class="play-tab" type="button" role="tab" id="tabListen" aria-controls="panelListen" aria-selected="false" tabindex="-1"><b>聽音辨字</b><span>國小・易混淆字</span></button>
+            <button class="play-tab" type="button" role="tab" id="tabCloze" aria-controls="panelCloze" aria-selected="false" tabindex="-1"><b>克漏字挑戰</b><span>國小／國中</span></button>
+            <a class="play-tab play-tab-link" href="#checker"><b>作文體檢</b><span>國中・高中 <i aria-hidden="true">↓</i></span></a>
+          </div>
+
+          <!-- 單字卡 -->
+          <div class="play-panel" role="tabpanel" id="panelCards" aria-labelledby="tabCards">
+            <div class="fc-top">
+              <div class="fc-units" id="fcUnits" role="group" aria-label="選擇單元"></div>
+              <label class="fc-filter"><input type="checkbox" id="fcOnlyNew" /><span>只看還不熟的</span></label>
+            </div>
+            <div class="fc-layout">
+              <div class="fc-main">
+                <div class="fc-stage">
+                  <div class="fc-card" id="fcCard" role="button" tabindex="0" aria-label="翻面看中文">
+                    <div class="fc-inner">
+                      <div class="fc-face fc-front">
+                        <span class="fc-idx mono" id="fcIdx"></span>
+                        <p class="fc-word" id="fcWord" lang="en"></p>
+                        <p class="fc-syl" id="fcSyl" lang="en"></p>
+                        <p class="fc-hint">點卡片看中文</p>
+                      </div>
+                      <div class="fc-face fc-back" aria-hidden="true">
+                        <p class="fc-zh"><span class="fc-pos" id="fcPos"></span><span id="fcZh"></span></p>
+                        <p class="fc-phrase"><span class="en" id="fcPe" lang="en"></span><span id="fcPz"></span></p>
+                        <p class="fc-use" id="fcUse"></p>
+                      </div>
+                    </div>
+                    <span class="fc-known-tag" id="fcKnownTag" hidden>已會</span>
+                  </div>
+                  <button class="fc-say" id="fcSay" type="button" aria-label="播放發音"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg><span id="fcSayText">發音</span></button>
+                  <div class="fc-empty" id="fcEmpty" hidden>
+                    <p><b>這個單元都會了！</b>可以換下一個單元，或取消「只看還不熟的」再複習一次。</p>
+                    <button class="btn btn-ghost" type="button" id="fcNextUnit">換下一個單元</button>
+                  </div>
+                </div>
+                <div class="fc-controls">
+                  <button class="icon-btn" type="button" id="fcPrev" aria-label="上一張"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+                  <button class="btn btn-light fc-again" type="button" id="fcAgain">還不熟</button>
+                  <button class="btn btn-solid fc-know" type="button" id="fcKnow">我會了</button>
+                  <button class="icon-btn" type="button" id="fcNext" aria-label="下一張"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+                </div>
+                <p class="fc-keys only-lg">鍵盤也可以：空白鍵翻面，← → 換卡</p>
+              </div>
+              <aside class="fc-side">
+                <div class="fc-progress">
+                  <div class="meter-label"><span>這個單元</span><span class="mono" id="fcStat">0 / 12</span></div>
+                  <div class="meter-track"><div class="meter-fill" id="fcBar"></div></div>
+                </div>
+                <ol class="fc-list" id="fcList"></ol>
+                <button class="btn-text fc-reset" type="button" id="fcReset">清除這個單元的紀錄</button>
+              </aside>
+            </div>
+            <div class="tool-cta play-cta" data-cta="CS-EL-EN-V01">
+              <div data-cta-book></div>
+              <p>這裡是其中 3 個單元。<strong>《國小必背單字總整理》</strong>有 10 個生活主題 120 個字，另外收錄自然發音 8 大規則、15 組易混淆字和 40 個高頻小字。</p>
+              <div class="cta-btns">
+                <button class="btn btn-ghost" type="button" data-preview="CS-EL-EN-V01">免費試閱 3 頁</button>
+                <a class="btn btn-solid" href="#" data-buy="CS-EL-EN-V01" target="_blank" rel="noopener noreferrer">前往蝦皮購買</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- 聽音辨字 -->
+          <div class="play-panel" role="tabpanel" id="panelListen" aria-labelledby="tabListen" hidden>
+            <div class="ls-top">
+              <div class="seg" id="lsMode" role="group" aria-label="出題方式">
+                <button type="button" data-mode="audio" aria-pressed="true">聽發音選字</button>
+                <button type="button" data-mode="meaning" aria-pressed="false">看中文選字</button>
+              </div>
+              <p class="ls-status"><span class="mono" id="lsRound"></span><span id="lsScore"></span></p>
+            </div>
+            <div class="ls-stage" id="lsStage">
+              <div class="ls-prompt">
+                <button class="ls-play" type="button" id="lsPlay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg><span id="lsPlayText">播放題目</span></button>
+                <p class="ls-meaning" id="lsMeaning" hidden></p>
+                <p class="ls-ask" id="lsAsk">聽到的是哪一個字？</p>
+              </div>
+              <div class="ls-choices" id="lsChoices"></div>
+              <div class="ls-feedback" id="lsFeedback" aria-live="polite"></div>
+              <div class="ls-actions"><button class="btn btn-solid" type="button" id="lsNext" hidden>下一題</button></div>
+              <p class="ls-tip" id="lsTip">沒有聲音的話，手機請先關掉靜音，或改用「看中文選字」。</p>
+            </div>
+            <div class="play-end" id="lsEnd" hidden></div>
+            <div class="tool-cta play-cta" data-cta="CS-EL-EN-V01">
+              <div data-cta-book></div>
+              <p>這些字來自<strong>《國小必背單字總整理》</strong>附錄「15 組易混淆單字」，書裡每一組都標出嘴型和母音的差別。</p>
+              <div class="cta-btns">
+                <button class="btn btn-ghost" type="button" data-preview="CS-EL-EN-V01">免費試閱 3 頁</button>
+                <a class="btn btn-solid" href="#" data-buy="CS-EL-EN-V01" target="_blank" rel="noopener noreferrer">前往蝦皮購買</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- 克漏字挑戰 -->
+          <div class="play-panel" role="tabpanel" id="panelCloze" aria-labelledby="tabCloze" hidden>
+            <div class="cz-top">
+              <div class="seg" id="czLevel" role="group" aria-label="選擇程度"></div>
+              <ol class="cz-dots" id="czDots" aria-label="作答進度"></ol>
+            </div>
+            <div class="cz-grid">
+              <article class="cz-passage" id="czPassage"></article>
+              <div class="cz-q" id="czQ" aria-live="polite"></div>
+            </div>
+            <div class="play-end" id="czEnd" hidden></div>
+            <div class="tool-cta play-cta" id="czCta" data-cta="CS-EL-EN-W01">
+              <div data-cta-book></div>
+              <p id="czCtaText"></p>
+              <div class="cta-btns">
+                <button class="btn btn-ghost" type="button" data-preview="CS-EL-EN-W01" id="czCtaPreview">免費試閱 3 頁</button>
+                <a class="btn btn-solid" href="#" data-buy="CS-EL-EN-W01" target="_blank" rel="noopener noreferrer" id="czCtaBuy">前往蝦皮購買</a>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
     <!-- ================= 區塊 4｜免費英文作文平庸字體檢機 ================= -->
-    <section class="section section-tint" id="checker" aria-labelledby="checkerTitle">
+    <section class="section" id="checker" aria-labelledby="checkerTitle">
       <div class="container">
         <header class="section-head reveal">
           <h2 id="checkerTitle">英文作文體檢</h2>
@@ -1293,7 +2096,7 @@ html.reveal-on .reveal.is-in { opacity: 1; transform: none; }
     </section>
 
     <!-- ================= 區塊 5｜單本 × 套組 × 班親團購 ================= -->
-    <section class="section" id="plans" aria-labelledby="plansTitle">
+    <section class="section section-tint" id="plans" aria-labelledby="plansTitle">
       <div class="container">
         <header class="section-head reveal">
           <h2 id="plansTitle">價格與團購</h2>
@@ -1343,6 +2146,30 @@ html.reveal-on .reveal.is-in { opacity: 1; transform: none; }
             </div>
           </article>
         </div>
+
+        <div class="calc reveal" id="calc">
+          <div class="calc-head">
+            <h3>團購試算</h3>
+            <p>按 ＋ － 選本數，運費和折扣會自動算好，算完可以直接複製清單。</p>
+          </div>
+          <div class="calc-grid">
+            <ul class="calc-rows" id="calcRows"></ul>
+            <aside class="calc-sum" aria-live="polite">
+              <div class="calc-track" aria-hidden="true">
+                <div class="calc-fill" id="calcFill"></div>
+                <span class="calc-mark" style="left:50%"><i></i>5 本免運</span>
+                <span class="calc-mark" style="left:100%"><i></i>10 本 9 折</span>
+              </div>
+              <p class="calc-next" id="calcNext"></p>
+              <dl class="calc-lines" id="calcLines"></dl>
+              <div class="calc-actions">
+                <button class="btn btn-solid btn-block" type="button" id="calcCopy">複製這份清單</button>
+                <a class="btn btn-ghost btn-block" href="#" id="calcMail">寄信詢問這份團購</a>
+              </div>
+              <p class="calc-note">試算以單本特價計算，實際金額以下單頁面為準。</p>
+            </aside>
+          </div>
+        </div>
         <p class="plan-note">不同的書可以合起來算本數。數量、取貨門市和寄出時間，<span data-line-text="可以先用官方 LINE">可以先來信</span>確認再下單。</p>
       </div>
     </section>
@@ -1353,10 +2180,11 @@ html.reveal-on .reveal.is-in { opacity: 1; transform: none; }
         <header class="section-head reveal">
           <h2 id="stdTitle">關於琢學堂</h2>
           <div class="section-desc">
-            <p class="about-lede">琢學堂專注於原創升學教材的編寫與排版。每一本講義從命題、解析到版面，皆由編輯室獨立完成，出版前經過四道把關，確認每一頁都經得起考場檢驗，才正式付印。</p>
             <p class="about-editor"><span>主編</span>國立臺灣師範大學 資訊工程學系</p>
           </div>
         </header>
+
+        <p class="about-lede statement" id="statement">琢學堂專注於原創升學教材的編寫與排版。每一本講義從命題、解析到版面，皆由編輯室獨立完成，出版前經過四道把關，確認每一頁都經得起考場檢驗，才正式付印。</p>
 
         <p class="std-kicker reveal">出版前的四道把關</p>
         <div class="standards-grid">
@@ -1414,18 +2242,18 @@ html.reveal-on .reveal.is-in { opacity: 1; transform: none; }
                 <div class="faq-a"><div><p>全系列依 108 課綱學習重點編寫，不分版本皆適用。本品牌教材均為原創編寫，非各教科書出版社官方出版品，亦不含任何課本原文。</p></div></div>
               </div>
               <div class="faq-item">
-                <button class="faq-q" type="button" aria-expanded="false"><span class="q">程度不同的孩子都能用嗎？第一本該怎麼選？</span><span class="ic" aria-hidden="true"></span></button>
-                <div class="faq-a"><div><p>建議先在書目區用「免費線上試閱」看 3 頁，確認字級與難度。想加強閱讀與文法，可以從《克漏字 50 篇全真題本》開始；想練寫作，《寫作分級實戰講義》每個單元都有國中初階、高中初階、高中進階三級範文，可以從第一級往上練。還是拿不定主意的話，<span data-line-text="歡迎透過官方 LINE 或來信">歡迎來信 craftingstudytw@gmail.com</span>，告訴我們年級與目前程度，我們協助推薦。</p></div></div>
+                <button class="faq-q" type="button" aria-expanded="false"><span class="q">第一本該怎麼選？國小和國中各有哪些？</span><span class="ic" aria-hidden="true"></span></button>
+                <div class="faq-a"><div><p>國小可以先用《國小必背單字總整理》把發音和 120 個必備單字打底，再用《國小克漏字 50 篇》練閱讀和文法；國中準備會考，從《國中克漏字 50 篇》開始；想練作文，《寫作分級實戰講義》每個單元都有國中、高中、進階三個程度的範文，可以從第一級往上練。每一本都能先在書目區免費試閱 3 頁，也可以用頁面上方的「選書小幫手」點兩下看建議。拿不定主意的話，<span data-line-text="歡迎透過官方 LINE 或來信">歡迎來信 craftingstudytw@gmail.com</span>，告訴我們年級和目前程度，我們幫你推薦。</p></div></div>
               </div>
               <div class="faq-item">
                 <button class="faq-q" type="button" aria-expanded="false"><span class="q">有附詳解嗎？自己讀看得懂嗎？</span><span class="ic" aria-hidden="true"></span></button>
-                <div class="faq-a"><div><p>有。克漏字題本書末附 1–220 題逐題詳解，標出每一題的文法考點；寫作講義的每一篇範文都附結構拆解與用字升級說明。題目與詳解分開編排，練習時不會先看到答案，對答案時也好翻閱。</p></div></div>
+                <div class="faq-a"><div><p>有。國小和國中兩本克漏字，書末都有每一題的詳解；寫作講義的每一篇範文都附結構拆解和用字升級說明；單字書每個字都有發音切分和用法提醒。題目和詳解分開編排，練習時不會先看到答案，對答案時也好翻。</p></div></div>
               </div>
               <div class="faq-item">
                 <button class="faq-q" type="button" aria-expanded="false"><span class="q">為什麼是黑白印刷？</span><span class="ic" aria-hidden="true"></span></button>
                 <div class="faq-a"><div><p>黑白灰階的版面看起來不刺眼，用紅筆或螢光筆畫重點時最清楚，自行列印也省墨。我們把心力放在內容與排版，而不是彩色插圖。</p></div></div>
               </div>
-              <div class="faq-item">
+              <div data-needs="pdf" class="faq-item">
                 <button class="faq-q" type="button" aria-expanded="false"><span class="q">實體書與 PDF 電子檔該怎麼選？</span><span class="ic" aria-hidden="true"></span></button>
                 <div class="faq-a"><div><p>會考主力的題本與講義推薦 A4 實體膠裝本，方便直接手寫、反覆翻閱；大學專業筆記與考前急救包提供 PDF 電子檔，付款後自動發檔，適合匯入 iPad 做筆記。每本書提供哪一種版本，都標示在書目卡片上。</p></div></div>
               </div>
@@ -1433,13 +2261,13 @@ html.reveal-on .reveal.is-in { opacity: 1; transform: none; }
             <div class="faq-group"><p class="faq-cat">購買與付款</p>
               <div class="faq-item">
                 <button class="faq-q" type="button" aria-expanded="false"><span class="q">要怎麼購買？需要註冊會員嗎？</span><span class="ic" aria-hidden="true"></span></button>
-                <div class="faq-a"><div><p>不需要註冊。實體書請點書目卡片上的「前往蝦皮購買」，在蝦皮官方賣場下單；PDF 電子檔請點「前往 Portaly 購買」。本網站不設會員、不蒐集個人資料，付款都在蝦皮與 Portaly 等第三方平台完成。</p></div></div>
+                <div class="faq-a"><div><p>不需要註冊。請點書目卡片上的「前往蝦皮購買」，在蝦皮官方賣場下單<span data-needs="pdf">；PDF 電子檔請點「前往 Portaly 購買」</span>。本網站不設會員、不蒐集個人資料，付款都在蝦皮<span data-needs="pdf">與 Portaly </span>等第三方平台完成。</p></div></div>
               </div>
               <div class="faq-item">
                 <button class="faq-q" type="button" aria-expanded="false"><span class="q">購買實體書支援貨到付款嗎？</span><span class="ic" aria-hidden="true"></span></button>
                 <div class="faq-a"><div><p>支援。蝦皮官方賣場與團購使用的 7-11 賣貨便，都可以選擇超商取貨付款，收到書再付款。</p></div></div>
               </div>
-              <div class="faq-item">
+              <div data-needs="pdf" class="faq-item">
                 <button class="faq-q" type="button" aria-expanded="false"><span class="q">PDF 電子檔付款後怎麼拿到？可以自己印嗎？</span><span class="ic" aria-hidden="true"></span></button>
                 <div class="faq-a"><div><p>透過 Portaly 結帳後，系統會自動寄出下載連結。檔案為 A4 黑白排版，可以匯入 iPad（GoodNotes／Notability）手寫，也可以由購買者本人自行列印練習。</p></div></div>
               </div>
@@ -1461,7 +2289,7 @@ html.reveal-on .reveal.is-in { opacity: 1; transform: none; }
                 <button class="faq-q" type="button" aria-expanded="false"><span class="q">發現錯字或有題目看不懂怎麼辦？</span><span class="ic" aria-hidden="true"></span></button>
                 <div class="faq-a"><div><p>歡迎<span data-line-text="透過官方 LINE 或來信">來信 craftingstudytw@gmail.com</span>回報。勘誤確認後會整理成更新說明，讓已購買的讀者同步修正。</p></div></div>
               </div>
-              <div class="faq-item">
+              <div data-needs="pdf" class="faq-item">
                 <button class="faq-q" type="button" aria-expanded="false"><span class="q">PDF 電子檔可以退款嗎？</span><span class="ic" aria-hidden="true"></span></button>
                 <div class="faq-a"><div><p>PDF 屬於數位內容，下載後無法收回，因此購買前請先利用免費試閱確認內容是否適合。若下載連結失效或檔案無法開啟，<span data-line-text="請透過官方 LINE 或來信">請來信 craftingstudytw@gmail.com</span>，我們會協助重新提供。</p></div></div>
               </div>
@@ -1476,7 +2304,11 @@ html.reveal-on .reveal.is-in { opacity: 1; transform: none; }
                 <div class="faq-a"><div><p>每一本講義都是原創著作，購買僅限本人學習使用，請勿轉售、上傳檔案或大量影印。學校、補習班或家教班有團體使用需求，歡迎<span data-line-text="透過官方 LINE 或來信">來信 craftingstudytw@gmail.com</span>洽詢團體授權。</p></div></div>
               </div>
             </div>
-            <div class="faq-group"><p class="faq-cat">作文體檢機</p>
+            <div class="faq-group"><p class="faq-cat">免費練習與作文體檢</p>
+              <div class="faq-item">
+                <button class="faq-q" type="button" aria-expanded="false"><span class="q">免費練習按了發音卻沒有聲音？</span><span class="ic" aria-hidden="true"></span></button>
+                <div class="faq-a"><div><p>發音用的是手機或電腦內建的英文語音，不需要下載任何東西。iPhone 請先關掉側邊的靜音開關並調高音量；電腦請確認瀏覽器沒有被設成靜音。少數瀏覽器不支援語音，這時可以改用「看中文選字」模式練習。單字卡標記「我會了」的紀錄只存在你自己的瀏覽器裡，不會上傳。</p></div></div>
+              </div>
               <div class="faq-item">
                 <button class="faq-q" type="button" aria-expanded="false"><span class="q">作文體檢機會把我的文章存起來或上傳嗎？</span><span class="ic" aria-hidden="true"></span></button>
                 <div class="faq-a"><div><p>不會。所有分析都在你的瀏覽器裡即時完成，文章不會傳到任何伺服器，關掉網頁就清空。</p></div></div>
@@ -1521,14 +2353,14 @@ html.reveal-on .reveal.is-in { opacity: 1; transform: none; }
           <p class="f-title">購買管道</p>
           <ul class="f-links">
             <li><a href="#" data-channel="shopee" target="_blank" rel="noopener noreferrer"><span>蝦皮官方賣場（實體書）</span><span aria-hidden="true">↗</span></a></li>
-            <li><a href="#" data-channel="portaly" target="_blank" rel="noopener noreferrer"><span>Portaly 電子檔館（PDF）</span><span aria-hidden="true">↗</span></a></li>
+            <li data-needs="pdf"><a href="#" data-channel="portaly" target="_blank" rel="noopener noreferrer"><span>Portaly 電子檔館（PDF）</span><span aria-hidden="true">↗</span></a></li>
             <li><a href="#" data-channel="line" target="_blank" rel="noopener noreferrer"><span>官方 LINE（團購／勘誤／新書通知）</span><span aria-hidden="true">↗</span></a></li>
           </ul>
         </div>
         <div>
           <p class="f-title">說明</p>
           <p class="f-legal">本品牌所有教材均由琢學堂 CraftStudy 原創編著，僅依 108 課綱公開學習重點編寫，非各教科書出版社官方出版品，亦不含任何課本原文。</p>
-          <p class="f-legal">本網站不設會員、不蒐集個人資料，所有付款與出貨皆由蝦皮購物、Portaly 及 7-11 賣貨便等第三方平台處理。</p>
+          <p class="f-legal">本網站不設會員、不蒐集個人資料，所有付款與出貨皆由蝦皮購物<span data-needs="pdf">、Portaly</span> 及 7-11 賣貨便等第三方平台處理。</p>
         </div>
       </div>
       <div class="copyright">
@@ -1605,6 +2437,173 @@ html.reveal-on .reveal.is-in { opacity: 1; transform: none; }
    想更換試閱內容，只要改 html 反引號 ` ` 之間的文字即可。
    ───────────────────────────────────────────────────────────────────── */
 const SAMPLE_PAGES = {
+  'CS-EL-EN-V01': [
+    {
+      tab: '目錄',
+      run: 'CS-EL-EN-V01 · 全書目錄',
+      html: `
+        <div class="sp-cover">
+          <div class="sp-logo" data-logo></div>
+          <p class="sp-kicker">ELEMENTARY ENGLISH VOCABULARY</p>
+          <h4 class="sp-book">國小必背單字總整理</h4>
+          <p class="sp-sub">自然發音 8 大規則 × 10 個生活主題 × 易混淆字與高頻小字</p>
+        </div>
+        <h5 class="sp-h">全書目錄</h5>
+        <div class="sp-scroll"><table class="sp-table">
+          <thead><tr><th>單元</th><th>內容主題</th><th>字數</th></tr></thead>
+          <tbody>
+            <tr><td class="strong">基礎規則</td><td>自然發音 8 大規則</td><td>8 規則</td></tr>
+            <tr><td class="strong">UNIT 01</td><td>校園與教室（School &amp; Classroom）</td><td>12 字</td></tr>
+            <tr><td class="strong">UNIT 02</td><td>家人、朋友與職業（Family, People &amp; Jobs）</td><td>12 字</td></tr>
+            <tr><td class="strong">UNIT 03</td><td>食物與飲料（Food &amp; Drinks）</td><td>12 字</td></tr>
+            <tr><td class="strong">UNIT 04</td><td>動物（Animals）</td><td>12 字</td></tr>
+            <tr><td class="strong">UNIT 05</td><td>身體部位與健康（Body &amp; Health）</td><td>12 字</td></tr>
+            <tr><td class="strong">UNIT 06</td><td>天氣、季節與自然（Weather, Seasons &amp; Nature）</td><td>12 字</td></tr>
+            <tr><td class="strong">UNIT 07</td><td>時間與星期（Time &amp; Days）</td><td>12 字</td></tr>
+            <tr><td class="strong">UNIT 08</td><td>居家環境與用品（Home &amp; Things）</td><td>12 字</td></tr>
+            <tr><td class="strong">UNIT 09</td><td>城市地點與交通工具（Places &amp; Transport）</td><td>12 字</td></tr>
+            <tr><td class="strong">UNIT 10</td><td>常用動詞與感受（Actions &amp; Feelings）</td><td>12 字</td></tr>
+            <tr><td class="strong">附錄一</td><td>15 組易混淆單字對照</td><td>30 字</td></tr>
+            <tr><td class="strong">附錄二</td><td>40 個高頻必備小字</td><td>40 字</td></tr>
+          </tbody>
+        </table></div>`,
+    },
+    {
+      tab: '發音規則＋Unit 01',
+      run: '基礎規則 · UNIT 01 校園與教室',
+      html: `
+        <h5 class="sp-h">基礎規則｜自然發音 8 大規則（節錄）</h5>
+        <div class="sp-scroll"><table class="sp-table">
+          <thead><tr><th>規則</th><th>字母組合</th><th>發音重點</th><th>例字</th></tr></thead>
+          <tbody>
+            <tr><td class="strong">01 短母音</td><td class="en">a / e / i / o / u</td><td>母音夾在子音中間，多唸短音</td><td class="en">cat, pen, pig, dog, bus</td></tr>
+            <tr><td class="strong">02 字尾不發音 e</td><td class="en">a_e / i_e / o_e / u_e</td><td>字尾 e 不發音，前面的母音唸字母本音</td><td class="en">cake, bike, nose, cute</td></tr>
+            <tr><td class="strong">05 雙子音組合</td><td class="en">sh / ch / th / wh / ph</td><td>sh /ʃ/、ch /tʃ/、th 輕咬舌尖、wh /w/、ph /f/</td><td class="en">shoes, chair, three, what, phone</td></tr>
+            <tr><td class="strong">08 長字音節切分</td><td>以「·」分段拼讀</td><td>多音節單字依母音切段，逐段拼出完整的字</td><td class="en">el·e·phant, ba·na·na</td></tr>
+          </tbody>
+        </table></div>
+        <div class="sp-block"><div class="lab">UNIT 01<small>12 字</small></div><div class="txt"><b>UNIT 01｜校園與教室</b><span>School &amp; Classroom</span></div></div>
+        <div class="sp-scroll"><table class="sp-table">
+          <thead><tr><th>單字／發音切分</th><th>詞性與中文</th><th>常用短語</th><th>用法重點</th></tr></thead>
+          <tbody>
+            <tr><td class="en strong">student<br><span style="font-weight:400">stu·dent</span></td><td>(名) 學生</td><td class="en">a good student<br>好學生</td><td>複數 students</td></tr>
+            <tr><td class="en strong">classmate<br><span style="font-weight:400">class·mate</span></td><td>(名) 同班同學</td><td class="en">my classmate<br>我的同學</td><td>class（班級）＋ mate（夥伴）</td></tr>
+            <tr><td class="en strong">pencil<br><span style="font-weight:400">pen·cil</span></td><td>(名) 鉛筆</td><td class="en">a yellow pencil<br>黃色鉛筆</td><td>c 遇 i 唸 /s/；鉛筆盒 pencil case</td></tr>
+            <tr><td class="en strong">homework<br><span style="font-weight:400">home·work</span></td><td>(名) 作業</td><td class="en">do homework<br>寫作業</td><td>home ＋ work；不可數，不加 s</td></tr>
+            <tr><td class="en strong">question<br><span style="font-weight:400">ques·tion</span></td><td>(名) 問題</td><td class="en">ask a question<br>問問題</td><td>qu 唸 /kw/；「回答」是 answer</td></tr>
+          </tbody>
+        </table></div>
+        <div class="sp-note"><b>例句串讀</b><p class="en" style="font-family:Georgia,serif">My classmate puts a book, a pencil, an eraser, and a ruler on the desk, and asks the teacher a question about homework.</p><p>我的同學把書、鉛筆、橡皮擦和尺放在書桌上，並問老師一個作業問題。</p></div>`,
+    },
+    {
+      tab: '易混淆字＋高頻小字',
+      run: '附錄一 · 附錄二',
+      html: `
+        <h5 class="sp-h">附錄一｜15 組易混淆單字對照（節錄）</h5>
+        <div class="sp-scroll"><table class="sp-table">
+          <thead><tr><th>組別</th><th>單字 A</th><th>單字 B</th><th>差異重點</th></tr></thead>
+          <tbody>
+            <tr><td class="c strong">01</td><td>big 大的</td><td>pig 豬</td><td>字首差異：b（有聲 /b/）vs. p（無聲 /p/）</td></tr>
+            <tr><td class="c strong">08</td><td>sheep 綿羊</td><td>ship 大船</td><td>長短音差異：ee（長音 /i/）vs. i（短音 /ɪ/）</td></tr>
+            <tr><td class="c strong">10</td><td>right 正確的；右邊</td><td>write 寫字</td><td>同音異字：write 的 w 不發音</td></tr>
+            <tr><td class="c strong">13</td><td>hear 聽見</td><td>here 這裡</td><td>同音異字：hear 裡面有 ear（耳朵）</td></tr>
+            <tr><td class="c strong">14</td><td>tree 樹</td><td>three 三</td><td>發音差異：t（/t/）vs. th（咬舌 /θ/）</td></tr>
+          </tbody>
+        </table></div>
+        <h5 class="sp-h">附錄二｜40 個高頻必備小字・A 代名詞與指示詞（節錄）</h5>
+        <div class="sp-scroll"><table class="sp-table">
+          <thead><tr><th>單字</th><th>中文</th><th>例句</th><th>用法重點</th></tr></thead>
+          <tbody>
+            <tr><td class="en strong">I</td><td>我</td><td class="en">I am a student.</td><td>句中任何位置都要大寫</td></tr>
+            <tr><td class="en strong">you</td><td>你；你們</td><td class="en">You are nice.</td><td>單複數同形，都配 are</td></tr>
+            <tr><td class="en strong">it</td><td>它</td><td class="en">It is a cute dog.</td><td>指物品、動物、時間或天氣</td></tr>
+            <tr><td class="en strong">this</td><td>這個</td><td class="en">This is my book.</td><td>指近處單數（複數是 these）</td></tr>
+            <tr><td class="en strong">my</td><td>我的</td><td class="en">my pencil</td><td>所有格，後面一定接名詞</td></tr>
+          </tbody>
+        </table></div>
+        <p class="sp-more">完整 120 個主題單字與附錄收錄於正式版</p>`,
+    },
+  ],
+
+  'CS-EL-EN-W01': [
+    {
+      tab: '目錄與破關秘訣',
+      run: 'CS-EL-EN-W01 · 全書總覽',
+      html: `
+        <div class="sp-cover">
+          <div class="sp-logo" data-logo></div>
+          <p class="sp-kicker">適用對象：國小中高年級學生／基礎閱讀起步／課外素養培力</p>
+          <h4 class="sp-book">國小英文知識素養特訓<br>克漏字 50 篇全真題本</h4>
+        </div>
+        <h5 class="sp-h">全書五大單元闖關進度表</h5>
+        <div class="sp-scroll"><table class="sp-table">
+          <thead><tr><th>單元</th><th>趣味素養主題</th><th>篇數／題號</th></tr></thead>
+          <tbody>
+            <tr><td class="strong">Unit 1</td><td>神奇動物王國與可愛寵物</td><td>P01–P10｜第 1–40 題</td></tr>
+            <tr><td class="strong">Unit 2</td><td>健康美食、台灣小吃與生活好習慣</td><td>P11–P20｜第 41–80 題</td></tr>
+            <tr><td class="strong">Unit 3</td><td>快樂校園、運動遊戲與禮貌小達人</td><td>P21–P30｜第 81–120 題</td></tr>
+            <tr><td class="strong">Unit 4</td><td>愛護地球、奇妙大自然與氣象小百科</td><td>P31–P40｜第 121–160 題</td></tr>
+            <tr><td class="strong">Unit 5</td><td>環遊世界、太空探險與趣味科技</td><td>P41–P50｜第 161–200 題</td></tr>
+            <tr><td class="strong">總計</td><td>50 篇知識短文＋20 題小小博士挑戰</td><td>共 220 題</td></tr>
+          </tbody>
+        </table></div>
+        <h5 class="sp-h">克漏字「5 步驟破關秘訣」</h5>
+        <ol class="sp-steps">
+          <li><div><b>先偷看 3 個選項：</b>長得很像的字（play / plays / played）是在考動詞變化；in / on / at 是考介系詞。</div></li>
+          <li><div><b>找主角是單數還是複數：</b>一個人或一隻動物配 is / was；兩個以上配 are / were。</div></li>
+          <li><div><b>圈出時間小線索：</b>Look! / right now 是正在做；every day 是習慣；yesterday 是過去式。</div></li>
+          <li><div><b>盯緊空格前後 2 個字：</b>看到 can / Don't / Let's，後面一定接原形動詞。</div></li>
+          <li><div><b>把答案放回去念一遍：</b>念起來通順、前後意思合理，就大功告成！</div></li>
+        </ol>`,
+    },
+    {
+      tab: 'Unit 1 實戰試題',
+      run: 'Unit 1 · Passage 01 全真試題',
+      html: `
+        <div class="sp-block"><div class="lab">UNIT 01<small>P01–P10</small></div><div class="txt"><b>Unit 1｜神奇動物王國與可愛寵物</b><span>Passages 01–10（第 1–40 題）＋ 小小博士挑戰題（第 201–204 題）</span></div></div>
+        <h5 class="sp-h">Unit 1 單元文法小抄與避雷針（節錄）</h5>
+        <div class="sp-scroll"><table class="sp-table">
+          <thead><tr><th>核心重點</th><th>必背黃金規則</th><th>小小避雷針</th></tr></thead>
+          <tbody>
+            <tr><td class="strong">be 動詞三兄弟<br>am / is / are</td><td>I 配 am；he / she / it／單數名詞配 is；you / we / they／複數名詞配 are。</td><td>看到兩隻以上，或用 and 連起來（Dogs and cats），要用 are！</td></tr>
+            <tr><td class="strong">冠詞 a 與 an</td><td>字首發音是母音（a, e, i, o, u）用 an，其他用 a。</td><td>an owl、an egg、an apple 都要用 an！</td></tr>
+            <tr><td class="strong">主角與所有格</td><td>句首當主角用 he / she / it / they；名詞前表示「誰的」用 his / her / its / their。</td><td>its（牠的）沒有撇號；it's = it is！</td></tr>
+          </tbody>
+        </table></div>
+        <div class="sp-passage-head"><b>[P01] 溫柔的水豚君</b><i>Gentle Capybaras</i><span class="pt">★ 文法小重點：be 動詞 are、所有格 their、冠詞 a、單數 is</span></div>
+        <p class="sp-passage">Do you know capybaras? They <u>(1)</u> big cute animals from South America. Capybaras are very friendly and calm. Birds and monkeys even love to sit on <u>(2)</u> backs! A capybara is <u>(3)</u> great swimmer, too. In winter, a warm bath <u>(4)</u> their favorite thing!</p>
+        <div class="sp-scroll"><table class="sp-table">
+          <thead><tr><th>作答</th><th>題號</th><th>(A)</th><th>(B)</th><th>(C)</th></tr></thead>
+          <tbody>
+            <tr><td class="c">[　]</td><td class="c strong">(1)</td><td class="en">am</td><td class="en">is</td><td class="en">are</td></tr>
+            <tr><td class="c">[　]</td><td class="c strong">(2)</td><td class="en">them</td><td class="en">their</td><td class="en">they</td></tr>
+            <tr><td class="c">[　]</td><td class="c strong">(3)</td><td class="en">a</td><td class="en">an</td><td class="en">two</td></tr>
+            <tr><td class="c">[　]</td><td class="c strong">(4)</td><td class="en">am</td><td class="en">is</td><td class="en">are</td></tr>
+          </tbody>
+        </table></div>
+        <p class="sp-vocab"><b>【單字小幫手】</b> capybara 水豚 ｜ friendly 友善的 ｜ calm 溫和的 ｜ swimmer 游泳者 ｜ favorite 最喜愛的</p>`,
+    },
+    {
+      tab: '白話詳解',
+      run: '解答 · 逐題解析與小小博士挑戰題',
+      html: `
+        <div class="sp-block"><div class="lab">ANSWER<small>KEY</small></div><div class="txt"><b>全真題本 1–220 題標準答案與解析</b><span>每一題都用白話說明為什麼選這個答案</span></div></div>
+        <h5 class="sp-h">第一部分：Passages 01–50 逐題解析（節錄）</h5>
+        <div class="sp-scroll"><table class="sp-table">
+          <thead><tr><th>篇章</th><th>答案</th><th>逐題白話解析</th></tr></thead>
+          <tbody>
+            <tr><td class="strong">P01<br>溫柔的<br>水豚君</td><td class="strong">(1) C<br>(2) B<br>(3) A<br>(4) B</td><td>(1) 主詞 They（牠們）是複數，be 動詞要配 are。(2) 名詞 backs（背上）前面要用所有格 their（牠們的）。(3) great 字首是子音發音，「一位很棒的游泳者」用 a。(4) 主詞 a warm bath（一場暖暖的泡澡）是單數，be 動詞用 is。</td></tr>
+          </tbody>
+        </table></div>
+        <h5 class="sp-h">第二部分：小小博士挑戰題（節錄）</h5>
+        <div class="sp-q"><div class="qh"><em>博士挑戰</em>(201) Unit 1</div><p class="qb"><span class="sp-passage" style="display:block;margin:0;">Look! ______ five cute little rabbits playing in the grass.</span>(A) It is　(B) There are　(C) There is</p></div>
+        <div class="sp-note"><b>正解 (B) There are</b><p>後面的數量是 five（五隻，複數），表示「有…」要用 There are！</p></div>
+        <div class="sp-q"><div class="qh"><em>博士挑戰</em>(202) Unit 1</div><p class="qb"><span class="sp-passage" style="display:block;margin:0;">In the forest, I see ______ big owl sitting in the tall tree.</span>(A) a　(B) an　(C) two</p></div>
+        <div class="sp-note"><b>正解 (A) a</b><p>注意空格後面緊接的是 big（子音 /b/ 開頭），不是直接接 owl，所以要選 a 喔！</p></div>
+        <p class="sp-more">完整 1–220 題詳解收錄於正式版</p>`,
+    },
+  ],
+
   'CS-JH-EN-W01': [
     {
       tab: '封面與目錄',
@@ -1956,6 +2955,120 @@ SAMPLE_PAGES['CS-JH-EN-B01'] = [
 const SAMPLE_NOTICES = {
   'CS-JH-MA-T02': '排版示意樣張・正式內容以出版品為準',
 };
+
+/* ==========================================================================
+   免費練習區的題目資料（單字卡、聽音辨字、克漏字挑戰）
+   ▸ 單字卡：每個字的格式是
+     [單字, 發音切分（[ ] 內是畫底線的發音重點）, 詞性, 中文, 常用短語, 短語中文, 用法重點]
+   ▸ 想換題目，照同樣格式改這個檔案就好，網站會自動更新。
+   ========================================================================== */
+const PLAY_DATA = {
+  // 單字卡：取自《國小必背單字總整理》其中 3 個單元（全書 10 單元 120 字）
+  book: 'CS-EL-EN-V01',
+  units: [
+    { id: 'u01', unit: "UNIT 01", title: "校園與教室", words: [
+      ["school", "[sch][oo]l", "(名)", "學校", "go to school", "去上學", "sch 唸 /sk/；在校用 at school"],
+      ["teacher", "t[ea][ch]·[er]", "(名)", "老師", "English teacher", "英文老師", "teach（教）＋ -er（人）"],
+      ["student", "st[u]·dent", "(名)", "學生", "a good student", "好學生", "複數 students"],
+      ["classmate", "[cl]ass·m[a]t[e]", "(名)", "同班同學", "my classmate", "我的同學", "class（班級）＋ mate（夥伴）"],
+      ["book", "b[oo]k", "(名)", "書本", "read a book", "看書", "oo 唸短音 /ʊ/；搭配動詞 read"],
+      ["pencil", "pen·[c]il", "(名)", "鉛筆", "a yellow pencil", "黃色鉛筆", "c 遇 i 唸 /s/；鉛筆盒 pencil case"],
+      ["eraser", "e·r[a]·s[er]", "(名)", "橡皮擦", "use an eraser", "用橡皮擦", "母音開頭，冠詞用 an eraser"],
+      ["ruler", "r[u]·l[er]", "(名)", "尺", "a long ruler", "一把長尺", "複數 rulers"],
+      ["desk", "de[sk]", "(名)", "書桌", "on the desk", "在書桌上", "課桌、書桌（餐桌用 table）"],
+      ["chair", "[chair]", "(名)", "椅子", "sit on the chair", "坐在椅子上", "air 唸 /ɛr/；搭配介系詞 on"],
+      ["homework", "h[o]m[e]·w[or]k", "(名)", "作業", "do homework", "寫作業", "home ＋ work；不可數，不加 s"],
+      ["question", "[qu]es·[tion]", "(名)", "問題", "ask a question", "問問題", "qu 唸 /kw/；「回答」是 answer"]
+    ] },
+    { id: 'u03', unit: "UNIT 03", title: "食物與飲料", words: [
+      ["breakfast", "[brea]k·fast", "(名)", "早餐", "eat breakfast", "吃早餐", "三餐前通常不加冠詞 a / the"],
+      ["lunch", "lun[ch]", "(名)", "午餐", "have lunch", "吃午餐", "動詞可用 eat 或 have"],
+      ["dinner", "din·n[er]", "(名)", "晚餐", "cook dinner", "煮晚餐", "拼字注意：中間雙 n"],
+      ["bread", "[brea]d", "(名)", "麵包", "some bread", "一些麵包", "ea 唸短音 /ɛ/；不可數，不加 s"],
+      ["rice", "r[i]c[e]", "(名)", "米飯", "a bowl of rice", "一碗飯", "不可數；一碗用 a bowl of rice"],
+      ["noodle", "n[oo]·dle", "(名)", "麵條", "beef noodles", "牛肉麵", "通常用複數 noodles"],
+      ["chicken", "[ch]i[ck]·en", "(名)", "雞肉；雞", "fried chicken", "炸雞", "指「雞肉」時不可數；指「雞」可數"],
+      ["apple", "ap·ple", "(名)", "蘋果", "an apple", "一顆蘋果", "母音開頭，冠詞用 an"],
+      ["banana", "ba·na·na", "(名)", "香蕉", "a sweet banana", "甜香蕉", "複數 bananas"],
+      ["water", "wa·t[er]", "(名)", "水", "drink water", "喝水", "不可數；一杯 a glass of water"],
+      ["milk", "milk", "(名)", "牛奶", "a glass of milk", "一杯牛奶", "不可數，不加 s"],
+      ["juice", "j[ui]c[e]", "(名)", "果汁", "orange juice", "柳橙汁", "ui 唸 /u/；不可數，不加 s"]
+    ] },
+    { id: 'u04', unit: "UNIT 04", title: "動物", words: [
+      ["animal", "an·i·mal", "(名)", "動物", "cute animals", "可愛的動物", "母音開頭，單數用 an animal"],
+      ["puppy", "pup·p[y]", "(名)", "小狗", "a cute puppy", "可愛的小狗", "複數去 y 加 ies → puppies"],
+      ["kitten", "kit·ten", "(名)", "小貓", "a small kitten", "小貓咪", "拼字注意：中間雙 t"],
+      ["rabbit", "rab·bit", "(名)", "兔子", "a white rabbit", "白兔", "拼字注意：中間雙 b"],
+      ["monkey", "mon·k[ey]", "(名)", "猴子", "a funny monkey", "有趣的猴子", "ey 結尾，複數直接加 s → monkeys"],
+      ["elephant", "el·e·[ph]ant", "(名)", "大象", "a big elephant", "大象", "ph 唸 /f/；單數用 an elephant"],
+      ["tiger", "t[i]·g[er]", "(名)", "老虎", "a strong tiger", "強壯的老虎", "i 唸長音 /aɪ/，g 唸 /g/"],
+      ["lion", "l[i]·on", "(名)", "獅子", "a brave lion", "勇敢的獅子", "拼字注意：i 後方有 o"],
+      ["panda", "pan·da", "(名)", "熊貓", "a fat panda", "胖熊貓", "複數 pandas"],
+      ["turtle", "t[ur]·tle", "(名)", "烏龜", "a slow turtle", "慢烏龜", "ur 唸 /ɝ/；字尾 -tle 唸 /təl/"],
+      ["bird", "b[ir]d", "(名)", "小鳥", "a singing bird", "唱歌的小鳥", "ir 唸 /ɝ/（同 girl）"],
+      ["fish", "fi[sh]", "(名)", "魚", "three fish", "三條魚", "單複數同形（不加 s）；魚肉不可數"]
+    ] }
+  ],
+
+  // 聽音辨字：取自附錄一「易混淆單字對照」（同音字 right/write、see/sea、sun/son、hear/here 聽不出差別，不放進來）
+  pairs: [
+    ['big', '大的', 'pig', '豬', '字首差異：b（有聲 /b/）vs. p（無聲 /p/）'],
+    ['bad', '壞的', 'bed', '床', '母音差異：a（/æ/ 嘴大張）vs. e（/ɛ/ 嘴微開）'],
+    ['bag', '袋子；書包', 'bug', '蟲子', '母音差異：a（/æ/）vs. u（/ʌ/）'],
+    ['cap', '鴨舌帽', 'cup', '杯子', '母音差異：a（/æ/）vs. u（/ʌ/）'],
+    ['hat', '帽子', 'hot', '熱的', '母音差異：a（/æ/）vs. o（/ɑ/）'],
+    ['pen', '原子筆', 'pan', '平底鍋', '母音差異：e（/ɛ/）vs. a（/æ/）'],
+    ['desk', '書桌', 'duck', '鴨子', '母音差異：e（/ɛ/）vs. u（/ʌ/）；字尾 -sk vs. -ck'],
+    ['sheep', '綿羊', 'ship', '大船', '長短音差異：ee（長音 /i/）vs. i（短音 /ɪ/）'],
+    ['sleep', '睡覺', 'sweep', '掃地', '子音差異：sl vs. sw'],
+    ['tree', '樹', 'three', '三', '發音差異：t（/t/）vs. th（咬舌 /θ/）'],
+    ['hungry', '飢餓的', 'angry', '生氣的', 'hungry 字首多一個 h；母音 u（/ʌ/）vs. a（/æ/）'],
+  ],
+
+  // 克漏字挑戰：取自兩本克漏字題本 Unit 1 的第 1 篇與挑戰題（answer 填 0 = A、1 = B、2 = C、3 = D）
+  cloze: [
+    {
+      id: 'el',
+      label: '國小',
+      book: 'CS-EL-EN-W01',
+      title: '溫柔的水豚君',
+      en: 'Gentle Capybaras',
+      passage: 'Do you know capybaras? They {1} big cute animals from South America. Capybaras are very friendly and calm. Birds and monkeys even love to sit on {2} backs! A capybara is {3} great swimmer, too. In winter, a warm bath {4} their favorite thing!',
+      vocab: 'capybara 水豚｜friendly 友善的｜calm 溫和的｜swimmer 游泳者｜favorite 最喜愛的',
+      questions: [
+        { options: ['am', 'is', 'are'], answer: 2, why: '主詞 They（牠們）是複數，be 動詞要配 are。' },
+        { options: ['them', 'their', 'they'], answer: 1, why: '名詞 backs（背上）前面要用所有格 their（牠們的）。' },
+        { options: ['a', 'an', 'two'], answer: 0, why: 'great 字首是子音發音，「一位很棒的游泳者」用 a。' },
+        { options: ['am', 'is', 'are'], answer: 1, why: '主詞 a warm bath（一場暖暖的泡澡）是單數，be 動詞用 is。' },
+      ],
+      bonusLabel: '小小博士挑戰',
+      bonus: [
+        { stem: 'Look! ______ five cute little rabbits playing in the grass.', options: ['It is', 'There are', 'There is'], answer: 1, why: '後面的數量是 five（五隻，複數），表示「有…」要用 There are。' },
+        { stem: 'In the forest, I see ______ big owl sitting in the tall tree.', options: ['a', 'an', 'two'], answer: 0, why: '空格後面緊接的是 big（子音 /b/ 開頭），不是直接接 owl，所以選 a。' },
+      ],
+    },
+    {
+      id: 'jh',
+      label: '國中',
+      book: 'CS-JH-EN-W01',
+      title: '生成式 AI 學習助手',
+      en: 'Generative AI Homework Helper',
+      passage: "Since generative AI tools became popular last year, the way junior high students study {1} a lot. Today, when Leo meets a difficult math problem, he no longer {2} hours looking for answers in thick books. Instead, he asks an AI tutor to explain the steps clearly. However, teachers warn that if a student simply {3} the AI's answer without thinking, he or she will learn nothing. AI should be used {4} us think deeper, not to do all the work for us.",
+      vocab: 'generative AI 生成式 AI｜no longer 不再｜explain 解釋｜warn 警告｜be used to + V 被用來…',
+      questions: [
+        { options: ['changes', 'changed', 'has changed', 'will change'], answer: 2, why: 'Since + 過去式（became），主要子句用現在完成式 has changed。' },
+        { options: ['spends', 'takes', 'costs', 'pays'], answer: 0, why: '人 + spend + 時間 + V-ing：he spends hours looking for answers。' },
+        { options: ['copy', 'copies', 'copied', 'will copy'], answer: 1, why: 'if 條件子句用現在式代替未來，主詞 a student 是單數，用 copies。' },
+        { options: ['help', 'helping', 'helped', 'to help'], answer: 3, why: 'be used to + 原形動詞，意思是「被用來做…」，所以用 to help。' },
+      ],
+      bonusLabel: 'A++ 魔王挑戰',
+      bonus: [
+        { stem: 'My brother wants to know if the new AI robot ______ on sale next month. If it ______, he will save money to buy one.', options: ['is ; will be', 'will be ; is', 'will be ; will be', 'was ; is'], answer: 1, why: '第一格的 if 接在 know 後面，是「是否」，配 next month 用未來式 will be；第二格的 if 是「如果」，條件子句用現在式 is 代替未來。' },
+        { stem: 'Before the police caught the scammer last night, he ______ more than twenty people online.', options: ['cheats', 'cheated', 'has cheated', 'had cheated'], answer: 3, why: '「騙了二十多人」發生在「被抓」之前，是過去的過去，用過去完成式 had cheated。' },
+      ],
+    },
+  ],
+};
   </script>
   <script>
 /* =====================================================================
@@ -1971,6 +3084,7 @@ const SAMPLE_NOTICES = {
   var RAW_ITEMS = read(function () { return PRODUCTS; }, null);
   var ITEMS_OK = Array.isArray(RAW_ITEMS);
   var ITEMS = ITEMS_OK ? RAW_ITEMS.filter(function (p) { return p && typeof p === 'object' && p.title; }) : [];
+  var SHOWN = ITEMS.filter(function (p) { return p.show !== false; });
   var PAGES = read(function () { return SAMPLE_PAGES; }, {});
   var NOTICES = read(function () { return SAMPLE_NOTICES; }, {});
   var EMAIL = (CFG.email || 'craftingstudytw@gmail.com').trim();
@@ -2172,6 +3286,8 @@ const SAMPLE_NOTICES = {
     if (fm) fm.textContent = EMAIL;
     var cm = $('#copyMail');
     if (cm) cm.addEventListener('click', function () { copyText(EMAIL, '已複製信箱：' + EMAIL); });
+    var sellsPdf = SHOWN.some(function (p) { return p.format === 'pdf' && !isSoon(p); });
+    if (!sellsPdf) $$('[data-needs="pdf"]').forEach(function (el) { el.hidden = true; });
     if (lineReady()) $$('[data-line-text]').forEach(function (el) { el.textContent = el.getAttribute('data-line-text'); });
     var lid = $('#footerLineId');
     if (lid && CFG.lineId) { lid.textContent = '官方 LINE ID：' + CFG.lineId; lid.hidden = false; }
@@ -2211,7 +3327,11 @@ const SAMPLE_NOTICES = {
     if ('IntersectionObserver' in window) {
       var links = $$('[data-spy]');
       var map = {};
-      links.forEach(function (a) { map[a.getAttribute('data-spy')] = a; });
+      links.forEach(function (a) {
+        map[a.getAttribute('data-spy')] = a;
+        var also = a.getAttribute('data-spy-also');
+        if (also) map[also] = a;
+      });
       var io = new IntersectionObserver(function (entries) {
         entries.forEach(function (en) {
           if (!en.isIntersecting) return;
@@ -2229,11 +3349,12 @@ const SAMPLE_NOTICES = {
 
   /* ---------- 8. 書目 ---------- */
   var CATS = [
-    { id: 'ALL', label: '全部商品' },
-    { id: 'JH', label: '國中會考', code: 'JH' },
-    { id: 'MS', label: '國高中跨齡', code: 'MS' },
-    { id: 'SH', label: '高中學測', code: 'SH' },
-    { id: 'EXUN', label: '檢定與大學', code: 'EX/UN' },
+    { id: 'ALL', label: '全部' },
+    { id: 'EL', label: '國小' },
+    { id: 'JH', label: '國中' },
+    { id: 'MS', label: '國中～高中' },
+    { id: 'SH', label: '高中' },
+    { id: 'EXUN', label: '檢定與大學' },
     { id: 'SHOP', label: '品牌選物' }
   ];
   var activeCat = 'ALL';
@@ -2254,7 +3375,7 @@ const SAMPLE_NOTICES = {
     if (/籌備|即將/.test(s)) return 'is-soon';
     return '';
   }
-  function isSoon(p) { return !hasPrice(p) || /籌備|即將/.test(p.status || ''); }
+  function isSoon(p) { return /籌備|即將/.test(p.status || ''); }
   function canPreview(p) { return !!(p && p.preview && p.sku && PAGES[p.sku] && PAGES[p.sku].length); }
   function buyText(p) {
     if (p.buy === 'portaly') return '前往 Portaly 購買';
@@ -2286,12 +3407,20 @@ const SAMPLE_NOTICES = {
   }
   function priceHTML(p) {
     if (!hasPrice(p)) {
+      if (!isSoon(p) && p.buy === 'shopee') return '<span class="price-tbd">價格請見蝦皮賣場</span>';
       return '<span class="price-tbd">' + (p.format === 'merch' ? '推出後公布價格' : '出版後公布價格') + '</span>';
     }
     var hasOld = typeof p.priceOriginal === 'number' && p.priceOriginal > p.price;
     return (hasOld ? '<span class="price-old">' + money(p.priceOriginal) + '</span>' : '') +
       '<span class="price-now"><small>NT$</small> ' + Number(p.price).toLocaleString('en-US') + '</span>' +
       '';
+  }
+  function factsHTML(p) {
+    var f = Array.isArray(p.facts) ? p.facts : (p.spec ? [['規格', p.spec]] : []);
+    if (!f.length) return '';
+    return '<dl class="facts">' + f.map(function (row) {
+      return '<div><dt>' + esc(row[0]) + '</dt><dd>' + esc(row[1]) + '</dd></div>';
+    }).join('') + '</dl>';
   }
   function cardHTML(p, i) {
     var preview = canPreview(p), soon = isSoon(p);
@@ -2300,20 +3429,18 @@ const SAMPLE_NOTICES = {
     var cover = preview
       ? '<button class="card-cover" type="button" data-preview="' + esc(p.sku) + '" aria-label="免費試閱《' + esc(p.title) + '》">' + coverInner + '</button>'
       : '<div class="card-cover">' + coverInner + '</div>';
-    var tags = '';
-    var actions = '<div class="card-actions">' +
-      (preview ? '<button class="btn btn-ghost" type="button" data-preview="' + esc(p.sku) + '">免費線上試閱（3 頁）</button>' : '') +
+    var actions = '<div class="card-actions' + (preview ? ' two' : '') + '">' +
+      (preview ? '<button class="btn btn-ghost" type="button" data-preview="' + esc(p.sku) + '">免費試閱 3 頁</button>' : '') +
       '<a class="btn ' + (soon ? 'btn-ghost' : 'btn-solid') + '" href="#" data-buy="' + esc(keyOf(p)) + '" target="_blank" rel="noopener noreferrer">' + esc(buyText(p)) + ICON_ARROW + '</a>' +
     '</div>';
-    return '<article class="card" style="animation-delay:' + Math.min(i, 8) * 60 + 'ms">' +
+    return '<article class="card" style="animation-delay:' + Math.min(i, 8) * 70 + 'ms">' +
       cover +
       '<div class="card-body">' +
-        '<div class="card-meta"><span class="mono">' + esc(p.sku || p.code || '') + '</span><span>' + esc([p.stageLabel, p.subject].filter(Boolean).join('・')) + '</span></div>' +
+        '<div class="card-meta"><span class="stage-tag">' + esc([p.stageLabel, p.subject].filter(Boolean).join('・')) + '</span><span class="mono">' + esc(p.sku || p.code || '') + '</span></div>' +
         '<h3 class="card-title">' + esc(p.title) + '</h3>' +
         '<p class="card-points">' + esc(p.points || '') + '</p>' +
-        tags +
+        factsHTML(p) +
         '<div class="card-foot">' +
-          '<div class="card-spec">' + esc(p.spec || '') + '</div>' +
           '<div class="price-row">' + priceHTML(p) + '</div>' +
           actions +
         '</div>' +
@@ -2325,7 +3452,7 @@ const SAMPLE_NOTICES = {
     var title = merch === list.length ? '品牌選物預告' : (merch ? '出版預告與品牌選物' : '出版預告');
     return '<section class="upcoming" aria-label="' + title + '">' +
       '<div class="up-head"><div><h3>' + title + '</h3></div>' +
-      '<p>還在編寫中的書，和之後會推出的文具。' + (lineReady() ? '加入官方 LINE，上架時會通知你。' : '想先預約的話，可以來信告訴我們。') + '</p></div>' +
+      '<p>還在編寫中的書。' + (lineReady() ? '加入官方 LINE，上架時會通知你。' : '想先預約的話，可以來信告訴我們。') + '</p></div>' +
       '<ul class="up-list">' + list.map(function (p) {
         return '<li class="up-item">' +
           '<div class="up-thumb">' + miniBook(p) + '</div>' +
@@ -2341,8 +3468,10 @@ const SAMPLE_NOTICES = {
   function renderFilters() {
     var bar = $('#filterBar');
     if (!bar) return;
-    bar.innerHTML = CATS.map(function (c) {
-      var n = ITEMS.filter(function (p) { return c.id === 'ALL' || p.category === c.id; }).length;
+    bar.innerHTML = CATS.filter(function (c) {
+      return c.id === 'ALL' || SHOWN.some(function (p) { return p.category === c.id && !isSoon(p) && p.format !== 'bundle'; });
+    }).map(function (c) {
+      var n = SHOWN.filter(function (p) { return (c.id === 'ALL' || p.category === c.id) && !isSoon(p); }).length;
       return '<button class="chip" type="button" data-cat="' + c.id + '" aria-pressed="' + (c.id === activeCat) + '">' +
         esc(c.label) + ' <span class="count">' + n + '</span></button>';
     }).join('');
@@ -2354,7 +3483,7 @@ const SAMPLE_NOTICES = {
       grid.innerHTML = '<div class="catalog-empty">書目資料暫時讀取不到，請稍後再試，或直接來信 ' + esc(EMAIL) + ' 洽詢。</div>';
       return;
     }
-    var list = ITEMS.filter(function (p) { return activeCat === 'ALL' || p.category === activeCat; });
+    var list = SHOWN.filter(function (p) { return activeCat === 'ALL' || p.category === activeCat; });
     var ready = list.filter(function (p) { return !isSoon(p); });
     var soon = list.filter(isSoon);
     var html = '';
@@ -2383,6 +3512,25 @@ const SAMPLE_NOTICES = {
       activeCat = g.getAttribute('data-goto-cat');
       $$('.chip', bar).forEach(function (c) { c.setAttribute('aria-pressed', String(c.getAttribute('data-cat') === activeCat)); });
       renderCatalog();
+    });
+    var shelf = $('#heroShelf');
+    if (shelf) {
+      var books = SHOWN.filter(function (p) { return !isSoon(p) && canPreview(p) && p.format !== 'bundle'; }).slice(0, 4);
+      var n = books.length, mid = (n - 1) / 2;
+      shelf.innerHTML = books.map(function (p, k) {
+        var d = k - mid;
+        return '<button class="shelf-book" type="button" data-preview="' + esc(p.sku) + '" aria-label="免費試閱《' + esc(p.title) + '》" ' +
+          'style="--x:' + (k * 84) + 'px;--y:' + Math.round(Math.abs(d) * 18 + 8) + 'px;--r:' + (d * 5.5).toFixed(1) + 'deg;--z:' + (k + 1) + ';--i:' + k + '">' +
+          '<span class="sb-float"><span class="sb3d">' + miniBook(p) + '<span class="sb-edge"></span><span class="sb-spine"></span><span class="sb-top"></span><span class="sb-bottom"></span></span></span></button>';
+      }).join('');
+      shelf.style.setProperty('--w', ((n - 1) * 84 + 186) + 'px');
+      paintLogos(shelf);
+    }
+    $$('[data-count-cat]').forEach(function (el) {
+      var c = el.getAttribute('data-count-cat');
+      var k = SHOWN.filter(function (p) { return p.category === c && !isSoon(p) && p.format !== 'bundle'; }).length;
+      if (k) el.textContent = k + ' 本講義';
+      else { var tile = el.closest('.stage'); if (tile) tile.hidden = true; }
     });
     var cta = $('#ctaBook');
     var t01 = findItem('CS-MS-EN-T01');
@@ -2444,7 +3592,8 @@ const SAMPLE_NOTICES = {
     pv.idx = 0;
     pv.back = document.activeElement;
     $('#pvSku').textContent = p.sku;
-    $('#pvMeta').textContent = [p.stageLabel, p.spec].filter(Boolean).join('｜');
+    var specRow = (p.facts || []).filter(function (r) { return r[0] === '規格'; })[0];
+    $('#pvMeta').textContent = [p.stageLabel, specRow ? specRow[1] : p.spec].filter(Boolean).join('｜');
     $('#pvTitle').textContent = p.title;
     var notice = $('#pvNotice');
     if (NOTICES[sku]) { notice.textContent = NOTICES[sku]; notice.hidden = false; } else { notice.hidden = true; }
@@ -2788,19 +3937,20 @@ const SAMPLE_NOTICES = {
 
   /* ---------- 11. 方案與揪團文案 ---------- */
   function groupText() {
-    var w = findItem('CS-JH-EN-W01'), t = findItem('CS-MS-EN-T01');
+    var books = SHOWN.filter(function (p) { return !isSoon(p) && p.format === 'print'; });
     var lines = [
-      '【琢學堂 CraftStudy｜會考英文講義團購】',
-      '各位家長好～最近看到一套排版很乾淨的原創講義，想問問大家有沒有興趣一起團購：',
+      '【琢學堂 CraftStudy｜英文講義團購】',
+      '各位家長好～最近看到一套排版很乾淨的原創英文講義，想問問大家有沒有興趣一起團購：',
       ''
     ];
-    if (w) lines.push('▸《' + w.title + '》' + (hasPrice(w) ? '單本 ' + money(w.price) : '') + '：50 篇時事文章、全 220 題，附逐題詳解');
-    if (t) lines.push('▸《' + t.title + '》' + (hasPrice(t) ? '單本 ' + money(t.price) : '') + '：四大題型 16 單元，三級範文對照');
-    lines.push('', '官網可以先免費線上試閱：' + SITE_URL, '', '團購優惠：湊滿 5 本免運、滿 10 本享 9 折，用 7-11 賣貨便取貨付款。', '有興趣的家長跟我說要哪一本、幾本，我再統一跟官方 LINE 下單喔！');
+    books.forEach(function (p) {
+      lines.push('▸ ' + (p.stageLabel ? '【' + p.stageLabel + '】' : '') + '《' + p.title + '》' + (hasPrice(p) ? '單本 ' + money(p.price) : ''));
+    });
+    lines.push('', '官網可以先免費試閱：' + SITE_URL, '', '團購優惠：湊滿 5 本免運、10 本以上打 9 折，用 7-11 賣貨便取貨付款。', '有興趣的家長跟我說要哪一本、幾本，我再統一下單喔！');
     return lines.join('\n');
   }
   function initPlans() {
-    var prints = ITEMS.filter(function (p) { return p.format === 'print' && hasPrice(p) && !/籌備|即將/.test(p.status || ''); });
+    var prints = SHOWN.filter(function (p) { return p.format === 'print' && hasPrice(p) && !isSoon(p); });
     var from = $('#planSingleFrom');
     if (from && prints.length) from.textContent = money(Math.min.apply(null, prints.map(function (p) { return p.price; })));
     var b = findItem('CS-JH-EN-B01');
@@ -2880,7 +4030,7 @@ const SAMPLE_NOTICES = {
       logo: SITE_URL + 'logo.png',
       description: '專注編寫高結構、重素養、零廢話的台灣升學與課外自學原創教材。'
     }];
-    var sellable = ITEMS.filter(hasPrice);
+    var sellable = SHOWN.filter(function (p) { return hasPrice(p) && !isSoon(p); });
     if (sellable.length) {
       data.push({
         '@context': 'https://schema.org',
@@ -2909,7 +4059,7 @@ const SAMPLE_NOTICES = {
         })
       });
     }
-    var faqs = $$('#faqList .faq-item').map(function (item) {
+    var faqs = $$('#faqList .faq-item').filter(function (item) { return !item.hidden; }).map(function (item) {
       return { '@type': 'Question', name: $('.q', item).textContent.trim(), acceptedAnswer: { '@type': 'Answer', text: $('.faq-a p', item).textContent.trim() } };
     });
     if (faqs.length) data.push({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs });
@@ -2921,6 +4071,787 @@ const SAMPLE_NOTICES = {
     });
   }
 
+  /* ---------- 14. 互動共用：發音、紀錄、洗牌 ---------- */
+  var PLAY = read(function () { return PLAY_DATA; }, {});
+  var store = {
+    get: function (k, d) { try { var v = window.localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
+    set: function (k, v) { try { window.localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* 無痕模式等情況：不記錄 */ } }
+  };
+  var TTS = (function () {
+    var ok = typeof window.speechSynthesis !== 'undefined' && typeof window.SpeechSynthesisUtterance === 'function';
+    var voice = null;
+    function pick() {
+      try {
+        var vs = window.speechSynthesis.getVoices() || [];
+        var en = vs.filter(function (v) { return /^en[-_]/i.test(v.lang); });
+        var us = en.filter(function (v) { return /^en[-_]US/i.test(v.lang); });
+        var pref = us.filter(function (v) { return /Samantha|Google US English|Aria|Jenny|Ava|Allison/i.test(v.name); });
+        voice = pref[0] || us[0] || en[0] || null;
+      } catch (e) { voice = null; }
+    }
+    if (ok) {
+      pick();
+      try { window.speechSynthesis.addEventListener('voiceschanged', pick); } catch (e) { window.speechSynthesis.onvoiceschanged = pick; }
+    }
+    function say(text, rate) {
+      if (!ok || !text) return false;
+      try {
+        window.speechSynthesis.cancel();
+        var u = new window.SpeechSynthesisUtterance(text);
+        u.lang = voice ? voice.lang : 'en-US';
+        if (voice) u.voice = voice;
+        u.rate = rate || 0.82;
+        window.speechSynthesis.speak(u);
+        return true;
+      } catch (e) { return false; }
+    }
+    return { ok: ok, say: say };
+  })();
+  function shuffle(a) {
+    for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; }
+    return a;
+  }
+  function sylHTML(s) {
+    return esc(s).replace(/\[([^\]]*)\]/g, '<u>$1</u>').replace(/·/g, '<span class="dot">·</span>');
+  }
+  function fillCtas(root) {
+    $$('[data-cta]', root).forEach(function (box) {
+      var p = findItem(box.getAttribute('data-cta'));
+      var slot = $('[data-cta-book]', box);
+      if (p && slot) { slot.innerHTML = miniBook(p); paintLogos(slot); }
+    });
+  }
+  var LETTERS = ['A', 'B', 'C', 'D'];
+
+  /* ---------- 15. 免費練習：分頁 ---------- */
+  var playTabs = { select: function () {} };
+  function initPlayTabs() {
+    var list = $('.play-tabs');
+    if (!list) return;
+    var tabs = $$('[role="tab"]', list);
+    var hooks = {};
+    function select(id, focus) {
+      tabs.forEach(function (t) {
+        var on = t.id === id;
+        t.setAttribute('aria-selected', String(on));
+        t.tabIndex = on ? 0 : -1;
+        var panel = document.getElementById(t.getAttribute('aria-controls'));
+        if (panel) panel.hidden = !on;
+        if (on && focus) t.focus();
+      });
+      if (hooks[id]) hooks[id]();
+    }
+    playTabs = { select: select, on: function (id, fn) { hooks[id] = fn; } };
+    tabs.forEach(function (t, i) {
+      t.addEventListener('click', function () { select(t.id); });
+      t.addEventListener('keydown', function (e) {
+        var k = e.key, n = null;
+        if (k === 'ArrowRight') n = tabs[(i + 1) % tabs.length];
+        else if (k === 'ArrowLeft') n = tabs[(i - 1 + tabs.length) % tabs.length];
+        else if (k === 'Home') n = tabs[0];
+        else if (k === 'End') n = tabs[tabs.length - 1];
+        if (n) { e.preventDefault(); select(n.id, true); }
+      });
+    });
+    // 站內連結：<a href="#play" data-play-tab="tabCloze"> 直接打開指定練習
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest ? e.target.closest('[data-play-tab]') : null;
+      if (a) select(a.getAttribute('data-play-tab'));
+    });
+    var m = /^#play-(cards|listen|cloze)$/.exec(location.hash || '');
+    if (m) {
+      select({ cards: 'tabCards', listen: 'tabListen', cloze: 'tabCloze' }[m[1]]);
+      setTimeout(function () { var s = $('#play'); if (s) s.scrollIntoView(); }, 60);
+    }
+    fillCtas($('#play'));
+    bindLinks($('#play'));
+  }
+
+  /* ---------- 16. 單字卡 ---------- */
+  function initCards() {
+    var units = (PLAY.units || []).filter(function (u) { return u && u.words && u.words.length; });
+    var card = $('#fcCard');
+    if (!card || !units.length) { var tb = $('#tabCards'); if (tb) tb.hidden = true; return; }
+    var known = store.get('cs-vocab-known', {});
+    if (!known || typeof known !== 'object') known = {};
+    var st = { u: 0, onlyNew: false, order: [], pos: 0, flipped: false };
+    var el = {
+      units: $('#fcUnits'), only: $('#fcOnlyNew'), idx: $('#fcIdx'), word: $('#fcWord'), syl: $('#fcSyl'),
+      pos: $('#fcPos'), zh: $('#fcZh'), pe: $('#fcPe'), pz: $('#fcPz'), use: $('#fcUse'), tag: $('#fcKnownTag'),
+      say: $('#fcSay'), sayText: $('#fcSayText'), empty: $('#fcEmpty'), list: $('#fcList'), stat: $('#fcStat'), bar: $('#fcBar'),
+      back: $('.fc-back', card), front: $('.fc-front', card)
+    };
+    if (!TTS.ok) el.say.hidden = true;
+
+    el.units.innerHTML = units.map(function (u, i) {
+      return '<button class="chip" type="button" data-u="' + i + '" aria-pressed="' + (i === 0) + '">' + esc(u.title) + '<span class="count">' + u.words.length + '</span></button>';
+    }).join('');
+
+    function words() { return units[st.u].words; }
+    function cur() { return st.order.length ? words()[st.order[st.pos]] : null; }
+    function isKnown(w) { return !!known[w[0]]; }
+    function rebuild(keepIndex) {
+      var ws = words();
+      st.order = ws.map(function (_, i) { return i; }).filter(function (i) { return !st.onlyNew || !isKnown(ws[i]); });
+      if (typeof keepIndex === 'number') {
+        var at = st.order.indexOf(keepIndex);
+        st.pos = at >= 0 ? at : Math.min(st.pos, Math.max(0, st.order.length - 1));
+      } else st.pos = 0;
+      render();
+    }
+    function setFlip(on) {
+      st.flipped = on;
+      card.classList.toggle('is-flipped', on);
+      el.back.setAttribute('aria-hidden', String(!on));
+      el.front.setAttribute('aria-hidden', String(on));
+      card.setAttribute('aria-label', on ? '翻回英文' : '翻面看中文');
+      el.sayText.textContent = on ? '唸短語' : '發音';
+      el.say.setAttribute('aria-label', on ? '播放短語發音' : '播放單字發音');
+    }
+    function render() {
+      var w = cur(), ws = words();
+      var empty = !w;
+      card.hidden = empty; el.say.hidden = empty || !TTS.ok; el.empty.hidden = !empty;
+      $$('.fc-controls button').forEach(function (b) { b.disabled = empty; });
+      if (!empty) {
+        el.idx.textContent = pad2(st.order[st.pos] + 1) + ' / ' + pad2(ws.length);
+        el.word.textContent = w[0];
+        el.syl.innerHTML = sylHTML(w[1]);
+        el.pos.textContent = w[2];
+        el.zh.textContent = w[3];
+        el.pe.textContent = w[4];
+        el.pz.textContent = w[5];
+        el.use.textContent = w[6];
+        el.tag.hidden = !isKnown(w);
+        setFlip(false);
+        card.classList.remove('is-enter'); void card.offsetWidth; card.classList.add('is-enter');
+      }
+      var n = ws.filter(isKnown).length;
+      el.stat.textContent = n + ' / ' + ws.length + ' 個已會';
+      el.bar.style.width = (n / ws.length * 100) + '%';
+      el.bar.classList.toggle('is-done', n === ws.length);
+      el.list.innerHTML = ws.map(function (x, i) {
+        var on = !empty && st.order[st.pos] === i;
+        return '<li><button type="button" data-i="' + i + '"' + (on ? ' aria-current="true"' : '') + (isKnown(x) ? ' class="is-known"' : '') + '>' +
+          '<span class="en" lang="en">' + esc(x[0]) + '</span><span class="zh">' + esc(x[3]) + '</span>' +
+          '<i aria-label="' + (isKnown(x) ? '已會' : '還沒會') + '"></i></button></li>';
+      }).join('');
+    }
+    function go(d) {
+      if (!st.order.length) return;
+      st.pos = (st.pos + d + st.order.length) % st.order.length;
+      render();
+    }
+    function mark(isK) {
+      var w = cur();
+      if (!w) return;
+      if (isK) known[w[0]] = 1; else delete known[w[0]];
+      store.set('cs-vocab-known', known);
+      var ws = words(), all = ws.filter(isKnown).length === ws.length;
+      if (isK && all) toast('這個單元 ' + ws.length + ' 個字都會了！');
+      if (st.onlyNew && isK) { var i = st.order[st.pos]; rebuild(); if (st.order.length) { st.pos = st.order.indexOf(st.order.filter(function (k) { return k > i; })[0]); if (st.pos < 0) st.pos = 0; render(); } }
+      else go(1);
+    }
+
+    el.units.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-u]');
+      if (!b) return;
+      st.u = +b.getAttribute('data-u');
+      $$('[data-u]', el.units).forEach(function (c) { c.setAttribute('aria-pressed', String(c === b)); });
+      rebuild();
+    });
+    el.only.addEventListener('change', function () { st.onlyNew = el.only.checked; rebuild(cur() ? st.order[st.pos] : undefined); });
+    card.addEventListener('click', function () { if (!swiped) setFlip(!st.flipped); });
+    card.addEventListener('keydown', function (e) {
+      if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); setFlip(!st.flipped); }
+      else if (e.key === 'ArrowRight') { e.preventDefault(); go(1); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); }
+    });
+    var sx = 0, sy = 0, swiped = false;
+    card.addEventListener('touchstart', function (e) { var t = e.touches[0]; sx = t.clientX; sy = t.clientY; swiped = false; }, { passive: true });
+    card.addEventListener('touchend', function (e) {
+      var t = e.changedTouches[0], dx = t.clientX - sx, dy = t.clientY - sy;
+      if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.4) { swiped = true; go(dx < 0 ? 1 : -1); setTimeout(function () { swiped = false; }, 350); }
+    }, { passive: true });
+    el.say.addEventListener('click', function () { var w = cur(); if (w) TTS.say(st.flipped ? w[4] : w[0]); });
+    $('#fcPrev').addEventListener('click', function () { go(-1); });
+    $('#fcNext').addEventListener('click', function () { go(1); });
+    $('#fcKnow').addEventListener('click', function () { mark(true); });
+    $('#fcAgain').addEventListener('click', function () { mark(false); });
+    $('#fcNextUnit').addEventListener('click', function () {
+      var b = $$('[data-u]', el.units)[(st.u + 1) % units.length];
+      if (b) b.click();
+    });
+    $('#fcReset').addEventListener('click', function () {
+      words().forEach(function (w) { delete known[w[0]]; });
+      store.set('cs-vocab-known', known);
+      rebuild();
+      toast('已清除「' + units[st.u].title + '」的紀錄。');
+    });
+    el.list.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-i]');
+      if (!b) return;
+      var i = +b.getAttribute('data-i');
+      if (st.order.indexOf(i) < 0) { st.onlyNew = false; el.only.checked = false; rebuild(i); }
+      else { st.pos = st.order.indexOf(i); render(); }
+    });
+    rebuild();
+  }
+
+  /* ---------- 17. 聽音辨字 ---------- */
+  function initListen() {
+    var pairs = (PLAY.pairs || []).filter(function (p) { return p && p.length >= 4; });
+    var stage = $('#lsStage');
+    if (!stage || pairs.length < 2) { var tb = $('#tabListen'); if (tb) tb.hidden = true; return; }
+    var ROUNDS = Math.min(8, pairs.length);
+    var st = { mode: TTS.ok ? 'audio' : 'meaning', deck: [], i: 0, score: 0, done: false, started: false };
+    var el = { mode: $('#lsMode'), round: $('#lsRound'), score: $('#lsScore'), play: $('#lsPlay'), playText: $('#lsPlayText'),
+      meaning: $('#lsMeaning'), ask: $('#lsAsk'), choices: $('#lsChoices'), fb: $('#lsFeedback'), next: $('#lsNext'), tip: $('#lsTip'), end: $('#lsEnd') };
+    if (!TTS.ok) {
+      var ab = $('[data-mode="audio"]', el.mode);
+      if (ab) ab.hidden = true;
+      el.tip.textContent = '這個瀏覽器不支援語音，先用「看中文選字」練習。';
+    }
+    function q() { return st.deck[st.i]; }
+    function word(c, k) { return c.p[k === 0 ? 0 : 2]; }
+    function zh(c, k) { return c.p[k === 0 ? 1 : 3]; }
+    function start() {
+      st.deck = shuffle(pairs.slice()).slice(0, ROUNDS).map(function (p) { return { p: p, t: Math.random() < 0.5 ? 0 : 1, swap: Math.random() < 0.5, pick: null }; });
+      st.i = 0; st.score = 0; st.done = false;
+      stage.hidden = false; el.end.hidden = true;
+      show(false);
+    }
+    function show(autoplay) {
+      var c = q();
+      el.round.textContent = '第 ' + (st.i + 1) + ' / ' + st.deck.length + ' 題';
+      el.score.textContent = '答對 ' + st.score;
+      var audio = st.mode === 'audio';
+      el.play.hidden = !audio;
+      el.playText.textContent = '播放題目';
+      el.meaning.hidden = audio;
+      el.meaning.textContent = '「' + zh(c, c.t) + '」';
+      el.ask.textContent = audio ? '聽到的是哪一個字？' : '的英文是哪一個？';
+      var order = c.swap ? [1, 0] : [0, 1];
+      el.choices.innerHTML = order.map(function (k, n) {
+        return '<button class="ls-choice" type="button" data-k="' + k + '"><span class="mono">' + LETTERS[n] + '</span><b lang="en">' + esc(word(c, k)) + '</b></button>';
+      }).join('');
+      el.fb.innerHTML = '';
+      el.next.hidden = true;
+      if (audio && autoplay) setTimeout(function () { playQ(); }, 180);
+    }
+    function playQ() {
+      var c = q();
+      if (TTS.say(word(c, c.t))) { el.playText.textContent = '再聽一次'; st.started = true; }
+    }
+    function answer(k) {
+      var c = q();
+      if (c.pick !== null) return;
+      c.pick = k;
+      var right = k === c.t;
+      if (right) st.score++;
+      el.score.textContent = '答對 ' + st.score;
+      $$('.ls-choice', el.choices).forEach(function (b) {
+        var bk = +b.getAttribute('data-k');
+        b.disabled = true;
+        if (bk === c.t) b.classList.add('is-right');
+        else if (bk === k) b.classList.add('is-wrong');
+      });
+      var both = [0, 1].map(function (x) {
+        return '<li><button class="ls-mini-say" type="button" data-say="' + esc(word(c, x)) + '"' + (TTS.ok ? '' : ' hidden') + ' aria-label="播放 ' + esc(word(c, x)) + '">' +
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6"/></svg></button>' +
+          '<b lang="en">' + esc(word(c, x)) + '</b><span>' + esc(zh(c, x)) + '</span></li>';
+      }).join('');
+      el.fb.innerHTML = '<p class="ls-verdict ' + (right ? 'ok' : 'ng') + '">' + (right ? '答對了！' : '這題是 <b lang="en">' + esc(word(c, c.t)) + '</b>') + '</p>' +
+        '<ul class="ls-pair">' + both + '</ul><p class="ls-why">' + esc(c.p[4] || '') + '</p>';
+      el.next.hidden = false;
+      el.next.textContent = st.i + 1 < st.deck.length ? '下一題' : '看成績';
+      el.next.focus({ preventScroll: true });
+    }
+    function finish() {
+      st.done = true;
+      stage.hidden = true;
+      var n = st.deck.length, s = st.score;
+      var msg = s === n ? '全對！耳朵很厲害。' : s >= n - 2 ? '很不錯，再玩一次把錯的聽熟。' : '這幾組本來就容易聽錯，多聽幾次會越來越準。';
+      var wrong = st.deck.filter(function (c) { return c.pick !== c.t; });
+      el.end.innerHTML = '<p class="pe-score"><b>' + s + '</b><span>/ ' + n + '</span></p><p class="pe-msg">' + msg + '</p>' +
+        (wrong.length ? '<p class="pe-sub">要再多聽的字：' + wrong.map(function (c) { return '<b lang="en">' + esc(word(c, 0)) + '／' + esc(word(c, 1)) + '</b>'; }).join('、') + '</p>' : '') +
+        '<div class="pe-actions"><button class="btn btn-solid" type="button" data-ls-again>再玩一次</button>' +
+        '<button class="btn btn-ghost" type="button" data-ls-switch>' + (st.mode === 'audio' && TTS.ok ? '改用看中文選字' : (TTS.ok ? '改用聽發音選字' : '換一批題目')) + '</button></div>';
+      el.end.hidden = false;
+      var best = store.get('cs-listen-best', 0);
+      if (s > best) store.set('cs-listen-best', s);
+    }
+    el.play.addEventListener('click', playQ);
+    el.choices.addEventListener('click', function (e) { var b = e.target.closest('[data-k]'); if (b) answer(+b.getAttribute('data-k')); });
+    el.fb.addEventListener('click', function (e) { var b = e.target.closest('[data-say]'); if (b) TTS.say(b.getAttribute('data-say')); });
+    el.next.addEventListener('click', function () { if (st.i + 1 < st.deck.length) { st.i++; show(true); } else finish(); });
+    el.end.addEventListener('click', function (e) {
+      if (e.target.closest('[data-ls-again]')) start();
+      else if (e.target.closest('[data-ls-switch]')) { if (TTS.ok) setMode(st.mode === 'audio' ? 'meaning' : 'audio'); else start(); }
+    });
+    function setMode(m) {
+      st.mode = m;
+      $$('[data-mode]', el.mode).forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-mode') === m)); });
+      el.tip.hidden = m !== 'audio' && TTS.ok;
+      start();
+    }
+    el.mode.addEventListener('click', function (e) { var b = e.target.closest('[data-mode]'); if (b && b.getAttribute('data-mode') !== st.mode) setMode(b.getAttribute('data-mode')); });
+    setMode(st.mode);
+  }
+
+  /* ---------- 18. 克漏字挑戰 ---------- */
+  function initCloze() {
+    var sets = (PLAY.cloze || []).filter(function (s) { return s && s.questions && s.questions.length; });
+    var box = $('#czQ');
+    if (!box || !sets.length) { var tb = $('#tabCloze'); if (tb) tb.hidden = true; return; }
+    var el = { level: $('#czLevel'), dots: $('#czDots'), passage: $('#czPassage'), end: $('#czEnd'), grid: $('.cz-grid'),
+      cta: $('#czCta'), ctaText: $('#czCtaText'), ctaPv: $('#czCtaPreview'), ctaBuy: $('#czCtaBuy') };
+    var st = { lv: 0, qs: [], i: 0 };
+    el.level.innerHTML = sets.map(function (s, i) {
+      return '<button type="button" data-lv="' + i + '" aria-pressed="' + (i === 0) + '">' + esc(s.label) + '</button>';
+    }).join('');
+
+    function set() { return sets[st.lv]; }
+    function build() {
+      var s = set();
+      st.qs = s.questions.map(function (q, k) { return { q: q, n: k + 1, bonus: false, pick: null }; })
+        .concat((s.bonus || []).map(function (q, k) { return { q: q, n: k + 1, bonus: true, pick: null }; }));
+      st.i = 0;
+      el.grid.hidden = false; el.end.hidden = true;
+      var html = esc(s.passage).replace(/\{(\d+)\}/g, function (_, n) {
+        return '<button class="cz-blank" type="button" data-go="' + (n - 1) + '"><span class="n">(' + n + ')</span><span class="f">＿＿＿</span></button>';
+      });
+      el.passage.innerHTML = '<header class="cz-head"><span class="mono">' + esc(s.label) + '・Unit 1・P01</span><b>' + esc(s.title) + '</b><i lang="en">' + esc(s.en || '') + '</i></header>' +
+        '<p class="cz-text" lang="en">' + html + '</p>' + (s.vocab ? '<p class="cz-vocab"><b>單字小幫手</b>' + esc(s.vocab) + '</p>' : '');
+      var p = findItem(s.book);
+      if (el.cta && p) {
+        el.cta.setAttribute('data-cta', s.book);
+        el.ctaText.innerHTML = '題目來自<strong>《' + esc(p.title) + '》</strong>Unit 1 第 1 篇。全書 50 篇、220 題，每一題都有詳解。';
+        el.ctaPv.setAttribute('data-preview', s.book);
+        el.ctaBuy.setAttribute('data-buy', s.book);
+        fillCtas(el.cta.parentNode);
+        bindLinks(el.cta);
+      }
+      render();
+    }
+    function render() {
+      var s = set(), c = st.qs[st.i], q = c.q;
+      el.dots.innerHTML = st.qs.map(function (x, k) {
+        var cls = x.pick === null ? '' : (x.pick === x.q.answer ? ' is-right' : ' is-wrong');
+        var label = x.bonus ? (s.bonusLabel || '挑戰') + ' ' + x.n : '第 ' + x.n + ' 題';
+        return '<li><button type="button" class="' + cls.trim() + (x.bonus ? ' is-bonus' : '') + '" data-go="' + k + '"' + (k === st.i ? ' aria-current="step"' : '') + ' aria-label="' + esc(label) + '">' + (x.bonus ? '★' : x.n) + '</button></li>';
+      }).join('');
+      $$('.cz-blank', el.passage).forEach(function (b) {
+        var k = +b.getAttribute('data-go'), x = st.qs[k];
+        b.classList.toggle('is-current', k === st.i);
+        b.classList.remove('is-right', 'is-wrong');
+        var f = $('.f', b);
+        if (x.pick !== null) {
+          f.textContent = x.q.options[x.pick];
+          b.classList.add(x.pick === x.q.answer ? 'is-right' : 'is-wrong');
+        } else f.textContent = '＿＿＿';
+      });
+      el.passage.classList.toggle('is-dim', c.bonus);
+      var head = c.bonus
+        ? '<p class="cz-qh"><em>' + esc(s.bonusLabel || '挑戰題') + '</em>第 ' + c.n + ' 題・不在短文裡</p><p class="cz-stem" lang="en">' + esc(q.stem || '') + '</p>'
+        : '<p class="cz-qh"><em>短文</em>第 (' + c.n + ') 格該填什麼？</p>';
+      var opts = q.options.map(function (o, k) {
+        var cls = '';
+        if (c.pick !== null) { if (k === q.answer) cls = ' is-right'; else if (k === c.pick) cls = ' is-wrong'; }
+        return '<button class="cz-opt' + cls + '" type="button" data-pick="' + k + '"' + (c.pick !== null ? ' disabled' : '') + '><span class="mono">(' + LETTERS[k] + ')</span><span lang="en">' + esc(o) + '</span></button>';
+      }).join('');
+      var fb = '';
+      if (c.pick !== null) {
+        var ok = c.pick === q.answer;
+        fb = '<div class="cz-fb ' + (ok ? 'ok' : 'ng') + '"><b>' + (ok ? '答對了！' : '正解是 (' + LETTERS[q.answer] + ') ' + esc(q.options[q.answer])) + '</b><p>' + esc(q.why || '') + '</p></div>';
+      }
+      var answered = st.qs.filter(function (x) { return x.pick !== null; }).length;
+      var nextIdx = nextOpen();
+      var nav = c.pick !== null
+        ? '<div class="cz-nav"><button class="btn btn-solid" type="button" data-next>' + (nextIdx === -1 ? '看成績' : '下一題') + '</button></div>'
+        : '';
+      box.innerHTML = head + '<div class="cz-opts">' + opts + '</div>' + fb + nav +
+        '<p class="cz-count mono">已作答 ' + answered + ' / ' + st.qs.length + '</p>';
+    }
+    function nextOpen() {
+      for (var k = 1; k <= st.qs.length; k++) { var j = (st.i + k) % st.qs.length; if (st.qs[j].pick === null) return j; }
+      return -1;
+    }
+    function finish() {
+      var n = st.qs.length, s = st.qs.filter(function (x) { return x.pick === x.q.answer; }).length;
+      var other = sets[(st.lv + 1) % sets.length];
+      var msg = s === n ? '全對！這個程度你已經很穩了。' : s >= n - 2 ? '很接近滿分，看一下錯的那幾題的解析。' : '錯的題目都有解析，弄懂一次就不容易再錯。';
+      el.grid.hidden = true;
+      el.end.innerHTML = '<p class="pe-score"><b>' + s + '</b><span>/ ' + n + '</span></p><p class="pe-msg">' + msg + '</p>' +
+        '<div class="pe-actions"><button class="btn btn-solid" type="button" data-cz-review>回去看解析</button>' +
+        '<button class="btn btn-ghost" type="button" data-cz-again>重新作答</button>' +
+        (sets.length > 1 ? '<button class="btn btn-ghost" type="button" data-cz-other>換' + esc(other.label) + '程度</button>' : '') + '</div>';
+      el.end.hidden = false;
+    }
+    el.level.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-lv]');
+      if (!b) return;
+      st.lv = +b.getAttribute('data-lv');
+      $$('[data-lv]', el.level).forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+      build();
+    });
+    function goTo(k) { st.i = k; render(); }
+    el.dots.addEventListener('click', function (e) { var b = e.target.closest('[data-go]'); if (b) goTo(+b.getAttribute('data-go')); });
+    el.passage.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-go]');
+      if (!b) return;
+      goTo(+b.getAttribute('data-go'));
+      if (window.innerWidth < 980) box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    });
+    box.addEventListener('click', function (e) {
+      var p = e.target.closest('[data-pick]');
+      if (p) {
+        var c = st.qs[st.i];
+        if (c.pick === null) { c.pick = +p.getAttribute('data-pick'); render(); var nb = $('[data-next]', box); if (nb) nb.focus({ preventScroll: true }); }
+        return;
+      }
+      if (e.target.closest('[data-next]')) {
+        var nx = nextOpen();
+        if (nx === -1) finish(); else goTo(nx);
+      }
+    });
+    el.end.addEventListener('click', function (e) {
+      if (e.target.closest('[data-cz-review]')) { el.end.hidden = true; el.grid.hidden = false; goTo(0); }
+      else if (e.target.closest('[data-cz-again]')) build();
+      else if (e.target.closest('[data-cz-other]')) { var b = $$('[data-lv]', el.level)[(st.lv + 1) % sets.length]; if (b) b.click(); }
+    });
+    build();
+  }
+
+  /* ---------- 19. 選書小幫手 ---------- */
+  function initFinder() {
+    var wrap = $('#finder'), out = $('#finderResult');
+    if (!wrap || !out) return;
+    var pick = { grade: null, goal: null };
+    // 推薦規則：[書號, 推薦理由, 補充說明（可留空）, 可先玩的練習]
+    var RULES = {
+      'el-mid|vocab': ['CS-EL-EN-V01', '先用 8 個自然發音規則學會「看字就會唸」，再用 10 個生活主題背 120 個字。中年級從這本開始最輕鬆。', '', 'tabCards'],
+      'el-high|vocab': ['CS-EL-EN-V01', '高年級要把國小該會的 120 個字補齊，順便把發音規則和易混淆字整理清楚，升國中前打好底。', '單字穩了之後，可以接著練《國小克漏字 50 篇》。', 'tabCards'],
+      'el-mid|read': ['CS-EL-EN-W01', '50 篇動物、美食、自然主題的知識短文，三選一的題型，每單元先看文法小抄再作答，中年級也做得來。', '如果單字量還不夠，可以先從《國小必背單字總整理》開始。', 'tabCloze'],
+      'el-high|read': ['CS-EL-EN-W01', '用 50 篇短文練 be 動詞、時態、介系詞這些國小必考文法，書末每一題都有白話詳解，可以自己訂正。', '', 'tabCloze'],
+      'el-mid|write': ['CS-EL-EN-V01', '國小階段還不需要專門練作文，先把單字和發音打穩，之後寫句子才寫得出來。琢學堂的寫作講義從國中開始。', '', 'tabCards'],
+      'el-high|write': ['CS-EL-EN-W01', '國小先多讀短文、熟悉句型，寫作會更順。琢學堂的寫作講義從國中開始，升國中再接著用。', '', 'tabCloze'],
+      'jh|vocab': ['CS-JH-EN-W01', '國中單字題本還在準備中。這本克漏字每一篇都附核心字彙和搭配用法，可以邊練題邊背單字。', '《750 題國中核心單字測驗題本》籌備中，出版後會公告。', 'tabCloze'],
+      'jh|read': ['CS-JH-EN-W01', '50 篇 AI、氣候、運動等時事短文，考時態、子句、花費動詞這些會考常見文法。每 5 篇限時 18 分鐘練配速。', '想同時練寫作，可以買雙冊套組更划算。', 'tabCloze'],
+      'jh|write': ['CS-MS-EN-T01', '16 個常考題目，每題都有國中、高中、進階三個程度的範文。國中段考先看第一級，照著寫就有架構。', '寫完可以先用下面的「作文體檢」檢查一次。', 'checker'],
+      'sh|vocab': ['CS-MS-EN-T01', '目前沒有高中單字書。這本的高中級與進階級範文用了大量升級用字，邊讀範文邊累積最實用。', '', 'checker'],
+      'sh|read': ['CS-JH-EN-W01', '目前沒有高中克漏字題本。如果時態、子句這些國中文法還不穩，用這本 50 篇快速補強，再銜接高中閱讀。', '', 'tabCloze'],
+      'sh|write': ['CS-MS-EN-T01', '學測作文至少 120 字、分兩段。這本的高中級、進階級範文直接示範段落怎麼排、用字怎麼升級。', '寫完可以先用下面的「作文體檢」檢查一次。', 'checker']
+    };
+    var PLAY_LABEL = { tabCards: '先玩單字卡', tabCloze: '先試克漏字挑戰', tabListen: '先玩聽音辨字', checker: '先用作文體檢' };
+    function render() {
+      if (!pick.grade || !pick.goal) { out.hidden = true; return; }
+      var r = RULES[pick.grade + '|' + pick.goal];
+      var p = r && findItem(r[0]);
+      if (!p || p.show === false) { out.hidden = true; return; }
+      var playLink = r[3] === 'checker'
+        ? '<a class="btn btn-text" href="#checker">' + PLAY_LABEL.checker + ' →</a>'
+        : '<a class="btn btn-text" href="#play" data-play-tab="' + r[3] + '">' + PLAY_LABEL[r[3]] + ' →</a>';
+      out.innerHTML =
+        '<div class="fr-book">' + miniBook(p) + '</div>' +
+        '<div class="fr-copy"><span class="fr-k">建議先讀</span><h3>' + esc(p.title) + '</h3><p>' + esc(r[1]) + '</p>' +
+        (r[2] ? '<p class="fr-note">' + esc(r[2]) + '</p>' : '') +
+        '<p class="fr-price">' + priceHTML(p) + '</p></div>' +
+        '<div class="fr-actions">' +
+        (canPreview(p) ? '<button class="btn btn-ghost" type="button" data-preview="' + esc(p.sku) + '">免費試閱 3 頁</button>' : '') +
+        '<a class="btn btn-solid" href="#" data-buy="' + esc(p.sku) + '" target="_blank" rel="noopener noreferrer">' + esc(buyText(p)) + '</a>' +
+        playLink + '</div>';
+      paintLogos(out);
+      bindLinks(out);
+      var wasHidden = out.hidden;
+      out.hidden = false;
+      out.classList.remove('is-in'); void out.offsetWidth; out.classList.add('is-in');
+      if (wasHidden && window.innerWidth < 900) setTimeout(function () { out.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }, 60);
+    }
+    $$('.finder-opts', wrap).forEach(function (g) {
+      g.addEventListener('click', function (e) {
+        var b = e.target.closest('[data-v]');
+        if (!b) return;
+        pick[g.getAttribute('data-q')] = b.getAttribute('data-v');
+        $$('[data-v]', g).forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+        render();
+      });
+    });
+  }
+
+  /* ---------- 20. 團購試算 ---------- */
+  function initCalc() {
+    var rowsEl = $('#calcRows');
+    if (!rowsEl) return;
+    var books = SHOWN.filter(function (p) { return p.format === 'print' && !isSoon(p); });
+    var priced = books.filter(hasPrice);
+    var calcBox = $('#calc');
+    if (!priced.length) { if (calcBox) calcBox.hidden = true; return; }
+    var qty = {};
+    priced.forEach(function (p) { qty[p.sku] = 0; });
+    var unpriced = books.filter(function (p) { return !hasPrice(p); });
+    rowsEl.innerHTML = priced.map(function (p) {
+      var ok = true;
+      return '<li class="calc-row' + (ok ? '' : ' is-off') + '">' +
+        '<div class="calc-info"><b>' + esc(p.title) + '</b><span>' + (ok ? money(p.price) + '／本' : '定價公布後就能試算') + '</span></div>' +
+        (ok ? '<div class="stepper" role="group" aria-label="' + esc(p.title) + ' 本數">' +
+          '<button type="button" data-step="-1" data-sku="' + esc(p.sku) + '" aria-label="減少一本">−</button>' +
+          '<input type="number" inputmode="numeric" min="0" max="999" value="0" data-sku="' + esc(p.sku) + '" aria-label="本數" />' +
+          '<button type="button" data-step="1" data-sku="' + esc(p.sku) + '" aria-label="增加一本">＋</button></div>' : '<span class="calc-tbd">—</span>') +
+        '</li>';
+    }).join('') + (unpriced.length ? '<li class="calc-off-note">還沒定價的：' + unpriced.map(function (p) { return '《' + esc(p.title) + '》'; }).join('、') + '，定價公布後會自動加入試算。</li>' : '');
+    var el = { fill: $('#calcFill'), next: $('#calcNext'), lines: $('#calcLines'), copy: $('#calcCopy'), mail: $('#calcMail') };
+    function calc() {
+      var n = 0, sub = 0, items = [];
+      priced.forEach(function (p) { var q = qty[p.sku] || 0; if (q > 0) { n += q; sub += q * p.price; items.push({ p: p, q: q }); } });
+      var off = n >= 10 ? Math.round(sub * 0.1) : 0;
+      return { n: n, sub: sub, off: off, total: sub - off, items: items, free: n >= 5, gift: n >= 10 };
+    }
+    function summaryText(r) {
+      var lines = ['【琢學堂團購試算】'];
+      r.items.forEach(function (x) { lines.push('・' + x.p.title + ' × ' + x.q + ' 本'); });
+      lines.push('共 ' + r.n + ' 本，小計 ' + money(r.sub));
+      if (r.off) lines.push('團購 9 折 −' + money(r.off));
+      lines.push('運費：' + (r.free ? '免運' : '依超商運費計算'));
+      lines.push('預估金額：' + money(r.total) + (r.gift ? '（主揪再送 1 本）' : ''));
+      return lines.join('\n');
+    }
+    function render() {
+      var r = calc();
+      el.fill.style.width = Math.min(100, r.n * 10) + '%';
+      el.fill.classList.toggle('is-done', r.n >= 10);
+      el.next.innerHTML = r.n === 0 ? '先選要買幾本。'
+        : r.n < 5 ? '再 <b>' + (5 - r.n) + ' 本</b>就免運。'
+        : r.n < 10 ? '已免運！再 <b>' + (10 - r.n) + ' 本</b>整單打 9 折，主揪再送 1 本。'
+        : '已達最高優惠：免運＋整單 9 折＋主揪送 1 本。';
+      el.lines.innerHTML =
+        '<div><dt>本數</dt><dd>' + r.n + ' 本</dd></div>' +
+        '<div><dt>小計</dt><dd>' + money(r.sub) + '</dd></div>' +
+        '<div' + (r.off ? '' : ' class="is-muted"') + '><dt>團購 9 折</dt><dd>' + (r.off ? '−' + money(r.off) : '滿 10 本') + '</dd></div>' +
+        '<div' + (r.free ? '' : ' class="is-muted"') + '><dt>運費</dt><dd>' + (r.free ? '免運' : '滿 5 本免運') + '</dd></div>' +
+        (r.gift ? '<div><dt>主揪贈書</dt><dd>＋1 本</dd></div>' : '') +
+        '<div class="calc-total"><dt>預估金額</dt><dd>' + money(r.total) + '</dd></div>';
+      el.copy.disabled = r.n === 0;
+      var body = r.n ? summaryText(r) + '\n\n取貨門市：\n聯絡人：' : '';
+      el.mail.setAttribute('href', 'mailto:' + EMAIL + '?subject=' + encodeURIComponent('【琢學堂】團購洽詢（' + r.n + ' 本）') + (body ? '&body=' + encodeURIComponent(body) : ''));
+      el.mail.classList.toggle('is-disabled', r.n === 0);
+      el.mail.setAttribute('aria-disabled', String(r.n === 0));
+      $$('input[data-sku]', rowsEl).forEach(function (i) { if (document.activeElement !== i) i.value = qty[i.getAttribute('data-sku')]; });
+      $$('[data-step="-1"]', rowsEl).forEach(function (b) { b.disabled = !qty[b.getAttribute('data-sku')]; });
+    }
+    rowsEl.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-step]');
+      if (!b) return;
+      var k = b.getAttribute('data-sku');
+      qty[k] = Math.max(0, Math.min(999, (qty[k] || 0) + (+b.getAttribute('data-step'))));
+      render();
+    });
+    rowsEl.addEventListener('input', function (e) {
+      var i = e.target.closest('input[data-sku]');
+      if (!i) return;
+      var v = parseInt(i.value, 10);
+      qty[i.getAttribute('data-sku')] = isNaN(v) ? 0 : Math.max(0, Math.min(999, v));
+      render();
+    });
+    rowsEl.addEventListener('focusout', function (e) { if (e.target.matches && e.target.matches('input[data-sku]')) render(); });
+    el.copy.addEventListener('click', function () { var r = calc(); if (r.n) copyText(summaryText(r), '已複製團購清單，可以直接貼給同學或來信詢問。'); });
+    el.mail.addEventListener('click', function (e) { if (calc().n === 0) { e.preventDefault(); toast('先選要買幾本，再寄信詢問。'); } });
+    render();
+  }
+
+  /* ---------- 21. 動態效果共用 ---------- */
+  var RM = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var FINE = !!(window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches);
+  var HAS_IO = 'IntersectionObserver' in window;
+  function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
+  function seg(p, a, b) { return clamp((p - a) / (b - a), 0, 1); }
+  function easeIO(t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+  function band(p, a, b, c, d) {
+    if (p <= a || p >= d) return 0;
+    if (p < b) return (p - a) / (b - a);
+    if (p <= c) return 1;
+    return 1 - (p - c) / (d - c);
+  }
+  // 只在元素出現在畫面時才跑的動畫迴圈
+  function inViewLoop(el, fn) {
+    var on = false, raf = 0;
+    function tick(now) { raf = 0; if (!on) return; fn(now); raf = requestAnimationFrame(tick); }
+    if (!HAS_IO) { on = true; raf = requestAnimationFrame(tick); return; }
+    new IntersectionObserver(function (es) {
+      on = es[0].isIntersecting;
+      if (on && !raf) raf = requestAnimationFrame(tick);
+    }, { rootMargin: '120px 0px' }).observe(el);
+  }
+
+  /* ---------- 22. 首頁立體書：跟著滑鼠轉、手機自動輕晃、往下捲時視差 ---------- */
+  function initHeroMotion() {
+    var hero = $('#hero'), shelf = $('#heroShelf'), vis = $('.hero-visual');
+    if (!hero || !shelf || RM) return;
+    var tx = 0, ty = 0, x = 0, y = 0, t0 = performance.now();
+    if (FINE) {
+      hero.addEventListener('pointermove', function (e) {
+        tx = clamp((e.clientX - innerWidth * 0.62) / (innerWidth * 0.45), -1, 1);
+        ty = clamp((e.clientY - innerHeight * 0.5) / (innerHeight * 0.5), -1, 1);
+      });
+      hero.addEventListener('pointerleave', function () { tx = 0; ty = 0; });
+    }
+    inViewLoop(hero, function (now) {
+      if (!FINE) { var s = (now - t0) / 1000; tx = Math.sin(s * 0.55) * 0.55; ty = Math.cos(s * 0.4) * 0.22; }
+      x += (tx - x) * 0.065; y += (ty - y) * 0.065;
+      shelf.style.setProperty('--px', x.toFixed(4));
+      shelf.style.setProperty('--py', y.toFixed(4));
+      shelf.style.setProperty('--gx', (30 + x * 38).toFixed(1) + '%');
+      shelf.style.setProperty('--gy', (22 + y * 30).toFixed(1) + '%');
+      if (vis && innerWidth >= 960) {
+        var sy = Math.min(window.scrollY || 0, innerHeight);
+        vis.style.transform = 'translate3d(0,' + (sy * 0.14).toFixed(1) + 'px,0)';
+      } else if (vis) vis.style.transform = '';
+    });
+  }
+
+  /* ---------- 23. 翻開一本琢學堂：捲動時書本立起、打開、翻頁 ---------- */
+  function initInside() {
+    var sec = $('#inside'), track = $('#insideTrack'), book = $('#openBook'), stage = $('#insideStage');
+    if (!sec || !track || !book || !stage) return;
+    paintLogos(sec);
+    var rot = $('.ob-rot', book), body = $('.ob-body', book), shadow = $('.ob-shadow', book);
+    var leaves = [0, 1, 2].map(function (i) { return $('[data-leaf="' + i + '"]', book); });
+    var caps = $$('.inside-cap', sec), dots = $$('.inside-dots i', sec);
+    var W = 300, px = 0, py = 0, tpx = 0, tpy = 0, last = -1, HH = 68;
+
+    function layout() {
+      var sw = stage.clientWidth, sh = stage.clientHeight || innerHeight * 0.6;
+      W = Math.floor(Math.min(320, (sw - 8) / 2.08, (sh - 30) / 1.414 / 1.04));
+      W = Math.max(130, W);
+      book.style.setProperty('--bw', W + 'px');
+      HH = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--header-h')) || 68;
+      last = -1;
+    }
+    function paint(p) {
+      var t0 = easeIO(seg(p, 0.02, 0.17));
+      var o = [easeIO(seg(p, 0.18, 0.32)), easeIO(seg(p, 0.46, 0.58)), easeIO(seg(p, 0.70, 0.82))];
+      var tEnd = easeIO(seg(p, 0.9, 1));
+      var rx = 58 - 50 * t0 + 5 * tEnd - py * 4;
+      var rz = 20 * (1 - t0);
+      var ry = px * 7 * t0;
+      var sc = 0.8 + 0.2 * t0 - 0.05 * tEnd;
+      var lift = 40 * (1 - t0);
+      rot.style.transform = 'translate3d(0,' + lift.toFixed(1) + 'px,0) rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg) rotateZ(' + rz.toFixed(2) + 'deg) scale(' + sc.toFixed(3) + ')';
+      body.style.transform = 'translate3d(' + (o[0] * W / 2).toFixed(1) + 'px,0,0)';
+      shadow.style.transform = 'scaleX(' + (1 + o[0]).toFixed(3) + ')';
+      shadow.style.opacity = (0.55 + 0.45 * t0).toFixed(3);
+      leaves.forEach(function (lf, i) {
+        if (!lf) return;
+        var t = o[i], zc = (3 - i) * 1.2, zt = (i + 1) * 1.2;
+        var z = zc + (zt - zc) * t + Math.sin(t * Math.PI) * W * 0.09;
+        lf.style.transform = 'translateZ(' + z.toFixed(2) + 'px) rotateY(' + (-180 * t).toFixed(2) + 'deg)';
+        lf.style.setProperty('--shade', (Math.sin(t * Math.PI) * 0.42).toFixed(3));
+        lf.classList.toggle('is-turned', t > 0.5);
+      });
+      var vis = [band(p, -1, 0, 0.11, 0.17), band(p, 0.25, 0.31, 0.43, 0.48), band(p, 0.55, 0.60, 0.67, 0.72), band(p, 0.79, 0.84, 2, 3)];
+      caps.forEach(function (c, i) {
+        var v = vis[i] || 0;
+        c.style.opacity = v.toFixed(3);
+        c.style.transform = 'translate3d(0,' + ((1 - v) * 26).toFixed(1) + 'px,0)';
+        c.style.visibility = v > 0.02 ? 'visible' : 'hidden';
+        c.classList.toggle('is-active', v > 0.6);
+      });
+      var k = p < 0.18 ? -1 : p < 0.5 ? 0 : p < 0.74 ? 1 : 2;
+      dots.forEach(function (d, i) { d.classList.toggle('on', i === k); });
+    }
+    function progress() {
+      var r = track.getBoundingClientRect();
+      var total = r.height - (innerHeight - HH);
+      return total > 0 ? clamp(-r.top / total, 0, 1) : 0;
+    }
+
+    if (RM) {
+      sec.classList.add('is-static');
+      layout(); paint(0.36);
+      caps.forEach(function (c) { c.style.opacity = 1; c.style.transform = 'none'; c.style.visibility = 'visible'; });
+      window.addEventListener('resize', function () { layout(); paint(0.36); caps.forEach(function (c) { c.style.opacity = 1; c.style.transform = 'none'; c.style.visibility = 'visible'; }); });
+      return;
+    }
+    sec.classList.add('is-scrolly');
+    layout();
+    paint(progress());
+    window.addEventListener('resize', function () { layout(); });
+    if (FINE) {
+      sec.addEventListener('pointermove', function (e) {
+        tpx = clamp((e.clientX / innerWidth) * 2 - 1, -1, 1);
+        tpy = clamp((e.clientY / innerHeight) * 2 - 1, -1, 1);
+      });
+      sec.addEventListener('pointerleave', function () { tpx = 0; tpy = 0; });
+    }
+    inViewLoop(track, function () {
+      px += (tpx - px) * 0.07; py += (tpy - py) * 0.07;
+      var p = progress();
+      if (Math.abs(p - last) > 0.0004 || Math.abs(tpx - px) > 0.002 || Math.abs(tpy - py) > 0.002) { paint(p); last = p; }
+    });
+  }
+
+  /* ---------- 24. 數字跳動 ---------- */
+  function initCounters() {
+    var nums = $$('[data-count]');
+    if (!nums.length || RM || !HAS_IO) return;
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        io.unobserve(en.target);
+        var el = en.target, to = +el.getAttribute('data-count'), start = performance.now(), dur = 1300 + Math.min(to, 400) * 1.5;
+        (function step(now) {
+          var t = Math.min(1, (now - start) / dur), e = t === 1 ? 1 : 1 - Math.pow(2, -10 * t);
+          el.textContent = String(Math.round(to * e));
+          if (t < 1) requestAnimationFrame(step);
+        })(start);
+      });
+    }, { threshold: 0.6 });
+    nums.forEach(function (n) { n.textContent = '0'; io.observe(n); });
+  }
+
+  /* ---------- 25. 關於琢學堂：文字隨捲動逐字點亮 ---------- */
+  function initStatement() {
+    var el = $('#statement');
+    if (!el || RM) return;
+    var text = el.textContent.trim();
+    el.innerHTML = '<span class="sr-only">' + esc(text) + '</span><span aria-hidden="true">' +
+      Array.from(text).map(function (ch) { return '<span class="ch">' + esc(ch) + '</span>'; }).join('') + '</span>';
+    el.classList.add('is-split');
+    var chs = $$('.ch', el), n = chs.length, lit = 0;
+    inViewLoop(el, function () {
+      var r = el.getBoundingClientRect(), vh = innerHeight;
+      var p = clamp((vh * 0.78 - r.top) / (r.height + vh * 0.3), 0, 1);
+      var k = Math.round(p * n);
+      if (k > lit) for (var i = lit; i < k; i++) chs[i].classList.add('on');
+      else if (k < lit) for (var j = k; j < lit; j++) chs[j].classList.remove('on');
+      lit = k;
+    });
+  }
+
+  /* ---------- 26. 書封 3D 傾斜＋反光（滑鼠） ---------- */
+  function initTilt() {
+    if (RM || !FINE) return;
+    var SEL = '.card-cover, .fr-book, [data-cta-book], #ctaBook';
+    document.addEventListener('pointermove', function (e) {
+      var c = e.target.closest ? e.target.closest(SEL) : null;
+      if (!c) return;
+      var bk = $('.mini-book', c);
+      if (!bk) return;
+      var r = c.getBoundingClientRect();
+      var x = clamp((e.clientX - r.left) / r.width, 0, 1) - 0.5, y = clamp((e.clientY - r.top) / r.height, 0, 1) - 0.5;
+      bk.classList.add('is-tilt');
+      bk.style.transform = 'perspective(760px) rotateY(' + (x * 18).toFixed(2) + 'deg) rotateX(' + (-y * 14).toFixed(2) + 'deg) translateZ(14px)';
+      bk.style.setProperty('--gx', ((x + 0.5) * 100).toFixed(1) + '%');
+      bk.style.setProperty('--gy', ((y + 0.5) * 100).toFixed(1) + '%');
+    }, { passive: true });
+    document.addEventListener('pointerout', function (e) {
+      var c = e.target.closest ? e.target.closest(SEL) : null;
+      if (!c || (e.relatedTarget && c.contains(e.relatedTarget))) return;
+      var bk = $('.mini-book', c);
+      if (bk) { bk.classList.remove('is-tilt'); bk.style.transform = ''; }
+    });
+  }
+
   /* ---------- 啟動 ---------- */
   safe('Logo', initLogo);
   safe('外部連結', initLinks);
@@ -2929,6 +4860,17 @@ const SAMPLE_NOTICES = {
   safe('試閱', initPreview);
   safe('作文體檢機', initChecker);
   safe('團購方案', initPlans);
+  safe('選書小幫手', initFinder);
+  safe('免費練習分頁', initPlayTabs);
+  safe('單字卡', initCards);
+  safe('聽音辨字', initListen);
+  safe('克漏字挑戰', initCloze);
+  safe('團購試算', initCalc);
+  safe('首頁立體書', initHeroMotion);
+  safe('翻開一本琢學堂', initInside);
+  safe('數字跳動', initCounters);
+  safe('文字點亮', initStatement);
+  safe('書封傾斜', initTilt);
   safe('常見問題', initFaq);
   safe('進場動畫', initReveal);
   safe('結構化資料', injectJsonLd);
