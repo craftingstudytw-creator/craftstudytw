@@ -15,6 +15,90 @@
   <meta property="og:title" content="琢學堂｜CraftStudy — 升學複習・課外精進" />
   <meta property="og:description" content="把題目、推導與空白，好好印在一張紙上。全系列開放線上翻頁試閱，提供電子版 PDF 與實體膠裝本。" />
   <meta property="og:url" content="https://craftstudytw.com/" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="琢學堂｜CraftStudy — 獨立編印升學講義與線上試閱室" />
+  <meta name="twitter:description" content="把題目、推導與空白，好好印在一張紙上。全系列開放線上翻頁試閱，提供電子版 PDF 與實體膠裝本。" />
+
+  <!-- Structured Data (JSON-LD) for Search Engines -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "琢學堂｜CraftStudy",
+    "url": "https://craftstudytw.com/",
+    "email": "craftingstudytw@gmail.com",
+    "description": "專注編印黑白極簡、重視推導與留白的升學複習及專業教材，提供電子版 PDF 與霧膜實體膠裝本。"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    "name": "琢學堂出版書目",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "item": {
+          "@type": "Book",
+          "name": "國中英文時事素養克漏字 50 篇全真題本",
+          "identifier": "CS-JH-EN-W01",
+          "offers": { "@type": "AggregateOffer", "priceCurrency": "TWD", "lowPrice": 220, "highPrice": 320 }
+        }
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "item": {
+          "@type": "Book",
+          "name": "國高中英文寫作分級實戰講義",
+          "identifier": "CS-MS-EN-T01",
+          "offers": { "@type": "AggregateOffer", "priceCurrency": "TWD", "lowPrice": 250, "highPrice": 360 }
+        }
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "item": {
+          "@type": "Book",
+          "name": "國中會考數學－相似形與圓 終極重點聖經",
+          "identifier": "CS-JH-MA-G01",
+          "offers": { "@type": "AggregateOffer", "priceCurrency": "TWD", "lowPrice": 240, "highPrice": 350 }
+        }
+      },
+      {
+        "@type": "ListItem",
+        "position": 4,
+        "item": {
+          "@type": "Book",
+          "name": "高中英文中譯英 50 篇全真範例與解析",
+          "identifier": "CS-SH-EN-W01",
+          "offers": { "@type": "AggregateOffer", "priceCurrency": "TWD", "lowPrice": 230, "highPrice": 340 }
+        }
+      },
+      {
+        "@type": "ListItem",
+        "position": 5,
+        "item": {
+          "@type": "Book",
+          "name": "商用英文與多益 990 滿分終極聖經",
+          "identifier": "CS-EX-EN-G02",
+          "offers": { "@type": "AggregateOffer", "priceCurrency": "TWD", "lowPrice": 260, "highPrice": 380 }
+        }
+      },
+      {
+        "@type": "ListItem",
+        "position": 6,
+        "item": {
+          "@type": "Book",
+          "name": "系統程式 System Programming 滿分精華筆記",
+          "identifier": "CS-UN-CS-G01",
+          "offers": { "@type": "Offer", "priceCurrency": "TWD", "price": 280 }
+        }
+      }
+    ]
+  }
+  </script>
 
   <!-- Inline Monochrome Brand Favicon -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23F7F6F2' stroke='%23181816' stroke-width='3'/%3E%3Cpath d='M16 44 L20 24 Q26 25 31 30 L31 44 Q24 40 16 44 Z' fill='%23ffffff' stroke='%23181816' stroke-width='2.2' stroke-linejoin='round'/%3E%3Cpath d='M48 44 L44 24 Q38 25 33 30 L33 44 Q40 40 48 44 Z' fill='%23ffffff' stroke='%23181816' stroke-width='2.2' stroke-linejoin='round'/%3E%3Crect x='30' y='16' width='4' height='15' rx='2' fill='%23181816'/%3E%3Cpolygon points='30,31 34,31 32,39' fill='%23181816'/%3E%3C/svg%3E" />
@@ -66,11 +150,17 @@
               '0%': { opacity: '0', transform: 'translateY(8px)' },
               '100%': { opacity: '1', transform: 'translateY(0)' },
             },
+            badgePop: {
+              '0%': { transform: 'scale(1)' },
+              '45%': { transform: 'scale(1.32)' },
+              '100%': { transform: 'scale(1)' },
+            },
           },
           animation: {
             'turn-next': 'pageTurnNext 0.24s cubic-bezier(0.22, 1, 0.36, 1) forwards',
             'turn-prev': 'pageTurnPrev 0.24s cubic-bezier(0.22, 1, 0.36, 1) forwards',
             'fade-up': 'fadeSlideUp 0.22s ease-out forwards',
+            'badge-pop': 'badgePop 0.28s cubic-bezier(0.22, 1, 0.36, 1)',
           },
         },
       },
@@ -106,16 +196,63 @@
       );
     }
 
-    /* Preview zoom levels */
-    .preview-zoom-90 { font-size: 90%; }
-    .preview-zoom-100 { font-size: 100%; }
-    .preview-zoom-115 { font-size: 112%; }
+    /* Genuine proportional zoom for Reading Room sample pages */
+    .preview-zoom-90 .preview-zoom-inner { zoom: 0.9; }
+    .preview-zoom-100 .preview-zoom-inner { zoom: 1; }
+    .preview-zoom-115 .preview-zoom-inner { zoom: 1.14; }
+
+    /* Smooth accordion transition using CSS Grid */
+    .faq-grid {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .faq-grid[data-open="true"] {
+      grid-template-rows: 1fr;
+    }
+    .faq-grid > div {
+      overflow: hidden;
+    }
+
+    /* Subtle monochrome custom scrollbar */
+    .editorial-scroll::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .editorial-scroll::-webkit-scrollbar-track {
+      background: #EFECE6;
+    }
+    .editorial-scroll::-webkit-scrollbar-thumb {
+      background: #C7C3B8;
+    }
+    .editorial-scroll::-webkit-scrollbar-thumb:hover {
+      background: #8A8880;
+    }
+
+    /* Respect reduced motion preferences */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    /* Clean print layout */
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #FFFFFF !important; }
+      .paper-grain::before { display: none !important; }
+    }
   </style>
 </head>
 <body class="paper-grain bg-paper text-ink font-sans antialiased selection:bg-ink selection:text-paper overflow-x-hidden">
 
+  <!-- Skip to Main Content (Accessibility) -->
+  <a href="#catalog" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[80] focus:px-4 focus:py-2 focus:bg-ink focus:text-paper focus:text-xs">跳至書目總覽</a>
+
   <!-- ==================== TOP EDITORIAL NOTICE BAR ==================== -->
-  <div class="bg-ink text-paper/90 text-[11px] tracking-wide border-b border-ink">
+  <div class="bg-ink text-paper/90 text-[11px] tracking-wide border-b border-ink no-print">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 py-2 flex flex-wrap items-center justify-between gap-2">
       <div class="flex items-center gap-2.5">
         <span class="font-mono text-[10px] px-1.5 py-0.5 border border-paper/30 text-paper/80">NOTICE</span>
@@ -129,10 +266,15 @@
   </div>
 
   <!-- ==================== STICKY MASTHEAD NAVIGATION ==================== -->
-  <header class="sticky top-0 z-40 bg-paper/95 backdrop-blur-sm border-b border-rule">
+  <header id="site-header" class="sticky top-0 z-40 bg-paper/95 backdrop-blur-sm border-b border-rule no-print">
+    <!-- Subtle Reading Progress Hairline -->
+    <div class="absolute bottom-0 left-0 right-0 h-[1.5px] bg-transparent pointer-events-none">
+      <div id="scroll-progress" class="h-full bg-ink w-0 transition-[width] duration-75 ease-out"></div>
+    </div>
+
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 sm:h-[70px] flex items-center justify-between gap-4">
       <!-- Brand Seal & Title -->
-      <a href="#top" class="flex items-center gap-3 group focus:outline-none">
+      <a href="#top" class="flex items-center gap-3 group focus:outline-none focus-visible:ring-2 focus-visible:ring-ink">
         <div id="nav-logo-slot" class="w-10 h-10 shrink-0 transition-transform duration-300 group-hover:rotate-[-4deg]"></div>
         <div class="leading-none">
           <div class="font-serif font-bold text-base sm:text-[18px] tracking-[0.14em] text-ink flex items-baseline gap-2">
@@ -146,10 +288,10 @@
 
       <!-- Desktop Navigation -->
       <nav class="hidden md:flex items-center gap-8 text-[13px] font-medium text-muted" aria-label="主導覽列">
-        <a href="#catalog" class="hover:text-ink transition-colors py-1 border-b border-transparent hover:border-ink">書目總覽</a>
-        <a href="#craft" class="hover:text-ink transition-colors py-1 border-b border-transparent hover:border-ink">排版與印刷</a>
-        <a href="#ordering" class="hover:text-ink transition-colors py-1 border-b border-transparent hover:border-ink">購買與團購</a>
-        <a href="#faq" class="hover:text-ink transition-colors py-1 border-b border-transparent hover:border-ink">常見問題</a>
+        <a href="#catalog" data-nav-section="catalog" class="desktop-nav-link hover:text-ink transition-colors py-1 border-b border-transparent hover:border-ink">書目總覽</a>
+        <a href="#craft" data-nav-section="craft" class="desktop-nav-link hover:text-ink transition-colors py-1 border-b border-transparent hover:border-ink">排版與印刷</a>
+        <a href="#ordering" data-nav-section="ordering" class="desktop-nav-link hover:text-ink transition-colors py-1 border-b border-transparent hover:border-ink">購買與團購</a>
+        <a href="#faq" data-nav-section="faq" class="desktop-nav-link hover:text-ink transition-colors py-1 border-b border-transparent hover:border-ink">常見問題</a>
       </nav>
 
       <!-- Right Actions -->
@@ -157,12 +299,12 @@
         <button
           id="open-cart-btn"
           type="button"
-          class="inline-flex items-center gap-2.5 px-4 py-2 bg-ink text-paper text-xs sm:text-[13px] font-medium hover:bg-charcoal active:translate-y-[1px] transition-all cursor-pointer"
+          class="inline-flex items-center gap-2.5 px-4 py-2 bg-ink text-paper text-xs sm:text-[13px] font-medium hover:bg-charcoal active:translate-y-[1px] transition-all cursor-pointer focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-ink"
           aria-label="開啟訂購清單"
         >
           <span>訂購清單</span>
           <span class="w-px h-3 bg-paper/25"></span>
-          <span id="cart-badge" class="font-mono text-xs">0</span>
+          <span id="cart-badge" class="font-mono text-xs inline-block">0</span>
         </button>
 
         <button
@@ -181,7 +323,7 @@
     </div>
 
     <!-- Mobile Dropdown Menu -->
-    <div id="mobile-menu" class="hidden md:hidden bg-paper border-t border-rule px-4 py-3 space-y-1">
+    <div id="mobile-menu" class="hidden md:hidden bg-paper border-t border-rule px-4 py-3 space-y-1 shadow-lg">
       <a href="#catalog" class="mobile-nav-link flex items-center justify-between px-2 py-2.5 text-sm text-ink border-b border-rule/60">
         <span>書目總覽</span><span class="font-mono text-[10px] text-subtle">01</span>
       </a>
@@ -227,7 +369,7 @@
               href="#catalog"
               class="inline-flex items-center justify-center gap-3 px-7 py-3.5 bg-ink text-paper text-sm font-medium hover:bg-charcoal transition-colors"
             >
-              <span>瀏覽全部 6 本書目</span>
+              <span>瀏覽全部 <span id="hero-catalog-count">6</span> 本書目</span>
               <span class="font-mono text-xs opacity-75">↓</span>
             </a>
             <button
@@ -249,9 +391,15 @@
             tabindex="0"
             class="group relative w-full max-w-[310px] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-ink"
             title="點擊封面進入線上試閱室"
+            aria-label="點擊封面試閱《國中英文時事素養克漏字 50 篇全真題本》"
           >
-            <!-- Subtle ground plate -->
-            <div class="absolute -inset-4 bg-stone/70 border border-rule/80 -z-10"></div>
+            <!-- Subtle ground plate with editorial corner marks -->
+            <div class="absolute -inset-4 bg-stone/70 border border-rule/80 -z-10">
+              <span class="absolute -top-px -left-px w-2.5 h-2.5 border-t border-l border-ink/50"></span>
+              <span class="absolute -top-px -right-px w-2.5 h-2.5 border-t border-r border-ink/50"></span>
+              <span class="absolute -bottom-px -left-px w-2.5 h-2.5 border-b border-l border-ink/50"></span>
+              <span class="absolute -bottom-px -right-px w-2.5 h-2.5 border-b border-r border-ink/50"></span>
+            </div>
 
             <!-- Physical Book Wrapper with Paper Edge -->
             <div class="relative flex transition-transform duration-500 ease-out group-hover:-translate-y-1.5">
@@ -287,7 +435,7 @@
                   <div class="mt-7 -mx-5 -ml-7 pl-7 pr-5 py-3 bg-ink text-paper">
                     <div class="flex items-center justify-between text-[11px]">
                       <span class="font-medium tracking-wide">全 220 題・附獨立詳解別冊</span>
-                      <span class="font-mono text-[10px] text-paper/70 group-hover:translate-x-1 transition-transform">試閱 →</span>
+                      <span class="font-mono text-[10px] text-paper/80 group-hover:translate-x-1 transition-transform">試閱 →</span>
                     </div>
                   </div>
                 </div>
@@ -306,7 +454,7 @@
         </div>
       </div>
 
-      <!-- Print Specification Ledger (Replaces generic AI trust icons) -->
+      <!-- Print Specification Ledger -->
       <div class="mt-14 pt-6 border-t border-ink/80 grid grid-cols-2 lg:grid-cols-4 gap-y-5 gap-x-6 text-xs">
         <div class="lg:border-r lg:border-rule lg:pr-5">
           <div class="font-mono text-[10px] text-subtle uppercase tracking-wider">FORMAT / 開本尺寸</div>
@@ -346,12 +494,20 @@
         </p>
       </div>
 
-      <!-- Controls Bar: Editorial Underline Tabs + Search + View Switch -->
+      <!-- Controls Bar: Editorial Underline Tabs + Print Filter + Search + View Switch -->
       <div class="mt-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div id="filter-pills" class="flex flex-wrap items-center gap-x-5 gap-y-2 border-b border-rule lg:border-none pb-2 lg:pb-0"></div>
 
-        <div class="flex items-center gap-2.5 w-full lg:w-auto">
-          <div class="relative flex-1 lg:w-64">
+        <div class="flex flex-wrap sm:flex-nowrap items-center gap-2 w-full lg:w-auto">
+          <button
+            id="print-only-toggle"
+            type="button"
+            aria-pressed="false"
+            class="px-3 py-2 border border-rule bg-sheet text-xs text-muted hover:border-ink hover:text-ink transition-colors cursor-pointer shrink-0"
+            title="只顯示提供實體膠裝本的書目"
+          >僅看有實體本</button>
+
+          <div class="relative flex-1 lg:w-56 min-w-[170px]">
             <svg class="w-4 h-4 text-subtle absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M10.5 18a7.5 7.5 0 1 1 0-15 7.5 7.5 0 0 1 0 15z" />
             </svg>
@@ -359,6 +515,7 @@
               id="catalog-search"
               type="text"
               placeholder="搜尋書名、科目或編號..."
+              aria-label="搜尋書目"
               class="w-full pl-9 pr-8 py-2 bg-sheet border border-rule text-xs sm:text-sm text-ink placeholder:text-subtle focus:outline-none focus:border-ink transition-colors"
             />
             <button
@@ -374,12 +531,14 @@
             <button
               id="view-grid-btn"
               type="button"
+              aria-pressed="true"
               class="px-2.5 py-2 text-xs font-medium bg-ink text-paper transition-colors cursor-pointer"
               title="書封陳列"
             >陳列</button>
             <button
               id="view-list-btn"
               type="button"
+              aria-pressed="false"
               class="px-2.5 py-2 text-xs font-medium text-muted hover:text-ink transition-colors cursor-pointer"
               title="書目索引表"
             >索引表</button>
@@ -397,15 +556,15 @@
       <div id="catalog-grid" class="mt-5 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7"></div>
 
       <!-- Bibliography Index Table View -->
-      <div id="catalog-list-wrap" class="hidden mt-5 bg-sheet border border-rule overflow-x-auto">
-        <table class="w-full text-left border-collapse min-w-[720px]">
+      <div id="catalog-list-wrap" class="hidden mt-5 bg-sheet border border-rule overflow-x-auto editorial-scroll">
+        <table class="w-full text-left border-collapse min-w-[780px]">
           <thead>
             <tr class="border-b border-ink text-[11px] font-mono text-muted uppercase bg-stone/50">
               <th class="py-3 px-4 font-medium">編號</th>
               <th class="py-3 px-4 font-medium">書名與重點規格</th>
               <th class="py-3 px-4 font-medium">適用階段</th>
               <th class="py-3 px-4 font-medium">頁數</th>
-              <th class="py-3 px-4 font-medium text-right">電子 / 實體</th>
+              <th class="py-3 px-4 font-medium">選擇版本</th>
               <th class="py-3 px-4 font-medium text-right">操作</th>
             </tr>
           </thead>
@@ -416,7 +575,7 @@
       <!-- Empty Search State -->
       <div id="catalog-empty" class="hidden py-16 text-center bg-sheet border border-rule mt-6">
         <div class="font-serif font-semibold text-base text-ink">沒有找到符合條件的書目</div>
-        <p class="text-xs text-muted mt-1.5">試試別的關鍵字，或切回「全部書目」瀏覽。</p>
+        <p class="text-xs text-muted mt-1.5">試試別的關鍵字，或重設目前的篩選條件。</p>
         <button
           id="reset-filter-btn"
           type="button"
@@ -466,14 +625,14 @@
         <div class="lg:col-span-7 bg-paper border border-rule p-5 sm:p-7">
           <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-rule">
             <span class="font-mono text-[11px] uppercase tracking-wider text-muted">INTERACTIVE SPECIMEN · 點擊切換檢視</span>
-            <div id="specimen-tabs" class="inline-flex border border-rule bg-sheet text-xs">
-              <button type="button" data-spec-tab="margin" class="spec-tab px-3 py-1.5 bg-ink text-paper font-medium transition-colors cursor-pointer">留白與字級</button>
-              <button type="button" data-spec-tab="solution" class="spec-tab px-3 py-1.5 text-muted hover:text-ink transition-colors cursor-pointer">雙軌詳解</button>
-              <button type="button" data-spec-tab="binding" class="spec-tab px-3 py-1.5 text-muted hover:text-ink transition-colors cursor-pointer">紙質與裝訂</button>
+            <div id="specimen-tabs" class="inline-flex border border-rule bg-sheet text-xs" role="tablist" aria-label="排版規格檢視">
+              <button type="button" role="tab" aria-selected="true" data-spec-tab="margin" class="spec-tab px-3 py-1.5 bg-ink text-paper font-medium transition-colors cursor-pointer">留白與字級</button>
+              <button type="button" role="tab" aria-selected="false" data-spec-tab="solution" class="spec-tab px-3 py-1.5 text-muted hover:text-ink transition-colors cursor-pointer">雙軌詳解</button>
+              <button type="button" role="tab" aria-selected="false" data-spec-tab="binding" class="spec-tab px-3 py-1.5 text-muted hover:text-ink transition-colors cursor-pointer">紙質與裝訂</button>
             </div>
           </div>
 
-          <div id="specimen-stage" class="mt-5 min-h-[270px]"></div>
+          <div id="specimen-stage" class="mt-5 min-h-[270px]" role="tabpanel"></div>
         </div>
       </div>
     </div>
@@ -667,7 +826,7 @@
   </footer>
 
   <!-- ==================== FLOATING ACTIONS (BACK-TO-TOP + LINE) ==================== -->
-  <div class="fixed bottom-5 right-4 sm:right-6 z-30 flex flex-col items-end gap-2">
+  <div class="fixed bottom-5 right-4 sm:right-6 z-30 flex flex-col items-end gap-2 no-print">
     <button
       id="back-to-top-btn"
       type="button"
@@ -697,52 +856,74 @@
   <!-- ==================== READING ROOM (FLIPBOOK PREVIEW MODAL) ==================== -->
   <div
     id="preview-modal"
-    class="fixed inset-0 z-50 hidden items-center justify-center bg-ink/70 backdrop-blur-[2px] p-2 sm:p-5"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-ink/70 backdrop-blur-[2px] p-2 sm:p-5 no-print"
     role="dialog"
     aria-modal="true"
+    aria-hidden="true"
     aria-labelledby="preview-modal-title"
   >
     <div class="w-full max-w-4xl max-h-[94vh] bg-stone border border-rule-dark shadow-2xl flex flex-col overflow-hidden">
       <!-- Top Reading Room Bar -->
-      <div class="bg-paper border-b border-rule px-4 sm:px-6 py-3 flex items-center justify-between gap-3 shrink-0">
-        <div class="min-w-0">
-          <div class="flex items-center gap-2">
-            <span id="preview-sku" class="text-[10px] font-mono px-1.5 py-0.5 bg-ink text-paper"></span>
-            <span class="text-[11px] text-subtle hidden sm:inline font-mono">READING ROOM · 鍵盤 ← / → 翻頁</span>
-            <span class="text-[11px] text-subtle sm:hidden">左右滑動翻頁</span>
+      <div class="bg-paper border-b border-rule px-4 sm:px-6 py-3 flex flex-col gap-2.5 shrink-0">
+        <div class="flex items-start justify-between gap-3">
+          <div class="min-w-0">
+            <div class="flex flex-wrap items-center gap-2">
+              <span id="preview-sku" class="text-[10px] font-mono px-1.5 py-0.5 bg-ink text-paper"></span>
+              <span id="preview-meta-pill" class="text-[10px] font-mono text-muted"></span>
+              <span class="text-[11px] text-subtle hidden md:inline font-mono">· 鍵盤 ← / → 翻頁</span>
+            </div>
+            <h3 id="preview-modal-title" class="font-serif font-bold text-sm sm:text-base text-ink truncate mt-1"></h3>
           </div>
-          <h3 id="preview-modal-title" class="font-serif font-bold text-sm sm:text-base text-ink truncate mt-1"></h3>
+
+          <!-- Top Right Controls -->
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button
+              id="preview-share-btn"
+              type="button"
+              class="px-2.5 py-2 border border-rule bg-sheet text-[11px] text-muted hover:text-ink hover:border-ink transition-colors cursor-pointer inline-flex items-center gap-1.5"
+              title="複製此書的專屬試閱連結"
+            >
+              <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 0 0-5.656 0l-4 4a4 4 0 1 0 5.656 5.656l1.102-1.101m-.758-4.899a4 4 0 0 0 5.656 0l4-4a4 4 0 0 0-5.656-5.656l-1.1 1.1" />
+              </svg>
+              <span class="hidden sm:inline">分享連結</span>
+            </button>
+
+            <button
+              id="close-preview-btn"
+              type="button"
+              class="p-2 border border-rule bg-sheet text-ink hover:bg-stone transition-colors cursor-pointer"
+              aria-label="關閉試閱室"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            </button>
+          </div>
         </div>
 
-        <!-- Reader Appearance Controls + Close -->
-        <div class="flex items-center gap-2 shrink-0">
-          <!-- Paper Tone Switch -->
-          <div class="hidden sm:inline-flex border border-rule bg-sheet text-[11px]" title="切換紙張底色">
-            <button id="preview-tone-white" type="button" class="px-2 py-1 bg-ink text-paper cursor-pointer">純白</button>
-            <button id="preview-tone-cream" type="button" class="px-2 py-1 text-muted hover:text-ink cursor-pointer">米紙</button>
+        <!-- Reader Appearance Controls (Available on both Mobile & Desktop) -->
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-rule/70 text-[11px]">
+          <span class="text-subtle sm:hidden">左右滑動頁面可翻頁</span>
+          <span class="text-subtle hidden sm:inline font-mono text-[10px]">READING PREFERENCES · 模擬紙色與閱讀縮放</span>
+          <div class="flex items-center gap-2 ml-auto">
+            <!-- Paper Tone Switch -->
+            <div class="inline-flex border border-rule bg-sheet text-[11px]" role="group" aria-label="切換紙張底色">
+              <button id="preview-tone-white" type="button" aria-pressed="true" class="px-2.5 py-1 bg-ink text-paper cursor-pointer">純白</button>
+              <button id="preview-tone-cream" type="button" aria-pressed="false" class="px-2.5 py-1 text-muted hover:text-ink cursor-pointer">米紙</button>
+            </div>
+            <!-- Font Zoom Controls -->
+            <div class="inline-flex items-center border border-rule bg-sheet text-[11px] font-mono" role="group" aria-label="調整試閱字級">
+              <button id="preview-font-dec" type="button" class="px-2 py-1 text-muted hover:text-ink disabled:opacity-35 cursor-pointer" aria-label="縮小字級">A-</button>
+              <span id="preview-font-label" class="px-2 py-1 border-x border-rule text-ink min-w-[44px] text-center">100%</span>
+              <button id="preview-font-inc" type="button" class="px-2 py-1 text-muted hover:text-ink disabled:opacity-35 cursor-pointer" aria-label="放大字級">A+</button>
+            </div>
           </div>
-          <!-- Font Zoom Controls -->
-          <div class="hidden sm:inline-flex items-center border border-rule bg-sheet text-[11px] font-mono" title="調整試閱字級">
-            <button id="preview-font-dec" type="button" class="px-2 py-1 text-muted hover:text-ink cursor-pointer">A-</button>
-            <span id="preview-font-label" class="px-1.5 py-1 border-x border-rule text-ink">100%</span>
-            <button id="preview-font-inc" type="button" class="px-2 py-1 text-muted hover:text-ink cursor-pointer">A+</button>
-          </div>
-
-          <button
-            id="close-preview-btn"
-            type="button"
-            class="p-2 border border-rule bg-sheet text-ink hover:bg-stone transition-colors cursor-pointer"
-            aria-label="關閉試閱室"
-          >
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-            </svg>
-          </button>
         </div>
       </div>
 
       <!-- Page Stage -->
-      <div id="preview-stage" class="flex-1 overflow-y-auto px-3 py-5 sm:px-8 sm:py-7 flex flex-col items-center">
+      <div id="preview-stage" class="flex-1 overflow-y-auto editorial-scroll px-3 py-5 sm:px-8 sm:py-7 flex flex-col items-center">
         <!-- Chapter / Page Tabs -->
         <div id="preview-page-tabs" class="flex flex-wrap justify-center items-center gap-2 mb-5"></div>
 
@@ -810,7 +991,7 @@
   </div>
 
   <!-- ==================== ORDER & GROUP-BUY DRAWER ==================== -->
-  <div id="cart-overlay" class="fixed inset-0 z-50 hidden">
+  <div id="cart-overlay" class="fixed inset-0 z-50 hidden no-print" aria-hidden="true">
     <div id="cart-backdrop" class="absolute inset-0 bg-ink/55 backdrop-blur-[1px] opacity-0 transition-opacity duration-200"></div>
     <aside
       id="cart-drawer"
@@ -857,8 +1038,13 @@
         </div>
       </div>
 
+      <!-- Mixed Format Guidance Notice (Shown only when both PDF & Print are in cart) -->
+      <div id="cart-mixed-notice" class="hidden px-5 py-2.5 bg-cream border-b border-rule text-[11px] text-charcoal leading-relaxed">
+        <strong>混搭提醒：</strong>清單同時含電子版與實體本。可分別於 Portaly 與蝦皮結帳，或直接複製明細傳官方 LINE 統一安排合購優惠。
+      </div>
+
       <!-- Cart Items -->
-      <div id="cart-items-container" class="flex-1 overflow-y-auto px-5 py-4 space-y-3"></div>
+      <div id="cart-items-container" class="flex-1 overflow-y-auto editorial-scroll px-5 py-4 space-y-3"></div>
 
       <!-- Summary & Checkout -->
       <div class="border-t border-rule bg-sheet px-5 py-4 space-y-3">
@@ -906,7 +1092,7 @@
   <div
     id="toast-container"
     aria-live="polite"
-    class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] flex flex-col items-center gap-2 pointer-events-none w-[92%] max-w-md"
+    class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] flex flex-col items-center gap-2 pointer-events-none w-[92%] max-w-md no-print"
   ></div>
 
   <!-- ==================== APPLICATION SCRIPT ==================== -->
@@ -930,22 +1116,23 @@
       // 1. INLINE BRAND SEAL SVG GENERATOR
       // =========================================================================
       function createBrandLogoSVG(uid) {
+        const safeId = String(uid).replace(/[^a-zA-Z0-9_-]/g, '');
         return `
           <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" class="w-full h-full block" role="img" aria-label="琢學堂 CraftStudy 商標">
             <defs>
-              <path id="topArc-${uid}" d="M 34,102 A 66,66 0 0,1 166,102" />
-              <path id="bottomArc-${uid}" d="M 32,108 A 68,68 0 0,0 168,108" />
+              <path id="topArc-${safeId}" d="M 34,102 A 66,66 0 0,1 166,102" />
+              <path id="bottomArc-${safeId}" d="M 32,108 A 68,68 0 0,0 168,108" />
             </defs>
             <circle cx="100" cy="100" r="96" fill="#FFFFFF" />
             <circle cx="100" cy="100" r="93" fill="none" stroke="#181816" stroke-width="3.6" />
             <circle cx="100" cy="100" r="86" fill="none" stroke="#444440" stroke-width="1.2" />
 
             <text fill="#181816" font-family="'Noto Serif TC', Georgia, serif" font-size="22" font-weight="700" letter-spacing="8">
-              <textPath href="#topArc-${uid}" startOffset="50%" text-anchor="middle">琢學堂</textPath>
+              <textPath href="#topArc-${safeId}" startOffset="50%" text-anchor="middle">琢學堂</textPath>
             </text>
 
             <text fill="#181816" font-family="'IBM Plex Mono', sans-serif" font-size="13.5" font-weight="600" letter-spacing="2.2">
-              <textPath href="#bottomArc-${uid}" startOffset="50%" text-anchor="middle">CRAFT STUDY</textPath>
+              <textPath href="#bottomArc-${safeId}" startOffset="50%" text-anchor="middle">CRAFT STUDY</textPath>
             </text>
 
             <g stroke="#787670" stroke-width="1.15" stroke-linecap="round">
@@ -980,7 +1167,7 @@
       }
 
       // =========================================================================
-      // 2. CATALOG DATA & SAMPLE PAGES
+      // 2. CATALOG DATA & SAMPLE PAGES（維持現有 6 本書目）
       // =========================================================================
       const STAGE_FILTERS = [
         { id: 'ALL', label: '全部書目' },
@@ -1721,8 +1908,8 @@
       // Interactive Print & Layout Specimen Content
       const SPECIMEN_TABS = {
         margin: `
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div class="bg-sheet border border-rule p-4 space-y-2.5 opacity-70">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 animate-fade-up">
+            <div class="bg-sheet border border-rule p-4 space-y-2.5 opacity-75">
               <div class="flex items-center justify-between text-[10px] font-mono text-subtle">
                 <span>一般市售排版</span><span>壓迫感高</span>
               </div>
@@ -1756,7 +1943,7 @@
           </div>
         `,
         solution: `
-          <div class="bg-sheet border border-rule p-5 space-y-4">
+          <div class="bg-sheet border border-rule p-5 space-y-4 animate-fade-up">
             <div class="flex items-center justify-between border-b border-rule pb-2.5">
               <span class="font-serif font-bold text-sm text-ink">題目與詳解分離設計</span>
               <span class="font-mono text-[10px] text-subtle">DUAL-TRACK SOLUTION</span>
@@ -1776,7 +1963,7 @@
           </div>
         `,
         binding: `
-          <div class="bg-sheet border border-rule p-5 space-y-4">
+          <div class="bg-sheet border border-rule p-5 space-y-4 animate-fade-up">
             <div class="flex items-center justify-between border-b border-rule pb-2.5">
               <span class="font-serif font-bold text-sm text-ink">實體膠裝本印製規格</span>
               <span class="font-mono text-[10px] text-subtle">PHYSICAL SPEC</span>
@@ -1809,6 +1996,10 @@
           a: '透過 Portaly 結帳完成後，系統會立刻寄出下載連結，半夜下單也能馬上讀。檔案為高解析 A4 純黑白排版，匯進 iPad（GoodNotes / Notability）手寫，或購買者本人自行列印紙本練習都可以。',
         },
         {
+          q: '電子版與實體膠裝本的內容一樣嗎？可以混搭湊優惠嗎？',
+          a: '兩者收錄的題目、圖解與詳解內容完全一致，差別在於載體與使用習慣（平板數位筆記 vs. 實體紙本手寫）。只要加入本頁的「訂購清單」，不限科目與電子／實體版本都可以混搭累計本數，並透過官方 LINE 確認合購折抵方式。',
+        },
+        {
           q: '實體膠裝本要怎麼買？大概幾天會收到？',
           a: '單本或少量購買直接到「蝦皮官方賣場」下單最方便，支援超商取貨付款與蝦皮免運券。現貨書目通常 2 個工作天內寄出；若是班親 10 本以上團購，會安排統一印製，約需 3–5 個工作天。',
         },
@@ -1830,6 +2021,7 @@
       // 3. STATE MANAGEMENT
       // =========================================================================
       let activeStage = 'ALL';
+      let printOnlyFilter = false;
       let searchQuery = '';
       let viewMode = 'grid'; // 'grid' | 'list'
       const cardFormatState = {};
@@ -1837,6 +2029,7 @@
 
       let cart = loadCartFromStorage();
       let confirmClearCart = false;
+      let cartCloseTimer = null;
 
       let previewSku = null;
       let previewPageIdx = 0;
@@ -1845,6 +2038,7 @@
       const zoomSteps = [90, 100, 115];
       let previewZoomIdx = 1;
       let touchStartX = 0;
+      let lastFocusedEl = null;
 
       function loadCartFromStorage() {
         try {
@@ -1862,7 +2056,7 @@
         try {
           localStorage.setItem(SITE_CONFIG.cartStorageKey, JSON.stringify(cart));
         } catch (err) {
-          // ignore
+          // ignore storage quota / private mode errors
         }
       }
 
@@ -1889,6 +2083,10 @@
           .replace(/>/g, '&gt;')
           .replace(/"/g, '&quot;')
           .replace(/'/g, '&#39;');
+      }
+
+      function pad2(n) {
+        return String(n).padStart(2, '0');
       }
 
       async function copyTextSafe(text) {
@@ -1918,6 +2116,17 @@
         }
       }
 
+      function flashButtonText(btn, tempText, duration = 1500) {
+        if (!btn) return;
+        const original = btn.dataset.origLabel || btn.textContent;
+        btn.dataset.origLabel = original;
+        btn.textContent = tempText;
+        clearTimeout(btn._flashTimer);
+        btn._flashTimer = setTimeout(() => {
+          btn.textContent = original;
+        }, duration);
+      }
+
       function isConfiguredUrl(url) {
         return Boolean(url && !url.includes('請填入'));
       }
@@ -1939,6 +2148,47 @@
         return books.find((b) => b.sku === sku);
       }
 
+      function hasPrintEdition(book) {
+        return Boolean(book && book.pricePrint !== null && Number(book.pricePrint) > 0);
+      }
+
+      function getCartQtyFor(sku, format) {
+        const hit = cart.find((i) => i.sku === sku && i.format === format);
+        return hit ? hit.qty : 0;
+      }
+
+      function buildShareUrl(sku) {
+        try {
+          const url = new URL(window.location.href);
+          url.searchParams.set('book', sku);
+          url.hash = '';
+          return url.toString();
+        } catch (err) {
+          return `https://craftstudytw.com/?book=${encodeURIComponent(sku)}`;
+        }
+      }
+
+      function syncUrlWithPreview(sku) {
+        try {
+          const url = new URL(window.location.href);
+          if (sku) {
+            url.searchParams.set('book', sku);
+          } else {
+            url.searchParams.delete('book');
+          }
+          window.history.replaceState(null, '', url.toString());
+        } catch (err) {
+          // ignore on restricted file:// origins
+        }
+      }
+
+      function pulseCartBadge() {
+        const badge = document.getElementById('cart-badge');
+        badge.classList.remove('animate-badge-pop');
+        void badge.offsetWidth;
+        badge.classList.add('animate-badge-pop');
+      }
+
       // =========================================================================
       // 5. CATALOG FILTERING & DUAL-MODE RENDERING (GRID / INDEX TABLE)
       // =========================================================================
@@ -1946,11 +2196,13 @@
         const container = document.getElementById('filter-pills');
         container.innerHTML = STAGE_FILTERS.map((f) => {
           const active = activeStage === f.id;
-          const count = f.id === 'ALL' ? books.length : books.filter((b) => b.stage === f.id).length;
+          const count = f.id === 'ALL'
+            ? books.filter((b) => !printOnlyFilter || hasPrintEdition(b)).length
+            : books.filter((b) => b.stage === f.id && (!printOnlyFilter || hasPrintEdition(b))).length;
           const cls = active
             ? 'text-ink border-b-2 border-ink font-semibold'
             : 'text-muted border-b-2 border-transparent hover:text-ink';
-          return `<button type="button" data-stage="${f.id}" class="filter-pill pb-1.5 text-xs sm:text-[13px] transition-colors cursor-pointer ${cls}">${f.label} <span class="font-mono text-[10px] opacity-60">${count}</span></button>`;
+          return `<button type="button" data-stage="${f.id}" aria-pressed="${active}" class="filter-pill pb-1.5 text-xs sm:text-[13px] transition-colors cursor-pointer ${cls}">${f.label} <span class="font-mono text-[10px] opacity-60">${count}</span></button>`;
         }).join('');
 
         container.querySelectorAll('.filter-pill').forEach((btn) => {
@@ -1965,11 +2217,64 @@
       function getFilteredBooks() {
         const q = searchQuery.trim().toLowerCase();
         return books.filter((b) => {
+          if (printOnlyFilter && !hasPrintEdition(b)) return false;
           const matchStage = activeStage === 'ALL' || b.stage === activeStage;
           if (!matchStage) return false;
           if (!q) return true;
           const haystack = `${b.sku} ${b.title} ${b.subject} ${b.stageLabel} ${b.tag} ${b.specs}`.toLowerCase();
           return haystack.includes(q);
+        });
+      }
+
+      function getAddButtonLabel(sku, format, shortMode = false) {
+        const qty = getCartQtyFor(sku, format);
+        if (shortMode) return qty > 0 ? `已加 (${qty})` : '加入';
+        return qty > 0 ? `加入清單 (${qty})` : '加入清單';
+      }
+
+      // Local in-place update when toggling a book's PDF/Print format (avoids full re-render & SVG flicker)
+      function updateBookFormatUI(sku) {
+        const book = findBook(sku);
+        if (!book) return;
+        const selectedFmt = hasPrintEdition(book) ? (cardFormatState[sku] || 'pdf') : 'pdf';
+        cardFormatState[sku] = selectedFmt;
+
+        // Grid buttons
+        document.querySelectorAll(`.fmt-switch-btn[data-fmt-sku="${CSS.escape(sku)}"]`).forEach((btn) => {
+          const isSelected = btn.getAttribute('data-fmt-val') === selectedFmt;
+          btn.setAttribute('aria-pressed', String(isSelected));
+          btn.className = `fmt-switch-btn px-3 py-2 border text-left transition-colors cursor-pointer ${
+            isSelected
+              ? 'border-ink bg-paper text-ink'
+              : 'border-rule bg-sheet text-muted hover:border-rule-dark'
+          }`;
+        });
+
+        // List buttons
+        document.querySelectorAll(`.list-fmt-btn[data-fmt-sku="${CSS.escape(sku)}"]`).forEach((btn) => {
+          const isSelected = btn.getAttribute('data-fmt-val') === selectedFmt;
+          btn.setAttribute('aria-pressed', String(isSelected));
+          btn.className = `list-fmt-btn px-2 py-1 text-[11px] font-mono border transition-colors cursor-pointer ${
+            isSelected
+              ? 'border-ink bg-ink text-paper'
+              : 'border-rule bg-sheet text-muted hover:border-ink hover:text-ink'
+          }`;
+        });
+
+        // Sync add buttons label
+        document.querySelectorAll(`[data-add-sku="${CSS.escape(sku)}"]`).forEach((btn) => {
+          const shortMode = btn.hasAttribute('data-short-label');
+          btn.textContent = getAddButtonLabel(sku, selectedFmt, shortMode);
+        });
+      }
+
+      function syncAllCatalogAddButtons() {
+        books.forEach((b) => {
+          const fmt = hasPrintEdition(b) ? (cardFormatState[b.sku] || 'pdf') : 'pdf';
+          document.querySelectorAll(`[data-add-sku="${CSS.escape(b.sku)}"]`).forEach((btn) => {
+            const shortMode = btn.hasAttribute('data-short-label');
+            btn.textContent = getAddButtonLabel(b.sku, fmt, shortMode);
+          });
         });
       }
 
@@ -1996,7 +2301,7 @@
           listWrap.classList.add('hidden');
 
           grid.innerHTML = filtered.map((b, idx) => {
-            const hasPrint = b.pricePrint !== null && Number(b.pricePrint) > 0;
+            const hasPrint = hasPrintEdition(b);
             if (!hasPrint) cardFormatState[b.sku] = 'pdf';
             const selectedFmt = cardFormatState[b.sku] || 'pdf';
 
@@ -2004,9 +2309,12 @@
               <article class="bg-sheet border border-rule hover:border-ink/60 transition-colors flex flex-col group">
                 <!-- Tactile Monochrome Book Display Stage -->
                 <div
-                  class="bg-stone/60 px-6 py-7 border-b border-rule flex justify-center cursor-pointer relative"
+                  class="bg-stone/60 px-6 py-7 border-b border-rule flex justify-center cursor-pointer relative focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ink"
+                  role="button"
+                  tabindex="0"
                   data-preview-sku="${escapeHtml(b.sku)}"
                   title="點擊封面翻頁試閱"
+                  aria-label="試閱《${escapeHtml(b.title)}》"
                 >
                   <span class="absolute top-3 left-3 font-mono text-[10px] text-subtle">${escapeHtml(b.sku)}</span>
                   <span class="absolute top-3 right-3 text-[10px] px-1.5 py-0.5 border border-rule-dark bg-paper text-muted">${escapeHtml(b.tag)}</span>
@@ -2030,7 +2338,7 @@
                       </div>
                       <div class="bg-ink text-paper pl-4 pr-3 py-1.5 flex items-center justify-between text-[8.5px] font-mono">
                         <span>${escapeHtml(b.pageCount)}</span>
-                        <span>試閱 →</span>
+                        <span class="group-hover:translate-x-0.5 transition-transform">試閱 →</span>
                       </div>
                     </div>
                     <div class="w-1.5 my-[2px] book-edge border-y border-r border-rule-dark/80 shrink-0"></div>
@@ -2053,6 +2361,7 @@
                       type="button"
                       data-fmt-sku="${escapeHtml(b.sku)}"
                       data-fmt-val="pdf"
+                      aria-pressed="${selectedFmt === 'pdf'}"
                       class="fmt-switch-btn px-3 py-2 border text-left transition-colors cursor-pointer ${
                         selectedFmt === 'pdf'
                           ? 'border-ink bg-paper text-ink'
@@ -2068,6 +2377,7 @@
                             type="button"
                             data-fmt-sku="${escapeHtml(b.sku)}"
                             data-fmt-val="print"
+                            aria-pressed="${selectedFmt === 'print'}"
                             class="fmt-switch-btn px-3 py-2 border text-left transition-colors cursor-pointer ${
                               selectedFmt === 'print'
                                 ? 'border-ink bg-paper text-ink'
@@ -2092,7 +2402,7 @@
                       type="button"
                       data-add-sku="${escapeHtml(b.sku)}"
                       class="py-2.5 px-3 bg-ink text-paper text-xs font-medium hover:bg-charcoal transition-colors cursor-pointer"
-                    >加入清單</button>
+                    >${getAddButtonLabel(b.sku, selectedFmt, false)}</button>
                   </div>
                 </div>
               </article>
@@ -2103,7 +2413,10 @@
           listWrap.classList.remove('hidden');
 
           listBody.innerHTML = filtered.map((b) => {
-            const hasPrint = b.pricePrint !== null && Number(b.pricePrint) > 0;
+            const hasPrint = hasPrintEdition(b);
+            if (!hasPrint) cardFormatState[b.sku] = 'pdf';
+            const selectedFmt = cardFormatState[b.sku] || 'pdf';
+
             return `
               <tr class="hover:bg-paper/80 transition-colors">
                 <td class="py-3.5 px-4 font-mono text-xs text-muted whitespace-nowrap">${escapeHtml(b.sku)}</td>
@@ -2113,14 +2426,40 @@
                 </td>
                 <td class="py-3.5 px-4 text-xs text-muted whitespace-nowrap">${escapeHtml(b.stageLabel)} · ${escapeHtml(b.subject)}</td>
                 <td class="py-3.5 px-4 font-mono text-xs text-muted whitespace-nowrap">${escapeHtml(b.pageCount)}</td>
-                <td class="py-3.5 px-4 font-mono text-xs text-right whitespace-nowrap">
-                  <div class="text-ink">PDF ${formatNT(b.pricePdf)}</div>
-                  <div class="text-subtle mt-0.5">${hasPrint ? '紙本 ' + formatNT(b.pricePrint) : '僅電子版'}</div>
+                <td class="py-3.5 px-4 whitespace-nowrap">
+                  <div class="inline-flex items-center gap-1.5">
+                    <button
+                      type="button"
+                      data-fmt-sku="${escapeHtml(b.sku)}"
+                      data-fmt-val="pdf"
+                      aria-pressed="${selectedFmt === 'pdf'}"
+                      class="list-fmt-btn px-2 py-1 text-[11px] font-mono border transition-colors cursor-pointer ${
+                        selectedFmt === 'pdf'
+                          ? 'border-ink bg-ink text-paper'
+                          : 'border-rule bg-sheet text-muted hover:border-ink hover:text-ink'
+                      }"
+                    >PDF ${formatNT(b.pricePdf)}</button>
+                    ${
+                      hasPrint
+                        ? `<button
+                            type="button"
+                            data-fmt-sku="${escapeHtml(b.sku)}"
+                            data-fmt-val="print"
+                            aria-pressed="${selectedFmt === 'print'}"
+                            class="list-fmt-btn px-2 py-1 text-[11px] font-mono border transition-colors cursor-pointer ${
+                              selectedFmt === 'print'
+                                ? 'border-ink bg-ink text-paper'
+                                : 'border-rule bg-sheet text-muted hover:border-ink hover:text-ink'
+                            }"
+                          >紙本 ${formatNT(b.pricePrint)}</button>`
+                        : `<span class="text-[10px] font-mono text-subtle px-1">僅電子版</span>`
+                    }
+                  </div>
                 </td>
                 <td class="py-3.5 px-4 text-right whitespace-nowrap">
                   <div class="inline-flex items-center gap-1.5">
                     <button type="button" data-preview-sku="${escapeHtml(b.sku)}" class="px-2.5 py-1.5 border border-rule-dark text-xs text-ink hover:border-ink cursor-pointer">試閱</button>
-                    <button type="button" data-add-sku="${escapeHtml(b.sku)}" class="px-2.5 py-1.5 bg-ink text-paper text-xs hover:bg-charcoal cursor-pointer">加入</button>
+                    <button type="button" data-add-sku="${escapeHtml(b.sku)}" data-short-label="true" class="px-2.5 py-1.5 bg-ink text-paper text-xs hover:bg-charcoal cursor-pointer">${getAddButtonLabel(b.sku, selectedFmt, true)}</button>
                   </div>
                 </td>
               </tr>
@@ -2129,15 +2468,25 @@
         }
 
         // Bind events on both views
-        document.querySelectorAll('.fmt-switch-btn').forEach((btn) => {
+        document.querySelectorAll('.fmt-switch-btn, .list-fmt-btn').forEach((btn) => {
           btn.addEventListener('click', () => {
-            cardFormatState[btn.getAttribute('data-fmt-sku')] = btn.getAttribute('data-fmt-val');
-            renderCatalog();
+            const sku = btn.getAttribute('data-fmt-sku');
+            cardFormatState[sku] = btn.getAttribute('data-fmt-val');
+            updateBookFormatUI(sku);
           });
         });
 
         document.querySelectorAll('[data-preview-sku]').forEach((el) => {
-          el.addEventListener('click', () => openPreviewModal(el.getAttribute('data-preview-sku')));
+          const openHandler = () => openPreviewModal(el.getAttribute('data-preview-sku'));
+          el.addEventListener('click', openHandler);
+          if (el.getAttribute('role') === 'button') {
+            el.addEventListener('keydown', (e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                openHandler();
+              }
+            });
+          }
         });
 
         document.querySelectorAll('[data-add-sku]').forEach((btn) => {
@@ -2151,28 +2500,40 @@
       // =========================================================================
       // 6. READING ROOM (PREVIEW MODAL)
       // =========================================================================
-      function openPreviewModal(sku) {
+      function openPreviewModal(sku, syncUrl = true) {
         const book = findBook(sku);
         if (!book) return;
+        lastFocusedEl = document.activeElement;
         previewSku = sku;
         previewPageIdx = 0;
         previewFormat = cardFormatState[sku] || 'pdf';
-        if (!(book.pricePrint > 0)) previewFormat = 'pdf';
+        if (!hasPrintEdition(book)) previewFormat = 'pdf';
 
         const modal = document.getElementById('preview-modal');
         modal.classList.remove('hidden');
         modal.classList.add('flex');
+        modal.setAttribute('aria-hidden', 'false');
         document.body.style.overflow = 'hidden';
 
+        if (syncUrl) syncUrlWithPreview(sku);
         renderPreviewContent('none');
+
+        requestAnimationFrame(() => {
+          document.getElementById('close-preview-btn').focus();
+        });
       }
 
-      function closePreviewModal() {
+      function closePreviewModal(restoreFocus = true) {
         const modal = document.getElementById('preview-modal');
         modal.classList.add('hidden');
         modal.classList.remove('flex');
+        modal.setAttribute('aria-hidden', 'true');
         document.body.style.overflow = '';
         previewSku = null;
+        syncUrlWithPreview(null);
+        if (restoreFocus && lastFocusedEl && typeof lastFocusedEl.focus === 'function') {
+          lastFocusedEl.focus();
+        }
       }
 
       function applyReaderPreferences() {
@@ -2180,22 +2541,29 @@
         const body = document.getElementById('preview-paper-body');
         const whiteBtn = document.getElementById('preview-tone-white');
         const creamBtn = document.getElementById('preview-tone-cream');
+        const decBtn = document.getElementById('preview-font-dec');
+        const incBtn = document.getElementById('preview-font-inc');
         const zoomLabel = document.getElementById('preview-font-label');
 
         sheet.classList.toggle('bg-sheet', previewTone === 'white');
         sheet.classList.toggle('bg-cream', previewTone === 'cream');
 
+        whiteBtn.setAttribute('aria-pressed', String(previewTone === 'white'));
+        creamBtn.setAttribute('aria-pressed', String(previewTone === 'cream'));
+
         whiteBtn.className = previewTone === 'white'
-          ? 'px-2 py-1 bg-ink text-paper cursor-pointer'
-          : 'px-2 py-1 text-muted hover:text-ink cursor-pointer';
+          ? 'px-2.5 py-1 bg-ink text-paper cursor-pointer'
+          : 'px-2.5 py-1 text-muted hover:text-ink cursor-pointer';
         creamBtn.className = previewTone === 'cream'
-          ? 'px-2 py-1 bg-ink text-paper cursor-pointer'
-          : 'px-2 py-1 text-muted hover:text-ink cursor-pointer';
+          ? 'px-2.5 py-1 bg-ink text-paper cursor-pointer'
+          : 'px-2.5 py-1 text-muted hover:text-ink cursor-pointer';
 
         body.classList.remove('preview-zoom-90', 'preview-zoom-100', 'preview-zoom-115');
         const z = zoomSteps[previewZoomIdx];
         body.classList.add(`preview-zoom-${z}`);
         zoomLabel.textContent = `${z}%`;
+        decBtn.disabled = previewZoomIdx <= 0;
+        incBtn.disabled = previewZoomIdx >= zoomSteps.length - 1;
       }
 
       function renderPreviewContent(direction) {
@@ -2205,10 +2573,11 @@
         const pages = book.pages || [];
         const currentPage = pages[previewPageIdx] || pages[0];
         document.getElementById('preview-sku').textContent = book.sku;
+        document.getElementById('preview-meta-pill').textContent = `${book.stageLabel} · ${book.pageCount} · ${book.binding}`;
         document.getElementById('preview-modal-title').textContent = book.title;
         document.getElementById('preview-paper-header').textContent = currentPage.header;
-        document.getElementById('preview-paper-footer').textContent = `PAGE 0${previewPageIdx + 1} / 0${pages.length}`;
-        document.getElementById('preview-page-indicator').textContent = `0${previewPageIdx + 1} / 0${pages.length}`;
+        document.getElementById('preview-paper-footer').textContent = `PAGE ${pad2(previewPageIdx + 1)} / ${pad2(pages.length)}`;
+        document.getElementById('preview-page-indicator').textContent = `${pad2(previewPageIdx + 1)} / ${pad2(pages.length)}`;
 
         const stage = document.getElementById('preview-stage');
         if (direction !== 'none') stage.scrollTo({ top: 0, behavior: 'smooth' });
@@ -2218,6 +2587,7 @@
           <button
             type="button"
             data-page-idx="${idx}"
+            aria-pressed="${idx === previewPageIdx}"
             class="preview-tab-btn px-3 py-1.5 text-[11px] font-medium border transition-colors cursor-pointer ${
               idx === previewPageIdx
                 ? 'bg-ink text-paper border-ink'
@@ -2239,7 +2609,7 @@
         const bodyEl = document.getElementById('preview-paper-body');
         bodyEl.classList.remove('animate-turn-next', 'animate-turn-prev');
         void bodyEl.offsetWidth;
-        bodyEl.innerHTML = currentPage.html;
+        bodyEl.innerHTML = `<div class="preview-zoom-inner">${currentPage.html}</div>`;
         if (direction === 'next') bodyEl.classList.add('animate-turn-next');
         if (direction === 'prev') bodyEl.classList.add('animate-turn-prev');
         applyReaderPreferences();
@@ -2247,12 +2617,13 @@
         document.getElementById('preview-prev-btn').disabled = previewPageIdx <= 0;
         document.getElementById('preview-next-btn').disabled = previewPageIdx >= pages.length - 1;
 
-        const hasPrint = book.pricePrint !== null && Number(book.pricePrint) > 0;
+        const hasPrint = hasPrintEdition(book);
         const toggleEl = document.getElementById('preview-format-toggle');
         toggleEl.innerHTML = `
           <button
             type="button"
             data-prev-fmt="pdf"
+            aria-pressed="${previewFormat === 'pdf'}"
             class="px-3 py-1 text-xs font-medium transition-colors cursor-pointer ${
               previewFormat === 'pdf' ? 'bg-ink text-paper' : 'text-muted hover:text-ink'
             }"
@@ -2262,6 +2633,7 @@
               ? `<button
                   type="button"
                   data-prev-fmt="print"
+                  aria-pressed="${previewFormat === 'print'}"
                   class="px-3 py-1 text-xs font-medium transition-colors cursor-pointer ${
                     previewFormat === 'print' ? 'bg-ink text-paper' : 'text-muted hover:text-ink'
                   }"
@@ -2274,12 +2646,18 @@
             previewFormat = btn.getAttribute('data-prev-fmt');
             cardFormatState[book.sku] = previewFormat;
             renderPreviewContent('none');
-            renderCatalog();
+            updateBookFormatUI(book.sku);
           });
         });
 
         const activePrice = previewFormat === 'print' && hasPrint ? book.pricePrint : book.pricePdf;
         document.getElementById('preview-price-display').textContent = formatNT(activePrice);
+
+        const existingQty = getCartQtyFor(book.sku, previewFormat);
+        const addBtn = document.getElementById('preview-add-cart-btn');
+        addBtn.textContent = existingQty > 0
+          ? `加入訂購清單（清單已有 ${existingQty} 本）`
+          : '加入訂購清單';
       }
 
       function turnPreviewPage(delta) {
@@ -2298,7 +2676,7 @@
       function addToCart(sku, format, openDrawer = false) {
         const book = findBook(sku);
         if (!book) return;
-        const safeFmt = format === 'print' && Number(book.pricePrint) > 0 ? 'print' : 'pdf';
+        const safeFmt = format === 'print' && hasPrintEdition(book) ? 'print' : 'pdf';
         const existing = cart.find((item) => item.sku === sku && item.format === safeFmt);
         if (existing) {
           existing.qty += 1;
@@ -2308,9 +2686,32 @@
         confirmClearCart = false;
         saveCartToStorage();
         renderCart();
+        syncAllCatalogAddButtons();
+        pulseCartBadge();
         const fmtName = safeFmt === 'print' ? '實體膠裝本' : '電子版 PDF';
         showToast(`已加入《${book.title}》（${fmtName}）`);
         if (openDrawer) openCartDrawer();
+      }
+
+      function switchCartItemFormat(sku, fromFormat) {
+        const book = findBook(sku);
+        if (!book || !hasPrintEdition(book)) return;
+        const targetFormat = fromFormat === 'print' ? 'pdf' : 'print';
+        const sourceIdx = cart.findIndex((i) => i.sku === sku && i.format === fromFormat);
+        if (sourceIdx === -1) return;
+
+        const targetItem = cart.find((i) => i.sku === sku && i.format === targetFormat);
+        if (targetItem) {
+          targetItem.qty += cart[sourceIdx].qty;
+          cart.splice(sourceIdx, 1);
+        } else {
+          cart[sourceIdx].format = targetFormat;
+        }
+        confirmClearCart = false;
+        saveCartToStorage();
+        renderCart();
+        syncAllCatalogAddButtons();
+        showToast(`已切換為「${targetFormat === 'print' ? '實體膠裝本' : '電子版 PDF'}」`);
       }
 
       function updateCartQty(sku, format, delta) {
@@ -2321,6 +2722,7 @@
         confirmClearCart = false;
         saveCartToStorage();
         renderCart();
+        syncAllCatalogAddButtons();
       }
 
       function removeCartItem(sku, format) {
@@ -2328,22 +2730,26 @@
         confirmClearCart = false;
         saveCartToStorage();
         renderCart();
+        syncAllCatalogAddButtons();
       }
 
       function calculateCartTotals() {
         let totalQty = 0;
         let subtotal = 0;
         let hasPhysical = false;
+        let hasPdf = false;
 
         const detailed = cart
           .map((item) => {
             const book = findBook(item.sku);
             if (!book) return null;
-            const unitPrice = item.format === 'print' && Number(book.pricePrint) > 0 ? Number(book.pricePrint) : Number(book.pricePdf);
-            if (item.format === 'print') hasPhysical = true;
+            const isPrint = item.format === 'print' && hasPrintEdition(book);
+            const unitPrice = isPrint ? Number(book.pricePrint) : Number(book.pricePdf);
+            if (isPrint) hasPhysical = true;
+            else hasPdf = true;
             totalQty += item.qty;
             subtotal += unitPrice * item.qty;
-            return { ...item, book, unitPrice, lineTotal: unitPrice * item.qty };
+            return { ...item, format: isPrint ? 'print' : 'pdf', book, unitPrice, lineTotal: unitPrice * item.qty };
           })
           .filter(Boolean);
 
@@ -2365,7 +2771,7 @@
         }
 
         const finalTotal = Math.max(0, subtotal - discount);
-        return { detailed, totalQty, subtotal, discount, discountLabel, freeShipping, hasPhysical, finalTotal };
+        return { detailed, totalQty, subtotal, discount, discountLabel, freeShipping, hasPhysical, hasPdf, finalTotal };
       }
 
       function renderCart() {
@@ -2383,6 +2789,10 @@
         } else {
           clearBtn.classList.add('hidden');
         }
+
+        // Mixed-cart guidance notice
+        const mixedNotice = document.getElementById('cart-mixed-notice');
+        mixedNotice.classList.toggle('hidden', !(calc.hasPhysical && calc.hasPdf));
 
         // Progress bar & banner
         const progressPct = Math.min(100, (calc.totalQty / 10) * 100);
@@ -2405,46 +2815,73 @@
         const listEl = document.getElementById('cart-items-container');
         if (calc.detailed.length === 0) {
           listEl.innerHTML = `
-            <div class="py-16 text-center space-y-1.5">
+            <div class="py-16 text-center space-y-3">
               <div class="font-serif text-sm font-semibold text-ink">清單目前是空的</div>
               <p class="text-xs text-muted">先從書目中挑幾本試閱看看吧。</p>
+              <button
+                type="button"
+                id="empty-cart-browse-btn"
+                class="mt-1 px-4 py-2 border border-ink text-xs font-medium text-ink hover:bg-stone transition-colors cursor-pointer"
+              >前往瀏覽書目</button>
             </div>
           `;
+          const browseBtn = document.getElementById('empty-cart-browse-btn');
+          if (browseBtn) {
+            browseBtn.addEventListener('click', () => {
+              closeCartDrawer(false);
+              const catalogEl = document.getElementById('catalog');
+              if (catalogEl) catalogEl.scrollIntoView({ behavior: 'smooth' });
+            });
+          }
         } else {
-          listEl.innerHTML = calc.detailed.map((item) => `
-            <div class="p-3.5 bg-sheet border border-rule flex flex-col gap-2.5">
-              <div class="flex items-start justify-between gap-2">
-                <div class="min-w-0">
-                  <div class="flex items-center gap-2">
-                    <span class="font-mono text-[10px] text-subtle">${escapeHtml(item.sku)}</span>
-                    <span class="px-1.5 py-0.5 text-[10px] font-mono ${
-                      item.format === 'print' ? 'bg-ink text-paper' : 'border border-rule-dark text-muted'
-                    }">${item.format === 'print' ? '實體膠裝本' : '電子版 PDF'}</span>
+          listEl.innerHTML = calc.detailed.map((item) => {
+            const canSwitch = hasPrintEdition(item.book);
+            const switchLabel = item.format === 'print' ? '改電子版' : '改實體本';
+            return `
+              <div class="p-3.5 bg-sheet border border-rule flex flex-col gap-2.5">
+                <div class="flex items-start justify-between gap-2">
+                  <div class="min-w-0">
+                    <div class="flex flex-wrap items-center gap-1.5">
+                      <span class="font-mono text-[10px] text-subtle">${escapeHtml(item.sku)}</span>
+                      <span class="px-1.5 py-0.5 text-[10px] font-mono ${
+                        item.format === 'print' ? 'bg-ink text-paper' : 'border border-rule-dark text-muted'
+                      }">${item.format === 'print' ? '實體膠裝本' : '電子版 PDF'}</span>
+                      ${
+                        canSwitch
+                          ? `<button
+                              type="button"
+                              data-switch-sku="${escapeHtml(item.sku)}"
+                              data-switch-fmt="${item.format}"
+                              class="text-[10px] text-muted hover:text-ink underline underline-offset-2 cursor-pointer"
+                            >${switchLabel}</button>`
+                          : ''
+                      }
+                    </div>
+                    <div class="font-serif font-semibold text-sm text-ink mt-1 leading-snug">${escapeHtml(item.book.title)}</div>
                   </div>
-                  <div class="font-serif font-semibold text-sm text-ink mt-1 leading-snug">${escapeHtml(item.book.title)}</div>
+                  <button
+                    type="button"
+                    data-rm-sku="${escapeHtml(item.sku)}"
+                    data-rm-fmt="${item.format}"
+                    class="text-subtle hover:text-ink text-xs px-1 cursor-pointer"
+                    aria-label="移除項目"
+                  >✕</button>
                 </div>
-                <button
-                  type="button"
-                  data-rm-sku="${escapeHtml(item.sku)}"
-                  data-rm-fmt="${item.format}"
-                  class="text-subtle hover:text-ink text-xs px-1 cursor-pointer"
-                  aria-label="移除項目"
-                >✕</button>
-              </div>
 
-              <div class="flex items-center justify-between pt-1">
-                <div class="inline-flex items-center border border-rule bg-paper">
-                  <button type="button" data-qty-sku="${escapeHtml(item.sku)}" data-qty-fmt="${item.format}" data-qty-delta="-1" class="px-2.5 py-1 text-xs font-mono hover:bg-stone cursor-pointer">−</button>
-                  <span class="px-3 py-1 text-xs font-mono font-semibold text-ink border-x border-rule bg-sheet">${item.qty}</span>
-                  <button type="button" data-qty-sku="${escapeHtml(item.sku)}" data-qty-fmt="${item.format}" data-qty-delta="1" class="px-2.5 py-1 text-xs font-mono hover:bg-stone cursor-pointer">+</button>
-                </div>
-                <div class="text-right font-mono">
-                  <div class="text-[10px] text-subtle">${formatNT(item.unitPrice)} × ${item.qty}</div>
-                  <div class="font-semibold text-sm text-ink">${formatNT(item.lineTotal)}</div>
+                <div class="flex items-center justify-between pt-1">
+                  <div class="inline-flex items-center border border-rule bg-paper">
+                    <button type="button" data-qty-sku="${escapeHtml(item.sku)}" data-qty-fmt="${item.format}" data-qty-delta="-1" class="px-2.5 py-1 text-xs font-mono hover:bg-stone cursor-pointer" aria-label="減少數量">−</button>
+                    <span class="px-3 py-1 text-xs font-mono font-semibold text-ink border-x border-rule bg-sheet">${item.qty}</span>
+                    <button type="button" data-qty-sku="${escapeHtml(item.sku)}" data-qty-fmt="${item.format}" data-qty-delta="1" class="px-2.5 py-1 text-xs font-mono hover:bg-stone cursor-pointer" aria-label="增加數量">+</button>
+                  </div>
+                  <div class="text-right font-mono">
+                    <div class="text-[10px] text-subtle">${formatNT(item.unitPrice)} × ${item.qty}</div>
+                    <div class="font-semibold text-sm text-ink">${formatNT(item.lineTotal)}</div>
+                  </div>
                 </div>
               </div>
-            </div>
-          `).join('');
+            `;
+          }).join('');
 
           listEl.querySelectorAll('[data-qty-sku]').forEach((btn) => {
             btn.addEventListener('click', () => {
@@ -2454,6 +2891,11 @@
           listEl.querySelectorAll('[data-rm-sku]').forEach((btn) => {
             btn.addEventListener('click', () => {
               removeCartItem(btn.getAttribute('data-rm-sku'), btn.getAttribute('data-rm-fmt'));
+            });
+          });
+          listEl.querySelectorAll('[data-switch-sku]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              switchCartItemFormat(btn.getAttribute('data-switch-sku'), btn.getAttribute('data-switch-fmt'));
             });
           });
         }
@@ -2507,7 +2949,7 @@
         const primaryCls = baseBtn + ' bg-ink text-paper hover:bg-charcoal';
         const secondaryCls = baseBtn + ' bg-sheet text-ink border border-ink hover:bg-stone';
 
-        if (calc.totalQty >= 10) {
+        if (calc.totalQty >= 10 || (calc.hasPhysical && calc.hasPdf)) {
           lineBtn.className = primaryCls + ' order-1';
           shopeeBtn.className = secondaryCls + ' order-2';
           portalyBtn.className = secondaryCls + ' order-3';
@@ -2523,26 +2965,37 @@
       }
 
       function openCartDrawer() {
+        clearTimeout(cartCloseTimer);
+        lastFocusedEl = document.activeElement;
         const overlay = document.getElementById('cart-overlay');
         const backdrop = document.getElementById('cart-backdrop');
         const drawer = document.getElementById('cart-drawer');
         overlay.classList.remove('hidden');
+        overlay.setAttribute('aria-hidden', 'false');
         document.body.style.overflow = 'hidden';
         requestAnimationFrame(() => {
           backdrop.classList.remove('opacity-0');
           drawer.classList.remove('translate-x-full');
+          document.getElementById('close-cart-btn').focus();
         });
       }
 
-      function closeCartDrawer() {
+      function closeCartDrawer(restoreFocus = true) {
         const overlay = document.getElementById('cart-overlay');
         const backdrop = document.getElementById('cart-backdrop');
         const drawer = document.getElementById('cart-drawer');
         confirmClearCart = false;
         backdrop.classList.add('opacity-0');
         drawer.classList.add('translate-x-full');
+        overlay.setAttribute('aria-hidden', 'true');
         document.body.style.overflow = '';
-        setTimeout(() => overlay.classList.add('hidden'), 240);
+        clearTimeout(cartCloseTimer);
+        cartCloseTimer = setTimeout(() => {
+          overlay.classList.add('hidden');
+        }, 250);
+        if (restoreFocus && lastFocusedEl && typeof lastFocusedEl.focus === 'function') {
+          lastFocusedEl.focus();
+        }
       }
 
       function buildOrderSummaryText() {
@@ -2573,13 +3026,14 @@
       }
 
       // =========================================================================
-      // 8. INTERACTIVE PRINT SPECIMEN & FAQ
+      // 8. INTERACTIVE PRINT SPECIMEN & SMOOTH FAQ ACCORDION
       // =========================================================================
       function renderSpecimen(tabKey) {
         const stage = document.getElementById('specimen-stage');
         stage.innerHTML = SPECIMEN_TABS[tabKey] || SPECIMEN_TABS.margin;
         document.querySelectorAll('.spec-tab').forEach((btn) => {
           const active = btn.getAttribute('data-spec-tab') === tabKey;
+          btn.setAttribute('aria-selected', String(active));
           btn.className = active
             ? 'spec-tab px-3 py-1.5 bg-ink text-paper font-medium transition-colors cursor-pointer'
             : 'spec-tab px-3 py-1.5 text-muted hover:text-ink transition-colors cursor-pointer';
@@ -2596,12 +3050,16 @@
               aria-expanded="${idx === 0 ? 'true' : 'false'}"
             >
               <span class="font-serif font-semibold text-sm sm:text-base text-ink group-hover:text-muted transition-colors">
-                <span class="font-mono text-xs text-subtle mr-3">0${idx + 1}</span>${escapeHtml(item.q)}
+                <span class="font-mono text-xs text-subtle mr-3">${pad2(idx + 1)}</span>${escapeHtml(item.q)}
               </span>
               <span class="faq-icon font-mono text-base text-muted shrink-0 transition-transform duration-200 ${idx === 0 ? 'rotate-45 text-ink' : ''}">+</span>
             </button>
-            <div class="faq-panel ${idx === 0 ? '' : 'hidden'} pb-5 pl-8 pr-6 text-xs sm:text-sm text-muted leading-[1.85]">
-              ${escapeHtml(item.a)}
+            <div class="faq-grid" data-open="${idx === 0 ? 'true' : 'false'}">
+              <div>
+                <div class="pb-5 pl-8 pr-6 text-xs sm:text-sm text-muted leading-[1.85]">
+                  ${escapeHtml(item.a)}
+                </div>
+              </div>
             </div>
           </div>
         `).join('');
@@ -2609,11 +3067,11 @@
         list.querySelectorAll('.faq-trigger').forEach((trigger) => {
           trigger.addEventListener('click', () => {
             const itemEl = trigger.closest('.faq-item');
-            const panel = itemEl.querySelector('.faq-panel');
+            const grid = itemEl.querySelector('.faq-grid');
             const icon = itemEl.querySelector('.faq-icon');
-            const isOpen = !panel.classList.contains('hidden');
+            const isOpen = grid.getAttribute('data-open') === 'true';
 
-            panel.classList.toggle('hidden', isOpen);
+            grid.setAttribute('data-open', String(!isOpen));
             trigger.setAttribute('aria-expanded', String(!isOpen));
             icon.classList.toggle('rotate-45', !isOpen);
             icon.classList.toggle('text-ink', !isOpen);
@@ -2622,7 +3080,7 @@
       }
 
       // =========================================================================
-      // 9. BIND EXTERNAL CHANNELS
+      // 9. BIND EXTERNAL CHANNELS & SCROLL SPY
       // =========================================================================
       function bindExternalChannels() {
         const channelMap = {
@@ -2656,6 +3114,53 @@
         });
       }
 
+      function initScrollSpy() {
+        const navLinks = document.querySelectorAll('.desktop-nav-link');
+        const sections = ['catalog', 'craft', 'ordering', 'faq']
+          .map((id) => document.getElementById(id))
+          .filter(Boolean);
+
+        if (!('IntersectionObserver' in window) || sections.length === 0) return;
+
+        const setActiveLink = (activeId) => {
+          navLinks.forEach((link) => {
+            const match = link.getAttribute('data-nav-section') === activeId;
+            link.classList.toggle('text-ink', match);
+            link.classList.toggle('border-ink', match);
+            link.classList.toggle('border-transparent', !match);
+          });
+        };
+
+        const observer = new IntersectionObserver(
+          (entries) => {
+            const visible = entries
+              .filter((e) => e.isIntersecting)
+              .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+            if (visible.length > 0) {
+              setActiveLink(visible[0].target.id);
+            }
+          },
+          { rootMargin: '-25% 0px -55% 0px', threshold: [0.1, 0.4] }
+        );
+
+        sections.forEach((sec) => observer.observe(sec));
+      }
+
+      function checkInitialDeepLink() {
+        try {
+          const params = new URLSearchParams(window.location.search);
+          let targetSku = params.get('book');
+          if (!targetSku && window.location.hash.startsWith('#book=')) {
+            targetSku = decodeURIComponent(window.location.hash.slice(6));
+          }
+          if (targetSku && findBook(targetSku)) {
+            openPreviewModal(targetSku, false);
+          }
+        } catch (err) {
+          // ignore
+        }
+      }
+
       // =========================================================================
       // 10. INITIALIZATION
       // =========================================================================
@@ -2664,22 +3169,40 @@
         document.getElementById('hero-book-logo').innerHTML = createBrandLogoSVG('hero');
         document.getElementById('footer-logo-slot').innerHTML = createBrandLogoSVG('foot');
 
+        const heroCountEl = document.getElementById('hero-catalog-count');
+        if (heroCountEl) heroCountEl.textContent = String(books.length);
+
         bindExternalChannels();
         renderFilterPills();
         renderCatalog();
         renderSpecimen('margin');
         renderCart();
         renderFaq();
+        initScrollSpy();
 
         // Specimen tabs
         document.querySelectorAll('.spec-tab').forEach((btn) => {
           btn.addEventListener('click', () => renderSpecimen(btn.getAttribute('data-spec-tab')));
         });
 
+        // Print-only filter toggle
+        const printOnlyBtn = document.getElementById('print-only-toggle');
+        printOnlyBtn.addEventListener('click', () => {
+          printOnlyFilter = !printOnlyFilter;
+          printOnlyBtn.setAttribute('aria-pressed', String(printOnlyFilter));
+          printOnlyBtn.className = printOnlyFilter
+            ? 'px-3 py-2 border border-ink bg-ink text-paper text-xs transition-colors cursor-pointer shrink-0'
+            : 'px-3 py-2 border border-rule bg-sheet text-xs text-muted hover:border-ink hover:text-ink transition-colors cursor-pointer shrink-0';
+          renderFilterPills();
+          renderCatalog();
+        });
+
         // View mode switcher (Grid vs Index Table)
         const gridBtn = document.getElementById('view-grid-btn');
         const listBtn = document.getElementById('view-list-btn');
         const syncViewButtons = () => {
+          gridBtn.setAttribute('aria-pressed', String(viewMode === 'grid'));
+          listBtn.setAttribute('aria-pressed', String(viewMode === 'list'));
           gridBtn.className = viewMode === 'grid'
             ? 'px-2.5 py-2 text-xs font-medium bg-ink text-paper transition-colors cursor-pointer'
             : 'px-2.5 py-2 text-xs font-medium text-muted hover:text-ink transition-colors cursor-pointer';
@@ -2690,9 +3213,10 @@
         gridBtn.addEventListener('click', () => { viewMode = 'grid'; syncViewButtons(); renderCatalog(); });
         listBtn.addEventListener('click', () => { viewMode = 'list'; syncViewButtons(); renderCatalog(); });
 
-        // Mobile menu
+        // Mobile menu (including click outside to close)
         const mobileBtn = document.getElementById('mobile-menu-btn');
         const mobileMenu = document.getElementById('mobile-menu');
+        const siteHeader = document.getElementById('site-header');
         const closeMobileMenu = () => {
           mobileMenu.classList.add('hidden');
           mobileBtn.setAttribute('aria-expanded', 'false');
@@ -2703,6 +3227,11 @@
           mobileBtn.setAttribute('aria-expanded', String(open));
         });
         document.querySelectorAll('.mobile-nav-link').forEach((l) => l.addEventListener('click', closeMobileMenu));
+        document.addEventListener('click', (e) => {
+          if (!mobileMenu.classList.contains('hidden') && !siteHeader.contains(e.target)) {
+            closeMobileMenu();
+          }
+        });
 
         // Hero featured preview
         const openFeatured = () => {
@@ -2733,6 +3262,9 @@
         });
         document.getElementById('reset-filter-btn').addEventListener('click', () => {
           activeStage = 'ALL';
+          printOnlyFilter = false;
+          printOnlyBtn.setAttribute('aria-pressed', 'false');
+          printOnlyBtn.className = 'px-3 py-2 border border-rule bg-sheet text-xs text-muted hover:border-ink hover:text-ink transition-colors cursor-pointer shrink-0';
           searchQuery = '';
           searchInput.value = '';
           syncClear();
@@ -2740,19 +3272,27 @@
           renderCatalog();
         });
 
-        // Back to top
+        // Scroll progress bar & Back to top
         const topBtn = document.getElementById('back-to-top-btn');
-        window.addEventListener('scroll', () => {
-          const show = window.scrollY > 450;
+        const progressBar = document.getElementById('scroll-progress');
+        const onScroll = () => {
+          const scrollY = window.scrollY;
+          const show = scrollY > 450;
           topBtn.classList.toggle('opacity-0', !show);
           topBtn.classList.toggle('pointer-events-none', !show);
-        }, { passive: true });
+
+          const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+          const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollY / docHeight) * 100)) : 0;
+          progressBar.style.width = `${pct}%`;
+        };
+        window.addEventListener('scroll', onScroll, { passive: true });
+        onScroll();
         topBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
 
         // Preview modal events & reader preferences
-        document.getElementById('close-preview-btn').addEventListener('click', closePreviewModal);
+        document.getElementById('close-preview-btn').addEventListener('click', () => closePreviewModal(true));
         document.getElementById('preview-modal').addEventListener('click', (e) => {
-          if (e.target.id === 'preview-modal') closePreviewModal();
+          if (e.target.id === 'preview-modal') closePreviewModal(true);
         });
         document.getElementById('preview-prev-btn').addEventListener('click', () => turnPreviewPage(-1));
         document.getElementById('preview-next-btn').addEventListener('click', () => turnPreviewPage(1));
@@ -2760,8 +3300,13 @@
           if (!previewSku) return;
           const s = previewSku;
           const f = previewFormat;
-          closePreviewModal();
+          closePreviewModal(false);
           addToCart(s, f, true);
+        });
+        document.getElementById('preview-share-btn').addEventListener('click', async () => {
+          if (!previewSku) return;
+          const ok = await copyTextSafe(buildShareUrl(previewSku));
+          showToast(ok ? '已複製此書試閱連結，可直接分享給朋友或貼到 LINE 群組' : '複製失敗，請手動複製瀏覽器網址');
         });
 
         document.getElementById('preview-tone-white').addEventListener('click', () => {
@@ -2792,17 +3337,17 @@
           if (previewSku) {
             if (e.key === 'ArrowRight') turnPreviewPage(1);
             if (e.key === 'ArrowLeft') turnPreviewPage(-1);
-            if (e.key === 'Escape') closePreviewModal();
+            if (e.key === 'Escape') closePreviewModal(true);
           } else if (e.key === 'Escape') {
-            if (!document.getElementById('cart-overlay').classList.contains('hidden')) closeCartDrawer();
+            if (!document.getElementById('cart-overlay').classList.contains('hidden')) closeCartDrawer(true);
             closeMobileMenu();
           }
         });
 
         // Cart drawer events
         document.getElementById('open-cart-btn').addEventListener('click', openCartDrawer);
-        document.getElementById('close-cart-btn').addEventListener('click', closeCartDrawer);
-        document.getElementById('cart-backdrop').addEventListener('click', closeCartDrawer);
+        document.getElementById('close-cart-btn').addEventListener('click', () => closeCartDrawer(true));
+        document.getElementById('cart-backdrop').addEventListener('click', () => closeCartDrawer(true));
 
         document.getElementById('clear-cart-btn').addEventListener('click', () => {
           if (!confirmClearCart) {
@@ -2814,6 +3359,7 @@
           confirmClearCart = false;
           saveCartToStorage();
           renderCart();
+          syncAllCatalogAddButtons();
           showToast('已清空訂購清單');
         });
 
@@ -2830,7 +3376,8 @@
         document.getElementById('checkout-portaly-btn').addEventListener('click', () => {
           const calc = calculateCartTotals();
           if (calc.totalQty === 0) return;
-          const firstUrl = (calc.detailed[0] && calc.detailed[0].book.portalyUrl) || SITE_CONFIG.portalyUrl;
+          const pdfItem = calc.detailed.find((i) => i.format === 'pdf' && i.book.portalyUrl) || calc.detailed[0];
+          const firstUrl = (pdfItem && pdfItem.book.portalyUrl) || SITE_CONFIG.portalyUrl;
           if (openChannelUrl(firstUrl, 'Portaly 電子書城')) {
             showToast('已開啟 Portaly 電子書城');
           }
@@ -2847,15 +3394,24 @@
           }
         });
 
-        document.getElementById('copy-order-btn').addEventListener('click', async () => {
+        const copyOrderBtn = document.getElementById('copy-order-btn');
+        copyOrderBtn.addEventListener('click', async () => {
           const ok = await copyTextSafe(buildOrderSummaryText());
+          if (ok) flashButtonText(copyOrderBtn, '已複製純文字明細 ✓');
           showToast(ok ? '已複製訂購明細純文字' : `複製失敗，請直接聯繫 ${SITE_CONFIG.email}`);
         });
 
-        document.getElementById('copy-email-btn').addEventListener('click', async () => {
+        const copyEmailBtn = document.getElementById('copy-email-btn');
+        copyEmailBtn.addEventListener('click', async () => {
           const ok = await copyTextSafe(SITE_CONFIG.email);
-          if (ok) showToast(`已複製信箱：${SITE_CONFIG.email}`);
+          if (ok) {
+            flashButtonText(copyEmailBtn, '已複製 ✓');
+            showToast(`已複製信箱：${SITE_CONFIG.email}`);
+          }
         });
+
+        // Open direct shared book preview if ?book=SKU is present
+        checkInitialDeepLink();
       }
 
       document.addEventListener('DOMContentLoaded', init);
