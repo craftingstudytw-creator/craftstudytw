@@ -2029,3 +2029,40 @@ html.view-desktop .vs-btns button { min-height: 120px; padding: 0 60px; font-siz
   .ps-sum td { font-weight: 700; }
   .ps-foot { margin: 2.5mm 0 0; font-size: 8pt; color: #333; line-height: 1.5; }
 }
+
+/* =====================================================================
+   v12｜首頁考試倒數（學測、會考；日期在設定區 ⑤ exams）
+   ===================================================================== */
+.exam-cd {
+  display: grid; grid-template-columns: 1fr 1fr; min-height: 100px; margin-top: 10px;
+  border: 1px solid var(--rule); border-radius: var(--r-lg); background: var(--tint);
+  animation: fadeUp 1s var(--ease) .5s both;
+}
+.exam-cd[hidden] { display: none; }
+.exam-cd.is-single { grid-template-columns: 1fr; }
+.cd-item { display: grid; align-content: center; gap: 1px; padding: 11px 16px; min-width: 0; }
+.cd-item + .cd-item { border-left: 1px solid var(--rule-strong); }
+.cd-k { display: flex; align-items: center; gap: 6px; height: 22px; margin: 0; font-size: .8125rem; line-height: 22px; letter-spacing: .06em; color: var(--muted); white-space: nowrap; }
+.cd-est {
+  display: inline-flex; align-items: center; padding: 0 7px; height: 19px; border: 1px solid var(--rule-strong);
+  border-radius: 999px; background: #fff; font-size: .6875rem; letter-spacing: .04em; color: var(--muted);
+}
+.cd-n { height: 34px; margin: 0; font-size: .875rem; color: var(--ink); line-height: 34px; white-space: nowrap; }
+.cd-n b { margin-right: 4px; font-family: var(--mono); font-size: 1.75rem; font-weight: 700; line-height: 34px; letter-spacing: -.01em; }
+.cd-n b.cd-word { margin: 0; font-family: inherit; font-size: 1.125rem; letter-spacing: .04em; }
+.cd-d { height: 20px; margin: 0; font-size: .75rem; line-height: 20px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* 電腦版（960px 以上）：倒數放在右邊書封下面，左右兩欄一樣高、第一個畫面看得到 */
+.exam-cd-side { display: none; }
+@media (min-width: 960px) {
+  .hero-copy .exam-cd { display: none; }
+  .exam-cd-side { display: grid; width: 360px; max-width: 100%; margin: 16px auto 0; }
+  .exam-cd-side[hidden] { display: none; }
+}
+@media (max-width: 379px) {
+  .exam-cd { min-height: 96px; }
+  .cd-item { padding: 10px 12px; }
+  .cd-k { gap: 4px; letter-spacing: .02em; font-size: .75rem; }
+  .cd-n { height: 30px; line-height: 30px; }
+  .cd-n b { font-size: 1.5rem; line-height: 30px; }
+}
+@media (prefers-reduced-motion: reduce) { .exam-cd { animation: none; } }

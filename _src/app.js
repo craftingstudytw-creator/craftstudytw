@@ -2163,8 +2163,49 @@
     }, true);
   }
 
+  /* ---------- 首頁考試倒數（日期在設定區 ⑤ exams） ---------- */
+  var WEEK = '日一二三四五六';
+  function twToday() {  // 用台灣日期算，不受手機時區影響
+    var n = new Date(Date.now() + 8 * 36e5);
+    return Date.UTC(n.getUTCFullYear(), n.getUTCMonth(), n.getUTCDate());
+  }
+  function parseDay(s) {
+    var m = /^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(String(s || '').trim());
+    return m ? Date.UTC(+m[1], +m[2] - 1, +m[3]) : NaN;
+  }
+  function mdw(ms) { var d = new Date(ms); return (d.getUTCMonth() + 1) + '/' + d.getUTCDate() + '（' + WEEK.charAt(d.getUTCDay()) + '）'; }
+  function initCountdown() {
+    var boxes = $$('.exam-cd');
+    if (!boxes.length) return;
+    var today = twToday();
+    var items = (Array.isArray(CFG.exams) ? CFG.exams : []).map(function (x) {
+      if (!x) return null;
+      var s = parseDay(x.start), e = parseDay(x.end || x.start);
+      if (isNaN(s)) return null;
+      return { x: x, s: s, e: isNaN(e) || e < s ? s : e };
+    }).filter(function (it) { return it && it.e >= today; })
+      .sort(function (p, q) { return p.s - q.s; }).slice(0, 2);
+    if (!items.length) { boxes.forEach(function (bx) { bx.hidden = true; }); return; }
+    var html = items.map(function (it) {
+      var x = it.x, d = Math.round((it.s - today) / 864e5);
+      var name = (x.year ? esc(String(x.year)) + ' ' : '') + esc(String(x.name || '考試'));
+      var est = x.estimated ? '<span class="cd-est">預估</span>' : '';
+      var num, sub;
+      if (d > 0) { num = '<b>' + d + '</b>天'; sub = mdw(it.s) + '開考'; }
+      else if (d === 0) { num = '<b class="cd-word">今天開考</b>'; sub = '加油，穩穩寫！'; }
+      else { num = '<b class="cd-word">考試中</b>'; sub = '考到 ' + mdw(it.e) + '，加油！'; }
+      return '<div class="cd-item"><p class="cd-k">' + name + (d > 0 ? '倒數' : '') + est + '</p>' +
+        '<p class="cd-n">' + num + '</p><p class="cd-d">' + sub + '</p></div>';
+    }).join('');
+    boxes.forEach(function (bx) { bx.classList.toggle('is-single', items.length === 1); bx.innerHTML = html; bx.hidden = false; });
+    // 網頁一直開著跨過午夜（台灣時間）時，自動換成新的天數
+    var next = today + 864e5 - 8 * 36e5 - Date.now() + 1500;
+    if (next > 0 && next < 864e5 + 5000) setTimeout(initCountdown, next);
+  }
+
   /* ---------- 啟動 ---------- */
   // 第一個畫面需要的先跑；其餘（夾層裡的練習、常見問題、結構化資料…）等瀏覽器有空再跑，手機開啟更快
+  safe('考試倒數', initCountdown);
   safe('Logo', initLogo);
   safe('手機版電腦版', initViewPick);
   safe('外部連結', initLinks);
