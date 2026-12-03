@@ -19,6 +19,7 @@
       <nav class="main-nav" aria-label="主要導覽">
         <a href="#catalog" data-spy="catalog">全部教材</a>
         <a href="#plans" data-spy="plans">價格與團購</a>
+        <a href="#cap" data-spy="cap">會考</a>
         <a href="#standards" data-spy="standards">關於琢學堂</a>
         <a href="#faq" data-spy="faq">常見問題</a>
       </nav>
@@ -29,6 +30,7 @@
       <div class="container">
         <a class="m-link" href="#catalog">全部教材<span aria-hidden="true">→</span></a>
         <a class="m-link" href="#plans">價格與團購<span aria-hidden="true">→</span></a>
+        <a class="m-link" href="#cap">會考怎麼考<span aria-hidden="true">→</span></a>
         <a class="m-link" href="#standards">關於琢學堂<span aria-hidden="true">→</span></a>
         <a class="m-link" href="#faq">常見問題<span aria-hidden="true">→</span></a>
         <button class="m-link m-tool" type="button" data-open-drawer="tabCards" aria-haspopup="dialog" aria-controls="practiceDrawer">免費練習<span class="mono">單字卡・克漏字・作文體檢</span></button>
@@ -305,11 +307,11 @@
       <div class="container">
         <header class="section-head reveal">
           <h2 id="capTitle"><span data-cap-year>116</span> 會考怎麼考</h2>
-          <p class="section-desc">國中教育會考在 <span data-cap-dates>2027 年 5 月 15 日（六）、16 日（日）</span>，兩天考國文、英語、數學、社會、自然和寫作測驗。</p>
+          <p class="section-desc"><span data-cap-dates>2027 年 5 月 15、16 日（六、日）</span>兩天，考 5 科加寫作測驗。</p>
         </header>
         <div class="cap-grid reveal">
           <article class="cap-card cap-sched" aria-labelledby="capDaysTitle">
-            <h3 id="capDaysTitle">兩天考程與題數</h3>
+            <div class="cap-h"><h3 id="capDaysTitle">兩天考程與題數</h3><span class="cap-en-tip"><i aria-hidden="true"></i>灰底是英語科</span></div>
             <div class="cap-days">
               <div class="cap-day">
                 <p class="cap-dh">第一天<span data-cap-day="1">5/15（六）</span></p>
@@ -324,22 +326,46 @@
                 <p class="cap-dh">第二天<span data-cap-day="2">5/16（日）</span></p>
                 <ol class="cap-rows">
                   <li><span class="cap-t">08:30–09:40</span><span class="cap-s"><b>自然</b><i>4 選 1・45～55 題</i></span><span class="cap-m">70 分鐘</span></li>
-                  <li><span class="cap-t">10:30–11:30</span><span class="cap-s"><b>英語（閱讀）</b><i>4 選 1・40～45 題</i></span><span class="cap-m">60 分鐘</span></li>
-                  <li><span class="cap-t">12:05–12:30</span><span class="cap-s"><b>英語（聽力）</b><i>3 選 1・20～30 題</i></span><span class="cap-m">25 分鐘</span></li>
+                  <li class="is-en"><span class="cap-t">10:30–11:30</span><span class="cap-s"><b>英語（閱讀）</b><i>4 選 1・40～45 題</i></span><span class="cap-m">60 分鐘</span></li>
+                  <li class="is-en"><span class="cap-t">12:05–12:30</span><span class="cap-s"><b>英語（聽力）</b><i>3 選 1・20～30 題</i></span><span class="cap-m">25 分鐘</span></li>
                 </ol>
               </div>
             </div>
-            <p class="cap-note">時間照 115 年考程整理，每節開考前有考試說明；題數是官方公布的範圍，每一年的實際題數會落在範圍內。116 年正式內容以簡章為準。</p>
+            <p class="cap-note">時間照 115 年考程、題數是官方公布的範圍；116 年以簡章為準。</p>
           </article>
           <article class="cap-card cap-score" aria-labelledby="capScoreTitle">
             <h3 id="capScoreTitle">成績怎麼算</h3>
-            <ul class="cap-points">
-              <li><b>3 個等級</b>國文、英語、數學、社會、自然各分「精熟、基礎、待加強」。精熟和基礎再加註標示：A++ 是精熟的前 25%，A+ 是前 26～50%；B++、B+ 也一樣。</li>
-              <li><b>英語</b>閱讀占 80%、聽力占 20%，合起來算一個等級。</li>
-              <li><b>數學</b>選擇題占 85%、非選擇題占 15%。</li>
-              <li><b>寫作測驗</b>一到六級分。</li>
-              <li><b>不考特定版本</b>依十二年國教課綱命題（考綱不考本）；英語以課綱的最基本 1,200 字詞為基礎。</li>
-            </ul>
+            <div class="cs-grid">
+              <div class="cs-block">
+                <p class="cs-k">3 個等級</p>
+                <ul class="cap-levels">
+                  <li><b>精熟</b><span>A++</span><span>A+</span><span>A</span></li>
+                  <li><b>基礎</b><span>B++</span><span>B+</span><span>B</span></li>
+                  <li><b>待加強</b><span>C</span></li>
+                </ul>
+                <p class="cs-d">5 科都這樣分；A++ 是精熟的前 25%，A+ 是前 26～50%，B++、B+ 同理。</p>
+              </div>
+              <div class="cs-block">
+                <p class="cs-k">英語、數學怎麼合分</p>
+                <div class="wt">
+                  <p class="wt-k">英語</p>
+                  <div class="wt-bar" aria-hidden="true"><i class="w80"></i></div>
+                  <p class="wt-l"><span class="on">閱讀 80%</span><span>聽力 20%</span></p>
+                </div>
+                <div class="wt">
+                  <p class="wt-k">數學</p>
+                  <div class="wt-bar" aria-hidden="true"><i class="w85"></i></div>
+                  <p class="wt-l"><span class="on">選擇題 85%</span><span>非選擇題 15%</span></p>
+                </div>
+              </div>
+              <div class="cs-block">
+                <p class="cs-k">另外要知道</p>
+                <ul class="cap-points">
+                  <li><b>寫作測驗</b>一到六級分，和國文分開計。</li>
+                  <li><b>不考特定版本</b>依十二年國教課綱命題（考綱不考本）；英語以課綱的最基本 1,200 字詞為基礎。</li>
+                </ul>
+              </div>
+            </div>
           </article>
         </div>
         <div class="cap-foot reveal">
@@ -413,7 +439,7 @@
             <div class="faq-group"><p class="faq-cat">選書與內容</p>
               <div id="q-version" class="faq-item is-open">
                 <button class="faq-q" type="button" aria-expanded="true"><span class="q">這些講義適用康軒、翰林、南一哪一個版本？</span><span class="ic" aria-hidden="true"></span></button>
-                <div class="faq-a"><div><p>全系列依 108 課綱學習重點編寫，不分版本皆適用。本品牌教材均為原創編寫，非各教科書出版社官方出版品，亦不含任何課本原文。</p></div></div>
+                <div class="faq-a"><div><p>全系列依 108 課綱學習重點編寫，不分版本皆適用；會考也是依課綱命題、不考特定版本（見<a href="#cap">會考怎麼考</a>）。本品牌教材均為原創編寫，非各教科書出版社官方出版品，亦不含任何課本原文。</p></div></div>
               </div>
               <div id="q-which-first" class="faq-item">
                 <button class="faq-q" type="button" aria-expanded="false"><span class="q">第一本該怎麼選？國小和國中各有哪些？</span><span class="ic" aria-hidden="true"></span></button>

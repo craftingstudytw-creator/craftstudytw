@@ -280,8 +280,8 @@
           if (hit) hit.setAttribute('aria-current', 'true');
         });
       }, { rootMargin: '-45% 0px -50% 0px' });
-      // hero、會考區塊沒有對應的導覽連結：捲到這裡時取消標示，避免停在上一個區塊
-      Object.keys(map).concat(['hero', 'cap']).forEach(function (id) {
+      // hero 沒有對應的導覽連結：捲回首頁時取消標示
+      Object.keys(map).concat(['hero']).forEach(function (id) {
         var s = document.getElementById(id);
         if (s) io.observe(s);
       });
@@ -2224,8 +2224,10 @@
         $$('[data-cap-day="1"]', sec).forEach(function (el) { el.textContent = mdw(s); });
         $$('[data-cap-day="2"]', sec).forEach(function (el) { el.textContent = mdw(e > s ? s + 864e5 : s); });
         $$('[data-cap-dates]', sec).forEach(function (el) {
-          el.textContent = ds.getUTCFullYear() + ' 年 ' + (ds.getUTCMonth() + 1) + ' 月 ' + ds.getUTCDate() + ' 日（' + WEEK.charAt(ds.getUTCDay()) + '）' +
-            (e > s ? '、' + (de.getUTCMonth() !== ds.getUTCMonth() ? (de.getUTCMonth() + 1) + ' 月 ' : '') + de.getUTCDate() + ' 日（' + WEEK.charAt(de.getUTCDay()) + '）' : '');
+          var y = ds.getUTCFullYear() + ' 年 ', m1 = ds.getUTCMonth() + 1, m2 = de.getUTCMonth() + 1, w1 = WEEK.charAt(ds.getUTCDay()), w2 = WEEK.charAt(de.getUTCDay());
+          el.textContent = e <= s ? y + m1 + ' 月 ' + ds.getUTCDate() + ' 日（' + w1 + '）'
+            : m1 === m2 ? y + m1 + ' 月 ' + ds.getUTCDate() + '、' + de.getUTCDate() + ' 日（' + w1 + '、' + w2 + '）'
+            : y + m1 + ' 月 ' + ds.getUTCDate() + ' 日（' + w1 + '）～' + m2 + ' 月 ' + de.getUTCDate() + ' 日（' + w2 + '）';
         });
       }
     }
