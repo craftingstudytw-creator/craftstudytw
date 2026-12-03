@@ -378,8 +378,13 @@
       '<div class="card-body">' +
         '<div class="card-meta"><span class="stage-tag">' + esc([p.stageLabel, p.subject].filter(Boolean).join('・')) + '</span><span class="mono">' + esc(p.sku || p.code || '') + '</span></div>' +
         '<h3 class="card-title">' + esc(p.title) + '</h3>' +
-        '<p class="card-points">' + esc(p.points || '') + '</p>' +
-        factsHTML(p) +
+        // 手機版：內容說明和規格先收起來，點「看內容與規格」才打開（電腦版一直顯示）
+        '<button class="card-more" type="button" aria-expanded="false" aria-controls="cd-' + i + '"><span>看內容與規格</span>' +
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>' +
+        '<div class="card-detail" id="cd-' + i + '">' +
+          '<p class="card-points">' + esc(p.points || '') + '</p>' +
+          factsHTML(p) +
+        '</div>' +
         '<div class="card-foot">' +
           '<div class="price-row">' + priceHTML(p) + '</div>' +
           actions +
@@ -436,7 +441,15 @@
   function initCatalog() {
     renderFilters();
     renderCatalog();
-    var bar = $('#filterBar');
+    var bar = $('#filterBar'), grid = $('#catalogGrid');
+    if (grid) grid.addEventListener('click', function (e) {
+      var more = e.target.closest ? e.target.closest('.card-more') : null;
+      if (!more) return;
+      var card = more.closest('.card'), open = !card.classList.contains('is-open');
+      card.classList.toggle('is-open', open);
+      more.setAttribute('aria-expanded', String(open));
+      more.firstChild.textContent = open ? '收起內容與規格' : '看內容與規格';
+    });
     if (bar) bar.addEventListener('click', function (e) {
       var chip = e.target.closest ? e.target.closest('.chip') : null;
       if (!chip) return;

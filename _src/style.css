@@ -1626,3 +1626,188 @@ body.is-locked .side-tab { display: none; }
 html.view-desktop .view-switch { padding: 56px 0 16px; gap: 20px 28px; }
 html.view-desktop .vs-label { font-size: 34px; }
 html.view-desktop .vs-btns button { min-height: 120px; padding: 0 60px; font-size: 40px; }
+
+
+/* ==========================================================================
+   v9：手機版整理（只影響 639px 以下；電腦版、平板不變）
+   原則：每一區都是「標題 → 一行說明（可省略）→ 白色圓角卡片」，間距統一，
+        重複的資訊和裝飾在手機上收起來，細節用「看內容與規格」打開。
+   ========================================================================== */
+.hero-lede-m { display: none; }
+.card-more { display: none; }
+.card-detail { display: contents; }
+
+@media (max-width: 639px) {
+  :root { --header-h: 58px; }
+
+  /* 頂部：拿掉公告條（首頁和價格區都有同樣資訊），導覽列只留標誌、店名、選單 */
+  .topbar { display: none; }
+  .brand { gap: 10px; }
+  .brand-logo { width: 36px; height: 36px; }
+  .brand-name { font-size: 1.125rem; }
+  .brand-name .sep, .brand-name .en, .brand-sub { display: none; }
+  .menu-toggle { width: 44px; height: 44px; }
+
+  /* 區塊：統一上下留白與標題 */
+  .section { padding: 48px 0; }
+  .section-head { padding-bottom: 0; margin-bottom: 18px; border-bottom: 0; }
+  .section-head h2 { font-size: 1.625rem; }
+  #catalog .section-desc, #plans .section-desc, #faq .section-desc { display: none; }
+
+  /* 首頁：一句標題、一句說明、一個整齊的清單 */
+  .hero { padding: 26px 0 36px; }
+  .hero-grid { gap: 0; }
+  .hero-pill { padding: 0; background: none; border: 0; border-radius: 0; gap: 8px; font-size: .8125rem; color: var(--muted); }
+  .hero-pill::before { width: 6px; height: 6px; }
+  .hero h1 { font-size: 2rem; line-height: 1.4; margin: 12px 0 12px; }
+  .hero-lede { display: none; }
+  .hero-lede-m { display: block; margin: 0; font-size: .96875rem; line-height: 1.85; color: var(--charcoal); }
+  .stage-grid { grid-template-columns: 1fr; gap: 0; margin-top: 22px; max-width: none; background: #fff; border: 1px solid var(--rule); border-radius: var(--r-lg); box-shadow: var(--shadow-sm); overflow: hidden; }
+  .stage, .stage-free { min-height: 0; padding: 13px 44px 13px 16px; gap: 0; background: none; border: 0; border-bottom: 1px solid var(--rule); border-radius: 0; box-shadow: none; }
+  .stage:last-child { border-bottom: 0; }
+  .stage:hover { transform: none; box-shadow: none; }
+  .stage:active { background: var(--accent-soft); }
+  .stage-k { font-size: 1.0625rem; }
+  .stage-d { display: inline; font-size: .875rem; color: var(--muted); }
+  .stage-n { display: inline; margin: 0; padding: 0; font-size: .875rem; }
+  .stage-n::before { content: '・'; }
+  .stage-free .stage-d { color: var(--ink); font-size: .875rem; }
+  .stage-ar { top: 50%; right: 16px; transform: translateY(-50%); }
+  .stage:hover .stage-ar { transform: translateY(-50%); }
+  .stage-grid .stage { display: block; }
+  .stage-k { display: block; margin-bottom: 1px; }
+  .hero-links { margin-top: 4px; }
+  .hero-links .hero-all:not(.hero-help) { display: none; }
+  .hero-help { margin-top: 14px; font-size: .9375rem; }
+  .hero-visual { display: none; }
+
+  /* 書目：篩選一排放得下；卡片只放書封、書名、價格和兩個按鈕 */
+  .filter-bar { flex-wrap: nowrap; gap: 6px; margin-bottom: 14px; }
+  .chip { min-height: 38px; padding: 0 12px; font-size: .875rem; flex: none; }
+  .catalog-wrap { gap: 12px; }
+  .card { grid-template-columns: 72px 1fr; grid-template-rows: auto auto 1fr; column-gap: 14px; padding: 16px; }
+  .card-cover { grid-row: 1 / span 3; }
+  .card-cover .mini-book { transform: scale(.387); margin: 0 -114px -161px 0; }
+  .card-badge.is-hot { display: none; }
+  .card-meta { grid-column: 2; grid-row: 1; font-size: .75rem; }
+  .card-meta .mono { display: none; }
+  .card-title { grid-column: 2; grid-row: 2; margin: 3px 0 0; font-size: 1rem; line-height: 1.5; }
+  .card-foot { display: contents; }
+  .card .price-row { grid-column: 2; grid-row: 3; align-self: end; margin: 8px 0 0; gap: 4px 8px; }
+  .card .price-now { font-size: 1.25rem; }
+  .card .price-save { display: none; }
+  .card-more {
+    grid-column: 1 / -1; grid-row: 4; display: flex; align-items: center; justify-content: space-between; width: 100%;
+    margin-top: 14px; padding: 12px 0; background: none; border: 0; border-top: 1px solid var(--rule);
+    font-size: .875rem; letter-spacing: .04em; color: var(--charcoal); cursor: pointer; -webkit-tap-highlight-color: transparent;
+  }
+  .card-more svg { width: 18px; height: 18px; transition: transform .3s var(--ease); }
+  .card.is-open .card-more svg { transform: rotate(180deg); }
+  .card-detail { grid-column: 1 / -1; grid-row: 5; display: none; padding-bottom: 8px; }
+  .card.is-open .card-detail { display: block; animation: fadeIn .3s ease; }
+  .card-detail .card-points { margin: 0 0 10px; font-size: .875rem; line-height: 1.8; }
+  .card-detail .facts { margin: 0; }
+  .card-detail .facts div { align-content: start; align-items: start; }
+  .card-actions, .card-actions.two { grid-column: 1 / -1; grid-row: 6; margin-top: 2px; }
+  .card-actions .btn { min-height: 44px; font-size: .9375rem; }
+  .catalog-note { display: none; }
+
+  /* 出版預告：一個清單，不再左右滑 */
+  .upcoming { margin-top: 36px; padding-top: 0; border-top: 0; }
+  .up-head { margin-bottom: 12px; }
+  .up-head h3 { margin: 0; font-size: 1.125rem; }
+  .up-head > p { display: none; }
+  .up-list { display: block; margin: 0; padding: 0; overflow: visible; background: #fff; border: 1px solid var(--rule); border-radius: var(--r-lg); }
+  .up-item { display: block; padding: 12px 16px; background: none; border: 0; border-bottom: 1px solid var(--rule); border-radius: 0; box-shadow: none; }
+  .up-item:last-child { border-bottom: 0; }
+  .up-item:hover { box-shadow: none; }
+  .up-thumb, .up-top, .up-link { display: none; }
+  .up-title { display: block; font-size: .9375rem; font-weight: 600; line-height: 1.5; }
+  .up-meta { display: block; margin-top: 2px; font-size: .8125rem; color: var(--muted); }
+  .up-cta { margin-top: 12px; }
+  .up-cta .btn { width: 100%; min-height: 44px; }
+
+  /* 翻開來看：只留書和翻頁，數字區收起來 */
+  .inside-sticky { padding: 44px 0 40px; }
+  .inside-grid { gap: 18px; }
+  .inside-stage { height: 300px; }
+  .inside-copy .ic-k { margin-bottom: 8px; }
+  .inside-copy h2 { margin-bottom: 14px; font-size: 1.625rem; }
+  .inside-cap h3 { font-size: 1.125rem; margin-bottom: 6px; }
+  .inside-cap h3 br { display: none; }
+  .inside-cap p:not(.ic-k) { font-size: .9375rem; line-height: 1.8; }
+  .ic-link { margin-top: 10px; }
+  .inside-ctrl { margin-top: 18px; }
+  .inside-stats { display: none; }
+
+  /* 價格與團購：三張方案卡變短，試算精簡 */
+  .plans-grid { gap: 12px; }
+  .plan, .plan-featured { padding: 20px 18px 18px; }
+  .plan h3 { margin: 0 0 4px; font-size: 1.1875rem; }
+  .plan-flag { top: 18px; left: auto; right: 18px; padding: 3px 10px; font-size: .75rem; letter-spacing: .1em; border-radius: 999px; }
+  .plan-price { padding: 0; margin: 0 0 12px; border: 0; gap: 4px 10px; }
+  .plan-price .big, .plan-price .big-cn { font-size: 1.5rem; }
+  .checklist { gap: 4px; margin-bottom: 16px; }
+  .checklist li { padding-left: 22px; font-size: .875rem; line-height: 1.7; }
+  .plan-actions .btn { min-height: 44px; font-size: .9375rem; }
+  .plan-actions .btn-text { min-height: 36px; font-size: .875rem; }
+  .calc { margin-top: 12px; }
+  .calc-head { padding: 18px 18px 12px; }
+  .calc-head h3 { font-size: 1.1875rem; }
+  .calc-head p { display: none; }
+  .calc-rows { padding: 0 18px; }
+  .calc-row { padding: 12px 0; gap: 12px; }
+  .calc-info b { font-size: .9375rem; line-height: 1.5; }
+  .stepper button { width: 40px; height: 40px; }
+  .stepper input { width: 46px; height: 40px; }
+  .calc-sum { padding: 18px; }
+  .calc-actions .btn { min-height: 44px; }
+  .plan-note { display: none; }
+
+  /* 關於：大字縮小，四道把關變成整齊的編號清單 */
+  .about-lede.statement { font-size: 1.1875rem; line-height: 1.85; margin-bottom: 30px; }
+  .std-kicker { margin-bottom: 6px; font-size: .8125rem; }
+  .std { grid-template-columns: 2.4rem 1fr; padding: 14px 0; }
+  .std-no { font-size: 1.25rem; line-height: 1.5; color: var(--muted); }
+  .std h3 { margin: 0 0 2px; font-size: 1.0625rem; }
+  .std p { font-size: .875rem; line-height: 1.75; }
+  .std ul { display: none; }
+
+  /* 常見問題：搜尋和問題在前，聯絡卡放最後 */
+  .faq-layout { display: flex; flex-direction: column; gap: 0; }
+  .faq-aside { display: contents; }
+  .faq-aside .section-head { order: 1; }
+  .faq-main { order: 2; }
+  .contact-card { order: 3; margin-top: 28px; padding: 20px 18px; }
+  .contact-card p { margin-bottom: 14px; font-size: .875rem; }
+  .contact-card .btn { min-height: 44px; }
+  .faq-search { margin-bottom: 8px; }
+  .faq-search input { min-height: 48px; font-size: 1rem; }
+  .faq-group { border-top: 0; }
+  .faq-cat { padding-top: 26px; font-size: .8125rem; }
+  .faq-q { padding: 15px 0; gap: 12px; font-size: 1rem; line-height: 1.6; }
+
+  /* 頁尾：精簡 */
+  .site-footer { padding: 40px 0 28px; }
+  .footer-grid { gap: 26px; padding-bottom: 26px; }
+  .f-brand { gap: 14px; }
+  .f-brand .logo { width: 48px; height: 48px; }
+  .f-brand .name { font-size: 1.0625rem; margin: 0; }
+  .f-brand .sub { display: none; }
+  .f-mail { margin-top: 8px; gap: 8px; }
+  .f-mail a { font-size: .875rem; }
+  .f-mail button { min-height: 32px; }
+  .f-title { margin-bottom: 8px; }
+  .f-legal { font-size: .8125rem; line-height: 1.8; }
+  .view-switch { justify-content: flex-start; padding-top: 20px; }
+  .copyright { flex-direction: column; gap: 4px; padding-top: 18px; font-size: .75rem; }
+
+  /* 回到頂端按鈕會壓到內容，手機上拿掉 */
+  .fab-top { display: none; }
+}
+/* 窄螢幕：四個篩選按鈕要一排放完，不被切到 */
+@media (max-width: 379px) {
+  .filter-bar { gap: 5px; }
+  .chip { padding: 0 9px; font-size: .8125rem; }
+}
+@media (max-width: 355px) { .chip .count { display: none; } }
