@@ -1393,13 +1393,6 @@ html.reveal-on .reveal.is-in { opacity: 1; transform: none; }
    v5：互動收進「免費練習」夾層｜翻開來看改成點擊翻頁
    ========================================================================== */
 /* ---------- 導覽列與首頁入口 ---------- */
-.nav-tool {
-  display: inline-flex; align-items: center; gap: 8px; margin-left: 4px; padding: 7px 14px 7px 12px;
-  background: #fff; border: 1px solid var(--accent-line); border-radius: 999px; cursor: pointer;
-  font-size: .9375rem; letter-spacing: .06em; color: var(--accent-ink); transition: border-color .25s, color .25s, background .25s;
-}
-.nav-tool svg { width: 17px; height: 17px; }
-.nav-tool:hover { border-color: var(--accent); background: var(--accent-soft); color: var(--accent-ink); }
 .mobile-nav .m-tool {
   display: flex; width: 100%; justify-content: space-between; align-items: center; padding: 16px 0;
   background: none; border: 0; border-bottom: 1px solid var(--rule); font-size: 1.0625rem; letter-spacing: .06em; text-align: left; cursor: pointer;
@@ -1585,3 +1578,4 @@ body.is-locked .side-tab { display: none; }
 @media (min-width: 768px) { .drawer-panel { border-radius: 16px 0 0 16px; overflow: hidden; } }
 .btn.btn-solid:disabled { background: var(--tint); border-color: var(--rule-strong); color: var(--muted); opacity: 1; cursor: default; }
 .fc-syl u + u { margin-left: .14em; }
+@media (max-width: 479px) { .about-editor { gap: 8px 10px; font-size: .9375rem; letter-spacing: .02em; } }
