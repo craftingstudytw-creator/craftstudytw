@@ -402,7 +402,7 @@
           '<a class="up-link" href="#" data-buy="' + esc(keyOf(p)) + '" target="_blank" rel="noopener noreferrer">' + (lineReady() ? '' : '來信') + (p.format === 'merch' ? '搶先通知' : '預約通知') + ICON_ARROW + '</a>' +
         '</li>';
       }).join('') + '</ul>' +
-      '<div class="up-cta"><a class="btn btn-solid" href="#" data-channel="line" data-alt="來信預約上架通知" data-alt-subject="預約上架通知" target="_blank" rel="noopener noreferrer">加入官方 LINE，預約上架通知</a></div>' +
+      '<div class="up-cta"><a class="btn btn-ghost" href="#" data-channel="line" data-alt="來信預約上架通知" data-alt-subject="預約上架通知" target="_blank" rel="noopener noreferrer">加入官方 LINE，預約上架通知</a></div>' +
     '</section>';
   }
   function renderFilters() {
