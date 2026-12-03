@@ -2066,3 +2066,57 @@ html.view-desktop .vs-btns button { min-height: 120px; padding: 0 60px; font-siz
   .cd-n b { font-size: 1.5rem; line-height: 30px; }
 }
 @media (prefers-reduced-motion: reduce) { .exam-cd { animation: none; } }
+
+/* =====================================================================
+   v12.1｜「會考怎麼考」區塊＋倒數的會考格可以點
+   ===================================================================== */
+.sr-only { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+a.cd-item { position: relative; padding-right: 30px; color: inherit; text-decoration: none; transition: background-color .2s ease; }
+a.cd-item:hover { background: rgba(255, 255, 255, .7); }
+a.cd-item:focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; border-radius: var(--r-lg); }
+.exam-cd > a.cd-item:last-child { border-radius: 0 var(--r-lg) var(--r-lg) 0; }
+.exam-cd.is-single > a.cd-item { border-radius: var(--r-lg); }
+.cd-go { position: absolute; top: 50%; right: 10px; width: 16px; height: 16px; margin-top: -8px; color: var(--muted); }
+a.cd-item:hover .cd-go { color: var(--ink); }
+
+.section-cap .section-head { margin-bottom: 28px; }
+.cap-grid { display: grid; gap: 14px; }
+.cap-card { padding: 20px 20px 18px; background: #fff; border: 1px solid var(--rule); border-radius: var(--r-lg); box-shadow: var(--shadow-sm); }
+.cap-card h3 { margin: 0 0 12px; font-family: var(--serif); font-size: 1.125rem; font-weight: 700; letter-spacing: .04em; color: var(--ink); }
+.cap-days { display: grid; gap: 16px; }
+.cap-dh { display: flex; align-items: baseline; gap: 8px; margin: 0 0 2px; font-size: .8125rem; letter-spacing: .08em; color: var(--muted); }
+.cap-dh span { color: var(--ink); font-weight: 600; letter-spacing: .04em; }
+.cap-rows, .cap-points { list-style: none; margin: 0; padding: 0; }
+.cap-rows li { display: grid; grid-template-columns: 7.2em 1fr auto; align-items: center; gap: 12px; padding: 10px 0; border-top: 1px solid var(--rule); }
+.cap-rows li:first-child { border-top: 0; }
+.cap-t { font-family: var(--mono); font-size: .8125rem; color: var(--muted); white-space: nowrap; }
+.cap-s { display: grid; gap: 1px; min-width: 0; }
+.cap-s b { font-size: .9375rem; font-weight: 600; color: var(--ink); }
+.cap-s i { font-style: normal; font-size: .8125rem; color: var(--charcoal); }
+.cap-m { font-size: .8125rem; color: var(--muted); white-space: nowrap; }
+.cap-note { margin: 12px 0 0; font-size: .75rem; line-height: 1.65; color: var(--muted); }
+.cap-points { display: grid; gap: 12px; }
+.cap-points li { font-size: .9375rem; line-height: 1.75; color: var(--charcoal); }
+.cap-points b { display: block; margin-bottom: 1px; font-size: .8125rem; letter-spacing: .06em; color: var(--ink); }
+.cap-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; margin-top: 18px; }
+.cap-src, .cap-cta { margin: 0; font-size: .8125rem; color: var(--muted); }
+.cap-src a { color: var(--charcoal); text-decoration: underline; text-underline-offset: .3em; text-decoration-thickness: 1px; }
+.cap-cta[hidden] { display: none; }
+.cap-link {
+  min-height: 40px; padding: 6px 0; border: 0; background: none; color: var(--ink); font: inherit; font-weight: 600; cursor: pointer;
+  text-decoration: underline; text-underline-offset: .35em; text-decoration-thickness: 1px;
+}
+.cap-link:hover { color: var(--accent-ink); }
+@media (min-width: 860px) {
+  .cap-days { grid-template-columns: 1fr 1fr; gap: 0 36px; }
+  .cap-points { grid-template-columns: repeat(3, 1fr); gap: 14px 28px; }
+  .cap-points li:first-child { grid-row: span 2; }
+}
+@media (max-width: 639px) {
+  .section-cap .section-head { margin-bottom: 20px; }
+  .cap-card { padding: 16px 16px 14px; }
+  .cap-rows li { grid-template-columns: 84px 1fr auto; gap: 10px; padding: 9px 0; }
+  .cap-t { font-size: .75rem; }
+  .cap-s i { font-size: .75rem; }
+  .cap-foot { flex-direction: column; align-items: flex-start; }
+}

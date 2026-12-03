@@ -280,7 +280,8 @@
           if (hit) hit.setAttribute('aria-current', 'true');
         });
       }, { rootMargin: '-45% 0px -50% 0px' });
-      Object.keys(map).concat(['hero']).forEach(function (id) {
+      // hero、會考區塊沒有對應的導覽連結：捲到這裡時取消標示，避免停在上一個區塊
+      Object.keys(map).concat(['hero', 'cap']).forEach(function (id) {
         var s = document.getElementById(id);
         if (s) io.observe(s);
       });
@@ -2194,13 +2195,46 @@
       if (d > 0) { num = '<b>' + d + '</b>天'; sub = mdw(it.s) + '開考'; }
       else if (d === 0) { num = '<b class="cd-word">今天開考</b>'; sub = '加油，穩穩寫！'; }
       else { num = '<b class="cd-word">考試中</b>'; sub = '考到 ' + mdw(it.e) + '，加油！'; }
-      return '<div class="cd-item"><p class="cd-k">' + name + (d > 0 ? '倒數' : '') + est + '</p>' +
-        '<p class="cd-n">' + num + '</p><p class="cd-d">' + sub + '</p></div>';
+      var inner = '<p class="cd-k">' + name + (d > 0 ? '倒數' : '') + est + '</p>' +
+        '<p class="cd-n">' + num + '</p><p class="cd-d">' + sub + '</p>';
+      // 會考那一格可以點：跳到下面的「會考怎麼考」（考程、題數、計分）
+      if (x.name === '會考' && document.getElementById('cap')) {
+        return '<a class="cd-item cd-link" href="#cap">' + inner + '<span class="sr-only">，看考程與題數</span>' +
+          '<svg class="cd-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>';
+      }
+      return '<div class="cd-item">' + inner + '</div>';
     }).join('');
     boxes.forEach(function (bx) { bx.classList.toggle('is-single', items.length === 1); bx.innerHTML = html; bx.hidden = false; });
     // 網頁一直開著跨過午夜（台灣時間）時，自動換成新的天數
     var next = today + 864e5 - 8 * 36e5 - Date.now() + 1500;
     if (next > 0 && next < 864e5 + 5000) setTimeout(initCountdown, next);
+  }
+
+  /* 「會考怎麼考」的年份、日期跟著設定區 ⑤ 的會考日期 */
+  function initCap() {
+    var sec = $('#cap');
+    if (!sec) return;
+    var ex = (Array.isArray(CFG.exams) ? CFG.exams : []).filter(function (x) { return x && x.name === '會考'; })[0];
+    if (ex) {
+      var s = parseDay(ex.start), e = parseDay(ex.end || ex.start);
+      if (!isNaN(s)) {
+        if (isNaN(e) || e < s) e = s;
+        var ds = new Date(s), de = new Date(e);
+        $$('[data-cap-year]', sec).forEach(function (el) { if (ex.year) el.textContent = String(ex.year); });
+        $$('[data-cap-day="1"]', sec).forEach(function (el) { el.textContent = mdw(s); });
+        $$('[data-cap-day="2"]', sec).forEach(function (el) { el.textContent = mdw(e > s ? s + 864e5 : s); });
+        $$('[data-cap-dates]', sec).forEach(function (el) {
+          el.textContent = ds.getUTCFullYear() + ' 年 ' + (ds.getUTCMonth() + 1) + ' 月 ' + ds.getUTCDate() + ' 日（' + WEEK.charAt(ds.getUTCDay()) + '）' +
+            (e > s ? '、' + (de.getUTCMonth() !== ds.getUTCMonth() ? (de.getUTCMonth() + 1) + ' 月 ' : '') + de.getUTCDate() + ' 日（' + WEEK.charAt(de.getUTCDay()) + '）' : '');
+        });
+      }
+    }
+    // 國中克漏字下架或改書號時，不顯示試閱連結
+    var cta = $('[data-cap-cta]', sec), btn = cta ? $('[data-preview]', cta) : null;
+    if (cta && btn) {
+      var p = findItem(btn.getAttribute('data-preview'));
+      if (!p || !canPreview(p)) cta.hidden = true;
+    }
   }
 
   /* ---------- 啟動 ---------- */
@@ -2211,6 +2245,7 @@
   safe('外部連結', initLinks);
   safe('導覽列', initHeader);
   safe('書目', initCatalog);
+  safe('會考介紹', initCap);
   safe('試閱', initPreview);
   safe('團購方案', initPlans);
   safe('首頁立體書', initHeroMotion);
