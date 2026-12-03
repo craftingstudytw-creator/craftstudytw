@@ -1,0 +1,1951 @@
+/* =====================================================================
+   琢學堂｜CraftStudy — 網站互動程式（一般維護不需要修改這裡）
+   全部功能都在訪客的瀏覽器本機執行，不連任何伺服器、不蒐集任何資料。
+   ===================================================================== */
+(function () {
+  'use strict';
+
+  /* ---------- 0. 讀取設定：設定區就算打錯字，網站其他部分也照常運作 ---------- */
+  function read(getter, fallback) { try { var v = getter(); return v == null ? fallback : v; } catch (e) { return fallback; } }
+  var CFG = read(function () { return SITE_CONFIG; }, {});
+  var RAW_ITEMS = read(function () { return PRODUCTS; }, null);
+  var ITEMS_OK = Array.isArray(RAW_ITEMS);
+  var ITEMS = ITEMS_OK ? RAW_ITEMS.filter(function (p) { return p && typeof p === 'object' && p.title; }) : [];
+  var SHOWN = ITEMS.filter(function (p) { return p.show !== false; });
+  var PAGES = read(function () { return SAMPLE_PAGES; }, {});
+  var NOTICES = read(function () { return SAMPLE_NOTICES; }, {});
+  var EMAIL = (CFG.email || 'craftingstudytw@gmail.com').trim();
+  var SITE_URL = (CFG.siteUrl || 'https://craftstudytw.com/').trim();
+  if (!ITEMS_OK && window.console) console.error('[琢學堂] 讀不到商品目錄 PRODUCTS：設定區可能少了逗號、引號或括號。');
+
+  var LOGO_BUILTIN = 'data:image/png;base64,__LOGO__';
+  var logoSrc = LOGO_BUILTIN;
+
+  /* ---------- 1. 小工具 ---------- */
+  function $(sel, root) { return (root || document).querySelector(sel); }
+  function $$(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  function money(n) { return 'NT$ ' + Number(n).toLocaleString('en-US'); }
+  function isUrl(u) { return typeof u === 'string' && /^https?:\/\/\S+$/i.test(u.trim()); }
+  function hasPrice(p) { return p && typeof p.price === 'number' && p.price > 0; }
+  function keyOf(p) { return p.sku || p.code || p.title; }
+  function findItem(key) {
+    for (var i = 0; i < ITEMS.length; i++) { if (keyOf(ITEMS[i]) === key) return ITEMS[i]; }
+    return null;
+  }
+  function safe(name, fn) {
+    try { fn(); } catch (err) { if (window.console) console.error('[琢學堂] ' + name + ' 發生錯誤：', err); }
+  }
+  // 延後執行的模組：瀏覽器有空時分批跑；需要時（例如打開夾層）可以立刻全部跑完
+  var LATER = [];
+  function later(name, fn) { LATER.push([name, fn]); }
+  function flushLater() { while (LATER.length) { var j = LATER.shift(); safe(j[0], j[1]); } }
+  function scheduleLater() {
+    if (!LATER.length) return;
+    var ric = window.requestIdleCallback || function (cb) { return setTimeout(function () { cb({ didTimeout: true, timeRemaining: function () { return 0; } }); }, 60); };
+    ric(function step(dl) {
+      while (LATER.length && (dl.didTimeout || dl.timeRemaining() > 6)) { var j = LATER.shift(); safe(j[0], j[1]); }
+      if (LATER.length) ric(step, { timeout: 600 });
+    }, { timeout: 1200 });
+  }
+
+  /* ---------- 2. Toast 提示 ---------- */
+  function toast(msg) {
+    var wrap = $('#toastWrap');
+    if (!wrap) return;
+    var el = document.createElement('div');
+    el.className = 'toast';
+    el.textContent = msg;
+    wrap.appendChild(el);
+    while (wrap.children.length > 2) wrap.removeChild(wrap.firstChild);
+    setTimeout(function () {
+      el.classList.add('is-leaving');
+      setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 320);
+    }, 3400);
+  }
+
+  /* ---------- 3. 捲動鎖定（彈窗開啟時） ---------- */
+  var lockCount = 0;
+  function lockScroll(on) {
+    lockCount = Math.max(0, lockCount + (on ? 1 : -1));
+    document.body.classList.toggle('is-locked', lockCount > 0);
+  }
+
+  /* ---------- 4. 複製到剪貼簿（含不支援時的手動複製視窗） ---------- */
+  function showCopyModal(text) {
+    var m = $('#copyModal'), area = $('#copyArea');
+    if (!m || !area) { window.prompt('請複製以下文字：', text); return; }
+    area.value = text;
+    m.hidden = false;
+    lockScroll(true);
+    setTimeout(function () { try { area.focus(); area.select(); } catch (e) { /* ignore */ } }, 50);
+  }
+  function closeCopyModal() {
+    var m = $('#copyModal');
+    if (!m || m.hidden) return;
+    m.hidden = true;
+    lockScroll(false);
+  }
+  function copyText(text, okMsg) {
+    var back = document.activeElement;
+    function legacy() {
+      var ok = false;
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.cssText = 'position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;font-size:16px;';
+        document.body.appendChild(ta);
+        ta.select();
+        ta.setSelectionRange(0, text.length);
+        ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+      } catch (e) { ok = false; }
+      if (back && back.focus) { try { back.focus({ preventScroll: true }); } catch (e) { /* ignore */ } }
+      if (ok) toast(okMsg); else showCopyModal(text);
+    }
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(function () { toast(okMsg); }, legacy);
+    } else {
+      legacy();
+    }
+  }
+
+  /* ---------- 5. Logo ---------- */
+  function toBlobUrl(dataUri) {
+    try {
+      var bin = atob(dataUri.split(',')[1]);
+      var arr = new Uint8Array(bin.length);
+      for (var i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+      return URL.createObjectURL(new Blob([arr], { type: 'image/png' }));
+    } catch (e) { return dataUri; }
+  }
+  function paintLogos(root) {
+    $$('[data-logo]', root).forEach(function (slot) {
+      if (slot.querySelector('img')) return;
+      var img = new Image();
+      img.className = 'logo-img';
+      img.alt = '';
+      img.decoding = 'async';
+      img.width = 96;
+      img.height = 96;
+      img.onerror = function () { if (img.src !== LOGO_BUILTIN) img.src = LOGO_BUILTIN; };
+      img.src = logoSrc;
+      slot.appendChild(img);
+    });
+  }
+  function initLogo() {
+    logoSrc = toBlobUrl(LOGO_BUILTIN);
+    var custom = typeof CFG.logoImage === 'string' ? CFG.logoImage.trim() : '';
+    if (custom) {
+      var probe = new Image();
+      probe.onload = function () {
+        logoSrc = custom;
+        $$('[data-logo] img').forEach(function (img) { img.src = custom; });
+      };
+      probe.onerror = function () {
+        if (window.console) console.warn('[琢學堂] 找不到 Logo 圖檔「' + custom + '」，已改用內建徽章。');
+      };
+      probe.src = custom;
+    }
+    paintLogos(document);
+  }
+
+  /* ---------- 6. 外部通路連結 ---------- */
+  var CHANNELS = {
+    shopee: { key: 'shopeeUrl', label: '蝦皮官方賣場' },
+    portaly: { key: 'portalyUrl', label: 'Portaly 電子檔館' },
+    line: { key: 'lineUrl', label: '官方 LINE' },
+    myship: { key: 'myshipUrl', label: '7-11 賣貨便' }
+  };
+  function channelUrl(name) {
+    var c = CHANNELS[name];
+    var u = c ? CFG[c.key] : '';
+    return isUrl(u) ? u.trim() : '';
+  }
+  function mailto(subject) { return 'mailto:' + EMAIL + '?subject=' + encodeURIComponent('【琢學堂】' + subject); }
+  function lineReady() { return !!channelUrl('line'); }
+  function productUrl(p) {
+    if (!p) return '';
+    if (isUrl(p.buyUrl)) return p.buyUrl.trim();
+    if (p.buy === 'line' && !lineReady()) return mailto('預約通知｜' + p.title);
+    return channelUrl(p.buy || 'shopee');
+  }
+  function wireLink(a, url, label) {
+    if (url && url.indexOf('mailto:') === 0) {
+      a.setAttribute('href', url);
+      a.removeAttribute('target');
+      a.setAttribute('data-ready', '1');
+    } else if (url) {
+      a.setAttribute('href', url);
+      a.setAttribute('target', '_blank');
+      a.setAttribute('rel', 'noopener noreferrer');
+      a.setAttribute('data-ready', '1');
+    } else {
+      a.setAttribute('href', '#');
+      a.removeAttribute('target');
+      a.setAttribute('data-ready', '0');
+      a.setAttribute('data-label', label);
+    }
+  }
+  function bindLinks(root) {
+    $$('[data-channel]', root).forEach(function (a) {
+      var name = a.getAttribute('data-channel');
+      if (name === 'line' && !lineReady()) {
+        // 官方 LINE 還沒建立：有替代文字的按鈕改成「來信」，其餘直接隱藏
+        var alt = a.getAttribute('data-alt');
+        if (alt) { wireLink(a, mailto(a.getAttribute('data-alt-subject') || '洽詢'), ''); a.textContent = alt; }
+        else { (a.parentElement && a.parentElement.tagName === 'LI' ? a.parentElement : a).hidden = true; }
+        return;
+      }
+      wireLink(a, channelUrl(name), (CHANNELS[name] || {}).label || '此連結');
+      if (a.hasAttribute('data-show-when-ready')) a.hidden = false;
+    });
+    $$('a[data-buy]', root).forEach(function (a) {
+      var p = findItem(a.getAttribute('data-buy'));
+      var ch = p ? CHANNELS[p.buy || 'shopee'] : null;
+      wireLink(a, productUrl(p), ch ? ch.label : '購買連結');
+    });
+  }
+  function initLinks() {
+    bindLinks(document);
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest ? e.target.closest('a[data-ready="0"]') : null;
+      if (!a) return;
+      e.preventDefault();
+      var lb = a.getAttribute('data-label') || '此連結';
+      toast(lb + (/[A-Za-z0-9]$/.test(lb) ? ' ' : '') + '即將開放，歡迎先來信 ' + EMAIL + ' 洽詢。');
+    });
+    $$('[data-mail]').forEach(function (a) { a.setAttribute('href', 'mailto:' + EMAIL); });
+    var fm = $('#footerMail');
+    if (fm) fm.textContent = EMAIL;
+    var cm = $('#copyMail');
+    if (cm) cm.addEventListener('click', function () { copyText(EMAIL, '已複製信箱：' + EMAIL); });
+    var sellsPdf = SHOWN.some(function (p) { return p.format === 'pdf' && !isSoon(p); });
+    if (!sellsPdf) $$('[data-needs="pdf"]').forEach(function (el) { el.hidden = true; });
+    if (lineReady()) $$('[data-line-text]').forEach(function (el) { el.textContent = el.getAttribute('data-line-text'); });
+    var lid = $('#footerLineId');
+    if (lid && CFG.lineId) { lid.textContent = '官方 LINE ID：' + CFG.lineId; lid.hidden = false; }
+  }
+
+  /* ---------- 7. 導覽列 ---------- */
+  function initHeader() {
+    var header = $('#siteHeader'), toggle = $('#menuToggle'), nav = $('#mobileNav'), topBtn = $('#toTop'), fabLine = $('#fabLine');
+    var ticking = false;
+    function onScroll() {
+      ticking = false;
+      var y = window.pageYOffset || document.documentElement.scrollTop;
+      if (header) header.classList.toggle('is-scrolled', y > 8);
+      if (topBtn) topBtn.classList.toggle('is-visible', y > 700);
+      if (fabLine) fabLine.classList.toggle('is-visible', y > 560);
+    }
+    window.addEventListener('scroll', function () {
+      if (!ticking) { ticking = true; window.requestAnimationFrame(onScroll); }
+    }, { passive: true });
+    onScroll();
+
+    function setMenu(open) {
+      if (!toggle || !nav) return;
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.setAttribute('aria-label', open ? '關閉選單' : '開啟選單');
+      nav.hidden = !open;
+    }
+    if (toggle && nav) {
+      toggle.addEventListener('click', function () { setMenu(nav.hidden); });
+      $$('a', nav).forEach(function (a) { a.addEventListener('click', function () { setMenu(false); }); });
+      document.addEventListener('click', function (e) { if (!nav.hidden && header && !header.contains(e.target)) setMenu(false); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !nav.hidden) { setMenu(false); toggle.focus(); } });
+      window.addEventListener('resize', function () { if (window.innerWidth >= 1080 && !nav.hidden) setMenu(false); });
+    }
+    if (topBtn) topBtn.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+
+    if ('IntersectionObserver' in window) {
+      var links = $$('[data-spy]');
+      var map = {};
+      links.forEach(function (a) {
+        map[a.getAttribute('data-spy')] = a;
+        var also = a.getAttribute('data-spy-also');
+        if (also) map[also] = a;
+      });
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (!en.isIntersecting) return;
+          links.forEach(function (a) { a.removeAttribute('aria-current'); });
+          var hit = map[en.target.id];
+          if (hit) hit.setAttribute('aria-current', 'true');
+        });
+      }, { rootMargin: '-45% 0px -50% 0px' });
+      Object.keys(map).concat(['hero']).forEach(function (id) {
+        var s = document.getElementById(id);
+        if (s) io.observe(s);
+      });
+    }
+  }
+
+  /* ---------- 8. 書目 ---------- */
+  var CATS = [
+    { id: 'ALL', label: '全部' },
+    { id: 'EL', label: '國小' },
+    { id: 'JH', label: '國中' },
+    { id: 'MS', label: '國中～高中' },
+    { id: 'SH', label: '高中' },
+    { id: 'EXUN', label: '檢定與大學' },
+    { id: 'SHOP', label: '品牌選物' }
+  ];
+  var activeCat = 'ALL';
+  var ICON_ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>';
+  var MERCH_ICONS = {
+    desk: '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="15" y="8" width="34" height="48" rx="1"/><path d="M22 8v48"/><path d="M28 20h15M28 27h15M28 34h15M28 41h10"/></svg>',
+    gift: '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="12" y="26" width="40" height="28"/><path d="M9 18h46v8H9z"/><path d="M32 18v36"/><path d="M32 18c-3-7-13-8-13-3s8 3 13 3zM32 18c3-7 13-8 13-3s-8 3-13 3z"/></svg>',
+    tablet: '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="14" y="7" width="36" height="50" rx="3"/><path d="M29 51h6"/><path d="M21 16h22M21 22h22M21 28h22M21 34h14"/></svg>',
+    pen: '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M42 8l14 14-29 29H13V37z"/><path d="M35 15l14 14"/><path d="M13 51l8-8"/><path d="M10 58h44"/></svg>'
+  };
+  function formatLabel(p) {
+    return { print: '實體膠裝', pdf: 'PDF 電子檔', bundle: '實體套組', merch: '品牌選物' }[p.format] || '教材';
+  }
+  function badgeClass(s) {
+    s = s || '';
+    if (/熱賣|現貨/.test(s)) return 'is-hot';
+    if (/預購/.test(s)) return 'is-pre';
+    if (/籌備|即將/.test(s)) return 'is-soon';
+    return '';
+  }
+  function isSoon(p) { return /籌備|即將/.test(p.status || ''); }
+  function canPreview(p) { return !!(p && p.preview && p.sku && PAGES[p.sku] && PAGES[p.sku].length); }
+  function buyText(p) {
+    if (p.buy === 'portaly') return '前往 Portaly 購買';
+    if (p.buy === 'line') {
+      if (!lineReady()) return p.format === 'merch' ? '來信搶先通知' : '來信預約通知';
+      return p.format === 'merch' ? '加入 LINE 搶先通知' : '加入 LINE 預約通知';
+    }
+    return /預購/.test(p.status || '') ? '前往蝦皮預購' : '前往蝦皮購買';
+  }
+  function miniBook(p) {
+    var c = p.cover || {};
+    if (p.format === 'merch') {
+      return '<div class="merch-tile" aria-hidden="true">' + (MERCH_ICONS[c.icon] || MERCH_ICONS.desk) + '<span>' + esc(p.code || 'SELECT') + '</span></div>';
+    }
+    var lines = (c.lines && c.lines.length ? c.lines : [p.title]).map(esc).join('<br>');
+    var segs = (p.sku || '').split('-');
+    var stage = segs.length >= 3 ? segs[1] + ' · ' + segs[2] : '';
+    return '<div class="mini-book motif-' + esc(c.motif || 'lines') + '" aria-hidden="true">' +
+      '<div class="mb-motif"></div><div class="mb-frame"></div>' +
+      '<div class="mb-inner">' +
+        '<div class="mb-top"><span>CRAFTSTUDY</span><span>' + esc(stage) + '</span></div>' +
+        '<div class="mb-logo" data-logo></div>' +
+        '<div class="mb-en">' + esc(c.en || '') + '</div>' +
+        '<div class="mb-title">' + lines + '</div>' +
+      '</div>' +
+      '<div class="mb-band' + (isSoon(p) ? ' is-soon' : '') + '">' + esc(c.band || p.status || '') + '</div>' +
+      '<div class="mb-sku"><span>NO. ' + esc(p.sku || '') + '</span></div>' +
+    '</div>';
+  }
+  function priceHTML(p) {
+    if (!hasPrice(p)) {
+      if (!isSoon(p) && p.buy === 'shopee') return '<span class="price-tbd">價格請見蝦皮賣場</span>';
+      return '<span class="price-tbd">' + (p.format === 'merch' ? '推出後公布價格' : '出版後公布價格') + '</span>';
+    }
+    var hasOld = typeof p.priceOriginal === 'number' && p.priceOriginal > p.price;
+    return (hasOld ? '<span class="price-old">' + money(p.priceOriginal) + '</span>' : '') +
+      '<span class="price-now"><small>NT$</small> ' + Number(p.price).toLocaleString('en-US') + '</span>' +
+      '';
+  }
+  function factsHTML(p) {
+    var f = Array.isArray(p.facts) ? p.facts : (p.spec ? [['規格', p.spec]] : []);
+    if (!f.length) return '';
+    return '<dl class="facts">' + f.map(function (row) {
+      return '<div><dt>' + esc(row[0]) + '</dt><dd>' + esc(row[1]) + '</dd></div>';
+    }).join('') + '</dl>';
+  }
+  function cardHTML(p, i) {
+    var preview = canPreview(p), soon = isSoon(p);
+    var badge = '<span class="card-badge ' + badgeClass(p.status) + '">' + esc(p.status || formatLabel(p)) + '</span>';
+    var coverInner = badge + miniBook(p) + (preview ? '<span class="cover-hint">試閱 3 頁 →</span>' : '');
+    var cover = preview
+      ? '<button class="card-cover" type="button" data-preview="' + esc(p.sku) + '" aria-label="免費試閱《' + esc(p.title) + '》">' + coverInner + '</button>'
+      : '<div class="card-cover">' + coverInner + '</div>';
+    var actions = '<div class="card-actions' + (preview ? ' two' : '') + '">' +
+      (preview ? '<button class="btn btn-ghost" type="button" data-preview="' + esc(p.sku) + '">免費試閱 3 頁</button>' : '') +
+      '<a class="btn ' + (soon ? 'btn-ghost' : 'btn-solid') + '" href="#" data-buy="' + esc(keyOf(p)) + '" target="_blank" rel="noopener noreferrer">' + esc(buyText(p)) + ICON_ARROW + '</a>' +
+    '</div>';
+    return '<article class="card" style="animation-delay:' + Math.min(i, 8) * 70 + 'ms">' +
+      cover +
+      '<div class="card-body">' +
+        '<div class="card-meta"><span class="stage-tag">' + esc([p.stageLabel, p.subject].filter(Boolean).join('・')) + '</span><span class="mono">' + esc(p.sku || p.code || '') + '</span></div>' +
+        '<h3 class="card-title">' + esc(p.title) + '</h3>' +
+        '<p class="card-points">' + esc(p.points || '') + '</p>' +
+        factsHTML(p) +
+        '<div class="card-foot">' +
+          '<div class="price-row">' + priceHTML(p) + '</div>' +
+          actions +
+        '</div>' +
+      '</div>' +
+    '</article>';
+  }
+  function upcomingHTML(list) {
+    var merch = list.filter(function (p) { return p.format === 'merch'; }).length;
+    var title = merch === list.length ? '品牌選物預告' : (merch ? '出版預告與品牌選物' : '出版預告');
+    return '<section class="upcoming" aria-label="' + title + '">' +
+      '<div class="up-head"><div><h3>' + title + '</h3></div>' +
+      '<p>還在編寫中的書。' + (lineReady() ? '加入官方 LINE，上架時會通知你。' : '想先預約的話，可以來信告訴我們。') + '</p></div>' +
+      '<ul class="up-list">' + list.map(function (p) {
+        return '<li class="up-item">' +
+          '<div class="up-thumb">' + miniBook(p) + '</div>' +
+          '<div class="up-info"><span class="up-top"><span class="up-code">' + esc(p.sku || p.code || '') + '</span><span class="up-badge">' + esc(p.status || '') + '</span></span>' +
+          '<span class="up-title">' + esc(p.title) + '</span>' +
+          '<span class="up-meta">' + esc([p.stageLabel, p.subject].filter(Boolean).join('・') + (p.spec ? '｜' + p.spec : '')) + '</span></div>' +
+          '<a class="up-link" href="#" data-buy="' + esc(keyOf(p)) + '" target="_blank" rel="noopener noreferrer">' + (lineReady() ? '' : '來信') + (p.format === 'merch' ? '搶先通知' : '預約通知') + ICON_ARROW + '</a>' +
+        '</li>';
+      }).join('') + '</ul>' +
+      '<div class="up-cta"><a class="btn btn-solid" href="#" data-channel="line" data-alt="來信預約上架通知" data-alt-subject="預約上架通知" target="_blank" rel="noopener noreferrer">加入官方 LINE，預約上架通知</a></div>' +
+    '</section>';
+  }
+  function renderFilters() {
+    var bar = $('#filterBar');
+    if (!bar) return;
+    bar.innerHTML = CATS.filter(function (c) {
+      return c.id === 'ALL' || SHOWN.some(function (p) { return p.category === c.id && !isSoon(p) && p.format !== 'bundle'; });
+    }).map(function (c) {
+      var n = SHOWN.filter(function (p) { return (c.id === 'ALL' || p.category === c.id) && !isSoon(p); }).length;
+      return '<button class="chip" type="button" data-cat="' + c.id + '" aria-pressed="' + (c.id === activeCat) + '">' +
+        esc(c.label) + ' <span class="count">' + n + '</span></button>';
+    }).join('');
+  }
+  function renderCatalog() {
+    var grid = $('#catalogGrid');
+    if (!grid) return;
+    if (!ITEMS_OK) {
+      grid.innerHTML = '<div class="catalog-empty">書目資料暫時讀取不到，請稍後再試，或直接來信 ' + esc(EMAIL) + ' 洽詢。</div>';
+      return;
+    }
+    var list = SHOWN.filter(function (p) { return activeCat === 'ALL' || p.category === activeCat; });
+    var ready = list.filter(function (p) { return !isSoon(p); });
+    var soon = list.filter(isSoon);
+    var html = '';
+    if (ready.length) html += '<div class="catalog-grid">' + ready.map(cardHTML).join('') + '</div>';
+    if (soon.length) html += upcomingHTML(soon);
+    grid.innerHTML = html || '<div class="catalog-empty">這個分類的商品正在準備中，加入官方 LINE 就能第一時間收到上架通知。</div>';
+    paintLogos(grid);
+    bindLinks(grid);
+  }
+  function initCatalog() {
+    renderFilters();
+    renderCatalog();
+    var bar = $('#filterBar');
+    if (bar) bar.addEventListener('click', function (e) {
+      var chip = e.target.closest ? e.target.closest('.chip') : null;
+      if (!chip) return;
+      activeCat = chip.getAttribute('data-cat');
+      $$('.chip', bar).forEach(function (c) { c.setAttribute('aria-pressed', String(c === chip)); });
+      renderCatalog();
+      var left = chip.offsetLeft - (bar.clientWidth - chip.offsetWidth) / 2;
+      if (bar.scrollWidth > bar.clientWidth) bar.scrollTo({ left: Math.max(0, left), behavior: 'smooth' });
+    });
+    document.addEventListener('click', function (e) {
+      var g = e.target.closest ? e.target.closest('[data-goto-cat]') : null;
+      if (!g || !bar) return;
+      activeCat = g.getAttribute('data-goto-cat');
+      $$('.chip', bar).forEach(function (c) { c.setAttribute('aria-pressed', String(c.getAttribute('data-cat') === activeCat)); });
+      renderCatalog();
+    });
+    var shelf = $('#heroShelf');
+    if (shelf) {
+      var books = SHOWN.filter(function (p) { return !isSoon(p) && canPreview(p) && p.format !== 'bundle'; }).slice(0, 4);
+      var n = books.length, mid = (n - 1) / 2;
+      shelf.innerHTML = books.map(function (p, k) {
+        var d = k - mid;
+        return '<button class="shelf-book" type="button" data-preview="' + esc(p.sku) + '" aria-label="免費試閱《' + esc(p.title) + '》" ' +
+          'style="--x:' + (k * 84) + 'px;--y:' + Math.round(Math.abs(d) * 18 + 8) + 'px;--r:' + (d * 5.5).toFixed(1) + 'deg;--z:' + (k + 1) + ';--i:' + k + '">' +
+          '<span class="sb-float"><span class="sb3d">' + miniBook(p) + '<span class="sb-edge"></span><span class="sb-spine"></span><span class="sb-top"></span><span class="sb-bottom"></span></span></span></button>';
+      }).join('');
+      shelf.style.setProperty('--w', ((n - 1) * 84 + 186) + 'px');
+      paintLogos(shelf);
+    }
+    $$('[data-count-cat]').forEach(function (el) {
+      var c = el.getAttribute('data-count-cat');
+      var k = SHOWN.filter(function (p) { return p.category === c && !isSoon(p) && p.format !== 'bundle'; }).length;
+      if (k) el.textContent = k + ' 本講義';
+      else { var tile = el.closest('.stage'); if (tile) tile.hidden = true; }
+    });
+    var cta = $('#ctaBook');
+    var t01 = findItem('CS-MS-EN-T01');
+    if (cta && t01) { cta.innerHTML = miniBook(t01); paintLogos(cta); }
+  }
+
+  /* ---------- 9. 線上翻頁試閱 ---------- */
+  var pv = { sku: null, idx: 0, back: null };
+  function watermarkUrl() {
+    var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="380" height="230">' +
+      '<text x="190" y="122" text-anchor="middle" transform="rotate(-24 190 115)" font-family="serif" font-size="17" font-weight="700" letter-spacing="3" fill="rgba(22,22,22,0.08)">琢學堂 CraftStudy 線上試閱版</text></svg>';
+    return 'url("data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg) + '")';
+  }
+  function setBookParam(sku) {
+    try {
+      var u = new URL(window.location.href);
+      if (sku) u.searchParams.set('book', sku); else u.searchParams.delete('book');
+      window.history.replaceState(null, '', u.toString());
+    } catch (e) { /* 本機預覽時可能不支援，忽略 */ }
+  }
+  function shareUrl(sku) {
+    try { var u = new URL(SITE_URL); u.searchParams.set('book', sku); return u.toString(); }
+    catch (e) { return SITE_URL + '?book=' + encodeURIComponent(sku); }
+  }
+  function renderPage(dir) {
+    var pages = PAGES[pv.sku] || [];
+    var pg = pages[pv.idx];
+    if (!pg) return;
+    var body = $('#pvBody');
+    body.classList.remove('turn-next', 'turn-prev');
+    void body.offsetWidth;
+    body.innerHTML = pg.html || '';
+    paintLogos(body);
+    if (dir) body.classList.add(dir > 0 ? 'turn-next' : 'turn-prev');
+    $('#pvRun').textContent = pg.run || '';
+    $('#pvFolio').textContent = 'PAGE ' + pad2(pv.idx + 1) + ' / ' + pad2(pages.length);
+    $('#pvPrev').disabled = pv.idx === 0;
+    $('#pvNext').disabled = pv.idx >= pages.length - 1;
+    var tabs = $('#pvTabs');
+    $$('.pv-tab', tabs).forEach(function (t, i) { t.setAttribute('aria-current', String(i === pv.idx)); });
+    var on = $('.pv-tab[aria-current="true"]', tabs);
+    if (on && tabs.scrollWidth > tabs.clientWidth) tabs.scrollLeft = on.offsetLeft - (tabs.clientWidth - on.offsetWidth) / 2;
+    $('#pvStage').scrollTop = 0;
+  }
+  function goPage(delta) {
+    var pages = PAGES[pv.sku] || [];
+    var next = pv.idx + delta;
+    if (next < 0 || next >= pages.length) return;
+    pv.idx = next;
+    renderPage(delta);
+  }
+  function openPreview(sku, keepUrl) {
+    var p = findItem(sku), pages = PAGES[sku];
+    if (!p || !pages || !pages.length) {
+      toast('這本書的試閱頁正在準備中，歡迎加入官方 LINE 索取完整試閱。');
+      return;
+    }
+    pv.sku = sku;
+    pv.idx = 0;
+    pv.back = document.activeElement;
+    $('#pvSku').textContent = p.sku;
+    var specRow = (p.facts || []).filter(function (r) { return r[0] === '規格'; })[0];
+    $('#pvMeta').textContent = [p.stageLabel, specRow ? specRow[1] : p.spec].filter(Boolean).join('｜');
+    $('#pvTitle').textContent = p.title;
+    var notice = $('#pvNotice');
+    if (NOTICES[sku]) { notice.textContent = NOTICES[sku]; notice.hidden = false; } else { notice.hidden = true; }
+    $('#pvTabs').innerHTML = pages.map(function (pg, i) {
+      return '<button class="pv-tab" type="button" data-idx="' + i + '"><span class="mono">' + pad2(i + 1) + '</span>' + esc(pg.tab || ('第 ' + (i + 1) + ' 頁')) + '</button>';
+    }).join('');
+    var buy = $('#pvBuy');
+    wireLink(buy, productUrl(p), (CHANNELS[p.buy || 'shopee'] || {}).label || '購買連結');
+    if (!lineReady()) $('#pvLine').setAttribute('href', mailto('索取完整試閱｜' + p.title));
+    var bt = $('#pvBuyText'); if (bt) bt.textContent = /預購/.test(p.status || '') ? '立即前往預購' : '立即前往購買';
+    renderPage(0);
+    var modal = $('#pvModal');
+    modal.hidden = false;
+    lockScroll(true);
+    if (!keepUrl) setBookParam(sku);
+    setTimeout(function () { var c = $('#pvModal .pv-head [data-close]'); if (c) c.focus(); }, 40);
+  }
+  function closePreview() {
+    var modal = $('#pvModal');
+    if (!modal || modal.hidden) return;
+    modal.hidden = true;
+    lockScroll(false);
+    pv.sku = null;
+    setBookParam(null);
+    if (pv.back && pv.back.focus) { try { pv.back.focus({ preventScroll: true }); } catch (e) { /* ignore */ } }
+  }
+  function trapFocus(e, container) {
+    var f = $$('a[href], button:not([disabled]), textarea, [tabindex]:not([tabindex="-1"])', container)
+      .filter(function (el) { return el.offsetWidth > 0 || el.offsetHeight > 0; });
+    if (!f.length) return;
+    var first = f[0], last = f[f.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  }
+  function initPreview() {
+    var modal = $('#pvModal');
+    if (!modal) return;
+    $('#pvWatermark').style.backgroundImage = watermarkUrl();
+
+    document.addEventListener('click', function (e) {
+      var t = e.target.closest ? e.target.closest('[data-preview]') : null;
+      if (!t) return;
+      e.preventDefault();
+      openPreview(t.getAttribute('data-preview'));
+    });
+    var hero = $('#heroBook');
+    if (hero) hero.addEventListener('click', function () { openPreview('CS-JH-EN-W01'); });
+
+    $$('[data-close]', modal).forEach(function (b) { b.addEventListener('click', closePreview); });
+    $('#pvPrev').addEventListener('click', function () { goPage(-1); });
+    $('#pvNext').addEventListener('click', function () { goPage(1); });
+    $('#pvTabs').addEventListener('click', function (e) {
+      var t = e.target.closest ? e.target.closest('.pv-tab') : null;
+      if (!t) return;
+      var i = Number(t.getAttribute('data-idx'));
+      if (i !== pv.idx) { var d = i > pv.idx ? 1 : -1; pv.idx = i; renderPage(d); }
+    });
+    $('#pvShare').addEventListener('click', function () {
+      if (pv.sku) copyText(shareUrl(pv.sku), '已複製這本書的試閱連結，可以直接貼到 LINE 群組。');
+    });
+
+    var sheet = $('#pvSheet');
+    ['copy', 'cut', 'contextmenu', 'dragstart'].forEach(function (ev) {
+      sheet.addEventListener(ev, function (e) {
+        e.preventDefault();
+        if (ev === 'copy') toast('試閱內容受著作權保護；加入官方 LINE 即可索取完整試閱 PDF。');
+      });
+    });
+
+    var stage = $('#pvStage'), sx = 0, sy = 0, scroller = null;
+    stage.addEventListener('touchstart', function (e) {
+      var t = e.changedTouches[0];
+      sx = t.clientX; sy = t.clientY;
+      scroller = e.target.closest ? e.target.closest('.sp-scroll, .sp-mono') : null;
+    }, { passive: true });
+    stage.addEventListener('touchend', function (e) {
+      var t = e.changedTouches[0], dx = t.clientX - sx, dy = t.clientY - sy;
+      if (scroller && scroller.scrollWidth > scroller.clientWidth + 2) return;
+      if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.6) goPage(dx < 0 ? 1 : -1);
+    }, { passive: true });
+
+    var copyModal = $('#copyModal');
+    if (copyModal) $$('[data-close]', copyModal).forEach(function (b) { b.addEventListener('click', closeCopyModal); });
+
+    document.addEventListener('keydown', function (e) {
+      if (copyModal && !copyModal.hidden) {
+        if (e.key === 'Escape') closeCopyModal();
+        return;
+      }
+      if (modal.hidden) return;
+      if (e.key === 'Escape') closePreview();
+      else if (e.key === 'ArrowRight') goPage(1);
+      else if (e.key === 'ArrowLeft') goPage(-1);
+      else if (e.key === 'Tab') trapFocus(e, $('.modal-panel', modal));
+    });
+  }
+  function openFromUrl() {
+    var sku = null;
+    try { sku = new URLSearchParams(window.location.search).get('book'); } catch (e) { sku = null; }
+    if (sku && findItem(sku) && PAGES[sku]) openPreview(sku, true);
+  }
+
+  /* ---------- 10. 英文作文平庸字體檢機（全部在本機運算） ---------- */
+  var COMPARATIVES = 'better|worse|easier|harder|faster|bigger|smaller|happier|healthier|cheaper|larger|longer|stronger|busier|earlier|older|younger|higher|lower|taller|shorter|richer|safer|simpler|cleaner|closer|greater|newer|nicer|warmer|colder|hotter|heavier|prettier|smarter|slower|wider|deeper|weaker|louder|quieter|funnier|lazier|luckier|angrier|tastier|wiser';
+  var WEAK = [
+    { k: 'very important', re: /\bvery\s+important\b/gi, mid: 'essential / crucial / vital', top: 'indispensable / paramount', note: '整組替換' },
+    { k: 'a lot of', re: /\b(?:a\s+lot\s+of|lots\s+of)\b/gi, mid: 'plenty of / a large number of', top: 'numerous / a multitude of / countless' },
+    { k: 'very', re: /\bvery\b/gi, mid: 'extremely / deeply / highly', top: 'remarkably / profoundly / exceptionally' },
+    { k: 'really', re: /\breally\b/gi, mid: 'truly / genuinely', top: 'undeniably / profoundly' },
+    { k: 'good', re: /\bgood\b/gi, mid: 'beneficial / valuable / pleasant', top: 'constructive / rewarding / exceptional' },
+    { k: 'bad', re: /\bbad\b/gi, mid: 'negative / harmful / unpleasant', top: 'detrimental / adverse / counterproductive' },
+    { k: 'nice', re: /\bnice\b/gi, mid: 'pleasant / delightful / kind', top: 'charming / gracious / considerate' },
+    { k: 'great', re: /\bgreat\b/gi, mid: 'excellent / wonderful', top: 'remarkable / outstanding / extraordinary' },
+    { k: 'big', re: /\bbig(?:ger|gest)?\b/gi, mid: 'large / major / significant', top: 'substantial / enormous / tremendous' },
+    { k: 'small', re: /\bsmall(?:er|est)?\b/gi, mid: 'minor / slight / tiny', top: 'marginal / negligible / modest' },
+    { k: 'important', re: /\bimportant\b/gi, mid: 'essential / crucial / vital', top: 'indispensable / pivotal / paramount' },
+    { k: 'many', re: /\bmany\b/gi, mid: 'numerous / a large number of', top: 'a multitude of / countless / a growing number of' },
+    { k: 'happy', re: /\bhappy\b/gi, mid: 'glad / delighted / cheerful', top: 'thrilled / overjoyed / elated' },
+    { k: 'sad', re: /\bsad\b/gi, mid: 'upset / unhappy / disappointed', top: 'heartbroken / devastated / sorrowful' },
+    { k: 'interesting', re: /\binteresting\b/gi, mid: 'fascinating / engaging', top: 'captivating / intriguing / thought-provoking' },
+    { k: 'fun', re: /\bfun\b/gi, mid: 'enjoyable / entertaining', top: 'exhilarating / immensely rewarding' },
+    { k: 'hard', re: /\bhard\b/gi, mid: 'difficult / challenging / tough', top: 'demanding / arduous / formidable', note: '指「困難」時' },
+    { k: 'thing', re: /\bthings?\b/gi, mid: 'matter / issue / aspect', top: 'factor / phenomenon / element' },
+    { k: 'get', re: /\b(?:get|gets|got|gotten|getting)\b/gi, mid: 'receive / obtain / become', top: 'acquire / attain / gain' },
+    { k: 'make', re: /\b(?:make|makes|made|making)\b/gi, mid: 'lead to / result in / create', top: 'trigger / foster / give rise to' },
+    { k: 'think', re: /\b(?:think|thinks|thinking)\b/gi, mid: 'believe / consider / feel', top: 'argue / contend / maintain' },
+    { k: 'use', re: /\b(?:use|uses|used|using)\b/gi, mid: 'rely on / adopt / apply', top: 'harness / utilize / leverage' },
+    { k: 'help', re: /\b(?:help|helps|helped|helping)\b/gi, mid: 'support / assist / improve', top: 'facilitate / empower / foster' },
+    { k: 'show', re: /\b(?:show|shows|showed|shown|showing)\b/gi, mid: 'present / reflect / reveal', top: 'illustrate / highlight / demonstrate' },
+    { k: 'change', re: /\b(?:change|changes|changed|changing)\b/gi, mid: 'shift / improve / adjust', top: 'transform / reshape / revolutionize' },
+    { k: 'solve', re: /\b(?:solve|solves|solved|solving)\b/gi, mid: 'deal with / handle / fix', top: 'address / tackle / resolve' }
+  ];
+  var SUBJ = '(?:i|we|they|you|he|she)';
+  var ERRS = [
+    { title: 'Although／Though 與 but 連用', re: /\b(?:although|though|even\s+though)\b[^.!?\n]*?\bbut\b/gi, keys: /\b(?:although|though|even\s+though|but)\b/gi,
+      why: '英文一句只能有一個連接詞。Although 已經表示「雖然」，後面再接 but 會被當成文法錯誤。', bad: 'Although it rained, but we went out.', good: 'Although it rained, we went out.' },
+    { title: 'Because 與 so 連用', re: /\bbecause\b[^.!?\n]*?,\s*so\b/gi, keys: /\b(?:because|so)\b/gi,
+      why: 'Because 與 so 都是連接詞，同一句只能二選一，中文「因為…所以…」不能直接照搬。', bad: 'Because it rained, so I stayed home.', good: 'Because it rained, I stayed home.' },
+    { title: 'There have／There has 表示「有」', re: /\bthere\s+(?:have|has|had)\b(?!\s+(?:been|to|got)\b)/gi,
+      why: '表達「某處有某物」要用 There is／There are；have 是「擁有」，不能這樣用。', bad: 'There have many students in the park.', good: 'There are many students in the park.' },
+    { title: 'very 直接修飾動詞', re: /\bvery\s+(?:like|likes|liked|love|loves|loved|enjoy|enjoys|enjoyed|want|wants|wanted|hope|hopes|hoped|agree|agrees|thank|thanks|appreciate|miss|missed)\b/gi,
+      why: 'very 只能修飾形容詞或副詞，不能直接放在動詞前面。', bad: 'I very like English. ／ Very thank you.', good: 'I like English very much. ／ Thank you very much.' },
+    { title: '用 open／close 開關電器', re: /\b(?:open|opens|opened|opening|close|closes|closed|closing)\s+the\s+(?:lights?|tv|television|air[\s-]conditioner|fan|computer|radio)\b/gi,
+      why: '電器的開關要用 turn on／turn off；open／close 是打開或關上門窗、蓋子。', bad: 'Please open the light.', good: 'Please turn on the light.' },
+    { title: 'more 與比較級重複', re: new RegExp('\\bmore\\s+(?:' + COMPARATIVES + ')\\b', 'gi'),
+      why: '比較級已經有 -er 或 better／worse，前面不能再加 more。', bad: 'Our English will become more better.', good: 'Our English will become much better.' },
+    { title: 'very 修飾比較級', re: new RegExp('\\bvery\\s+(?:' + COMPARATIVES + ')\\b', 'gi'),
+      why: '修飾比較級要用 much／even／far／a lot；very 只能修飾原級。', bad: 'It is very easier now.', good: 'It is much easier now.' },
+    { title: 'be 動詞＋belong to', re: /\b(?:am|is|are|was|were|be|been)\s+belong(?:s|ed)?\s+to\b/gi,
+      why: 'belong to 本身就是動詞「屬於」，前面不需要 be 動詞。', bad: 'This book is belong to me.', good: 'This book belongs to me.' },
+    { title: 'be 動詞＋agree', re: /\b(?:am|is|are|was|were)\s+agree\b/gi,
+      why: 'agree 是一般動詞「同意」，前面不加 be 動詞。', bad: 'I am agree with you.', good: 'I agree with you.' },
+    { title: 'be 動詞與一般動詞並排', re: new RegExp('\\b(?:i\\s+am|i\'m|' + SUBJ + '\\s+(?:is|are))\\s+(?:like\\s+[a-z]+ing|want|need|go|think|know|enjoy|have)\\b', 'gi'),
+      why: '一句只能有一個主要動詞，be 動詞不能和原形動詞並排。', bad: 'I am like playing basketball.', good: 'I like playing basketball.' },
+    { title: 'discuss about', re: /\bdiscuss(?:es|ed|ing)?\s+about\b/gi,
+      why: 'discuss 後面直接接受詞，不加 about。', bad: 'We discussed about the problem.', good: 'We discussed the problem.' },
+    { title: 'let／make＋受詞＋to V', re: /\b(?:let|lets|make|makes|made|making)\s+(?:me|us|him|her|them|you|it|people|students)\s+to\s+[a-z]+/gi,
+      why: '使役動詞 let／make 後面接「受詞＋原形動詞」，不加 to。', bad: 'It makes me to think more.', good: 'It makes me think more.' },
+    { title: '助動詞後面加 to', re: /\b(?:can|could|will|would|should|must|may|might)\s+to\s+[a-z]+/gi,
+      why: 'can／will／should 等助動詞後面直接接原形動詞。', bad: 'We should to study harder.', good: 'We should study harder.' },
+    { title: 'enjoy＋to V', re: /\benjoy(?:s|ed|ing)?\s+to\s+[a-z]+/gi,
+      why: 'enjoy 後面要接動名詞 V-ing。', bad: 'I enjoy to read novels.', good: 'I enjoy reading novels.' },
+    { title: 'look forward to＋原形動詞', re: /\blook(?:s|ed|ing)?\s+forward\s+to\s+(?:see|meet|hear|visit|go|have|play|travel|work|study|get|join|talk|read|watch)\b/gi,
+      why: 'look forward to 的 to 是介系詞，後面要接 V-ing 或名詞。', bad: 'I look forward to see you.', good: 'I look forward to seeing you.' },
+    { title: 'spend＋時間／錢＋to V', re: /\b(?:spend|spends|spent|spending)\s+[^.!?\n]{1,30}?\s+to\s+(?:buy|study|learn|play|read|watch|do|finish|make|practice|prepare|clean|travel|write)\b/gi,
+      why: '「人＋spend＋時間／錢」後面接 V-ing 或 on＋名詞，不接 to V。', bad: 'I spent two hours to finish my homework.', good: 'I spent two hours finishing my homework.' },
+    { title: 'go to home', re: /\b(?:go|goes|went|going|gone|come|comes|came|coming|get|gets|got|arrive|arrives|arrived)\s+to\s+home\b/gi,
+      why: 'home 在這裡是副詞「回家」，前面不加 to。', bad: 'I went to home after school.', good: 'I went home after school.' },
+    { title: 'In my opinion 與 I think 重複', re: /\bin\s+my\s+opinion\s*,?\s*i\s+(?:think|believe|feel)\b/gi,
+      why: '兩者都是「我認為」，放在一起語意重複，閱卷老師會覺得冗贅。', bad: 'In my opinion, I think AI is useful.', good: 'In my opinion, AI is useful.' },
+    { title: 'suggest＋人＋to V', re: /\bsuggest(?:s|ed|ing)?\s+(?:me|us|him|her|them|you)\s+to\s+[a-z]+/gi,
+      why: 'suggest 不接「人＋to V」，改用 V-ing 或 that 子句。', bad: 'My teacher suggested me to read more.', good: 'My teacher suggested that I read more.' }
+  ];
+  var SAMPLE_ESSAY = 'Nowadays, many students use AI to do their homework. I think AI is very good because it can give us answers very fast. Although AI is very important, but we should not use it all the time. Because some students only copy the answers, so they don\'t really learn anything.\n\nIn my opinion, I think there have a lot of good ways to use AI. For example, we can use it to check our grammar and get some interesting ideas. It makes me to think more, and I very like this kind of learning. If we use AI wisely, our English will become more better.';
+
+  function allMatches(re, text) {
+    var out = [], m;
+    re.lastIndex = 0;
+    while ((m = re.exec(text)) !== null) {
+      if (m[0].length === 0) { re.lastIndex++; continue; }
+      out.push({ s: m.index, e: m.index + m[0].length, t: m[0] });
+    }
+    return out;
+  }
+  function sentenceAround(text, s, e) {
+    var a = s, b = e;
+    while (a > 0 && !/[.!?\n]/.test(text.charAt(a - 1))) a--;
+    while (b < text.length && !/[.!?\n]/.test(text.charAt(b))) b++;
+    if (b < text.length && /[.!?]/.test(text.charAt(b))) b++;
+    var q = text.slice(a, b).trim();
+    return q.length > 150 ? q.slice(0, 147) + '…' : q;
+  }
+  function analyze(text) {
+    var words = text.match(/[A-Za-z0-9]+(?:['’\-][A-Za-z0-9]+)*/g) || [];
+    var sentences = text.replace(/([.!?]+)(\s+|$)/g, '$1\u0001').split('\u0001').filter(function (s) { return /[A-Za-z]/.test(s); });
+    var paraSrc = /\n\s*\n/.test(text) ? text.split(/\n\s*\n/) : text.split(/\n/);
+    var paras = paraSrc.filter(function (p) { return /[A-Za-z]/.test(p); });
+
+    var weakRaw = [];
+    WEAK.forEach(function (w, wi) { allMatches(w.re, text).forEach(function (m) { m.w = wi; weakRaw.push(m); }); });
+    weakRaw.sort(function (x, y) { return x.s - y.s || (y.e - y.s) - (x.e - x.s); });
+    var weak = [], end = -1;
+    weakRaw.forEach(function (m) { if (m.s >= end) { weak.push(m); end = m.e; } });
+
+    var errs = [];
+    ERRS.forEach(function (rule, ri) {
+      var hits = allMatches(rule.re, text);
+      if (!hits.length) return;
+      var marks = [];
+      hits.forEach(function (h) {
+        if (rule.keys) {
+          allMatches(rule.keys, h.t).forEach(function (k) { marks.push({ s: h.s + k.s, e: h.s + k.e, r: ri }); });
+        } else {
+          marks.push({ s: h.s, e: h.e, r: ri });
+        }
+      });
+      errs.push({ rule: rule, hits: hits, marks: marks, quote: sentenceAround(text, hits[0].s, hits[0].e) });
+    });
+    return { words: words.length, sentences: sentences.length, paras: paras.length, weak: weak, errs: errs };
+  }
+  function markedHTML(text, res) {
+    var ranges = [];
+    res.errs.forEach(function (er) { er.marks.forEach(function (m) { ranges.push({ s: m.s, e: m.e, cls: 'hl-err', tip: er.rule.title, p: 2 }); }); });
+    res.weak.forEach(function (m) {
+      var w = WEAK[m.w];
+      ranges.push({ s: m.s, e: m.e, cls: 'hl-weak', tip: '中階：' + w.mid + '｜進階：' + w.top, p: 1 });
+    });
+    ranges.sort(function (x, y) { return x.s - y.s || y.p - x.p || (y.e - y.s) - (x.e - x.s); });
+    var out = '', pos = 0;
+    ranges.forEach(function (r) {
+      if (r.s < pos) return;
+      out += esc(text.slice(pos, r.s)) + '<mark class="' + r.cls + '" title="' + esc(r.tip) + '">' + esc(text.slice(r.s, r.e)) + '</mark>';
+      pos = r.e;
+    });
+    return out + esc(text.slice(pos));
+  }
+  function initChecker() {
+    var ta = $('#essay');
+    if (!ta) return;
+    var timer = null, weakAll = false, LIMIT = 5;
+    function render() {
+      var text = ta.value || '';
+      var res = analyze(text);
+      var n = res.words;
+      $('#liveCount').textContent = n + ' words';
+      $('#stWords').textContent = n;
+      $('#stSent').textContent = res.sentences;
+      $('#stPara').textContent = res.paras;
+      $('#stAvg').textContent = res.sentences ? (n / res.sentences).toFixed(1) : '0';
+
+      [[60, '#m60', '#m60Label'], [120, '#m120', '#m120Label']].forEach(function (cfg) {
+        var pct = Math.min(100, Math.round(n / cfg[0] * 100));
+        var fill = $(cfg[1]);
+        fill.style.width = pct + '%';
+        fill.classList.toggle('is-done', n >= cfg[0]);
+        $(cfg[2]).innerHTML = n >= cfg[0] ? '<span class="ok">✓ 已達標</span>　' + n + ' / ' + cfg[0] + ' 字' : n + ' / ' + cfg[0] + ' 字';
+      });
+      var hint = '國中段考約 60–85 字；學測作文至少 120 字、文分兩段。';
+      if (n > 0 && n < 60) hint = '目前 ' + n + ' 字，再寫 ' + (60 - n) + ' 字就達到國中段考的基本篇幅。';
+      else if (n >= 60 && n < 120) hint = '已達國中段考篇幅；若要寫學測作文，還差 ' + (120 - n) + ' 字。';
+      else if (n >= 120) hint = '篇幅已達學測作文標準。' + (res.paras < 2 ? '學測通常規定文分兩段，記得分段！' : '段落數也符合學測兩段式的要求。');
+      if (res.sentences >= 3) {
+        var avg = n / res.sentences;
+        if (avg > 24) hint += ' 平均句長偏長，留意是否有用逗號硬連兩個句子。';
+        else if (avg < 8) hint += ' 句子偏短，可以用 because、when、which 合併，讀起來更流暢。';
+      }
+      $('#lengthHint').textContent = hint;
+
+      // 平庸字
+      var weakOut = $('#weakOut'), weakCount = $('#weakCount');
+      if (!n) {
+        weakOut.innerHTML = '<p class="rp-empty">還沒有文章可以分析。</p>';
+        weakCount.textContent = '';
+      } else if (!res.weak.length) {
+        weakOut.innerHTML = '<p class="rp-good">沒有抓到重複太多次的簡單字。</p>';
+        weakCount.textContent = '0 處';
+      } else {
+        var groups = {};
+        res.weak.forEach(function (m) { groups[m.w] = (groups[m.w] || 0) + 1; });
+        var keys = Object.keys(groups).sort(function (a, b) { return groups[b] - groups[a] || a - b; });
+        weakCount.textContent = res.weak.length + ' 處・' + keys.length + ' 種';
+        weakOut.innerHTML = '<p class="rp-hint" style="margin:0 0 12px">不用全部換掉，先換出現最多次的 3 到 5 個就好。</p><ul class="weak-list">' +
+          keys.map(function (k, idx) {
+            var w = WEAK[k];
+            return '<li class="weak-item' + (idx >= LIMIT ? ' is-extra' : '') + '"><div class="weak-top"><span class="weak-word">' + esc(w.k) + '</span><span class="weak-times">× ' + groups[k] + '</span>' +
+              (w.note ? '<span class="weak-note">' + esc(w.note) + '</span>' : '') + '</div>' +
+              '<div class="weak-row"><b>中階</b><span>' + esc(w.mid) + '</span></div>' +
+              '<div class="weak-row"><b class="top">進階</b><span>' + esc(w.top) + '</span></div></li>';
+          }).join('') + '</ul>' +
+          (keys.length > LIMIT ? '<button class="btn-text weak-more" type="button" aria-expanded="' + weakAll + '">' + (weakAll ? '收合，只看前 ' + LIMIT + ' 種' : '顯示其餘 ' + (keys.length - LIMIT) + ' 種平庸字') + '</button>' : '');
+        if (weakAll) $('.weak-list', weakOut).classList.add('show-all');
+      }
+
+      // 台式英文
+      var errOut = $('#errOut'), errCount = $('#errCount');
+      var alertSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9.5 17h-19z"/><path d="M12 10v4.5M12 17.5v.3"/></svg>';
+      if (!n) {
+        errOut.innerHTML = '<p class="rp-empty">還沒有文章可以分析。</p>';
+        errCount.textContent = '';
+      } else if (!res.errs.length) {
+        errOut.innerHTML = '<p class="rp-good">沒有找到常見的文法錯誤。這裡只檢查最常見的幾種，交卷前還是建議自己再讀一遍。</p>';
+        errCount.textContent = '0 處';
+      } else {
+        var total = res.errs.reduce(function (s, x) { return s + x.hits.length; }, 0);
+        errCount.textContent = total + ' 處';
+        errOut.innerHTML = '<div class="err-list">' + res.errs.map(function (er) {
+          var r = er.rule;
+          return '<div class="err-box"><p class="err-title">' + alertSvg + esc(r.title) + (er.hits.length > 1 ? '（' + er.hits.length + ' 處）' : '') + '</p>' +
+            '<p class="err-quote">你的句子：<q>' + esc(er.quote) + '</q></p>' +
+            '<p class="err-why"><b>扣分原因：</b>' + esc(r.why) + '</p>' +
+            '<div class="err-fix"><span class="bad">✗ ' + esc(r.bad) + '</span><span class="good">✓ ' + esc(r.good) + '</span></div></div>';
+        }).join('') + '</div>';
+      }
+
+      $('#markedPreview').innerHTML = n
+        ? markedHTML(text, res)
+        : '<span class="placeholder">輸入文章後，平庸字與台式英文會直接在這裡畫線標記。</span>';
+    }
+    $('#weakOut').addEventListener('click', function (e) {
+      if (!e.target.closest || !e.target.closest('.weak-more')) return;
+      weakAll = !weakAll;
+      render();
+    });
+    ta.addEventListener('input', function () {
+      $('#liveCount').textContent = ((ta.value.match(/[A-Za-z0-9]+(?:['’\-][A-Za-z0-9]+)*/g) || []).length) + ' words';
+      clearTimeout(timer);
+      timer = setTimeout(render, 140);
+    });
+    $('#fillSample').addEventListener('click', function () {
+      ta.value = SAMPLE_ESSAY;
+      render();
+      toast('已填入範例文章，馬上看看抓出了哪些問題。');
+    });
+    $('#clearEssay').addEventListener('click', function () {
+      ta.value = '';
+      render();
+      ta.focus();
+    });
+    render();
+  }
+
+  /* ---------- 11. 方案與揪團文案 ---------- */
+  function groupText() {
+    var books = SHOWN.filter(function (p) { return !isSoon(p) && p.format === 'print'; });
+    var lines = [
+      '【琢學堂 CraftStudy｜英文講義團購】',
+      '各位家長好～最近看到一套排版很乾淨的原創英文講義，想問問大家有沒有興趣一起團購：',
+      ''
+    ];
+    books.forEach(function (p) {
+      lines.push('▸ ' + (p.stageLabel ? '【' + p.stageLabel + '】' : '') + '《' + p.title + '》' + (hasPrice(p) ? '單本 ' + money(p.price) : ''));
+    });
+    lines.push('', '官網可以先免費試閱：' + SITE_URL, '', '團購優惠：湊滿 5 本免運、10 本以上打 9 折，用 7-11 賣貨便取貨付款。', '有興趣的家長跟我說要哪一本、幾本，我再統一下單喔！');
+    return lines.join('\n');
+  }
+  function initPlans() {
+    var prints = SHOWN.filter(function (p) { return p.format === 'print' && hasPrice(p) && !isSoon(p); });
+    var from = $('#planSingleFrom');
+    var minP = prints.length ? Math.min.apply(null, prints.map(function (p) { return p.price; })) : 0;
+    if (from && minP) from.textContent = money(minP);
+    $$('[data-price-from]').forEach(function (el) { if (minP) el.textContent = money(minP) + ' 起'; });
+    var b = findItem('CS-JH-EN-B01');
+    if (b && hasPrice(b)) {
+      var now = $('#planBundleNow'), old = $('#planBundleOld'), save = $('#planBundleSave');
+      if (now) now.textContent = money(b.price);
+      if (old) { if (b.priceOriginal > b.price) old.textContent = money(b.priceOriginal); else old.hidden = true; }
+      var parts = (b.includes || []).map(findItem).filter(hasPrice);
+      var sum = parts.reduce(function (s, x) { return s + x.price; }, 0);
+      if (save) {
+        if (parts.length && parts.length === (b.includes || []).length && sum > b.price) save.textContent = '比單本特惠價分開買再省 ' + money(sum - b.price);
+        else if (b.priceOriginal > b.price) save.textContent = '比原價合計省 ' + money(b.priceOriginal - b.price);
+        else save.hidden = true;
+      }
+    }
+    var btn = $('#copyGroupText');
+    if (btn) btn.addEventListener('click', function () { copyText(groupText(), '已複製揪團文案，直接貼到班級群組就可以了！'); });
+  }
+
+  /* ---------- 12. 常見問題 ---------- */
+  function initFaq() {
+    var list = $('#faqList');
+    if (!list) return;
+    $$('.faq-item', list).forEach(function (item, i) {
+      var btn = $('.faq-q', item), ans = $('.faq-a', item);
+      ans.id = 'faq-a-' + (i + 1);
+      btn.setAttribute('aria-controls', ans.id);
+      function sync() {
+        var open = item.classList.contains('is-open');
+        btn.setAttribute('aria-expanded', String(open));
+        ans.setAttribute('aria-hidden', String(!open));
+      }
+      btn.addEventListener('click', function () { item.classList.toggle('is-open'); sync(); });
+      sync();
+    });
+    list.classList.add('is-ready');
+    var box = $('#faqSearch'), empty = $('#faqEmpty');
+    if (box) box.addEventListener('input', function () {
+      var q = box.value.trim().toLowerCase(), shown = 0;
+      $$('.faq-item', list).forEach(function (item) {
+        var hit = !q || item.textContent.toLowerCase().indexOf(q) !== -1;
+        item.hidden = !hit;
+        if (hit) shown++;
+      });
+      $$('.faq-group', list).forEach(function (g) { g.hidden = !$$('.faq-item', g).some(function (i) { return !i.hidden; }); });
+      if (empty) empty.hidden = shown > 0;
+    });
+  }
+
+  /* ---------- 13. 進場動畫（溫和、可關閉） ---------- */
+  function initReveal() {
+    var els = $$('.reveal');
+    if (!els.length || !('IntersectionObserver' in window)) return;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    try {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); }
+        });
+      }, { rootMargin: '0px 0px -6% 0px', threshold: 0.06 });
+      els.forEach(function (el) { io.observe(el); });
+      document.documentElement.classList.add('reveal-on');
+    } catch (e) {
+      document.documentElement.classList.remove('reveal-on');
+    }
+  }
+
+  /* ---------- 14. 搜尋引擎結構化資料（自動依商品目錄產生） ---------- */
+  function injectJsonLd() {
+    var data = [{
+      '@context': 'https://schema.org',
+      '@type': 'Organization',
+      name: '琢學堂｜CraftStudy',
+      alternateName: 'CraftStudy',
+      url: SITE_URL,
+      email: EMAIL,
+      logo: SITE_URL + 'logo.png',
+      description: '專注編寫高結構、重素養、零廢話的台灣升學與課外自學原創教材。'
+    }];
+    var sellable = SHOWN.filter(function (p) { return hasPrice(p) && !isSoon(p); });
+    if (sellable.length) {
+      data.push({
+        '@context': 'https://schema.org',
+        '@type': 'ItemList',
+        name: '琢學堂 CraftStudy 教材目錄',
+        itemListElement: sellable.map(function (p, i) {
+          return {
+            '@type': 'ListItem',
+            position: i + 1,
+            item: {
+              '@type': 'Product',
+              name: p.title,
+              sku: p.sku || p.code,
+              description: p.points || '',
+              image: SITE_URL + 'og-image.png',
+              brand: { '@type': 'Brand', name: '琢學堂 CraftStudy' },
+              offers: {
+                '@type': 'Offer',
+                priceCurrency: 'TWD',
+                price: p.price,
+                availability: /預購/.test(p.status || '') ? 'https://schema.org/PreOrder' : 'https://schema.org/InStock',
+                url: productUrl(p) || SITE_URL
+              }
+            }
+          };
+        })
+      });
+    }
+    var faqs = $$('#faqList .faq-item').filter(function (item) { return !item.hidden; }).map(function (item) {
+      return { '@type': 'Question', name: $('.q', item).textContent.trim(), acceptedAnswer: { '@type': 'Answer', text: $('.faq-a p', item).textContent.trim() } };
+    });
+    if (faqs.length) data.push({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs });
+    data.forEach(function (obj) {
+      var s = document.createElement('script');
+      s.type = 'application/ld+json';
+      s.textContent = JSON.stringify(obj);
+      document.head.appendChild(s);
+    });
+  }
+
+  /* ---------- 14. 互動共用：發音、紀錄、洗牌 ---------- */
+  var PLAY = read(function () { return PLAY_DATA; }, {});
+  var store = {
+    get: function (k, d) { try { var v = window.localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
+    set: function (k, v) { try { window.localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* 無痕模式等情況：不記錄 */ } }
+  };
+  var TTS = (function () {
+    var ok = typeof window.speechSynthesis !== 'undefined' && typeof window.SpeechSynthesisUtterance === 'function';
+    var voice = null;
+    function pick() {
+      try {
+        var vs = window.speechSynthesis.getVoices() || [];
+        var en = vs.filter(function (v) { return /^en[-_]/i.test(v.lang); });
+        var us = en.filter(function (v) { return /^en[-_]US/i.test(v.lang); });
+        var pref = us.filter(function (v) { return /Samantha|Google US English|Aria|Jenny|Ava|Allison/i.test(v.name); });
+        voice = pref[0] || us[0] || en[0] || null;
+      } catch (e) { voice = null; }
+    }
+    if (ok) {
+      pick();
+      try { window.speechSynthesis.addEventListener('voiceschanged', pick); } catch (e) { window.speechSynthesis.onvoiceschanged = pick; }
+    }
+    function say(text, rate) {
+      if (!ok || !text) return false;
+      try {
+        window.speechSynthesis.cancel();
+        var u = new window.SpeechSynthesisUtterance(text);
+        u.lang = voice ? voice.lang : 'en-US';
+        if (voice) u.voice = voice;
+        u.rate = rate || 0.82;
+        window.speechSynthesis.speak(u);
+        return true;
+      } catch (e) { return false; }
+    }
+    return { ok: ok, say: say };
+  })();
+  function shuffle(a) {
+    for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; }
+    return a;
+  }
+  function sylHTML(s) {
+    return esc(s).replace(/\[([^\]]*)\]/g, '<u>$1</u>').replace(/·/g, '<span class="dot">·</span>');
+  }
+  function fillCtas(root) {
+    $$('[data-cta]', root).forEach(function (box) {
+      var p = findItem(box.getAttribute('data-cta'));
+      var slot = $('[data-cta-book]', box);
+      if (p && slot) { slot.innerHTML = miniBook(p); paintLogos(slot); }
+    });
+  }
+  var LETTERS = ['A', 'B', 'C', 'D'];
+
+  /* ---------- 15. 免費練習：分頁 ---------- */
+  var playTabs = { select: function () {} };
+  var drawerApi = { open: function () {}, close: function () {} };
+  function initPlayTabs() {
+    var list = $('.play-tabs');
+    if (!list) return;
+    var tabs = $$('[role="tab"]', list);
+    var hooks = {};
+    function select(id, focus) {
+      tabs.forEach(function (t) {
+        var on = t.id === id;
+        t.setAttribute('aria-selected', String(on));
+        t.tabIndex = on ? 0 : -1;
+        var panel = document.getElementById(t.getAttribute('aria-controls'));
+        if (panel) panel.hidden = !on;
+        if (on && focus) t.focus();
+      });
+      var db = $('#drawerBody');
+      if (db) db.scrollTop = 0;
+      if (hooks[id]) hooks[id]();
+    }
+    playTabs = { select: select, on: function (id, fn) { hooks[id] = fn; } };
+    tabs.forEach(function (t, i) {
+      t.addEventListener('click', function () { select(t.id); });
+      t.addEventListener('keydown', function (e) {
+        var k = e.key, n = null;
+        if (k === 'ArrowRight') n = tabs[(i + 1) % tabs.length];
+        else if (k === 'ArrowLeft') n = tabs[(i - 1 + tabs.length) % tabs.length];
+        else if (k === 'Home') n = tabs[0];
+        else if (k === 'End') n = tabs[tabs.length - 1];
+        if (n) { e.preventDefault(); select(n.id, true); }
+      });
+    });
+    // 夾層裡的連結：<button data-play-tab="tabCloze"> 直接切到指定練習
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest ? e.target.closest('[data-play-tab]') : null;
+      if (a) select(a.getAttribute('data-play-tab'));
+    });
+    fillCtas($('#practiceDrawer'));
+    bindLinks($('#practiceDrawer'));
+  }
+
+  /* ---------- 16. 單字卡 ---------- */
+  function initCards() {
+    var units = (PLAY.units || []).filter(function (u) { return u && u.words && u.words.length; });
+    var card = $('#fcCard');
+    if (!card || !units.length) { var tb = $('#tabCards'); if (tb) tb.hidden = true; return; }
+    var known = store.get('cs-vocab-known', {});
+    if (!known || typeof known !== 'object') known = {};
+    var st = { u: 0, onlyNew: false, order: [], pos: 0, flipped: false };
+    var el = {
+      units: $('#fcUnits'), only: $('#fcOnlyNew'), idx: $('#fcIdx'), word: $('#fcWord'), syl: $('#fcSyl'),
+      pos: $('#fcPos'), zh: $('#fcZh'), pe: $('#fcPe'), pz: $('#fcPz'), use: $('#fcUse'), tag: $('#fcKnownTag'),
+      say: $('#fcSay'), sayText: $('#fcSayText'), empty: $('#fcEmpty'), list: $('#fcList'), stat: $('#fcStat'), bar: $('#fcBar'),
+      back: $('.fc-back', card), front: $('.fc-front', card)
+    };
+    if (!TTS.ok) el.say.hidden = true;
+
+    el.units.innerHTML = units.map(function (u, i) {
+      return '<button class="chip" type="button" data-u="' + i + '" aria-pressed="' + (i === 0) + '">' + esc(u.title) + '<span class="count">' + u.words.length + '</span></button>';
+    }).join('');
+
+    function words() { return units[st.u].words; }
+    function cur() { return st.order.length ? words()[st.order[st.pos]] : null; }
+    function isKnown(w) { return !!known[w[0]]; }
+    function rebuild(keepIndex) {
+      var ws = words();
+      st.order = ws.map(function (_, i) { return i; }).filter(function (i) { return !st.onlyNew || !isKnown(ws[i]); });
+      if (typeof keepIndex === 'number') {
+        var at = st.order.indexOf(keepIndex);
+        st.pos = at >= 0 ? at : Math.min(st.pos, Math.max(0, st.order.length - 1));
+      } else st.pos = 0;
+      render();
+    }
+    function setFlip(on) {
+      st.flipped = on;
+      card.classList.toggle('is-flipped', on);
+      el.back.setAttribute('aria-hidden', String(!on));
+      el.front.setAttribute('aria-hidden', String(on));
+      card.setAttribute('aria-label', on ? '翻回英文' : '翻面看中文');
+      el.sayText.textContent = on ? '唸短語' : '發音';
+      el.say.setAttribute('aria-label', on ? '播放短語發音' : '播放單字發音');
+    }
+    function render() {
+      var w = cur(), ws = words();
+      var empty = !w;
+      card.hidden = empty; el.say.hidden = empty || !TTS.ok; el.empty.hidden = !empty;
+      $$('.fc-controls button').forEach(function (b) { b.disabled = empty; });
+      if (!empty) {
+        el.idx.textContent = pad2(st.order[st.pos] + 1) + ' / ' + pad2(ws.length);
+        el.word.textContent = w[0];
+        el.syl.innerHTML = sylHTML(w[1]);
+        el.pos.textContent = w[2];
+        el.zh.textContent = w[3];
+        el.pe.textContent = w[4];
+        el.pz.textContent = w[5];
+        el.use.textContent = w[6];
+        el.tag.hidden = !isKnown(w);
+        // 換卡時直接回到正面，不做翻轉動畫（避免翻到一半看到反面的字）
+        card.classList.add('no-trans');
+        setFlip(false);
+        void card.offsetWidth;
+        card.classList.remove('no-trans');
+        card.classList.remove('is-enter'); void card.offsetWidth; card.classList.add('is-enter');
+      }
+      var n = ws.filter(isKnown).length;
+      el.stat.textContent = n + ' / ' + ws.length + ' 個已會';
+      el.bar.style.width = (n / ws.length * 100) + '%';
+      el.bar.classList.toggle('is-done', n === ws.length);
+      el.list.innerHTML = ws.map(function (x, i) {
+        var on = !empty && st.order[st.pos] === i;
+        return '<li><button type="button" data-i="' + i + '"' + (on ? ' aria-current="true"' : '') + (isKnown(x) ? ' class="is-known"' : '') + '>' +
+          '<span class="en" lang="en">' + esc(x[0]) + '</span><span class="zh">' + esc(x[3]) + '</span>' +
+          '<i aria-label="' + (isKnown(x) ? '已會' : '還沒會') + '"></i></button></li>';
+      }).join('');
+    }
+    function go(d) {
+      if (!st.order.length) return;
+      st.pos = (st.pos + d + st.order.length) % st.order.length;
+      render();
+    }
+    function mark(isK) {
+      var w = cur();
+      if (!w) return;
+      if (isK) known[w[0]] = 1; else delete known[w[0]];
+      store.set('cs-vocab-known', known);
+      var ws = words(), all = ws.filter(isKnown).length === ws.length;
+      if (isK && all) toast('這個單元 ' + ws.length + ' 個字都會了！');
+      if (st.onlyNew && isK) { var i = st.order[st.pos]; rebuild(); if (st.order.length) { st.pos = st.order.indexOf(st.order.filter(function (k) { return k > i; })[0]); if (st.pos < 0) st.pos = 0; render(); } }
+      else go(1);
+    }
+
+    el.units.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-u]');
+      if (!b) return;
+      st.u = +b.getAttribute('data-u');
+      $$('[data-u]', el.units).forEach(function (c) { c.setAttribute('aria-pressed', String(c === b)); });
+      rebuild();
+    });
+    el.only.addEventListener('change', function () { st.onlyNew = el.only.checked; rebuild(cur() ? st.order[st.pos] : undefined); });
+    card.addEventListener('click', function () { if (!swiped) setFlip(!st.flipped); });
+    card.addEventListener('keydown', function (e) {
+      if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); setFlip(!st.flipped); }
+      else if (e.key === 'ArrowRight') { e.preventDefault(); go(1); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); }
+    });
+    var sx = 0, sy = 0, swiped = false;
+    card.addEventListener('touchstart', function (e) { var t = e.touches[0]; sx = t.clientX; sy = t.clientY; swiped = false; }, { passive: true });
+    card.addEventListener('touchend', function (e) {
+      var t = e.changedTouches[0], dx = t.clientX - sx, dy = t.clientY - sy;
+      if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.4) { swiped = true; go(dx < 0 ? 1 : -1); setTimeout(function () { swiped = false; }, 350); }
+    }, { passive: true });
+    el.say.addEventListener('click', function () { var w = cur(); if (w) TTS.say(st.flipped ? w[4] : w[0]); });
+    $('#fcPrev').addEventListener('click', function () { go(-1); });
+    $('#fcNext').addEventListener('click', function () { go(1); });
+    $('#fcKnow').addEventListener('click', function () { mark(true); });
+    $('#fcAgain').addEventListener('click', function () { mark(false); });
+    $('#fcNextUnit').addEventListener('click', function () {
+      var b = $$('[data-u]', el.units)[(st.u + 1) % units.length];
+      if (b) b.click();
+    });
+    $('#fcReset').addEventListener('click', function () {
+      words().forEach(function (w) { delete known[w[0]]; });
+      store.set('cs-vocab-known', known);
+      rebuild();
+      toast('已清除「' + units[st.u].title + '」的紀錄。');
+    });
+    el.list.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-i]');
+      if (!b) return;
+      var i = +b.getAttribute('data-i');
+      if (st.order.indexOf(i) < 0) { st.onlyNew = false; el.only.checked = false; rebuild(i); }
+      else { st.pos = st.order.indexOf(i); render(); }
+    });
+    rebuild();
+  }
+
+  /* ---------- 17. 聽音辨字 ---------- */
+  function initListen() {
+    var pairs = (PLAY.pairs || []).filter(function (p) { return p && p.length >= 4; });
+    var stage = $('#lsStage');
+    if (!stage || pairs.length < 2) { var tb = $('#tabListen'); if (tb) tb.hidden = true; return; }
+    var ROUNDS = Math.min(8, pairs.length);
+    var st = { mode: TTS.ok ? 'audio' : 'meaning', deck: [], i: 0, score: 0, done: false, started: false };
+    var el = { mode: $('#lsMode'), round: $('#lsRound'), score: $('#lsScore'), play: $('#lsPlay'), playText: $('#lsPlayText'),
+      meaning: $('#lsMeaning'), ask: $('#lsAsk'), choices: $('#lsChoices'), fb: $('#lsFeedback'), next: $('#lsNext'), tip: $('#lsTip'), end: $('#lsEnd') };
+    if (!TTS.ok) {
+      var ab = $('[data-mode="audio"]', el.mode);
+      if (ab) ab.hidden = true;
+      el.tip.textContent = '這個瀏覽器不支援語音，先用「看中文選字」練習。';
+    }
+    function q() { return st.deck[st.i]; }
+    function word(c, k) { return c.p[k === 0 ? 0 : 2]; }
+    function zh(c, k) { return c.p[k === 0 ? 1 : 3]; }
+    function start() {
+      st.deck = shuffle(pairs.slice()).slice(0, ROUNDS).map(function (p) { return { p: p, t: Math.random() < 0.5 ? 0 : 1, swap: Math.random() < 0.5, pick: null }; });
+      st.i = 0; st.score = 0; st.done = false;
+      stage.hidden = false; el.end.hidden = true;
+      show(false);
+    }
+    function show(autoplay) {
+      var c = q();
+      el.round.textContent = '第 ' + (st.i + 1) + ' / ' + st.deck.length + ' 題';
+      el.score.textContent = '答對 ' + st.score;
+      var audio = st.mode === 'audio';
+      el.play.hidden = !audio;
+      el.playText.textContent = '播放題目';
+      el.meaning.hidden = audio;
+      el.meaning.textContent = '「' + zh(c, c.t) + '」';
+      el.ask.textContent = audio ? '聽到的是哪一個字？' : '的英文是哪一個？';
+      var order = c.swap ? [1, 0] : [0, 1];
+      el.choices.innerHTML = order.map(function (k, n) {
+        return '<button class="ls-choice" type="button" data-k="' + k + '"><span class="mono">' + LETTERS[n] + '</span><b lang="en">' + esc(word(c, k)) + '</b></button>';
+      }).join('');
+      el.fb.innerHTML = '';
+      el.next.hidden = true;
+      if (audio && autoplay) setTimeout(function () { playQ(); }, 180);
+    }
+    function playQ() {
+      var c = q();
+      if (TTS.say(word(c, c.t))) { el.playText.textContent = '再聽一次'; st.started = true; }
+    }
+    function answer(k) {
+      var c = q();
+      if (c.pick !== null) return;
+      c.pick = k;
+      var right = k === c.t;
+      if (right) st.score++;
+      el.score.textContent = '答對 ' + st.score;
+      $$('.ls-choice', el.choices).forEach(function (b) {
+        var bk = +b.getAttribute('data-k');
+        b.disabled = true;
+        if (bk === c.t) b.classList.add('is-right');
+        else if (bk === k) b.classList.add('is-wrong');
+      });
+      var both = [0, 1].map(function (x) {
+        return '<li><button class="ls-mini-say" type="button" data-say="' + esc(word(c, x)) + '"' + (TTS.ok ? '' : ' hidden') + ' aria-label="播放 ' + esc(word(c, x)) + '">' +
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6"/></svg></button>' +
+          '<b lang="en">' + esc(word(c, x)) + '</b><span>' + esc(zh(c, x)) + '</span></li>';
+      }).join('');
+      el.fb.innerHTML = '<p class="ls-verdict ' + (right ? 'ok' : 'ng') + '">' + (right ? '答對了！' : '這題是 <b lang="en">' + esc(word(c, c.t)) + '</b>') + '</p>' +
+        '<ul class="ls-pair">' + both + '</ul><p class="ls-why">' + esc(c.p[4] || '') + '</p>';
+      el.next.hidden = false;
+      el.next.textContent = st.i + 1 < st.deck.length ? '下一題' : '看成績';
+      el.next.focus({ preventScroll: true });
+    }
+    function finish() {
+      st.done = true;
+      stage.hidden = true;
+      var n = st.deck.length, s = st.score;
+      var msg = s === n ? '全對！耳朵很厲害。' : s >= n - 2 ? '很不錯，再玩一次把錯的聽熟。' : '這幾組本來就容易聽錯，多聽幾次會越來越準。';
+      var wrong = st.deck.filter(function (c) { return c.pick !== c.t; });
+      el.end.innerHTML = '<p class="pe-score"><b>' + s + '</b><span>/ ' + n + '</span></p><p class="pe-msg">' + msg + '</p>' +
+        (wrong.length ? '<p class="pe-sub">要再多聽的字：' + wrong.map(function (c) { return '<b lang="en">' + esc(word(c, 0)) + '／' + esc(word(c, 1)) + '</b>'; }).join('、') + '</p>' : '') +
+        '<div class="pe-actions"><button class="btn btn-solid" type="button" data-ls-again>再玩一次</button>' +
+        '<button class="btn btn-ghost" type="button" data-ls-switch>' + (st.mode === 'audio' && TTS.ok ? '改用看中文選字' : (TTS.ok ? '改用聽發音選字' : '換一批題目')) + '</button></div>';
+      el.end.hidden = false;
+      var best = store.get('cs-listen-best', 0);
+      if (s > best) store.set('cs-listen-best', s);
+    }
+    el.play.addEventListener('click', playQ);
+    el.choices.addEventListener('click', function (e) { var b = e.target.closest('[data-k]'); if (b) answer(+b.getAttribute('data-k')); });
+    el.fb.addEventListener('click', function (e) { var b = e.target.closest('[data-say]'); if (b) TTS.say(b.getAttribute('data-say')); });
+    el.next.addEventListener('click', function () { if (st.i + 1 < st.deck.length) { st.i++; show(true); } else finish(); });
+    el.end.addEventListener('click', function (e) {
+      if (e.target.closest('[data-ls-again]')) start();
+      else if (e.target.closest('[data-ls-switch]')) { if (TTS.ok) setMode(st.mode === 'audio' ? 'meaning' : 'audio'); else start(); }
+    });
+    function setMode(m) {
+      st.mode = m;
+      $$('[data-mode]', el.mode).forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-mode') === m)); });
+      el.tip.hidden = m !== 'audio' && TTS.ok;
+      start();
+    }
+    el.mode.addEventListener('click', function (e) { var b = e.target.closest('[data-mode]'); if (b && b.getAttribute('data-mode') !== st.mode) setMode(b.getAttribute('data-mode')); });
+    setMode(st.mode);
+  }
+
+  /* ---------- 18. 克漏字挑戰 ---------- */
+  function initCloze() {
+    var sets = (PLAY.cloze || []).filter(function (s) { return s && s.questions && s.questions.length; });
+    var box = $('#czQ');
+    if (!box || !sets.length) { var tb = $('#tabCloze'); if (tb) tb.hidden = true; return; }
+    var el = { level: $('#czLevel'), dots: $('#czDots'), passage: $('#czPassage'), end: $('#czEnd'), grid: $('.cz-grid'),
+      cta: $('#czCta'), ctaText: $('#czCtaText'), ctaPv: $('#czCtaPreview'), ctaBuy: $('#czCtaBuy') };
+    var st = { lv: 0, qs: [], i: 0 };
+    el.level.innerHTML = sets.map(function (s, i) {
+      return '<button type="button" data-lv="' + i + '" aria-pressed="' + (i === 0) + '">' + esc(s.label) + '</button>';
+    }).join('');
+
+    function set() { return sets[st.lv]; }
+    function build() {
+      var s = set();
+      st.qs = s.questions.map(function (q, k) { return { q: q, n: k + 1, bonus: false, pick: null }; })
+        .concat((s.bonus || []).map(function (q, k) { return { q: q, n: k + 1, bonus: true, pick: null }; }));
+      st.i = 0;
+      el.grid.hidden = false; el.end.hidden = true;
+      var html = esc(s.passage).replace(/\{(\d+)\}/g, function (_, n) {
+        return '<button class="cz-blank" type="button" data-go="' + (n - 1) + '"><span class="n">(' + n + ')</span><span class="f">＿＿＿</span></button>';
+      });
+      el.passage.innerHTML = '<header class="cz-head"><span class="mono">' + esc(s.label) + '・Unit 1・P01</span><b>' + esc(s.title) + '</b><i lang="en">' + esc(s.en || '') + '</i></header>' +
+        '<p class="cz-text" lang="en">' + html + '</p>' + (s.vocab ? '<p class="cz-vocab"><b>單字小幫手</b>' + esc(s.vocab) + '</p>' : '');
+      var p = findItem(s.book);
+      if (el.cta && p) {
+        el.cta.setAttribute('data-cta', s.book);
+        el.ctaText.innerHTML = '題目來自<strong>《' + esc(p.title) + '》</strong>Unit 1 第 1 篇。全書 50 篇、220 題，每一題都有詳解。';
+        el.ctaPv.setAttribute('data-preview', s.book);
+        el.ctaBuy.setAttribute('data-buy', s.book);
+        fillCtas(el.cta.parentNode);
+        bindLinks(el.cta);
+      }
+      render();
+    }
+    function render() {
+      var s = set(), c = st.qs[st.i], q = c.q;
+      el.dots.innerHTML = st.qs.map(function (x, k) {
+        var cls = x.pick === null ? '' : (x.pick === x.q.answer ? ' is-right' : ' is-wrong');
+        var label = x.bonus ? (s.bonusLabel || '挑戰') + ' ' + x.n : '第 ' + x.n + ' 題';
+        return '<li><button type="button" class="' + cls.trim() + (x.bonus ? ' is-bonus' : '') + '" data-go="' + k + '"' + (k === st.i ? ' aria-current="step"' : '') + ' aria-label="' + esc(label) + '">' + (x.bonus ? '★' : x.n) + '</button></li>';
+      }).join('');
+      $$('.cz-blank', el.passage).forEach(function (b) {
+        var k = +b.getAttribute('data-go'), x = st.qs[k];
+        b.classList.toggle('is-current', k === st.i);
+        b.classList.remove('is-right', 'is-wrong');
+        var f = $('.f', b);
+        if (x.pick !== null) {
+          f.textContent = x.q.options[x.pick];
+          b.classList.add(x.pick === x.q.answer ? 'is-right' : 'is-wrong');
+        } else f.textContent = '＿＿＿';
+      });
+      el.passage.classList.toggle('is-dim', c.bonus);
+      var head = c.bonus
+        ? '<p class="cz-qh"><em>' + esc(s.bonusLabel || '挑戰題') + '</em>第 ' + c.n + ' 題・不在短文裡</p><p class="cz-stem" lang="en">' + esc(q.stem || '') + '</p>'
+        : '<p class="cz-qh"><em>短文</em>第 (' + c.n + ') 格該填什麼？</p>';
+      var opts = q.options.map(function (o, k) {
+        var cls = '';
+        if (c.pick !== null) { if (k === q.answer) cls = ' is-right'; else if (k === c.pick) cls = ' is-wrong'; }
+        return '<button class="cz-opt' + cls + '" type="button" data-pick="' + k + '"' + (c.pick !== null ? ' disabled' : '') + '><span class="mono">(' + LETTERS[k] + ')</span><span lang="en">' + esc(o) + '</span></button>';
+      }).join('');
+      var fb = '';
+      if (c.pick !== null) {
+        var ok = c.pick === q.answer;
+        fb = '<div class="cz-fb ' + (ok ? 'ok' : 'ng') + '"><b>' + (ok ? '答對了！' : '正解是 (' + LETTERS[q.answer] + ') ' + esc(q.options[q.answer])) + '</b><p>' + esc(q.why || '') + '</p></div>';
+      }
+      var answered = st.qs.filter(function (x) { return x.pick !== null; }).length;
+      var nextIdx = nextOpen();
+      var nav = c.pick !== null
+        ? '<div class="cz-nav"><button class="btn btn-solid" type="button" data-next>' + (nextIdx === -1 ? '看成績' : '下一題') + '</button></div>'
+        : '';
+      box.innerHTML = head + '<div class="cz-opts">' + opts + '</div>' + fb + nav +
+        '<p class="cz-count mono">已作答 ' + answered + ' / ' + st.qs.length + '</p>';
+    }
+    function nextOpen() {
+      for (var k = 1; k <= st.qs.length; k++) { var j = (st.i + k) % st.qs.length; if (st.qs[j].pick === null) return j; }
+      return -1;
+    }
+    function finish() {
+      var n = st.qs.length, s = st.qs.filter(function (x) { return x.pick === x.q.answer; }).length;
+      var other = sets[(st.lv + 1) % sets.length];
+      var msg = s === n ? '全對！這個程度你已經很穩了。' : s >= n - 2 ? '很接近滿分，看一下錯的那幾題的解析。' : '錯的題目都有解析，弄懂一次就不容易再錯。';
+      el.grid.hidden = true;
+      el.end.innerHTML = '<p class="pe-score"><b>' + s + '</b><span>/ ' + n + '</span></p><p class="pe-msg">' + msg + '</p>' +
+        '<div class="pe-actions"><button class="btn btn-solid" type="button" data-cz-review>回去看解析</button>' +
+        '<button class="btn btn-ghost" type="button" data-cz-again>重新作答</button>' +
+        (sets.length > 1 ? '<button class="btn btn-ghost" type="button" data-cz-other>換' + esc(other.label) + '程度</button>' : '') + '</div>';
+      el.end.hidden = false;
+    }
+    el.level.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-lv]');
+      if (!b) return;
+      st.lv = +b.getAttribute('data-lv');
+      $$('[data-lv]', el.level).forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+      build();
+    });
+    function goTo(k) { st.i = k; render(); }
+    el.dots.addEventListener('click', function (e) { var b = e.target.closest('[data-go]'); if (b) goTo(+b.getAttribute('data-go')); });
+    el.passage.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-go]');
+      if (!b) return;
+      goTo(+b.getAttribute('data-go'));
+      if (window.innerWidth < 980) box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    });
+    box.addEventListener('click', function (e) {
+      var p = e.target.closest('[data-pick]');
+      if (p) {
+        var c = st.qs[st.i];
+        if (c.pick === null) { c.pick = +p.getAttribute('data-pick'); render(); var nb = $('[data-next]', box); if (nb) nb.focus({ preventScroll: true }); }
+        return;
+      }
+      if (e.target.closest('[data-next]')) {
+        var nx = nextOpen();
+        if (nx === -1) finish(); else goTo(nx);
+      }
+    });
+    el.end.addEventListener('click', function (e) {
+      if (e.target.closest('[data-cz-review]')) { el.end.hidden = true; el.grid.hidden = false; goTo(0); }
+      else if (e.target.closest('[data-cz-again]')) build();
+      else if (e.target.closest('[data-cz-other]')) { var b = $$('[data-lv]', el.level)[(st.lv + 1) % sets.length]; if (b) b.click(); }
+    });
+    build();
+  }
+
+  /* ---------- 19. 選書小幫手 ---------- */
+  function initFinder() {
+    var wrap = $('#finder'), out = $('#finderResult');
+    if (!wrap || !out) return;
+    var pick = { grade: null, goal: null };
+    // 推薦規則：[書號, 推薦理由, 補充說明（可留空）, 可先玩的練習]
+    var RULES = {
+      'el-mid|vocab': ['CS-EL-EN-V01', '先用 8 個自然發音規則學會「看字就會唸」，再用 10 個生活主題背 120 個字。中年級從這本開始最輕鬆。', '', 'tabCards'],
+      'el-high|vocab': ['CS-EL-EN-V01', '高年級要把國小該會的 120 個字補齊，順便把發音規則和易混淆字整理清楚，升國中前打好底。', '單字穩了之後，可以接著練《國小克漏字 50 篇》。', 'tabCards'],
+      'el-mid|read': ['CS-EL-EN-W01', '50 篇動物、美食、自然主題的知識短文，三選一的題型，每單元先看文法小抄再作答，中年級也做得來。', '如果單字量還不夠，可以先從《國小必背單字總整理》開始。', 'tabCloze'],
+      'el-high|read': ['CS-EL-EN-W01', '用 50 篇短文練 be 動詞、時態、介系詞這些國小必考文法，書末每一題都有白話詳解，可以自己訂正。', '', 'tabCloze'],
+      'el-mid|write': ['CS-EL-EN-V01', '國小階段還不需要專門練作文，先把單字和發音打穩，之後寫句子才寫得出來。琢學堂的寫作講義從國中開始。', '', 'tabCards'],
+      'el-high|write': ['CS-EL-EN-W01', '國小先多讀短文、熟悉句型，寫作會更順。琢學堂的寫作講義從國中開始，升國中再接著用。', '', 'tabCloze'],
+      'jh|vocab': ['CS-JH-EN-W01', '國中單字題本還在準備中。這本克漏字每一篇都附核心字彙和搭配用法，可以邊練題邊背單字。', '《750 題國中核心單字測驗題本》籌備中，出版後會公告。', 'tabCloze'],
+      'jh|read': ['CS-JH-EN-W01', '50 篇 AI、氣候、運動等時事短文，考時態、子句、花費動詞這些會考常見文法。每 5 篇限時 18 分鐘練配速。', '想同時練寫作，可以買雙冊套組更划算。', 'tabCloze'],
+      'jh|write': ['CS-MS-EN-T01', '16 個常考題目，每題都有國中、高中、進階三個程度的範文。國中段考先看第一級，照著寫就有架構。', '寫完可以先用「作文體檢」檢查一次。', 'tabChecker'],
+      'sh|vocab': ['CS-MS-EN-T01', '目前沒有高中單字書。這本的高中級與進階級範文用了大量升級用字，邊讀範文邊累積最實用。', '', 'tabChecker'],
+      'sh|read': ['CS-JH-EN-W01', '目前沒有高中克漏字題本。如果時態、子句這些國中文法還不穩，用這本 50 篇快速補強，再銜接高中閱讀。', '', 'tabCloze'],
+      'sh|write': ['CS-MS-EN-T01', '學測作文至少 120 字、分兩段。這本的高中級、進階級範文直接示範段落怎麼排、用字怎麼升級。', '寫完可以先用「作文體檢」檢查一次。', 'tabChecker']
+    };
+    var PLAY_LABEL = { tabCards: '先玩單字卡', tabCloze: '先試克漏字挑戰', tabListen: '先玩聽音辨字', tabChecker: '先用作文體檢' };
+    function render() {
+      if (!pick.grade || !pick.goal) { out.hidden = true; return; }
+      var r = RULES[pick.grade + '|' + pick.goal];
+      var p = r && findItem(r[0]);
+      if (!p || p.show === false) { out.hidden = true; return; }
+      var playLink = '<button class="btn btn-text" type="button" data-play-tab="' + r[3] + '">' + PLAY_LABEL[r[3]] + ' →</button>';
+      out.innerHTML =
+        '<div class="fr-book">' + miniBook(p) + '</div>' +
+        '<div class="fr-copy"><span class="fr-k">建議先讀</span><h3>' + esc(p.title) + '</h3><p>' + esc(r[1]) + '</p>' +
+        (r[2] ? '<p class="fr-note">' + esc(r[2]) + '</p>' : '') +
+        '<p class="fr-price">' + priceHTML(p) + '</p></div>' +
+        '<div class="fr-actions">' +
+        (canPreview(p) ? '<button class="btn btn-ghost" type="button" data-preview="' + esc(p.sku) + '">免費試閱 3 頁</button>' : '') +
+        '<a class="btn btn-solid" href="#" data-buy="' + esc(p.sku) + '" target="_blank" rel="noopener noreferrer">' + esc(buyText(p)) + '</a>' +
+        playLink + '</div>';
+      paintLogos(out);
+      bindLinks(out);
+      var wasHidden = out.hidden;
+      out.hidden = false;
+      out.classList.remove('is-in'); void out.offsetWidth; out.classList.add('is-in');
+      if (wasHidden) setTimeout(function () { out.scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: 'nearest' }); }, 60);
+    }
+    $$('.finder-opts', wrap).forEach(function (g) {
+      g.addEventListener('click', function (e) {
+        var b = e.target.closest('[data-v]');
+        if (!b) return;
+        pick[g.getAttribute('data-q')] = b.getAttribute('data-v');
+        $$('[data-v]', g).forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+        render();
+      });
+    });
+  }
+
+  /* ---------- 20. 團購試算 ---------- */
+  function initCalc() {
+    var rowsEl = $('#calcRows');
+    if (!rowsEl) return;
+    var books = SHOWN.filter(function (p) { return p.format === 'print' && !isSoon(p); });
+    var priced = books.filter(hasPrice);
+    var calcBox = $('#calc');
+    if (!priced.length) { if (calcBox) calcBox.hidden = true; return; }
+    var qty = {};
+    priced.forEach(function (p) { qty[p.sku] = 0; });
+    var unpriced = books.filter(function (p) { return !hasPrice(p); });
+    rowsEl.innerHTML = priced.map(function (p) {
+      var ok = true;
+      return '<li class="calc-row' + (ok ? '' : ' is-off') + '">' +
+        '<div class="calc-info"><b>' + esc(p.title) + '</b><span>' + (ok ? money(p.price) + '／本' : '定價公布後就能試算') + '</span></div>' +
+        (ok ? '<div class="stepper" role="group" aria-label="' + esc(p.title) + ' 本數">' +
+          '<button type="button" data-step="-1" data-sku="' + esc(p.sku) + '" aria-label="減少一本">−</button>' +
+          '<input type="number" inputmode="numeric" min="0" max="999" value="0" data-sku="' + esc(p.sku) + '" aria-label="本數" />' +
+          '<button type="button" data-step="1" data-sku="' + esc(p.sku) + '" aria-label="增加一本">＋</button></div>' : '<span class="calc-tbd">—</span>') +
+        '</li>';
+    }).join('') + (unpriced.length ? '<li class="calc-off-note">還沒定價的：' + unpriced.map(function (p) { return '《' + esc(p.title) + '》'; }).join('、') + '，定價公布後會自動加入試算。</li>' : '');
+    var el = { fill: $('#calcFill'), next: $('#calcNext'), lines: $('#calcLines'), copy: $('#calcCopy'), mail: $('#calcMail') };
+    function calc() {
+      var n = 0, sub = 0, items = [];
+      priced.forEach(function (p) { var q = qty[p.sku] || 0; if (q > 0) { n += q; sub += q * p.price; items.push({ p: p, q: q }); } });
+      var off = n >= 10 ? Math.round(sub * 0.1) : 0;
+      return { n: n, sub: sub, off: off, total: sub - off, items: items, free: n >= 5, gift: n >= 10 };
+    }
+    function summaryText(r) {
+      var lines = ['【琢學堂團購試算】'];
+      r.items.forEach(function (x) { lines.push('・' + x.p.title + ' × ' + x.q + ' 本'); });
+      lines.push('共 ' + r.n + ' 本，小計 ' + money(r.sub));
+      if (r.off) lines.push('團購 9 折 −' + money(r.off));
+      lines.push('運費：' + (r.free ? '免運' : '依超商運費計算'));
+      lines.push('預估金額：' + money(r.total) + (r.gift ? '（主揪再送 1 本）' : ''));
+      return lines.join('\n');
+    }
+    function render() {
+      var r = calc();
+      el.fill.style.width = Math.min(100, r.n * 10) + '%';
+      el.fill.classList.toggle('is-done', r.n >= 10);
+      el.next.innerHTML = r.n === 0 ? '先選要買幾本。'
+        : r.n < 5 ? '再 <b>' + (5 - r.n) + ' 本</b>就免運。'
+        : r.n < 10 ? '已免運！再 <b>' + (10 - r.n) + ' 本</b>整單打 9 折，主揪再送 1 本。'
+        : '已達最高優惠：免運＋整單 9 折＋主揪送 1 本。';
+      el.lines.innerHTML =
+        '<div><dt>本數</dt><dd>' + r.n + ' 本</dd></div>' +
+        '<div><dt>小計</dt><dd>' + money(r.sub) + '</dd></div>' +
+        '<div' + (r.off ? '' : ' class="is-muted"') + '><dt>團購 9 折</dt><dd>' + (r.off ? '−' + money(r.off) : '滿 10 本') + '</dd></div>' +
+        '<div' + (r.free ? '' : ' class="is-muted"') + '><dt>運費</dt><dd>' + (r.free ? '免運' : '滿 5 本免運') + '</dd></div>' +
+        (r.gift ? '<div><dt>主揪贈書</dt><dd>＋1 本</dd></div>' : '') +
+        '<div class="calc-total"><dt>預估金額</dt><dd>' + money(r.total) + '</dd></div>';
+      el.copy.disabled = r.n === 0;
+      var body = r.n ? summaryText(r) + '\n\n取貨門市：\n聯絡人：' : '';
+      el.mail.setAttribute('href', 'mailto:' + EMAIL + '?subject=' + encodeURIComponent('【琢學堂】團購洽詢（' + r.n + ' 本）') + (body ? '&body=' + encodeURIComponent(body) : ''));
+      el.mail.classList.toggle('is-disabled', r.n === 0);
+      el.mail.setAttribute('aria-disabled', String(r.n === 0));
+      $$('input[data-sku]', rowsEl).forEach(function (i) { if (document.activeElement !== i) i.value = qty[i.getAttribute('data-sku')]; });
+      $$('[data-step="-1"]', rowsEl).forEach(function (b) { b.disabled = !qty[b.getAttribute('data-sku')]; });
+    }
+    rowsEl.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-step]');
+      if (!b) return;
+      var k = b.getAttribute('data-sku');
+      qty[k] = Math.max(0, Math.min(999, (qty[k] || 0) + (+b.getAttribute('data-step'))));
+      render();
+    });
+    rowsEl.addEventListener('input', function (e) {
+      var i = e.target.closest('input[data-sku]');
+      if (!i) return;
+      var v = parseInt(i.value, 10);
+      qty[i.getAttribute('data-sku')] = isNaN(v) ? 0 : Math.max(0, Math.min(999, v));
+      render();
+    });
+    rowsEl.addEventListener('focusout', function (e) { if (e.target.matches && e.target.matches('input[data-sku]')) render(); });
+    el.copy.addEventListener('click', function () { var r = calc(); if (r.n) copyText(summaryText(r), '已複製團購清單，可以直接貼給同學或來信詢問。'); });
+    el.mail.addEventListener('click', function (e) { if (calc().n === 0) { e.preventDefault(); toast('先選要買幾本，再寄信詢問。'); } });
+    render();
+  }
+
+  /* ---------- 21. 動態效果共用 ---------- */
+  var RM = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var FINE = !!(window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches);
+  var HAS_IO = 'IntersectionObserver' in window;
+  function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
+  function seg(p, a, b) { return clamp((p - a) / (b - a), 0, 1); }
+  function easeIO(t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+  function band(p, a, b, c, d) {
+    if (p <= a || p >= d) return 0;
+    if (p < b) return (p - a) / (b - a);
+    if (p <= c) return 1;
+    return 1 - (p - c) / (d - c);
+  }
+  // 只在元素出現在畫面時才跑的動畫迴圈
+  function inViewLoop(el, fn) {
+    var on = false, raf = 0;
+    function tick(now) { raf = 0; if (!on) return; fn(now); raf = requestAnimationFrame(tick); }
+    if (!HAS_IO) { on = true; raf = requestAnimationFrame(tick); return; }
+    new IntersectionObserver(function (es) {
+      on = es[0].isIntersecting;
+      if (on && !raf) raf = requestAnimationFrame(tick);
+    }, { rootMargin: '120px 0px' }).observe(el);
+  }
+
+  /* ---------- 22. 首頁立體書：跟著滑鼠轉、手機自動輕晃、往下捲時視差 ---------- */
+  function initHeroMotion() {
+    var hero = $('#hero'), shelf = $('#heroShelf'), vis = $('.hero-visual');
+    if (!hero || !shelf || RM) return;
+    var tx = 0, ty = 0, x = 0, y = 0;
+    if (FINE) {
+      hero.addEventListener('pointermove', function (e) {
+        tx = clamp((e.clientX - innerWidth * 0.62) / (innerWidth * 0.45), -1, 1);
+        ty = clamp((e.clientY - innerHeight * 0.5) / (innerHeight * 0.5), -1, 1);
+      });
+      hero.addEventListener('pointerleave', function () { tx = 0; ty = 0; });
+    }
+    // 手機沒有滑鼠：交給 CSS 動畫輕晃（由顯示卡處理，不佔主執行緒）
+    if (!FINE) { shelf.classList.add('is-sway'); return; }
+    var lastY = -1;
+    inViewLoop(hero, function () {
+      var dx = tx - x, dy = ty - y;
+      if (Math.abs(dx) > 0.0006 || Math.abs(dy) > 0.0006) {
+        x += dx * 0.065; y += dy * 0.065;
+        shelf.style.setProperty('--px', x.toFixed(4));
+        shelf.style.setProperty('--py', y.toFixed(4));
+        shelf.style.setProperty('--gx', (30 + x * 38).toFixed(1) + '%');
+        shelf.style.setProperty('--gy', (22 + y * 30).toFixed(1) + '%');
+      }
+      var sy = Math.min(window.scrollY || 0, innerHeight);
+      if (vis && sy !== lastY) {
+        lastY = sy;
+        vis.style.transform = innerWidth >= 960 ? 'translate3d(0,' + (sy * 0.14).toFixed(1) + 'px,0)' : '';
+      }
+    });
+  }
+
+  /* ---------- 23. 翻開來看：3D 書（進入畫面時自動打開一次，之後用按鈕、點書或滑動翻頁） ---------- */
+  function initInside() {
+    var sec = $('#inside'), book = $('#openBook'), stage = $('#insideStage');
+    if (!sec || !book || !stage) return;
+    paintLogos(sec);
+    var rot = $('.ob-rot', book), body = $('.ob-body', book), shadow = $('.ob-shadow', book), base = $('.ob-base', book);
+    var leaves = [0, 1, 2].map(function (i) {
+      var lf = $('[data-leaf="' + i + '"]', book);
+      return { el: lf, front: $('.ob-front', lf), back: $('.ob-back', lf) };
+    });
+    var caps = $$('.inside-cap', sec), dots = $$('[data-spread]', sec);
+    var prevBtn = $('#insidePrev'), nextBtn = $('#insideNext'), nextLabel = nextBtn ? $('span', nextBtn) : null;
+    // 每一個攤開頁在時間軸上的範圍（沿用 paint 的時間軸）
+    var SPREAD = [null, [0.32, 0.46], [0.58, 0.70], [0.82, 0.90]];
+    var W = 300, px = 0, py = 0, tpx = 0, tpy = 0;
+    var cur = 0, from = 0, to = 0, t0 = 0, dur = 1, spread = 1, opened = false, dirty = true;
+
+    function layout() {
+      var sw = stage.clientWidth, sh = stage.clientHeight || 420;
+      W = Math.floor(Math.min(320, (sw - 8) / 2.08, (sh - 40) / 1.414 / 1.06));
+      W = Math.max(130, W);
+      book.style.setProperty('--bw', W + 'px');
+      dirty = true;
+    }
+    function vis(el, on) { if (el) el.style.visibility = on ? '' : 'hidden'; }
+    function paint(p) {
+      var t0e = easeIO(seg(p, 0.02, 0.17));
+      var o = [easeIO(seg(p, 0.18, 0.32)), easeIO(seg(p, 0.46, 0.58)), easeIO(seg(p, 0.70, 0.82))];
+      var rx = 58 - 50 * t0e - py * 4;
+      var rz = 20 * (1 - t0e);
+      var ry = px * 7 * t0e;
+      var sc = 0.8 + 0.2 * t0e;
+      var lift = 40 * (1 - t0e);
+      rot.style.transform = 'translate3d(0,' + lift.toFixed(1) + 'px,0) rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg) rotateZ(' + rz.toFixed(2) + 'deg) scale(' + sc.toFixed(3) + ')';
+      body.style.transform = 'translate3d(' + (o[0] * W / 2).toFixed(1) + 'px,0,0)';
+      shadow.style.transform = 'scaleX(' + (1 + o[0]).toFixed(3) + ')';
+      shadow.style.opacity = (0.55 + 0.45 * t0e).toFixed(3);
+      leaves.forEach(function (lf, i) {
+        var t = o[i], zc = (3 - i) * 1.2, zt = (i + 1) * 1.2;
+        var z = zc + (zt - zc) * t + Math.sin(t * Math.PI) * W * 0.09;
+        lf.el.style.transform = 'translateZ(' + z.toFixed(2) + 'px) rotateY(' + (-180 * t).toFixed(2) + 'deg)';
+        lf.el.style.setProperty('--shade', (Math.sin(t * Math.PI) * 0.42).toFixed(3));
+        // 不靠瀏覽器的背面隱藏：轉過一半才顯示背面，被蓋住的頁面直接隱藏（避免封面字反著透出來）
+        vis(lf.front, t < 0.5 && (i === 0 || o[i - 1] > 0.001));
+        vis(lf.back, t >= 0.5 && (i === leaves.length - 1 || o[i + 1] < 0.999));
+      });
+      vis(base, o[2] > 0.001);
+    }
+    function ui() {
+      caps.forEach(function (c, i) { c.classList.toggle('is-active', i === spread - 1); c.setAttribute('aria-hidden', String(i !== spread - 1)); });
+      dots.forEach(function (d) { var on = +d.getAttribute('data-spread') === spread; d.setAttribute('aria-current', on ? 'true' : 'false'); });
+      if (prevBtn) prevBtn.disabled = spread <= 1;
+      if (nextLabel) nextLabel.textContent = spread >= 3 ? '回到第一頁' : '翻下一頁';
+    }
+    function tweenTo(goal) {
+      from = cur; to = goal; t0 = performance.now();
+      dur = RM ? 1 : Math.max(650, Math.abs(goal - cur) / 0.12 * 950);
+      dirty = true;
+    }
+    function goSpread(k) {
+      k = clamp(k, 1, 3);
+      var r = SPREAD[k];
+      // 先跳到目前這一頁靜止區間的邊緣，按下去馬上開始翻，不會空等
+      if (to === cur) {
+        for (var j = 1; j <= 3; j++) {
+          var R = SPREAD[j];
+          if (cur >= R[0] - 1e-6 && cur <= R[1] + 1e-6) { if (r[0] > R[1]) cur = R[1]; else if (r[1] < R[0]) cur = R[0]; break; }
+        }
+      }
+      spread = k; opened = true; ui();
+      tweenTo(cur < r[0] ? r[0] : cur > r[1] ? r[1] : cur);
+    }
+    function next() { goSpread(spread >= 3 ? 1 : spread + 1); }
+    function prev() { goSpread(spread - 1); }
+
+    if (prevBtn) prevBtn.addEventListener('click', prev);
+    if (nextBtn) nextBtn.addEventListener('click', next);
+    dots.forEach(function (d) { d.addEventListener('click', function () { goSpread(+d.getAttribute('data-spread')); }); });
+    stage.addEventListener('click', function (e) {
+      if (swiped) return;
+      var r = stage.getBoundingClientRect();
+      if (!opened || e.clientX >= r.left + r.width / 2) next(); else prev();
+    });
+    var sx = 0, sy = 0, swiped = false;
+    stage.addEventListener('touchstart', function (e) { var t = e.touches[0]; sx = t.clientX; sy = t.clientY; swiped = false; }, { passive: true });
+    stage.addEventListener('touchend', function (e) {
+      var t = e.changedTouches[0], dx = t.clientX - sx, dy = t.clientY - sy;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.4) { swiped = true; if (dx < 0) next(); else prev(); setTimeout(function () { swiped = false; }, 350); }
+    }, { passive: true });
+    var ctrl = $('.inside-ctrl', sec);
+    if (ctrl) ctrl.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight') { e.preventDefault(); next(); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); prev(); }
+    });
+    if (FINE && !RM) {
+      sec.addEventListener('pointermove', function (e) {
+        tpx = clamp((e.clientX / innerWidth) * 2 - 1, -1, 1);
+        tpy = clamp((e.clientY / innerHeight) * 2 - 1, -1, 1);
+      });
+      sec.addEventListener('pointerleave', function () { tpx = 0; tpy = 0; });
+    }
+    window.addEventListener('resize', layout);
+    layout();
+    ui();
+    if (RM || !HAS_IO) { cur = to = SPREAD[1][0]; opened = true; paint(cur); book.classList.add('is-ready'); }
+    else {
+      paint(0);
+      book.classList.add('is-ready');
+      // 書本進到畫面中間時，自動從桌上立起並打開到第一頁（只做一次）
+      var io = new IntersectionObserver(function (es) {
+        if (es[0].isIntersecting && !opened) { io.disconnect(); setTimeout(function () { if (!opened) goSpread(1); }, 250); }
+      }, { threshold: 0.45 });
+      io.observe(stage);
+    }
+    inViewLoop(sec, function (now) {
+      var moved = false;
+      if (FINE && !RM) {
+        var nx = px + (tpx - px) * 0.07, ny = py + (tpy - py) * 0.07;
+        if (Math.abs(nx - px) > 0.0005 || Math.abs(ny - py) > 0.0005) moved = true;
+        px = nx; py = ny;
+      }
+      if (cur !== to) {
+        var k = clamp((now - t0) / dur, 0, 1);
+        cur = from + (to - from) * k;
+        if (k >= 1) cur = to;
+        moved = true;
+      }
+      if (moved || dirty) { paint(cur); dirty = false; }
+    });
+  }
+
+  /* ---------- 24. 數字跳動 ---------- */
+  function initCounters() {
+    var nums = $$('[data-count]');
+    if (!nums.length || RM || !HAS_IO) return;
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        io.unobserve(en.target);
+        var el = en.target, to = +el.getAttribute('data-count'), start = performance.now(), dur = 1300 + Math.min(to, 400) * 1.5;
+        (function step(now) {
+          var t = Math.min(1, (now - start) / dur), e = t === 1 ? 1 : 1 - Math.pow(2, -10 * t);
+          el.textContent = String(Math.round(to * e));
+          if (t < 1) requestAnimationFrame(step);
+        })(start);
+      });
+    }, { threshold: 0.6 });
+    nums.forEach(function (n) { n.textContent = '0'; io.observe(n); });
+  }
+
+  /* ---------- 25. 關於琢學堂：文字隨捲動逐字點亮 ---------- */
+  function initStatement() {
+    var el = $('#statement');
+    if (!el || RM) return;
+    var text = el.textContent.trim();
+    el.innerHTML = '<span class="sr-only">' + esc(text) + '</span><span aria-hidden="true">' +
+      Array.from(text).map(function (ch) { return '<span class="ch">' + esc(ch) + '</span>'; }).join('') + '</span>';
+    el.classList.add('is-split');
+    var chs = $$('.ch', el), n = chs.length, lit = 0, lastY = -1;
+    inViewLoop(el, function () {
+      var y = window.scrollY || 0;
+      if (y === lastY) return;
+      lastY = y;
+      var r = el.getBoundingClientRect(), vh = innerHeight;
+      var p = clamp((vh * 0.78 - r.top) / (r.height + vh * 0.3), 0, 1);
+      var k = Math.round(p * n);
+      if (k > lit) for (var i = lit; i < k; i++) chs[i].classList.add('on');
+      else if (k < lit) for (var j = k; j < lit; j++) chs[j].classList.remove('on');
+      lit = k;
+    });
+  }
+
+  /* ---------- 26. 書封 3D 傾斜＋反光（滑鼠） ---------- */
+  function initTilt() {
+    if (RM || !FINE) return;
+    var SEL = '.card-cover, .fr-book, [data-cta-book], #ctaBook';
+    document.addEventListener('pointermove', function (e) {
+      var c = e.target.closest ? e.target.closest(SEL) : null;
+      if (!c) return;
+      var bk = $('.mini-book', c);
+      if (!bk) return;
+      var r = c.getBoundingClientRect();
+      var x = clamp((e.clientX - r.left) / r.width, 0, 1) - 0.5, y = clamp((e.clientY - r.top) / r.height, 0, 1) - 0.5;
+      bk.classList.add('is-tilt');
+      bk.style.transform = 'perspective(760px) rotateY(' + (x * 18).toFixed(2) + 'deg) rotateX(' + (-y * 14).toFixed(2) + 'deg) translateZ(14px)';
+      bk.style.setProperty('--gx', ((x + 0.5) * 100).toFixed(1) + '%');
+      bk.style.setProperty('--gy', ((y + 0.5) * 100).toFixed(1) + '%');
+    }, { passive: true });
+    document.addEventListener('pointerout', function (e) {
+      var c = e.target.closest ? e.target.closest(SEL) : null;
+      if (!c || (e.relatedTarget && c.contains(e.relatedTarget))) return;
+      var bk = $('.mini-book', c);
+      if (bk) { bk.classList.remove('is-tilt'); bk.style.transform = ''; }
+    });
+  }
+
+  /* ---------- 27. 免費練習夾層（側邊抽屜） ---------- */
+  function initDrawer() {
+    var dr = $('#practiceDrawer');
+    if (!dr) return;
+    var panel = $('.drawer-panel', dr), bodyEl = $('#drawerBody'), side = $('#sideTab');
+    var opener = null, closeTimer = 0;
+    var HASH = { '#play': 'tabCards', '#practice': 'tabCards', '#play-cards': 'tabCards', '#play-listen': 'tabListen', '#play-cloze': 'tabCloze', '#checker': 'tabChecker', '#finder': 'tabFinder' };
+    var SLUG = { tabCards: '#play-cards', tabListen: '#play-listen', tabCloze: '#play-cloze', tabChecker: '#checker', tabFinder: '#finder' };
+    function isOpen() { return !dr.hidden && dr.classList.contains('is-open'); }
+    function setHash(h) { try { history.replaceState(null, '', location.pathname + location.search + (h || '')); } catch (e) { /* ignore */ } }
+    function open(tabId, from) {
+      flushLater();
+      var tab = document.getElementById(tabId || 'tabCards');
+      if (!tab || tab.hidden) tabId = 'tabCards';
+      var mn = $('#mobileNav'), mt = $('#menuToggle');
+      if (mn && !mn.hidden && mt) mt.click();
+      clearTimeout(closeTimer);
+      if (!isOpen()) {
+        opener = from || document.activeElement;
+        dr.hidden = false;
+        lockScroll(true);
+        void dr.offsetWidth;
+        dr.classList.add('is-open');
+      }
+      playTabs.select(tabId || 'tabCards');
+      setHash(SLUG[tabId] || '#play-cards');
+      setTimeout(function () { var t = $('.play-tab[aria-selected="true"]', dr); if (t) t.focus({ preventScroll: true }); }, RM ? 0 : 320);
+    }
+    function close() {
+      if (dr.hidden) return;
+      dr.classList.remove('is-open');
+      lockScroll(false);
+      setHash('');
+      closeTimer = setTimeout(function () { dr.hidden = true; }, RM ? 0 : 420);
+      if (opener && opener.focus && document.contains(opener)) { try { opener.focus({ preventScroll: true }); } catch (e) { /* ignore */ } }
+    }
+    drawerApi = { open: open, close: close };
+
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('[data-open-drawer]') : null;
+      if (b) { e.preventDefault(); open(b.getAttribute('data-open-drawer'), b); return; }
+      var a = e.target.closest ? e.target.closest('a[href^="#"]') : null;
+      if (a && HASH[a.getAttribute('href')]) { e.preventDefault(); open(HASH[a.getAttribute('href')], a); }
+    });
+    $$('[data-drawer-close]', dr).forEach(function (b) { b.addEventListener('click', close); });
+    document.addEventListener('keydown', function (e) {
+      if (!isOpen()) return;
+      var pv = $('#pvModal'), cm = $('#copyModal');
+      if ((pv && !pv.hidden) || (cm && !cm.hidden)) return; // 試閱視窗在上層時，先交給它處理
+      if (e.key === 'Escape') { e.preventDefault(); close(); }
+      else if (e.key === 'Tab') trapFocus(e, panel);
+    }, true); // 用捕獲階段先判斷：試閱視窗開著時只關試閱，不會連夾層一起關
+    // 手機：在標題列往下滑可以關閉
+    var head = $('.drawer-head', dr), sy = 0;
+    if (head) {
+      head.addEventListener('touchstart', function (e) { sy = e.touches[0].clientY; }, { passive: true });
+      head.addEventListener('touchend', function (e) { if (e.changedTouches[0].clientY - sy > 70) close(); }, { passive: true });
+    }
+    if (side && 'IntersectionObserver' in window) {
+      // 側邊標籤在首頁大圖之後才出現，不打擾第一眼
+      var hero = $('#hero');
+      if (hero) new IntersectionObserver(function (es) { side.classList.toggle('is-visible', !es[0].isIntersecting); }, { threshold: 0.25 }).observe(hero);
+      else side.classList.add('is-visible');
+    } else if (side) side.classList.add('is-visible');
+    function fromHash() { var t = HASH[location.hash]; if (t) open(t, null); }
+    window.addEventListener('hashchange', fromHash);
+    fromHash();
+  }
+
+  /* ---------- 啟動 ---------- */
+  // 第一個畫面需要的先跑；其餘（夾層裡的練習、常見問題、結構化資料…）等瀏覽器有空再跑，手機開啟更快
+  safe('Logo', initLogo);
+  safe('外部連結', initLinks);
+  safe('導覽列', initHeader);
+  safe('書目', initCatalog);
+  safe('試閱', initPreview);
+  safe('團購方案', initPlans);
+  safe('首頁立體書', initHeroMotion);
+  safe('翻開一本琢學堂', initInside);
+  safe('進場動畫', initReveal);
+  later('免費練習分頁', initPlayTabs);
+  later('選書小幫手', initFinder);
+  later('單字卡', initCards);
+  later('聽音辨字', initListen);
+  later('克漏字挑戰', initCloze);
+  later('作文體檢機', initChecker);
+  later('團購試算', initCalc);
+  later('常見問題', initFaq);
+  later('數字跳動', initCounters);
+  later('文字點亮', initStatement);
+  later('書封傾斜', initTilt);
+  later('結構化資料', injectJsonLd);
+  safe('免費練習夾層', initDrawer);
+  safe('分享試閱連結', openFromUrl);
+  scheduleLater();
+})();
