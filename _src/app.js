@@ -298,6 +298,8 @@
     { id: 'SHOP', label: '品牌選物' }
   ];
   var activeCat = 'ALL';
+  var ICON_SHARE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 14.5V3.5"/><path d="M7.5 8L12 3.5 16.5 8"/><path d="M5 12.5v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>';
+  var ICON_LINK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1"/><path d="M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1"/></svg>';
   var ICON_ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>';
   var MERCH_ICONS = {
     desk: '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="15" y="8" width="34" height="48" rx="1"/><path d="M22 8v48"/><path d="M28 20h15M28 27h15M28 34h15M28 41h10"/></svg>',
@@ -384,6 +386,7 @@
         '<div class="card-detail" id="cd-' + i + '">' +
           '<p class="card-points">' + esc(p.points || '') + '</p>' +
           factsHTML(p) +
+          (preview ? '<button class="card-share" type="button" data-share="' + esc(p.sku) + '">' + ICON_SHARE + '分享這本書</button>' : '') +
         '</div>' +
         '<div class="card-foot">' +
           '<div class="price-row">' + priceHTML(p) + '</div>' +
@@ -443,6 +446,8 @@
     renderCatalog();
     var bar = $('#filterBar'), grid = $('#catalogGrid');
     if (grid) grid.addEventListener('click', function (e) {
+      var sh = e.target.closest ? e.target.closest('[data-share]') : null;
+      if (sh) { shareBook(sh.getAttribute('data-share')); return; }
       var more = e.target.closest ? e.target.closest('.card-more') : null;
       if (!more) return;
       var card = more.closest('.card'), open = !card.classList.contains('is-open');
@@ -507,6 +512,25 @@
   function shareUrl(sku) {
     try { var u = new URL(SITE_URL); u.searchParams.set('book', sku); return u.toString(); }
     catch (e) { return SITE_URL + '?book=' + encodeURIComponent(sku); }
+  }
+  function shareLink(url, title, text, okMsg) {
+    var coarse = !!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
+    var all = text + '\n' + url;
+    if (coarse && navigator.share) {
+      try {
+        navigator.share({ title: title, text: text, url: url }).catch(function (err) {
+          if (err && err.name === 'AbortError') return;
+          copyText(all, okMsg);
+        });
+        return;
+      } catch (e) { /* 改用複製 */ }
+    }
+    copyText(all, okMsg);
+  }
+  function shareBook(sku) {
+    var p = findItem(sku);
+    if (!p) return;
+    shareLink(shareUrl(sku), '琢學堂｜' + p.title, '《' + p.title + '》可以先免費試閱 3 頁：', '已複製這本書的試閱連結，可以直接貼到 LINE 群組。');
   }
   function renderPage(dir) {
     var pages = PAGES[pv.sku] || [];
@@ -605,7 +629,7 @@
       if (i !== pv.idx) { var d = i > pv.idx ? 1 : -1; pv.idx = i; renderPage(d); }
     });
     $('#pvShare').addEventListener('click', function () {
-      if (pv.sku) copyText(shareUrl(pv.sku), '已複製這本書的試閱連結，可以直接貼到 LINE 群組。');
+      if (pv.sku) shareBook(pv.sku);
     });
 
     var sheet = $('#pvSheet');
@@ -902,6 +926,51 @@
     lines.push('', '官網可以先免費試閱：' + SITE_URL, '', '團購優惠：湊滿 5 本免運、10 本以上打 9 折，用 7-11 賣貨便取貨付款。', '有興趣的家長跟我說要哪一本、幾本，我再統一下單喔！');
     return lines.join('\n');
   }
+  /* 官網網址的 QR 碼（https://craftstudytw.com/，version 2-M）；網址換了就不顯示，避免印出錯的 QR 碼 */
+  var QR_SITE = { url: 'https://craftstudytw.com/', n: 25, d: 'M0 0h7v1h-7zM8 0h2v1h-2zM12 0h3v1h-3zM16 0h1v1h-1zM18 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM8 1h1v1h-1zM11 1h2v1h-2zM14 1h1v1h-1zM18 1h1v1h-1zM24 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM9 2h2v1h-2zM13 2h2v1h-2zM18 2h1v1h-1zM20 2h3v1h-3zM24 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM8 3h3v1h-3zM12 3h4v1h-4zM18 3h1v1h-1zM20 3h3v1h-3zM24 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM11 4h2v1h-2zM15 4h2v1h-2zM18 4h1v1h-1zM20 4h3v1h-3zM24 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM9 5h1v1h-1zM11 5h1v1h-1zM13 5h2v1h-2zM18 5h1v1h-1zM24 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h7v1h-7zM8 7h1v1h-1zM10 7h1v1h-1zM14 7h1v1h-1zM16 7h1v1h-1zM0 8h1v1h-1zM2 8h2v1h-2zM5 8h3v1h-3zM9 8h3v1h-3zM14 8h1v1h-1zM18 8h1v1h-1zM21 8h1v1h-1zM23 8h2v1h-2zM1 9h2v1h-2zM4 9h2v1h-2zM8 9h1v1h-1zM11 9h2v1h-2zM14 9h1v1h-1zM16 9h2v1h-2zM19 9h1v1h-1zM23 9h1v1h-1zM4 10h1v1h-1zM6 10h1v1h-1zM8 10h1v1h-1zM10 10h2v1h-2zM13 10h1v1h-1zM17 10h1v1h-1zM19 10h1v1h-1zM1 11h1v1h-1zM3 11h2v1h-2zM8 11h1v1h-1zM11 11h1v1h-1zM13 11h2v1h-2zM18 11h2v1h-2zM21 11h2v1h-2zM1 12h1v1h-1zM3 12h4v1h-4zM8 12h1v1h-1zM11 12h3v1h-3zM15 12h4v1h-4zM20 12h1v1h-1zM22 12h3v1h-3zM1 13h3v1h-3zM5 13h1v1h-1zM7 13h1v1h-1zM10 13h2v1h-2zM13 13h8v1h-8zM24 13h1v1h-1zM1 14h7v1h-7zM9 14h1v1h-1zM14 14h1v1h-1zM20 14h1v1h-1zM22 14h2v1h-2zM0 15h1v1h-1zM2 15h1v1h-1zM5 15h1v1h-1zM8 15h1v1h-1zM12 15h1v1h-1zM17 15h4v1h-4zM24 15h1v1h-1zM2 16h1v1h-1zM6 16h1v1h-1zM10 16h2v1h-2zM13 16h1v1h-1zM16 16h9v1h-9zM8 17h1v1h-1zM10 17h1v1h-1zM13 17h1v1h-1zM15 17h2v1h-2zM20 17h1v1h-1zM22 17h1v1h-1zM24 17h1v1h-1zM0 18h7v1h-7zM8 18h3v1h-3zM13 18h1v1h-1zM16 18h1v1h-1zM18 18h1v1h-1zM20 18h1v1h-1zM22 18h3v1h-3zM0 19h1v1h-1zM6 19h1v1h-1zM8 19h3v1h-3zM12 19h1v1h-1zM15 19h2v1h-2zM20 19h1v1h-1zM0 20h1v1h-1zM2 20h3v1h-3zM6 20h1v1h-1zM10 20h2v1h-2zM14 20h1v1h-1zM16 20h6v1h-6zM24 20h1v1h-1zM0 21h1v1h-1zM2 21h3v1h-3zM6 21h1v1h-1zM8 21h1v1h-1zM11 21h3v1h-3zM15 21h1v1h-1zM17 21h2v1h-2zM20 21h5v1h-5zM0 22h1v1h-1zM2 22h3v1h-3zM6 22h1v1h-1zM8 22h1v1h-1zM11 22h3v1h-3zM15 22h1v1h-1zM17 22h2v1h-2zM20 22h1v1h-1zM22 22h2v1h-2zM0 23h1v1h-1zM6 23h1v1h-1zM10 23h1v1h-1zM12 23h4v1h-4zM17 23h1v1h-1zM20 23h1v1h-1zM22 23h1v1h-1zM0 24h7v1h-7zM8 24h2v1h-2zM11 24h4v1h-4zM19 24h6v1h-6z' };
+  function qrSVG() {
+    if (SITE_URL.replace(/\/+$/, '') !== QR_SITE.url.replace(/\/+$/, '')) return '';
+    var q = 3, s = QR_SITE.n + q * 2;
+    return '<svg class="ps-qr" viewBox="' + (-q) + ' ' + (-q) + ' ' + s + ' ' + s + '" shape-rendering="crispEdges" aria-hidden="true"><rect x="' + (-q) + '" y="' + (-q) + '" width="' + s + '" height="' + s + '" fill="#fff"/><path fill="#000" d="' + QR_SITE.d + '"/></svg>';
+  }
+  function signupHTML() {
+    var books = SHOWN.filter(function (p) { return p.format === 'print' && !isSoon(p); });
+    var L = 'ABCDEFGHIJ', qr = qrSVG(), site = SITE_URL.replace(/^https?:\/\//, '').replace(/\/+$/, '');
+    var bookRows = books.map(function (p, i) {
+      return '<tr><td class="ps-code">' + L[i] + '</td><td class="ps-title"><b>' + esc(p.title) + '</b></td>' +
+        '<td>' + esc([p.stageLabel, p.subject].filter(Boolean).join('・')) + '</td>' +
+        '<td class="ps-price">' + (hasPrice(p) ? money(p.price) : '以蝦皮賣場為準') + '</td></tr>';
+    }).join('');
+    var cols = books.map(function (_, i) { return '<th class="ps-q">' + L[i] + '</th>'; }).join('');
+    var blanks = books.map(function () { return '<td></td>'; }).join('');
+    var rows = '';
+    for (var r = 1; r <= 20; r++) rows += '<tr><td class="ps-no">' + r + '</td><td></td>' + blanks + '<td></td><td></td></tr>';
+    return '<div class="ps-page">' +
+      '<header class="ps-head"><div class="ps-hl"><p class="ps-brand">琢學堂 CraftStudy</p><h1>英文講義團購登記表</h1>' +
+        '<p class="ps-site">官網可以先免費試閱 3 頁：' + esc(site) + '　｜　' + esc(EMAIL) + '</p></div>' +
+        (qr ? '<figure class="ps-qrbox">' + qr + '<figcaption>掃描免費試閱</figcaption></figure>' : '') + '</header>' +
+      '<table class="ps-books"><thead><tr><th class="ps-code">代號</th><th>書名</th><th>適用</th><th class="ps-price">單本特價</th></tr></thead><tbody>' + bookRows + '</tbody></table>' +
+      '<p class="ps-offer"><b>團購優惠</b>不同的書可以合起來算本數：滿 5 本免運；10 本以上整單 9 折，主揪再送 1 本。以單本特價計算，實際金額以下單頁面為準。</p>' +
+      '<div class="ps-fields"><p>主揪<i></i></p><p>聯絡方式<i></i></p><p>登記截止<i class="s"></i>月<i class="s"></i>日</p><p>繳費方式<i></i></p><p class="w">取貨門市（7-11）<i></i></p></div>' +
+      '<table class="ps-sign"><thead><tr><th class="ps-no">#</th><th class="ps-name">姓名／座號</th>' + cols + '<th class="ps-amt">金額</th><th class="ps-paid">已繳</th></tr></thead>' +
+        '<tbody>' + rows + '<tr class="ps-sum"><td colspan="2">合計</td>' + blanks + '<td></td><td></td></tr></tbody></table>' +
+      '<p class="ps-foot">在代號欄填本數即可。人數確定後，可以用官網「價格與團購」的團購試算算出總金額和平均每本的價格。本表可以影印使用。</p>' +
+    '</div>';
+  }
+  function printSignup() {
+    if (/\bLine\//i.test(navigator.userAgent || '')) {
+      toast('LINE 內建瀏覽器不能列印：請點右上角選單，改用 Safari 或 Chrome 開啟後再按一次。');
+      return;
+    }
+    var box = $('#printSheet');
+    if (!box) { box = document.createElement('div'); box.id = 'printSheet'; box.className = 'print-sheet'; box.setAttribute('aria-hidden', 'true'); document.body.appendChild(box); }
+    box.innerHTML = signupHTML();
+    var root = document.documentElement;
+    root.classList.add('is-printing');
+    function done() { root.classList.remove('is-printing'); window.removeEventListener('afterprint', done); }
+    window.addEventListener('afterprint', done);
+    try { window.print(); } catch (e) { done(); toast('這個瀏覽器不能列印，請改用 Safari 或 Chrome。'); }
+  }
   function initPlans() {
     var prints = SHOWN.filter(function (p) { return p.format === 'print' && hasPrice(p) && !isSoon(p); });
     var from = $('#planSingleFrom');
@@ -923,36 +992,123 @@
     }
     var btn = $('#copyGroupText');
     if (btn) btn.addEventListener('click', function () { copyText(groupText(), '已複製揪團文案，直接貼到班級群組就可以了！'); });
+    var ps = $('#printSignup');
+    if (ps) ps.addEventListener('click', printSignup);
   }
 
   /* ---------- 12. 常見問題 ---------- */
   function initFaq() {
     var list = $('#faqList');
     if (!list) return;
+    var box = $('#faqSearch'), empty = $('#faqEmpty');
     $$('.faq-item', list).forEach(function (item, i) {
       var btn = $('.faq-q', item), ans = $('.faq-a', item);
+      item._text = item.textContent.toLowerCase();
       ans.id = 'faq-a-' + (i + 1);
       btn.setAttribute('aria-controls', ans.id);
       function sync() {
         var open = item.classList.contains('is-open');
         btn.setAttribute('aria-expanded', String(open));
         ans.setAttribute('aria-hidden', String(!open));
+        // 收起來的答案裡有按鈕和表單：收起時設成 inert，鍵盤不會跳進看不到的地方
+        if (open) ans.removeAttribute('inert'); else ans.setAttribute('inert', '');
       }
+      item._sync = sync;
       btn.addEventListener('click', function () { item.classList.toggle('is-open'); sync(); });
       sync();
+      // 每一題都有固定網址（#q-…），回覆客人時可以直接傳這題的連結
+      var inner = ans.firstElementChild;
+      if (item.id && inner) {
+        var link = document.createElement('button');
+        link.type = 'button';
+        link.className = 'faq-link';
+        link.innerHTML = ICON_LINK + '<span>複製這題的連結</span>';
+        link.addEventListener('click', function () { copyText(SITE_URL.replace(/#.*$/, '') + '#' + item.id, '已複製這題的連結，可以直接傳給對方。'); });
+        inner.appendChild(link);
+      }
     });
     list.classList.add('is-ready');
-    var box = $('#faqSearch'), empty = $('#faqEmpty');
     if (box) box.addEventListener('input', function () {
       var q = box.value.trim().toLowerCase(), shown = 0;
       $$('.faq-item', list).forEach(function (item) {
-        var hit = !q || item.textContent.toLowerCase().indexOf(q) !== -1;
+        if (item.hasAttribute('data-needs') && item.hidden && item._needsOff) return;
+        var hit = !q || (item._text || item.textContent.toLowerCase()).indexOf(q) !== -1;
         item.hidden = !hit;
         if (hit) shown++;
       });
       $$('.faq-group', list).forEach(function (g) { g.hidden = !$$('.faq-item', g).some(function (i) { return !i.hidden; }); });
       if (empty) empty.hidden = shown > 0;
     });
+    $$('.faq-item[data-needs]', list).forEach(function (item) { if (item.hidden) item._needsOff = true; });
+    function openFromHash() {
+      var h = location.hash || '';
+      if (!/^#q-[a-z0-9-]+$/.test(h)) return;
+      var item = document.getElementById(h.slice(1));
+      if (!item || !item.classList.contains('faq-item') || item._needsOff) return;
+      if (box && box.value) { box.value = ''; box.dispatchEvent(new Event('input')); }
+      item.classList.add('is-open');
+      if (item._sync) item._sync();
+      item.classList.remove('is-target'); void item.offsetWidth; item.classList.add('is-target');
+      setTimeout(function () { item.classList.remove('is-target'); }, 2400);
+      setTimeout(function () { item.scrollIntoView({ block: 'start', behavior: RM ? 'auto' : 'smooth' }); }, 80);
+    }
+    window.addEventListener('hashchange', openFromHash);
+    openFromHash();
+    safe('勘誤回報', initReport);
+  }
+
+  /* 「發現錯字或有題目看不懂」的小表單：書名、頁碼、題號整理好，直接寄信或複製 */
+  function initReport() {
+    var box = $('#reportBox');
+    if (!box) return;
+    var books = SHOWN.filter(function (p) { return (p.format === 'print' || p.format === 'pdf') && !isSoon(p); });
+    var TYPES = ['錯字或排版', '答案或解析有誤', '題目看不懂', '其他'];
+    box.innerHTML =
+      '<p class="er-title">勘誤／提問小表單</p>' +
+      '<div class="er-grid">' +
+        '<label class="er-f er-book"><span>書名</span><select id="erBook">' +
+          books.map(function (p) { return '<option value="' + esc(p.sku) + '">' + esc(p.title) + '</option>'; }).join('') +
+          '<option value="">其他／不確定</option></select></label>' +
+        '<label class="er-f"><span>頁碼</span><input id="erPage" type="text" inputmode="numeric" maxlength="8" autocomplete="off" placeholder="例如 12"></label>' +
+        '<label class="er-f"><span>題號（選填）</span><input id="erNo" type="text" maxlength="20" autocomplete="off" placeholder="例如 第 3 題"></label>' +
+      '</div>' +
+      '<fieldset class="er-type"><legend>類型</legend>' + TYPES.map(function (x, i) {
+        return '<label><input type="radio" name="erType" value="' + esc(x) + '"' + (i === 0 ? ' checked' : '') + '><span>' + esc(x) + '</span></label>';
+      }).join('') + '</fieldset>' +
+      '<label class="er-f er-msg"><span>說明</span><textarea id="erMsg" rows="3" maxlength="800" placeholder="寫下看到的問題，或是哪一步看不懂"></textarea></label>' +
+      '<div class="er-actions"><a class="btn btn-solid" href="#" id="erMail">用 Email 寄出</a><button class="btn btn-ghost" type="button" id="erCopy">複製內容</button></div>' +
+      '<p class="er-note">可以在信裡附上那一頁的照片，確認會更快。</p>';
+    box.hidden = false;
+    var f = { book: $('#erBook', box), page: $('#erPage', box), no: $('#erNo', box), msg: $('#erMsg', box), mail: $('#erMail', box), copy: $('#erCopy', box) };
+    function val() {
+      var sku = f.book.value, p = sku ? findItem(sku) : null;
+      var tp = $('input[name="erType"]:checked', box);
+      return { p: p, page: f.page.value.trim(), no: f.no.value.trim(), type: tp ? tp.value : TYPES[0], msg: f.msg.value.trim() };
+    }
+    function text(v) {
+      return ['【琢學堂｜' + (v.type === '題目看不懂' ? '題目提問' : '勘誤回報') + '】',
+        '書名：' + (v.p ? '《' + v.p.title + '》（' + v.p.sku + '）' : '其他／不確定'),
+        '頁碼：' + (v.page || '—'),
+        '題號：' + (v.no || '—'),
+        '類型：' + v.type,
+        '說明：' + v.msg].join('\n');
+    }
+    function update() {
+      var v = val();
+      var subject = '【琢學堂】' + (v.type === '題目看不懂' ? '題目提問' : '勘誤回報') + '｜' + (v.p ? v.p.title : '其他') + (v.page ? ' p.' + v.page : '');
+      f.mail.setAttribute('href', 'mailto:' + EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(text(v) + '\n\n（可以附上照片）'));
+    }
+    function ready() {
+      if (val().msg) return true;
+      toast('先在「說明」寫一下看到的問題。');
+      f.msg.focus();
+      return false;
+    }
+    box.addEventListener('input', update);
+    box.addEventListener('change', update);
+    f.mail.addEventListener('click', function (e) { update(); if (!ready()) e.preventDefault(); });
+    f.copy.addEventListener('click', function () { if (ready()) copyText(text(val()), '已複製，可以貼到 LINE 或蝦皮聊聊。'); });
+    update();
   }
 
   /* ---------- 13. 進場動畫（溫和、可關閉） ---------- */
@@ -1272,8 +1428,9 @@
     function q() { return st.deck[st.i]; }
     function word(c, k) { return c.p[k === 0 ? 0 : 2]; }
     function zh(c, k) { return c.p[k === 0 ? 1 : 3]; }
-    function start() {
-      st.deck = shuffle(pairs.slice()).slice(0, ROUNDS).map(function (p) { return { p: p, t: Math.random() < 0.5 ? 0 : 1, swap: Math.random() < 0.5, pick: null }; });
+    function start(only) {
+      var src = only && only.length ? shuffle(only.slice()) : shuffle(pairs.slice()).slice(0, ROUNDS);
+      st.deck = src.map(function (p) { return { p: p, t: Math.random() < 0.5 ? 0 : 1, swap: Math.random() < 0.5, pick: null }; });
       st.i = 0; st.score = 0; st.done = false;
       stage.hidden = false; el.end.hidden = true;
       show(false);
@@ -1330,10 +1487,13 @@
       var n = st.deck.length, s = st.score;
       var msg = s === n ? '全對！耳朵很厲害。' : s >= n - 2 ? '很不錯，再玩一次把錯的聽熟。' : '這幾組本來就容易聽錯，多聽幾次會越來越準。';
       var wrong = st.deck.filter(function (c) { return c.pick !== c.t; });
+      st.wrong = wrong.map(function (c) { return c.p; });
+      var sw = TTS.ok ? '<button class="btn ' + (wrong.length ? 'btn-text' : 'btn-ghost') + '" type="button" data-ls-switch>' + (st.mode === 'audio' ? '改用看中文選字' : '改用聽發音選字') + '</button>' : '';
       el.end.innerHTML = '<p class="pe-score"><b>' + s + '</b><span>/ ' + n + '</span></p><p class="pe-msg">' + msg + '</p>' +
         (wrong.length ? '<p class="pe-sub">要再多聽的字：' + wrong.map(function (c) { return '<b lang="en">' + esc(word(c, 0)) + '／' + esc(word(c, 1)) + '</b>'; }).join('、') + '</p>' : '') +
-        '<div class="pe-actions"><button class="btn btn-solid" type="button" data-ls-again>再玩一次</button>' +
-        '<button class="btn btn-ghost" type="button" data-ls-switch>' + (st.mode === 'audio' && TTS.ok ? '改用看中文選字' : (TTS.ok ? '改用聽發音選字' : '換一批題目')) + '</button></div>';
+        '<div class="pe-actions">' + (wrong.length
+          ? '<button class="btn btn-solid" type="button" data-ls-wrong>只練答錯的 ' + wrong.length + ' 組</button><button class="btn btn-ghost" type="button" data-ls-again>換一批題目</button>'
+          : '<button class="btn btn-solid" type="button" data-ls-again>再玩一次</button>') + sw + '</div>';
       el.end.hidden = false;
       var best = store.get('cs-listen-best', 0);
       if (s > best) store.set('cs-listen-best', s);
@@ -1343,7 +1503,8 @@
     el.fb.addEventListener('click', function (e) { var b = e.target.closest('[data-say]'); if (b) TTS.say(b.getAttribute('data-say')); });
     el.next.addEventListener('click', function () { if (st.i + 1 < st.deck.length) { st.i++; show(true); } else finish(); });
     el.end.addEventListener('click', function (e) {
-      if (e.target.closest('[data-ls-again]')) start();
+      if (e.target.closest('[data-ls-wrong]')) start(st.wrong);
+      else if (e.target.closest('[data-ls-again]')) start();
       else if (e.target.closest('[data-ls-switch]')) { if (TTS.ok) setMode(st.mode === 'audio' ? 'meaning' : 'audio'); else start(); }
     });
     function setMode(m) {
@@ -1560,7 +1721,7 @@
       var n = 0, sub = 0, items = [];
       priced.forEach(function (p) { var q = qty[p.sku] || 0; if (q > 0) { n += q; sub += q * p.price; items.push({ p: p, q: q }); } });
       var off = n >= 10 ? Math.round(sub * 0.1) : 0;
-      return { n: n, sub: sub, off: off, total: sub - off, items: items, free: n >= 5, gift: n >= 10 };
+      return { n: n, sub: sub, off: off, total: sub - off, avg: n ? Math.round((sub - off) / n) : 0, items: items, free: n >= 5, gift: n >= 10 };
     }
     function summaryText(r) {
       var lines = ['【琢學堂團購試算】'];
@@ -1569,6 +1730,7 @@
       if (r.off) lines.push('團購 9 折 −' + money(r.off));
       lines.push('運費：' + (r.free ? '免運' : '依超商運費計算'));
       lines.push('預估金額：' + money(r.total) + (r.gift ? '（主揪再送 1 本）' : ''));
+      if (r.n > 1) lines.push('平均每本：約 ' + money(r.avg));
       return lines.join('\n');
     }
     function render() {
@@ -1585,7 +1747,8 @@
         '<div' + (r.off ? '' : ' class="is-muted"') + '><dt>團購 9 折</dt><dd>' + (r.off ? '−' + money(r.off) : '滿 10 本') + '</dd></div>' +
         '<div' + (r.free ? '' : ' class="is-muted"') + '><dt>運費</dt><dd>' + (r.free ? '免運' : '滿 5 本免運') + '</dd></div>' +
         (r.gift ? '<div><dt>主揪贈書</dt><dd>＋1 本</dd></div>' : '') +
-        '<div class="calc-total"><dt>預估金額</dt><dd>' + money(r.total) + '</dd></div>';
+        '<div class="calc-total"><dt>預估金額</dt><dd>' + money(r.total) + '</dd></div>' +
+        (r.n > 1 ? '<div class="calc-avg"><dt>平均每本</dt><dd>約 ' + money(r.avg) + '</dd></div>' : '');
       el.copy.disabled = r.n === 0;
       var body = r.n ? summaryText(r) + '\n\n取貨門市：\n聯絡人：' : '';
       el.mail.setAttribute('href', 'mailto:' + EMAIL + '?subject=' + encodeURIComponent('【琢學堂】團購洽詢（' + r.n + ' 本）') + (body ? '&body=' + encodeURIComponent(body) : ''));

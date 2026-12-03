@@ -266,6 +266,7 @@
             <div class="plan-actions">
               <a class="btn btn-solid btn-block" href="#" data-channel="line" data-alt="來信洽詢團購" data-alt-subject="團購洽詢" target="_blank" rel="noopener noreferrer">加 LINE 洽詢團購</a>
               <button class="btn btn-ghost btn-block" type="button" id="copyGroupText">複製揪團訊息</button>
+              <button class="btn btn-text plan-print" type="button" id="printSignup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 9V3.5h10V9"/><rect x="3.5" y="9" width="17" height="8" rx="1.5"/><path d="M7 14h10v6.5H7z"/></svg>列印團購登記表（可存 PDF）</button>
             </div>
           </article>
         </div>
@@ -360,89 +361,89 @@
           </div>
           <div class="faq-list" id="faqList">
             <div class="faq-group"><p class="faq-cat">選書與內容</p>
-              <div class="faq-item is-open">
+              <div id="q-version" class="faq-item is-open">
                 <button class="faq-q" type="button" aria-expanded="true"><span class="q">這些講義適用康軒、翰林、南一哪一個版本？</span><span class="ic" aria-hidden="true"></span></button>
                 <div class="faq-a"><div><p>全系列依 108 課綱學習重點編寫，不分版本皆適用。本品牌教材均為原創編寫，非各教科書出版社官方出版品，亦不含任何課本原文。</p></div></div>
               </div>
-              <div class="faq-item">
+              <div id="q-which-first" class="faq-item">
                 <button class="faq-q" type="button" aria-expanded="false"><span class="q">第一本該怎麼選？國小和國中各有哪些？</span><span class="ic" aria-hidden="true"></span></button>
                 <div class="faq-a"><div><p>國小可以先用《國小必背單字總整理》把發音和 120 個必備單字打底，再用《國小克漏字 50 篇》練閱讀和文法；國中準備會考，從《國中克漏字 50 篇》開始；想練作文，《寫作分級實戰講義》每個單元都有國中、高中、進階三個程度的範文，可以從第一級往上練。每一本都能先在書目區免費試閱 3 頁，也可以按首頁的「不知道選哪本？」點兩下看建議。拿不定主意的話，<span data-line-text="歡迎透過官方 LINE 或來信">歡迎來信 craftingstudytw@gmail.com</span>，告訴我們年級和目前程度，我們幫你推薦。</p></div></div>
               </div>
-              <div class="faq-item">
+              <div id="q-explanations" class="faq-item">
                 <button class="faq-q" type="button" aria-expanded="false"><span class="q">有附詳解嗎？自己讀看得懂嗎？</span><span class="ic" aria-hidden="true"></span></button>
                 <div class="faq-a"><div><p>有。國小和國中兩本克漏字，書末都有每一題的詳解；寫作講義的每一篇範文都附結構拆解和用字升級說明；單字書每個字都有發音切分和用法提醒。題目和詳解分開編排，練習時不會先看到答案，對答案時也好翻。</p></div></div>
               </div>
-              <div class="faq-item">
+              <div id="q-black-white" class="faq-item">
                 <button class="faq-q" type="button" aria-expanded="false"><span class="q">為什麼是黑白印刷？</span><span class="ic" aria-hidden="true"></span></button>
                 <div class="faq-a"><div><p>黑白灰階的版面看起來不刺眼，用紅筆或螢光筆畫重點時最清楚，自行列印也省墨。我們把心力放在內容與排版，而不是彩色插圖。</p></div></div>
               </div>
-              <div data-needs="pdf" class="faq-item">
+              <div id="q-print-or-pdf" data-needs="pdf" class="faq-item">
                 <button class="faq-q" type="button" aria-expanded="false"><span class="q">實體書與 PDF 電子檔該怎麼選？</span><span class="ic" aria-hidden="true"></span></button>
                 <div class="faq-a"><div><p>會考主力的題本與講義推薦 A4 實體膠裝本，方便直接手寫、反覆翻閱；大學專業筆記與考前急救包提供 PDF 電子檔，付款後自動發檔，適合匯入 iPad 做筆記。每本書提供哪一種版本，都標示在書目卡片上。</p></div></div>
               </div>
             </div>
             <div class="faq-group"><p class="faq-cat">購買與付款</p>
-              <div class="faq-item">
+              <div id="q-how-to-buy" class="faq-item">
                 <button class="faq-q" type="button" aria-expanded="false"><span class="q">要怎麼購買？需要註冊會員嗎？</span><span class="ic" aria-hidden="true"></span></button>
                 <div class="faq-a"><div><p>不需要註冊。請點書目卡片上的「前往蝦皮購買」，在蝦皮官方賣場下單<span data-needs="pdf">；PDF 電子檔請點「前往 Portaly 購買」</span>。本網站不設會員、不蒐集個人資料，付款都在蝦皮<span data-needs="pdf">與 Portaly </span>等第三方平台完成。</p></div></div>
               </div>
-              <div class="faq-item">
+              <div id="q-cod" class="faq-item">
                 <button class="faq-q" type="button" aria-expanded="false"><span class="q">購買實體書支援貨到付款嗎？</span><span class="ic" aria-hidden="true"></span></button>
                 <div class="faq-a"><div><p>支援。蝦皮官方賣場與團購使用的 7-11 賣貨便，都可以選擇超商取貨付款，收到書再付款。</p></div></div>
               </div>
-              <div data-needs="pdf" class="faq-item">
+              <div id="q-pdf-delivery" data-needs="pdf" class="faq-item">
                 <button class="faq-q" type="button" aria-expanded="false"><span class="q">PDF 電子檔付款後怎麼拿到？可以自己印嗎？</span><span class="ic" aria-hidden="true"></span></button>
                 <div class="faq-a"><div><p>透過 Portaly 結帳後，系統會自動寄出下載連結。檔案為 A4 黑白排版，可以匯入 iPad（GoodNotes／Notability）手寫，也可以由購買者本人自行列印練習。</p></div></div>
               </div>
-              <div class="faq-item">
+              <div id="q-receipt" class="faq-item">
                 <button class="faq-q" type="button" aria-expanded="false"><span class="q">學校或補習班需要報帳單據怎麼辦？</span><span class="ic" aria-hidden="true"></span></button>
                 <div class="faq-a"><div><p>有報帳需求的團體訂購，請在下單前<span data-line-text="透過官方 LINE 或來信">來信 craftingstudytw@gmail.com</span>，告知抬頭與數量，我們確認後再為你安排。</p></div></div>
               </div>
             </div>
             <div class="faq-group"><p class="faq-cat">出貨與售後</p>
-              <div class="faq-item">
+              <div id="q-shipping" class="faq-item">
                 <button class="faq-q" type="button" aria-expanded="false"><span class="q">下單後多久會收到？</span><span class="ic" aria-hidden="true"></span></button>
                 <div class="faq-a"><div><p>實體書依蝦皮訂單頁顯示的出貨時間寄出，隨時可以在蝦皮查看物流進度；選擇超商取貨的話，到店後會收到取貨通知。團購數量較多時，交期會在確認訂單時另外告知。</p></div></div>
               </div>
-              <div class="faq-item">
+              <div id="q-damaged" class="faq-item">
                 <button class="faq-q" type="button" aria-expanded="false"><span class="q">收到書有破損、缺頁或印刷瑕疵怎麼辦？</span><span class="ic" aria-hidden="true"></span></button>
                 <div class="faq-a"><div><p>請拍照並附上訂單編號，<span data-line-text="透過官方 LINE 或來信">來信 craftingstudytw@gmail.com</span>，我們會協助處理。蝦皮訂單也可以依蝦皮平台的退貨退款流程申請。</p></div></div>
               </div>
-              <div class="faq-item">
+              <div id="q-errata" class="faq-item">
                 <button class="faq-q" type="button" aria-expanded="false"><span class="q">發現錯字或有題目看不懂怎麼辦？</span><span class="ic" aria-hidden="true"></span></button>
-                <div class="faq-a"><div><p>歡迎<span data-line-text="透過官方 LINE 或來信">來信 craftingstudytw@gmail.com</span>回報。勘誤確認後會整理成更新說明，讓已購買的讀者同步修正。</p></div></div>
+                <div class="faq-a"><div><p>歡迎<span data-line-text="透過官方 LINE 或來信">來信 craftingstudytw@gmail.com</span>回報，也可以直接用下面的小表單，書名、頁碼會自動整理好。勘誤確認後會整理成更新說明，讓已購買的讀者同步修正。</p><div class="er-box" id="reportBox" hidden></div></div></div>
               </div>
-              <div data-needs="pdf" class="faq-item">
+              <div id="q-pdf-refund" data-needs="pdf" class="faq-item">
                 <button class="faq-q" type="button" aria-expanded="false"><span class="q">PDF 電子檔可以退款嗎？</span><span class="ic" aria-hidden="true"></span></button>
                 <div class="faq-a"><div><p>PDF 屬於數位內容，下載後無法收回，因此購買前請先利用免費試閱確認內容是否適合。若下載連結失效或檔案無法開啟，<span data-line-text="請透過官方 LINE 或來信">請來信 craftingstudytw@gmail.com</span>，我們會協助重新提供。</p></div></div>
               </div>
             </div>
             <div class="faq-group"><p class="faq-cat">團購與授權</p>
-              <div class="faq-item">
+              <div id="q-group-buy" class="faq-item">
                 <button class="faq-q" type="button" aria-expanded="false"><span class="q">家長或家教老師想團購，怎麼算優惠？</span><span class="ic" aria-hidden="true"></span></button>
                 <div class="faq-a"><div><p>不同書目可以混搭累計本數：揪滿 5 本免運，滿 10 本全單 9 折，主揪另贈 1 本樣書。團購透過 7-11 賣貨便專屬連結下單，一樣支援取貨付款。「團購方案」區有一鍵複製揪團文案，可以直接貼到班級群組。</p></div></div>
               </div>
-              <div class="faq-item">
+              <div id="q-copying" class="faq-item">
                 <button class="faq-q" type="button" aria-expanded="false"><span class="q">可以影印分享給同學，或給補習班、家教班使用嗎？</span><span class="ic" aria-hidden="true"></span></button>
                 <div class="faq-a"><div><p>每一本講義都是原創著作，購買僅限本人學習使用，請勿轉售、上傳檔案或大量影印。學校、補習班或家教班有團體使用需求，歡迎<span data-line-text="透過官方 LINE 或來信">來信 craftingstudytw@gmail.com</span>洽詢團體授權。</p></div></div>
               </div>
             </div>
             <div class="faq-group"><p class="faq-cat">免費練習與作文體檢</p>
-              <div class="faq-item">
+              <div id="q-no-sound" class="faq-item">
                 <button class="faq-q" type="button" aria-expanded="false"><span class="q">免費練習按了發音卻沒有聲音？</span><span class="ic" aria-hidden="true"></span></button>
                 <div class="faq-a"><div><p>發音用的是手機或電腦內建的英文語音，不需要下載任何東西。iPhone 請先關掉側邊的靜音開關並調高音量；電腦請確認瀏覽器沒有被設成靜音。少數瀏覽器不支援語音，這時可以改用「看中文選字」模式練習。單字卡標記「我會了」的紀錄只存在你自己的瀏覽器裡，不會上傳。</p></div></div>
               </div>
-              <div class="faq-item">
+              <div id="q-checker-privacy" class="faq-item">
                 <button class="faq-q" type="button" aria-expanded="false"><span class="q">作文體檢機會把我的文章存起來或上傳嗎？</span><span class="ic" aria-hidden="true"></span></button>
                 <div class="faq-a"><div><p>不會。所有分析都在你的瀏覽器裡即時完成，文章不會傳到任何伺服器，關掉網頁就清空。</p></div></div>
               </div>
-              <div class="faq-item">
+              <div id="q-checker-score" class="faq-item">
                 <button class="faq-q" type="button" aria-expanded="false"><span class="q">體檢結果等於作文分數嗎？</span><span class="ic" aria-hidden="true"></span></button>
                 <div class="faq-a"><div><p>不是。體檢機會找出重複的平庸字與常見的台式英文錯誤，幫你在交卷前先抓問題，但無法判斷內容與段落結構，不能取代老師批改。想系統練習寫作，可以搭配《寫作分級實戰講義》。</p></div></div>
               </div>
             </div>
             <div class="faq-group"><p class="faq-cat">新書與選物</p>
-              <div class="faq-item">
+              <div id="q-upcoming" class="faq-item">
                 <button class="faq-q" type="button" aria-expanded="false"><span class="q">未來還會推出哪些書？</span><span class="ic" aria-hidden="true"></span></button>
                 <div class="faq-a"><div><p>目前以英文系列為主，會陸續推出國中到大學、語言檢定與課外主題的教材，以及書桌文具、數位模板等選物。書目區的「出版預告」可以看到正在籌備的書，<span data-line-text="加入官方 LINE">來信留下想看的書目</span>，上架時就會收到通知。</p></div></div>
               </div>
@@ -770,8 +771,8 @@
           <div class="pv-meta"><span class="pv-sku" id="pvSku"></span><span id="pvMeta"></span></div>
           <h3 class="pv-title" id="pvTitle"></h3>
         </div>
-        <button class="icon-btn" type="button" id="pvShare" aria-label="複製試閱連結">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1"/><path d="M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1"/></svg><span class="only-lg">分享試閱</span>
+        <button class="icon-btn" type="button" id="pvShare" aria-label="分享這本書的試閱">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 14.5V3.5"/><path d="M7.5 8L12 3.5 16.5 8"/><path d="M5 12.5v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>
         </button>
         <button class="icon-btn" type="button" data-close aria-label="關閉試閱">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>

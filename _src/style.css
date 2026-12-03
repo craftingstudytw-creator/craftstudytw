@@ -1911,7 +1911,7 @@ html.view-desktop .vs-btns button { min-height: 120px; padding: 0 60px; font-siz
 @media (min-width: 960px) {
   .hero-visual { transform: none !important; }
   .shelf-wrap { height: auto; max-width: none; }
-  .shelf { position: relative; left: auto; top: auto; width: auto !important; height: auto; transform: none !important; display: grid; grid-template-columns: repeat(2, 150px); justify-content: center; gap: 22px 26px; }
+  .shelf { position: relative; left: auto; top: auto; width: auto !important; height: auto; min-height: 446px; transform: none !important; display: grid; grid-template-columns: repeat(2, 150px); grid-auto-rows: 212px; align-content: start; justify-content: center; gap: 22px 26px; }
   .shelf::after { display: none; }
   .shelf-book { position: relative; left: auto; top: auto; z-index: auto; width: 150px; height: 212px; transform: none; transition: transform .35s var(--ease); }
   .shelf-book:hover, .shelf-book:focus-visible { transform: translateY(-8px); z-index: auto; }
@@ -1926,4 +1926,106 @@ html.view-desktop .vs-btns button { min-height: 120px; padding: 0 60px; font-siz
 @media (max-width: 379px) {
   .about-editor { gap: 6px 8px; font-size: .875rem; letter-spacing: 0; }
   .about-editor span { padding: 2px 9px; letter-spacing: .12em; }
+}
+
+/* =====================================================================
+   v11｜實用小功能：分享這本書、常見問題連結、勘誤／提問表單、
+   團購試算平均每本、團購登記表（列印／PDF）、聽音辨字只練答錯的
+   ===================================================================== */
+/* 商品卡「看內容與規格」裡的分享 */
+.card-share {
+  display: inline-flex; align-items: center; gap: 6px; margin-top: 12px; padding: 8px 0; min-height: 40px;
+  border: 0; background: none; color: var(--charcoal); font: inherit; font-size: .875rem; letter-spacing: .04em;
+  text-decoration: underline; text-underline-offset: .35em; text-decoration-thickness: 1px; cursor: pointer;
+}
+.card-share svg { width: 17px; height: 17px; flex: none; }
+.card-share:hover { color: var(--accent); }
+
+/* 常見問題：複製這題的連結、從連結打開時短暫標示 */
+.faq-item { scroll-margin-top: 96px; }
+.faq-link {
+  display: inline-flex; align-items: center; gap: 6px; margin: -14px 0 22px; padding: 6px 0; min-height: 36px;
+  border: 0; background: none; color: var(--muted); font: inherit; font-size: .8125rem; letter-spacing: .04em; cursor: pointer;
+}
+.faq-link svg { width: 15px; height: 15px; flex: none; }
+.faq-link:hover { color: var(--accent); }
+.faq-link span { text-decoration: underline; text-underline-offset: .3em; text-decoration-thickness: 1px; }
+.faq-item.is-target { animation: faqTarget 2.4s ease; }
+@keyframes faqTarget { 0%, 55% { background: var(--accent-soft); } 100% { background: transparent; } }
+
+/* 勘誤／提問小表單 */
+.er-box { margin: -8px 0 26px; padding: 16px; border: 1px solid var(--rule); border-radius: var(--r-lg); background: #fff; }
+.er-title { margin: 0 0 12px; font-weight: 600; font-size: .9375rem; color: var(--ink); }
+.er-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.er-book, .er-msg { grid-column: 1 / -1; }
+.er-f { display: grid; gap: 6px; font-size: .8125rem; color: var(--muted); }
+.er-f select, .er-f input, .er-f textarea {
+  width: 100%; min-height: 44px; padding: 9px 12px; border: 1px solid var(--rule-strong); border-radius: var(--r);
+  background: #fff; color: var(--ink); font: inherit; font-size: 1rem; line-height: 1.5;
+}
+.er-f textarea { min-height: 88px; resize: vertical; }
+.er-f select:focus, .er-f input:focus, .er-f textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.er-msg { margin-top: 12px; }
+.er-type { margin: 12px 0 0; padding: 0; border: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.er-type legend { width: 100%; margin-bottom: 6px; padding: 0; font-size: .8125rem; color: var(--muted); }
+.er-type label { position: relative; }
+.er-type input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.er-type span {
+  display: inline-flex; align-items: center; min-height: 38px; padding: 6px 14px; border: 1px solid var(--rule-strong);
+  border-radius: 999px; background: #fff; color: var(--charcoal); font-size: .875rem; cursor: pointer;
+}
+.er-type input:checked + span { border-color: var(--accent); background: var(--accent-soft); color: var(--ink); font-weight: 600; }
+.er-type input:focus-visible + span { box-shadow: 0 0 0 3px var(--accent-soft); outline: 1px solid var(--accent); }
+.er-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px; }
+.er-actions .btn { min-height: 46px; font-size: .9375rem; padding: .6em 1em; }
+.er-note { margin: 10px 0 0 !important; padding: 0 !important; font-size: .8125rem; color: var(--muted) !important; line-height: 1.6 !important; }
+
+/* 團購試算：平均每本 */
+.calc-lines .calc-avg { padding-top: 2px; font-size: .875rem; }
+.calc-lines .calc-avg dt, .calc-lines .calc-avg dd { color: var(--muted); }
+
+/* 班級團購：列印團購登記表 */
+.plan-print { justify-self: center; display: inline-flex; align-items: center; gap: 6px; }
+.plan-print svg { width: 17px; height: 17px; }
+
+/* 聽音辨字結果：三顆按鈕時，第三顆是文字連結 */
+.pe-actions .btn-text { min-height: 44px; padding: .5em .6em; font-size: .9375rem; }
+
+/* 團購登記表：只在列印時出現 */
+.print-sheet { display: none; }
+@media print {
+  @page { size: A4; margin: 11mm 12mm; }
+  html.is-printing, html.is-printing body { background: #fff !important; }
+  html.is-printing body > *:not(#printSheet) { display: none !important; }
+  html.is-printing #printSheet { display: block; }
+  .print-sheet { color: #000; font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .ps-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 6mm; padding-bottom: 2.5mm; margin-bottom: 3.5mm; border-bottom: 1.4pt solid #000; }
+  .ps-brand { margin: 0; font-size: 9pt; letter-spacing: .14em; }
+  .ps-head h1 { margin: 1mm 0 1.5mm; font-family: "Noto Serif TC", "Songti TC", "PMingLiU", serif; font-size: 19pt; font-weight: 700; letter-spacing: .06em; }
+  .ps-site { margin: 0; font-size: 9pt; }
+  .ps-qrbox { margin: 0; text-align: center; font-size: 7.5pt; }
+  .ps-qr { display: block; width: 20mm; height: 20mm; margin: 0 auto .8mm; }
+  .ps-books, .ps-sign { width: 100%; border-collapse: collapse; table-layout: fixed; }
+  .ps-books th, .ps-books td { height: 7mm; border: .6pt solid #000; padding: .8mm 2mm; font-size: 9.5pt; text-align: left; vertical-align: middle; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ps-books th { font-weight: 600; background: #efefef; }
+  .ps-books .ps-code { width: 12mm; text-align: center; font-weight: 700; }
+  .ps-books .ps-price { width: 30mm; white-space: nowrap; }
+  .ps-books tr > :nth-child(3) { width: 40mm; }
+  .ps-title b { font-weight: 600; }
+  .ps-title span { display: block; font-family: ui-monospace, Menlo, monospace; font-size: 7.5pt; color: #444; }
+  .ps-offer { margin: 2.6mm 0; font-size: 9pt; line-height: 1.55; }
+  .ps-offer b { margin-right: 2mm; }
+  .ps-fields { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 2.2mm 6mm; margin: 0 0 3.5mm; font-size: 9.5pt; }
+  .ps-fields p { margin: 0; display: flex; align-items: flex-end; gap: 1.5mm; white-space: nowrap; }
+  .ps-fields i { flex: 1; height: 5mm; border-bottom: .6pt solid #000; }
+  .ps-fields i.s { flex: 0 0 11mm; }
+  .ps-fields .w { grid-column: 2 / -1; }
+  .ps-sign th, .ps-sign td { height: 7mm; border: .6pt solid #000; padding: 0 1mm; font-size: 9.5pt; text-align: center; }
+  .ps-sign th { height: 6.6mm; font-weight: 600; background: #efefef; }
+  .ps-sign .ps-no { width: 8mm; font-size: 8.5pt; }
+  .ps-sign .ps-name { width: 42mm; }
+  .ps-sign .ps-amt { width: 24mm; }
+  .ps-sign .ps-paid { width: 12mm; }
+  .ps-sum td { font-weight: 700; }
+  .ps-foot { margin: 2.5mm 0 0; font-size: 8pt; color: #333; line-height: 1.5; }
 }
