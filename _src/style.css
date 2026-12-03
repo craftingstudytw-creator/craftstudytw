@@ -1693,7 +1693,7 @@ html.view-desktop .vs-btns button { min-height: 120px; padding: 0 60px; font-siz
   .card-meta .mono { display: none; }
   .card-title { grid-column: 2; grid-row: 2; margin: 3px 0 0; font-size: 1rem; line-height: 1.5; }
   .card-foot { display: contents; }
-  .card .price-row { grid-column: 2; grid-row: 3; align-self: end; margin: 8px 0 0; gap: 4px 8px; }
+  .card .price-row { grid-column: 2; grid-row: 3; align-self: start; margin: 8px 0 0; gap: 4px 8px; }
   .card .price-now { font-size: 1.25rem; }
   .card .price-save { display: none; }
   .card-more {
@@ -1811,3 +1811,119 @@ html.view-desktop .vs-btns button { min-height: 120px; padding: 0 60px; font-siz
   .chip { padding: 0 9px; font-size: .8125rem; }
 }
 @media (max-width: 355px) { .chip .count { display: none; } }
+
+
+/* ==========================================================================
+   v10：全站再整理——電腦、平板也套用手機版的整齊規則
+   每一區：標題 → 白色圓角卡片；重複或次要的資訊收起來；書不再歪斜交疊。
+   ========================================================================== */
+/* 所有尺寸都收起來的東西 */
+.topbar { display: none; }
+#catalog .section-desc, #plans .section-desc, #faq .section-desc { display: none; }
+.section-head { padding-bottom: 0; border-bottom: 0; }
+.catalog-note, .plan-note, .inside-stats { display: none; }
+.std ul { display: none; }
+.faq-group { border-top: 0; }
+.hero-links .hero-all:not(.hero-help) { display: none; }
+@media (max-width: 959px) { .hero-visual { display: none; } }
+
+@media (min-width: 640px) {
+  .section-head { margin-bottom: 28px; }
+
+  /* 首頁：小字標籤、兩行介紹、一張清單 */
+  .hero-pill { padding: 0; background: none; border: 0; border-radius: 0; gap: 8px; font-size: .875rem; color: var(--muted); }
+  .hero-pill::before { width: 6px; height: 6px; }
+  .hero h1 { margin: 14px 0 16px; }
+  .hero-lede { display: none; }
+  .hero-lede-m { display: block; margin: 0; font-size: 1.0625rem; line-height: 1.9; color: var(--charcoal); }
+  .stage-grid { grid-template-columns: 1fr; gap: 0; margin-top: 28px; max-width: 30em; background: #fff; border: 1px solid var(--rule); border-radius: var(--r-lg); box-shadow: var(--shadow-sm); overflow: hidden; }
+  .stage-grid .stage, .stage-grid .stage-free { display: block; min-height: 0; padding: 14px 48px 14px 20px; background: none; border: 0; border-bottom: 1px solid var(--rule); border-radius: 0; box-shadow: none; transition: background .2s; }
+  .stage-grid .stage:last-child { border-bottom: 0; }
+  .stage-grid .stage:hover { transform: none; box-shadow: none; background: var(--accent-soft); }
+  .stage-k { display: block; margin-bottom: 1px; font-size: 1.125rem; }
+  .stage-d { display: inline; font-size: .9375rem; color: var(--muted); }
+  .stage-n { display: inline; margin: 0; padding: 0; font-size: .9375rem; }
+  .stage-n::before { content: '・'; }
+  .stage-free .stage-d { color: var(--ink); font-size: .9375rem; }
+  .stage-ar { top: 50%; right: 20px; transform: translateY(-50%); }
+  .stage:hover .stage-ar { transform: translate(3px, -50%); }
+  .hero-help { margin-top: 16px; }
+
+  /* 書目：卡片只放書封、分類、書名、價格、兩個按鈕；內容與規格收起來 */
+  .catalog-grid { gap: 20px; }
+  .card { display: grid; grid-template-columns: 104px 1fr; grid-template-rows: auto auto 1fr; column-gap: 22px; padding: 22px; }
+  .card-cover { grid-column: 1; grid-row: 1 / span 3; align-self: start; height: auto; padding: 0; background: transparent; border: 0; overflow: visible; }
+  .card-cover .mini-book { width: 186px; transform: scale(.56); transform-origin: top left; margin: 0 -82px -116px 0; }
+  .card:hover .mini-book { transform: scale(.575); }
+  .card-badge.is-hot, .cover-hint { display: none; }
+  .card-body { display: contents; }
+  .card-meta { grid-column: 2; grid-row: 1; font-size: .8125rem; }
+  .card-meta .mono { display: none; }
+  .card-title { grid-column: 2; grid-row: 2; margin: 4px 0 0; font-size: 1.1875rem; line-height: 1.5; }
+  .card-foot { display: contents; }
+  .card .price-row { grid-column: 2; grid-row: 3; align-self: start; margin: 10px 0 0; gap: 4px 10px; }
+  .card .price-now { font-size: 1.5rem; }
+  .card .price-save { display: none; }
+  .card-more {
+    grid-column: 1 / -1; grid-row: 4; display: flex; align-items: center; justify-content: space-between; width: 100%;
+    margin-top: 18px; padding: 12px 0; background: none; border: 0; border-top: 1px solid var(--rule);
+    font-size: .9375rem; letter-spacing: .04em; color: var(--charcoal); cursor: pointer;
+  }
+  .card-more:hover { color: var(--ink); }
+  .card-more svg { width: 18px; height: 18px; transition: transform .3s var(--ease); }
+  .card.is-open .card-more svg { transform: rotate(180deg); }
+  .card-detail { grid-column: 1 / -1; grid-row: 5; display: none; padding-bottom: 10px; }
+  .card.is-open .card-detail { display: block; animation: fadeIn .3s ease; }
+  .card-detail .card-points { margin: 0 0 10px; font-size: .9375rem; line-height: 1.85; }
+  .card-detail .facts { margin: 0; }
+  .card-actions { grid-column: 1 / -1; grid-row: 6; margin-top: 4px; }
+  .card-actions.two { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .card-actions .btn { min-height: 46px; }
+
+  /* 出版預告：一張清單，兩欄 */
+  .upcoming { margin-top: 48px; padding-top: 0; border-top: 0; }
+  .up-head { display: block; margin-bottom: 14px; }
+  .up-head h3 { margin: 0; font-size: 1.25rem; }
+  .up-head > p { display: none; }
+  .up-list { display: grid; grid-template-columns: 1fr 1fr; gap: 0 32px; margin: 0; padding: 4px 22px; overflow: visible; background: #fff; border: 1px solid var(--rule); border-radius: var(--r-lg); }
+  .up-item { display: block; flex: none; padding: 14px 0; background: none; border: 0; border-radius: 0; box-shadow: none; }
+  .up-item:nth-child(n+3) { border-top: 1px solid var(--rule); }
+  .up-item:hover { box-shadow: none; }
+  .up-thumb, .up-top, .up-link { display: none; }
+  .up-title { display: block; font-size: 1rem; font-weight: 600; line-height: 1.5; }
+  .up-meta { display: block; margin-top: 2px; font-size: .875rem; color: var(--muted); }
+  .up-cta { margin-top: 14px; }
+
+  /* 價格與團購：方案卡精簡 */
+  .plan, .plan-featured { padding: 28px 26px 24px; }
+  .plan h3 { margin: 0 0 6px; font-size: 1.3125rem; }
+  .plan-flag { top: 26px; left: auto; right: 24px; padding: 3px 12px; font-size: .8125rem; letter-spacing: .1em; border-radius: 999px; }
+  .plan-price { padding: 0; margin: 0 0 16px; border: 0; }
+  .checklist { gap: 6px; margin-bottom: 22px; }
+  .checklist li { font-size: .9375rem; }
+
+  /* 翻開來看：數字區拿掉後，下面補回留白 */
+  .inside-sticky { padding-bottom: 88px; }
+}
+@media (min-width: 860px) { .catalog-grid { grid-template-columns: repeat(2, 1fr); } }
+
+/* 電腦首頁右邊：四本書排成整齊的一排，不再歪斜、交疊、跟著滑鼠轉 */
+@media (min-width: 960px) {
+  .hero-visual { transform: none !important; }
+  .shelf-wrap { height: auto; max-width: none; }
+  .shelf { position: relative; left: auto; top: auto; width: auto !important; height: auto; transform: none !important; display: grid; grid-template-columns: repeat(2, 150px); justify-content: center; gap: 22px 26px; }
+  .shelf::after { display: none; }
+  .shelf-book { position: relative; left: auto; top: auto; z-index: auto; width: 150px; height: 212px; transform: none; transition: transform .35s var(--ease); }
+  .shelf-book:hover, .shelf-book:focus-visible { transform: translateY(-8px); z-index: auto; }
+  .sb-float { width: 186px; transform: scale(.8065); transform-origin: top left; animation: none !important; perspective: none; }
+  .sb3d, .shelf.is-sway .sb3d { transform: none !important; animation: none !important; }
+  .sb3d::before, .sb-edge, .sb-spine, .sb-top, .sb-bottom { display: none; }
+  .sb3d .mini-book { transform: none; }
+  .shelf .mini-book::after { display: none; }
+  .hero-visual .hero-caption { margin-top: 26px; }
+}
+/* 「策劃人」那一行：360px 的手機也放得下一行 */
+@media (max-width: 379px) {
+  .about-editor { gap: 6px 8px; font-size: .875rem; letter-spacing: 0; }
+  .about-editor span { padding: 2px 9px; letter-spacing: .12em; }
+}
