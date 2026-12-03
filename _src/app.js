@@ -399,7 +399,7 @@
   function upcomingHTML(list) {
     var merch = list.filter(function (p) { return p.format === 'merch'; }).length;
     var title = merch === list.length ? '品牌選物預告' : (merch ? '出版預告與品牌選物' : '出版預告');
-    return '<section class="upcoming" aria-label="' + title + '">' +
+    return '<section class="upcoming" id="upcoming" aria-label="' + title + '">' +
       '<div class="up-head"><div><h3>' + title + '</h3></div>' +
       '<p>還在編寫中的書。' + (lineReady() ? '加入官方 LINE，上架時會通知你。' : '想先預約的話，可以來信告訴我們。') + '</p></div>' +
       '<ul class="up-list">' + list.map(function (p) {
@@ -995,6 +995,7 @@
     if (btn) btn.addEventListener('click', function () { copyText(groupText(), '已複製揪團文案，直接貼到班級群組就可以了！'); });
     var ps = $('#printSignup');
     if (ps) ps.addEventListener('click', printSignup);
+    $$('[data-print-signup]').forEach(function (el) { el.addEventListener('click', printSignup); });
   }
 
   /* ---------- 12. 常見問題 ---------- */
@@ -1140,6 +1141,7 @@
       url: SITE_URL,
       email: EMAIL,
       logo: SITE_URL + 'logo.png',
+      contactPoint: { '@type': 'ContactPoint', contactType: 'customer service', email: EMAIL, areaServed: 'TW', availableLanguage: ['zh-Hant'] },
       description: '專注編寫高結構、重素養、零廢話的台灣升學與課外自學原創教材。'
     }];
     var sellable = SHOWN.filter(function (p) { return hasPrice(p) && !isSoon(p); });
