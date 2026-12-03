@@ -1142,6 +1142,7 @@
       email: EMAIL,
       logo: SITE_URL + 'logo.png',
       contactPoint: { '@type': 'ContactPoint', contactType: 'customer service', email: EMAIL, areaServed: 'TW', availableLanguage: ['zh-Hant'] },
+      sameAs: [channelUrl('shopee'), channelUrl('line')].filter(Boolean),
       description: '專注編寫高結構、重素養、零廢話的台灣升學與課外自學原創教材。'
     }];
     var sellable = SHOWN.filter(function (p) { return hasPrice(p) && !isSoon(p); });
@@ -1718,7 +1719,8 @@
           '<input type="number" inputmode="numeric" min="0" max="999" value="0" data-sku="' + esc(p.sku) + '" aria-label="本數" />' +
           '<button type="button" data-step="1" data-sku="' + esc(p.sku) + '" aria-label="增加一本">＋</button></div>' : '<span class="calc-tbd">—</span>') +
         '</li>';
-    }).join('') + (unpriced.length ? '<li class="calc-off-note">還沒定價的：' + unpriced.map(function (p) { return '《' + esc(p.title) + '》'; }).join('、') + '，定價公布後會自動加入試算。</li>' : '');
+    }).join('') + (unpriced.length ? '<li class="calc-off-note">' + unpriced.map(function (p) { return '《' + esc(p.title) + '》'; }).join('、') + '的價格請見' +
+      (channelUrl('shopee') ? '<a href="' + esc(channelUrl('shopee')) + '" target="_blank" rel="noopener noreferrer">蝦皮賣場</a>' : '蝦皮賣場') + '，暫不列入試算。</li>' : '');
     var el = { fill: $('#calcFill'), next: $('#calcNext'), lines: $('#calcLines'), copy: $('#calcCopy'), mail: $('#calcMail') };
     function calc() {
       var n = 0, sub = 0, items = [];

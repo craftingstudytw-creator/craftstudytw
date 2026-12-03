@@ -2244,3 +2244,13 @@ a.cd-item:hover .cd-go { color: var(--ink); }
 .f-nw { display: inline-block; white-space: nowrap; }
 /* 捲到最底時，右下角「回到頁首」按鈕（寬 46px、離邊 16px）不要壓到版權列：版面兩側留白不夠時，版權列右邊自動讓出空間 */
 @media (min-width: 640px) { .copyright { padding-right: max(0px, calc(76px - max(20px, (100vw - 1200px) / 2))); } }
+/* ===== v14：蝦皮賣場上線 ===== */
+/* 手機選單的購買按鈕：LINE 還沒建立時，蝦皮按鈕自己佔滿一整排 */
+.mobile-nav .m-actions { display: flex; }
+.mobile-nav .m-actions > * { flex: 1 1 0; }
+/* 頁尾連到其他網站的連結（蝦皮、LINE…）後面加小箭頭，一看就知道會開新頁 */
+.f-col a[target="_blank"]::after { content: '↗'; content: '↗' / ''; margin-left: .35em; font-size: .85em; color: var(--muted); }
+/* 常見問題「要怎麼購買？」裡的蝦皮賣場連結（和「會考怎麼考」連結同樣的底線樣式） */
+.faq-a a[data-channel] { color: var(--ink); text-decoration: underline; text-underline-offset: .3em; text-decoration-thickness: 1px; }
+/* 團購試算：還沒在網站上標價的書，說明裡的蝦皮賣場連結 */
+.calc-off-note a { color: var(--ink); text-decoration: underline; text-underline-offset: .3em; text-decoration-thickness: 1px; }
