@@ -485,12 +485,34 @@
           <p class="f-legal">本網站不設會員、不蒐集個人資料，所有付款與出貨皆由蝦皮購物<span data-needs="pdf">、Portaly</span> 及 7-11 賣貨便等第三方平台處理。</p>
         </div>
       </div>
+      <div class="view-switch" id="viewSwitch" hidden>
+        <span class="vs-label">瀏覽版面</span>
+        <div class="vs-btns" role="group" aria-label="切換手機版或電腦版">
+          <button type="button" data-set-view="mobile">手機版</button>
+          <button type="button" data-set-view="desktop">電腦版</button>
+        </div>
+      </div>
       <div class="copyright">
         <span>Copyright © 2026 琢學堂｜CraftStudy. All Rights Reserved. 版權所有，翻印必究</span>
         <span class="mono">craftstudytw.com</span>
       </div>
     </div>
   </footer>
+
+  <!-- ================= 手機版／電腦版：手機或平板第一次打開時出現（選過就不再問，頁尾可以再切換） ================= -->
+  <div class="viewpick" id="viewPick" role="dialog" aria-modal="true" aria-labelledby="viewPickTitle" aria-describedby="viewPickNote" hidden>
+    <div class="viewpick-backdrop"></div>
+    <div class="viewpick-panel" tabindex="-1">
+      <span class="viewpick-logo" data-logo></span>
+      <p class="viewpick-brand">琢學堂｜CraftStudy</p>
+      <h2 id="viewPickTitle">想用哪一種版面瀏覽？</h2>
+      <div class="viewpick-opts">
+        <button type="button" class="viewpick-opt" data-pick-view="mobile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18.5h2"/></svg><b>手機版</b><span>字比較大<br>一路往下滑</span></button>
+        <button type="button" class="viewpick-opt" data-pick-view="desktop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4" width="19" height="12.5" rx="1.5"/><path d="M8.5 20.5h7M12 16.5v4"/></svg><b>電腦版</b><span>和電腦一樣的版面<br>兩指可以放大</span></button>
+      </div>
+      <p class="viewpick-note" id="viewPickNote">之後可以在網頁最下方切換。</p>
+    </div>
+  </div>
 
   <!-- ================= 免費練習夾層（側邊抽屜：選書、單字卡、聽音辨字、克漏字、作文體檢） ================= -->
   <button class="side-tab" id="sideTab" type="button" data-open-drawer="tabCards" aria-haspopup="dialog" aria-controls="practiceDrawer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="1.5"/><path d="M8 10h8M8 14h5"/></svg><span>免費練習</span></button>

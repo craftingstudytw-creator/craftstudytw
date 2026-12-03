@@ -1900,6 +1900,8 @@
     $$('[data-drawer-close]', dr).forEach(function (b) { b.addEventListener('click', close); });
     document.addEventListener('keydown', function (e) {
       if (!isOpen()) return;
+      var vp = $('#viewPick');
+      if (vp && !vp.hidden) return; // 版面選擇視窗在最上層
       var pv = $('#pvModal'), cm = $('#copyModal');
       if ((pv && !pv.hidden) || (cm && !cm.hidden)) return; // 試閱視窗在上層時，先交給它處理
       if (e.key === 'Escape') { e.preventDefault(); close(); }
@@ -1922,9 +1924,73 @@
     fromHash();
   }
 
+  /* ---------- 手機版／電腦版 ---------- */
+  // 選擇存在瀏覽器裡（cs-view）；<head> 裡的小程式依這個值決定版面寬度。
+  // 換版面一定要重新載入，手機才會用新的寬度從頭排版。
+  var VIEW_KEY = 'cs-view';
+  function storedView() { try { return localStorage.getItem(VIEW_KEY); } catch (e) { return null; } }
+  function viewNow() { return document.documentElement.classList.contains('view-desktop') ? 'desktop' : 'mobile'; }
+  function isPhoneOrTablet() {
+    var touch = (navigator.maxTouchPoints || 0) > 0 || 'ontouchstart' in window;
+    var s = window.screen ? Math.min(screen.width || 9999, screen.height || 9999) : 9999;
+    return touch && s <= 1024;
+  }
+  function setView(v) {
+    var saved = false;
+    try { localStorage.setItem(VIEW_KEY, v); saved = localStorage.getItem(VIEW_KEY) === v; } catch (e) { saved = false; }
+    if (v === viewNow()) return;
+    var url = null;
+    try { url = new URL(location.href); if (saved) url.searchParams.delete('view'); else url.searchParams.set('view', v); } catch (e) { url = null; }
+    window.scrollTo(0, 0);
+    if (url && url.href !== location.href) location.replace(url.href); else location.reload();
+  }
+  function initViewPick() {
+    var force = /[?&]viewpick=1\b/.test(location.search); // 在電腦上預覽選擇視窗用
+    if (!isPhoneOrTablet() && !force) return;
+    var sw = $('#viewSwitch');
+    if (sw && isPhoneOrTablet()) {
+      var cur = viewNow();
+      $$('[data-set-view]', sw).forEach(function (b) {
+        b.setAttribute('aria-pressed', b.getAttribute('data-set-view') === cur ? 'true' : 'false');
+        b.addEventListener('click', function () { setView(b.getAttribute('data-set-view')); });
+      });
+      sw.hidden = false;
+    }
+    var pick = $('#viewPick');
+    if (!pick) return;
+    var q = null;
+    try { q = new URLSearchParams(location.search).get('view'); } catch (e) { q = null; }
+    if (!force) {
+      if (storedView() || q) return;
+      // 不能儲存選擇的瀏覽器：同一次瀏覽只問一次，不會每換一頁就跳出來
+      try { if (sessionStorage.getItem('cs-view-asked')) return; sessionStorage.setItem('cs-view-asked', '1'); } catch (e) { /* ignore */ }
+    }
+    var panel = $('.viewpick-panel', pick), back = document.activeElement;
+    pick.hidden = false;
+    lockScroll(true);
+    // 焦點放在整個視窗上（不預先選任何一個），讀螢幕軟體會先唸標題
+    setTimeout(function () { if (panel) panel.focus({ preventScroll: true }); }, 60);
+    function choose(v) {
+      if (v === 'desktop') { setView('desktop'); return; }
+      try { localStorage.setItem(VIEW_KEY, 'mobile'); } catch (e) { /* ignore */ }
+      pick.hidden = true;
+      lockScroll(false);
+      if (back && back.focus && document.contains(back)) { try { back.focus({ preventScroll: true }); } catch (e) { /* ignore */ } }
+    }
+    $$('[data-pick-view]', pick).forEach(function (b) {
+      b.addEventListener('click', function () { choose(b.getAttribute('data-pick-view')); });
+    });
+    document.addEventListener('keydown', function (e) {
+      if (pick.hidden) return;
+      if (e.key === 'Escape') { e.preventDefault(); e.stopImmediatePropagation(); choose('mobile'); }
+      else if (e.key === 'Tab') { e.stopImmediatePropagation(); trapFocus(e, panel); }
+    }, true);
+  }
+
   /* ---------- 啟動 ---------- */
   // 第一個畫面需要的先跑；其餘（夾層裡的練習、常見問題、結構化資料…）等瀏覽器有空再跑，手機開啟更快
   safe('Logo', initLogo);
+  safe('手機版電腦版', initViewPick);
   safe('外部連結', initLinks);
   safe('導覽列', initHeader);
   safe('書目', initCatalog);

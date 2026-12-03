@@ -1579,3 +1579,50 @@ body.is-locked .side-tab { display: none; }
 .btn.btn-solid:disabled { background: var(--tint); border-color: var(--rule-strong); color: var(--muted); opacity: 1; cursor: default; }
 .fc-syl u + u { margin-left: .14em; }
 @media (max-width: 479px) { .about-editor { gap: 8px 10px; font-size: .9375rem; letter-spacing: .02em; } }
+
+
+/* ==========================================================================
+   v8：手機版／電腦版（手機或平板第一次打開時選一次，頁尾可以再切換）
+   ========================================================================== */
+.viewpick { position: fixed; inset: 0; z-index: 260; display: flex; align-items: flex-end; justify-content: center; }
+.viewpick[hidden] { display: none; }
+.viewpick-backdrop { position: absolute; inset: 0; background: rgba(22, 22, 22, .5); -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px); animation: fadeIn .3s ease; }
+.viewpick-panel {
+  position: relative; width: min(440px, 100%); padding: 26px 20px calc(22px + env(safe-area-inset-bottom));
+  background: #fff; border-radius: 20px 20px 0 0; text-align: center;
+  box-shadow: 0 -24px 60px -30px rgba(0, 0, 0, .45); animation: vpUp .45s var(--ease);
+}
+@media (min-width: 560px) {
+  .viewpick { align-items: center; padding: 24px; }
+  .viewpick-panel { border-radius: 18px; padding-bottom: 24px; }
+}
+.viewpick-panel:focus { outline: none; }
+@keyframes vpUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+.viewpick-logo { display: block; width: 52px; height: 52px; margin: 0 auto 10px; }
+.viewpick-brand { margin: 0; font-family: var(--serif); font-weight: 700; font-size: .9375rem; letter-spacing: .12em; color: var(--charcoal); }
+.viewpick h2 { margin: 4px 0 18px; font-family: var(--serif); font-weight: 700; font-size: 1.3125rem; line-height: 1.5; letter-spacing: .05em; }
+.viewpick-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.viewpick-opt {
+  display: grid; justify-items: center; gap: 6px; padding: 18px 10px 16px;
+  background: #fff; border: 1px solid var(--rule-strong); border-radius: var(--r-lg); color: var(--ink); cursor: pointer;
+  -webkit-tap-highlight-color: transparent; transition: border-color .2s, background .2s, transform .15s;
+}
+.viewpick-opt svg { width: 30px; height: 30px; }
+.viewpick-opt b { font-size: 1.0625rem; font-weight: 700; letter-spacing: .1em; }
+.viewpick-opt span { font-size: .8125rem; line-height: 1.6; color: var(--muted); }
+.viewpick-opt:hover, .viewpick-opt:focus-visible { border-color: var(--accent); background: var(--accent-soft); }
+.viewpick-opt:active { transform: scale(.98); }
+.viewpick-note { margin: 14px 0 0; font-size: .8125rem; color: var(--muted); }
+
+/* 頁尾的切換列 */
+.view-switch { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 12px; padding: 22px 0 0; }
+.view-switch[hidden] { display: none; }
+.vs-label { font-size: .875rem; color: var(--muted); letter-spacing: .06em; }
+.vs-btns { display: inline-flex; border: 1px solid var(--rule-strong); border-radius: 999px; overflow: hidden; background: #fff; }
+.vs-btns button { min-height: 40px; padding: 0 18px; border: 0; background: none; font-size: .9375rem; letter-spacing: .08em; color: var(--charcoal); cursor: pointer; }
+.vs-btns button + button { border-left: 1px solid var(--rule-strong); }
+.vs-btns button[aria-pressed="true"] { background: var(--accent); color: #fff; font-weight: 600; }
+/* 手機選了電腦版時整頁會縮小，切換列放大，不用先放大畫面就按得到 */
+html.view-desktop .view-switch { padding: 56px 0 16px; gap: 20px 28px; }
+html.view-desktop .vs-label { font-size: 34px; }
+html.view-desktop .vs-btns button { min-height: 120px; padding: 0 60px; font-size: 40px; }
