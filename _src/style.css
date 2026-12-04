@@ -2262,3 +2262,18 @@ html:not(.is-presale) [data-sale="pre"], .is-presale [data-sale="on"] { display:
 /* 價格前的「預計售價」「預計」 */
 .price-pre { font-size: .8125rem; color: var(--muted); letter-spacing: .04em; }
 .pre-tag { align-self: center; font-size: .75rem; line-height: 1; padding: 4px 8px; border: 1px solid var(--rule-strong); border-radius: 999px; color: var(--charcoal); background: #fff; }
+/* ===== v15 ===== */
+/* 寄信小視窗（電腦上點信箱連結時出現） */
+.mail-panel { width: min(440px, calc(100% - 32px)); padding: 28px 24px 22px; }
+.mail-panel h3 { padding-right: 44px; }
+.mail-x { position: absolute; top: 14px; right: 14px; }
+.mail-info { margin: 4px 0 18px; padding: 14px 16px; display: grid; gap: 6px; background: var(--paper, #F9F9F8); border: 1px solid var(--rule); border-radius: var(--r); }
+.mail-info div { display: grid; grid-template-columns: 4em 1fr; gap: 10px; font-size: .9375rem; line-height: 1.6; }
+.mail-info div[hidden] { display: none; }
+.mail-info dt { color: var(--muted); }
+.mail-info dd { margin: 0; color: var(--ink); word-break: break-all; }
+.mail-actions { display: grid; gap: 10px; }
+.copy-panel .mail-actions .btn { margin-top: 0; }
+.mail-actions .btn-text { justify-self: center; }
+.copy-panel .mail-note { margin: 14px 0 0; font-size: .8125rem; line-height: 1.7; }
+

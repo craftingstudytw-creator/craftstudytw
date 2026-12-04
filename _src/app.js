@@ -389,9 +389,9 @@
   function cardHTML(p, i) {
     var preview = canPreview(p), soon = isSoon(p);
     var badge = '<span class="card-badge ' + badgeClass(p.status) + '">' + esc(p.status || formatLabel(p)) + '</span>';
-    var coverInner = badge + miniBook(p) + (preview ? '<span class="cover-hint">試閱 3 頁 →</span>' : '');
+    var coverInner = badge + miniBook(p) + (preview ? '<span class="cover-hint" aria-hidden="true">試閱 3 頁 →</span>' : '');
     var cover = preview
-      ? '<button class="card-cover" type="button" data-preview="' + esc(p.sku) + '" aria-label="免費試閱《' + esc(p.title) + '》">' + coverInner + '</button>'
+      ? '<button class="card-cover" type="button" data-preview="' + esc(p.sku) + '">' + coverInner + '<span class="sr-only">免費試閱《' + esc(p.title) + '》</span></button>'
       : '<div class="card-cover">' + coverInner + '</div>';
     var actions = '<div class="card-actions' + (preview ? ' two' : '') + '">' +
       (preview ? '<button class="btn btn-ghost" type="button" data-preview="' + esc(p.sku) + '">免費試閱 3 頁</button>' : '') +
@@ -499,9 +499,9 @@
       var n = books.length, mid = (n - 1) / 2;
       shelf.innerHTML = books.map(function (p, k) {
         var d = k - mid;
-        return '<button class="shelf-book" type="button" data-preview="' + esc(p.sku) + '" aria-label="免費試閱《' + esc(p.title) + '》" ' +
+        return '<button class="shelf-book" type="button" data-preview="' + esc(p.sku) + '" ' +
           'style="--x:' + (k * 84) + 'px;--y:' + Math.round(Math.abs(d) * 18 + 8) + 'px;--r:' + (d * 5.5).toFixed(1) + 'deg;--z:' + (k + 1) + ';--i:' + k + '">' +
-          '<span class="sb-float"><span class="sb3d">' + miniBook(p) + '<span class="sb-edge"></span><span class="sb-spine"></span><span class="sb-top"></span><span class="sb-bottom"></span></span></span></button>';
+          '<span class="sr-only">免費試閱《' + esc(p.title) + '》</span><span class="sb-float"><span class="sb3d">' + miniBook(p) + '<span class="sb-edge"></span><span class="sb-spine"></span><span class="sb-top"></span><span class="sb-bottom"></span></span></span></button>';
       }).join('');
       shelf.style.setProperty('--w', ((n - 1) * 84 + 186) + 'px');
       paintLogos(shelf);
@@ -531,7 +531,11 @@
       window.history.replaceState(null, '', u.toString());
     } catch (e) { /* 本機預覽時可能不支援，忽略 */ }
   }
+  // 每本可以試閱的書都有自己的分享網址 /b/書號/（build.py 產生），貼到 LINE、Facebook 會顯示這本書的書封和書名
+  function hasSharePage(p) { return canPreview(p) && !isSoon(p) && (p.show !== false || p.format === 'bundle'); }
   function shareUrl(sku) {
+    var sp = findItem(sku);
+    if (hasSharePage(sp)) return SITE_URL.replace(/\/+$/, '') + '/b/' + String(sku).toLowerCase() + '/';
     try { var u = new URL(SITE_URL); u.searchParams.set('book', sku); return u.toString(); }
     catch (e) { return SITE_URL + '?book=' + encodeURIComponent(sku); }
   }
@@ -2267,6 +2271,57 @@
     }
   }
 
+  /* ---------- 寄信小視窗（只在電腦上） ---------- */
+  // 很多電腦沒有設定郵件程式，直接點 mailto 連結會沒反應；電腦上改成先問要用 Gmail、郵件程式，還是複製信箱
+  function initMailHelper() {
+    var m = $('#mailModal');
+    if (!m || !window.matchMedia || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+    var cur = null, back = null;
+    function parse(href) {
+      var q = href.indexOf('?'), sp;
+      try { sp = new URLSearchParams(q < 0 ? '' : href.slice(q + 1)); } catch (e) { sp = null; }
+      return { href: href, to: decodeURIComponent(href.slice(7, q < 0 ? undefined : q)) || EMAIL, su: sp ? sp.get('subject') || '' : '', body: sp ? sp.get('body') || '' : '' };
+    }
+    function open(href) {
+      cur = parse(href); back = document.activeElement;
+      $('#mailTo', m).textContent = cur.to;
+      $('#mailSubject', m).textContent = cur.su;
+      $('#mailSuRow', m).hidden = !cur.su;
+      $('#mailGmail', m).setAttribute('href', 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(cur.to) +
+        (cur.su ? '&su=' + encodeURIComponent(cur.su) : '') + (cur.body ? '&body=' + encodeURIComponent(cur.body) : ''));
+      $('#mailApp', m).setAttribute('href', href);
+      m.hidden = false;
+      lockScroll(true);
+      setTimeout(function () { var g = $('#mailGmail', m); if (g) g.focus(); }, 40);
+    }
+    function close() {
+      if (m.hidden) return;
+      m.hidden = true;
+      lockScroll(false);
+      if (back && back.focus) { try { back.focus({ preventScroll: true }); } catch (e) { /* ignore */ } }
+    }
+    document.addEventListener('click', function (e) {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      var a = e.target.closest ? e.target.closest('a[href^="mailto:"]') : null;
+      if (!a || a.id === 'mailApp') return;
+      e.preventDefault();
+      open(a.getAttribute('href'));
+    });
+    $$('[data-close]', m).forEach(function (b) { b.addEventListener('click', close); });
+    $('#mailGmail', m).addEventListener('click', function () { setTimeout(close, 80); });
+    $('#mailApp', m).addEventListener('click', function () { setTimeout(close, 80); });
+    $('#mailCopy', m).addEventListener('click', function () {
+      if (!cur) return;
+      copyText('收件人：' + cur.to + (cur.su ? '\n主旨：' + cur.su : '') + (cur.body ? '\n內容：' + cur.body : ''), '已複製信箱和主旨，貼到新郵件就能寄出。');
+    });
+    // 小視窗開著時，Esc 和 Tab 先給它處理（試閱視窗等其他彈窗不會搶走）
+    document.addEventListener('keydown', function (e) {
+      if (m.hidden) return;
+      if (e.key === 'Escape') { e.preventDefault(); e.stopImmediatePropagation(); close(); }
+      else if (e.key === 'Tab') { e.stopImmediatePropagation(); trapFocus(e, $('.mail-panel', m)); }
+    }, true);
+  }
+
   /* ---------- 上架狀態 ---------- */
   // 書都還是 '即將上架'：整站用「即將上架」的說法（頂部按鈕、手機選單、首頁、常見問題）。head 已先加上 is-presale，這裡把用不到的那一版文字移除（搜尋與結構化資料才不會讀到兩種說法）
   function initSaleState() {
@@ -2281,6 +2336,7 @@
   safe('Logo', initLogo);
   safe('手機版電腦版', initViewPick);
   safe('外部連結', initLinks);
+  safe('寄信小視窗', initMailHelper);
   safe('導覽列', initHeader);
   safe('書目', initCatalog);
   safe('會考介紹', initCap);

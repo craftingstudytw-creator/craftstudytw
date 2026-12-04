@@ -9,11 +9,11 @@
   <!-- ================= 區塊 1｜導覽列 ================= -->
   <header class="site-header" id="siteHeader">
     <div class="container header-inner">
-      <a class="brand" href="#top" aria-label="琢學堂 CraftStudy 回到頁首">
+      <a class="brand" href="#top">
         <span class="brand-logo" data-logo></span>
         <span class="brand-text">
           <span class="brand-name">琢學堂<span class="sep">｜</span><span class="en">CraftStudy</span></span>
-          <span class="brand-sub">升學複習・課外精進</span>
+          <span class="brand-sub">升學複習・課外精進</span><span class="sr-only">（回到頁首）</span>
         </span>
       </a>
       <nav class="main-nav" aria-label="主要導覽">
@@ -915,6 +915,25 @@
   </div>
 
   <!-- 複製失敗時的備援視窗 -->
+  <!-- 寄信小視窗：電腦上點信箱連結時出現（很多電腦沒有設定郵件程式，直接點 mailto 會沒反應） -->
+  <div class="modal" id="mailModal" role="dialog" aria-modal="true" aria-labelledby="mailTitle" hidden>
+    <div class="modal-backdrop" data-close></div>
+    <div class="copy-panel mail-panel">
+      <button class="icon-btn mail-x" type="button" data-close aria-label="關閉">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+      <h3 id="mailTitle">寄信給琢學堂</h3>
+      <p>選一個你習慣的方式寄出就可以了。</p>
+      <dl class="mail-info"><div><dt>收件人</dt><dd id="mailTo"></dd></div><div id="mailSuRow"><dt>主旨</dt><dd id="mailSubject"></dd></div></dl>
+      <div class="mail-actions">
+        <a class="btn btn-solid btn-block" id="mailGmail" href="#" target="_blank" rel="noopener noreferrer">用 Gmail 寄信</a>
+        <a class="btn btn-ghost btn-block" id="mailApp" href="#">用電腦的郵件程式寄信</a>
+        <button class="btn btn-text" type="button" id="mailCopy">複製信箱和主旨</button>
+      </div>
+      <p class="mail-note">用 Outlook、Yahoo 等其他信箱的話，按「複製信箱和主旨」，貼到新郵件就能寄出。</p>
+    </div>
+  </div>
+
   <div class="modal" id="copyModal" role="dialog" aria-modal="true" aria-labelledby="copyTitle" hidden>
     <div class="modal-backdrop" data-close></div>
     <div class="copy-panel">
