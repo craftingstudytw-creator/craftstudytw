@@ -2325,3 +2325,108 @@ html:not(.is-presale) [data-sale="pre"], .is-presale [data-sale="on"] { display:
   .faq-tab { min-height: 44px; padding: 0 10px; font-size: .9375rem; }
 }
 .faq-search input::-webkit-search-cancel-button { filter: grayscale(1); opacity: .6; cursor: pointer; }
+
+/* ==========================================================================
+   v22：免費資源擴充——國小到高中的單字卡、聽音辨字、克漏字，新增文法快測、
+   作文升級句型、單字學習單列印
+   ========================================================================== */
+/* 程度切換列（國小／國中／高中）＋題目出處 */
+.lv-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin-bottom: 18px; }
+.lv-row .seg button { min-width: 72px; }
+.lv-src { margin: 0; font-size: .875rem; color: var(--muted); letter-spacing: .03em; }
+.lv-src:empty { display: none; }
+.gr-status { margin-left: auto; }
+
+/* 單字卡：重音提示、列印學習單 */
+.fc-syl.is-stress u { border-bottom-width: 3px; }
+.fc-print { justify-self: stretch; min-height: 44px; gap: 8px; font-size: .9375rem; }
+.fc-print svg { width: 18px; height: 18px; flex: none; }
+
+/* 克漏字：同程度的文章切換 */
+.cz-sets { display: flex; flex-wrap: wrap; gap: 8px; margin: -8px 0 20px; }
+.cz-sets .chip, .gr-topics .chip { min-height: 40px; padding: 0 16px; font-size: .9375rem; }
+
+/* 文法快測 */
+.gr-topics { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+.gr-topics .chip.is-done::after { content: '✓'; font-size: .8125rem; margin-left: 2px; opacity: .8; }
+.gr-grid { display: grid; gap: 18px; align-items: start; }
+@media (min-width: 900px) { .gr-grid { grid-template-columns: minmax(240px, 320px) 1fr; gap: 28px; } }
+.gr-rule { border: 1px solid var(--rule); border-radius: var(--r-lg); background: var(--paper); }
+.gr-rule summary {
+  display: flex; align-items: baseline; gap: 10px; padding: 14px 18px; cursor: pointer; list-style: none;
+  font-family: var(--serif); font-weight: 700; letter-spacing: .06em;
+}
+.gr-rule summary::-webkit-details-marker { display: none; }
+.gr-rule summary::after { content: '+'; margin-left: auto; font-family: var(--mono); font-weight: 400; color: var(--muted); }
+.gr-rule[open] summary::after { content: '−'; }
+.gr-rule summary span { font-family: inherit; font-weight: 400; font-size: .8125rem; letter-spacing: .04em; color: var(--muted); }
+.gr-rule ul { margin: 0; padding: 0 18px 16px 34px; display: grid; gap: 8px; font-size: .9375rem; line-height: 1.75; color: var(--charcoal); }
+.gr-rule li::marker { color: var(--muted); }
+.gr-q .cz-qh { font-size: .9375rem; color: var(--muted); }
+.gr-blank { display: inline-block; min-width: 4.2em; margin: 0 .15em; border-bottom: 2px solid var(--accent); color: transparent; line-height: 1.2; }
+
+/* 作文升級句型 */
+.pb-filter { margin-bottom: 18px; }
+.pb-filter button { padding: 0 14px; }
+.pb-list { display: grid; gap: 18px; }
+@media (min-width: 900px) { .pb-list { grid-template-columns: 1fr 1fr; gap: 18px 24px; } }
+.pb-group { border: 1px solid var(--rule); border-radius: var(--r-lg); background: #fff; overflow: hidden; }
+.pb-group h3 { margin: 0; padding: 12px 18px; font-family: var(--serif); font-size: 1.0625rem; letter-spacing: .08em; background: var(--paper); border-bottom: 1px solid var(--rule); }
+.pb-group ul { list-style: none; margin: 0; padding: 0; }
+.pb-group li { display: grid; grid-template-columns: auto 1fr auto; gap: 4px 12px; align-items: start; padding: 14px 18px; border-top: 1px solid var(--rule); }
+.pb-group li:first-child { border-top: 0; }
+.pb-lv { min-width: 2.6em; padding: 2px 0; text-align: center; font-size: .75rem; letter-spacing: .08em; border: 1px solid var(--rule-strong); border-radius: 999px; color: var(--charcoal); margin-top: .2em; }
+.pb-group li[data-pb-lv="進階"] .pb-lv { background: var(--accent); border-color: var(--accent); color: #fff; }
+.pb-en { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; }
+.pb-en b { font-family: var(--en); font-size: 1.0625rem; font-weight: 600; }
+.pb-en span { font-size: .8125rem; color: var(--muted); }
+.pb-ex { margin: 4px 0 0; font-family: var(--en); font-size: .9375rem; line-height: 1.65; color: var(--charcoal); }
+.pb-acts { display: flex; gap: 6px; align-items: center; }
+.pb-say { width: 36px; height: 36px; }
+.pb-say svg { width: 17px; height: 17px; }
+.pb-copy { min-height: 36px; padding: 0 12px; border: 1px solid var(--rule-strong); border-radius: var(--r); background: #fff; font-size: .8125rem; letter-spacing: .06em; cursor: pointer; }
+.pb-copy:hover, .pb-say:hover { border-color: var(--accent); }
+.pb > .play-cta { margin: 28px -20px 0; }
+@media (min-width: 768px) { .pb > .play-cta { margin: 36px -32px 0; } }
+@media (max-width: 639px) {
+  .lv-row { margin-bottom: 14px; }
+  .lv-row .seg button { min-width: 0; padding: 0 16px; }
+  .gr-status { margin-left: 0; width: 100%; }
+  .pb-group li { grid-template-columns: 1fr auto; grid-template-areas: "lv acts" "body body"; gap: 8px 10px; padding: 12px 14px; }
+  .pb-lv { grid-area: lv; justify-self: start; align-self: center; margin: 0; }
+  .pb-acts { grid-area: acts; }
+  .pb-body { grid-area: body; }
+}
+
+/* 單字學習單：只在列印時出現（A4 一頁） */
+@media print {
+  html.is-printing body { overflow: visible !important; }
+  .pw .ps-head { margin-bottom: 3mm; }
+  .pw-name { display: flex; align-items: flex-end; gap: 2mm; margin: 0 0 3mm; font-size: 9.5pt; }
+  .pw-name i { flex: 1; height: 5mm; border-bottom: .6pt solid #000; margin-right: 4mm; }
+  .pw-name i.s { flex: 0 0 12mm; margin-right: 1mm; }
+  .pw-h { display: flex; align-items: baseline; gap: 3mm; margin: 4mm 0 2mm; font-size: 11pt; font-weight: 700; letter-spacing: .06em; }
+  .pw-h small { font-size: 8pt; font-weight: 400; color: #444; letter-spacing: 0; }
+  .pw-table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+  .pw-table th, .pw-table td { border: .6pt solid #000; padding: 1mm 1.6mm; font-size: 8.6pt; line-height: 1.35; text-align: left; vertical-align: middle; }
+  .pw-table th { background: #efefef; font-weight: 600; }
+  .pw-table .pw-no { width: 7mm; text-align: center; }
+  .pw-table .pw-word { width: 36mm; }
+  .pw-table .pw-zh { width: 30mm; }
+  .pw-table .pw-ph { width: 44mm; }
+  .pw, .pw * { letter-spacing: 0; }
+  .pw-h, .ps-brand { letter-spacing: .06em !important; }
+  .pw-word b { display: block; font-size: 10.5pt; font-weight: 700; }
+  .pw-word .pw-syl { display: block; font-size: 8pt; color: #333; white-space: nowrap; }
+  .pw-word u { text-decoration: underline; text-underline-offset: 1.2pt; font-weight: 700; color: #000; }
+  .pw-word .dot { margin: 0 .3pt; color: #888; }
+  .pw-zh i { font-style: normal; color: #444; margin-right: 1mm; }
+  .pw-ph small { display: block; font-size: 7.8pt; color: #444; }
+  .pw-use { font-size: 8pt !important; }
+  .pw-quiz { display: grid; grid-template-columns: 1fr 1fr; gap: 2.4mm 8mm; margin: 0; padding-left: 6mm; font-size: 9.5pt; }
+  .pw-quiz li { padding-left: 1mm; }
+  .pw-quiz li span { display: inline-block; min-width: 24mm; }
+  .pw-quiz li i { display: inline-block; width: 46mm; height: 5mm; border-bottom: .6pt solid #000; vertical-align: bottom; }
+  .pw-ans { margin: 5mm 0 0; padding-top: 2mm; border-top: .6pt dashed #888; font-size: 7.8pt; color: #333; transform: rotate(180deg); text-align: right; }
+  .pw-ans b { margin-left: 2mm; }
+}

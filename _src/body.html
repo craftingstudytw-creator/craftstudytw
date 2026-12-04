@@ -33,7 +33,7 @@
         <a class="m-link" href="#cap">會考怎麼考<span aria-hidden="true">→</span></a>
         <a class="m-link" href="#about">關於琢學堂<span aria-hidden="true">→</span></a>
         <a class="m-link" href="#faq">常見問題<span aria-hidden="true">→</span></a>
-        <button class="m-link m-tool" type="button" data-open-drawer="tabCards" aria-haspopup="dialog" aria-controls="practiceDrawer">免費練習<span class="mono">單字卡・克漏字・作文體檢</span></button>
+        <button class="m-link m-tool" type="button" data-open-drawer="tabCards" aria-haspopup="dialog" aria-controls="practiceDrawer">免費練習<span class="mono">單字・文法・克漏字・作文</span></button>
         <div class="m-actions">
           <a class="btn btn-solid" href="#" data-channel="shopee" data-presale="上架通知我" data-presale-subject="上架通知" target="_blank" rel="noopener noreferrer">前往蝦皮賣場</a>
           <a class="btn btn-ghost" href="#" data-channel="line" target="_blank" rel="noopener noreferrer">加入官方 LINE</a>
@@ -443,7 +443,9 @@
               <li><button type="button" data-open-drawer="tabCards" aria-haspopup="dialog" aria-controls="practiceDrawer">單字卡</button></li>
               <li><button type="button" data-open-drawer="tabListen" aria-haspopup="dialog" aria-controls="practiceDrawer">聽音辨字</button></li>
               <li><button type="button" data-open-drawer="tabCloze" aria-haspopup="dialog" aria-controls="practiceDrawer">克漏字挑戰</button></li>
+              <li><button type="button" data-open-drawer="tabGrammar" aria-haspopup="dialog" aria-controls="practiceDrawer">文法快測</button></li>
               <li><button type="button" data-open-drawer="tabChecker" aria-haspopup="dialog" aria-controls="practiceDrawer">作文體檢機</button></li>
+              <li><button type="button" data-open-drawer="tabChecker" data-play-level="phrases" aria-haspopup="dialog" aria-controls="practiceDrawer">作文升級句型</button></li>
               <li><button type="button" data-open-drawer="tabFinder" aria-haspopup="dialog" aria-controls="practiceDrawer">選書小幫手</button></li>
               <li><a href="#cap">會考怎麼考</a></li>
             </ul>
@@ -665,19 +667,20 @@
   <div class="drawer" id="practiceDrawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" hidden>
     <div class="drawer-backdrop" data-drawer-close></div>
     <div class="drawer-panel">
-      <header class="drawer-head">
+      <div class="drawer-head">
         <div>
           <h2 id="drawerTitle">免費練習</h2>
-          <p>題目都從講義裡挑出來，不用登入。關掉就回到剛剛看的地方。</p>
+          <p>國小到高中都有，打開就能練、不用登入。關掉就回到剛剛看的地方。</p>
         </div>
         <button class="icon-btn drawer-close" type="button" data-drawer-close aria-label="關閉免費練習"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-      </header>
+      </div>
       <div class="play-tabs" role="tablist" aria-label="練習項目">
         <button class="play-tab" type="button" role="tab" id="tabFinder" aria-controls="panelFinder" aria-selected="false" tabindex="-1"><b>幫我選書</b><span>點兩下就知道</span></button>
-        <button class="play-tab" type="button" role="tab" id="tabCards" aria-controls="panelCards" aria-selected="true"><b>單字卡</b><span>國小・3 個單元</span></button>
-        <button class="play-tab" type="button" role="tab" id="tabListen" aria-controls="panelListen" aria-selected="false" tabindex="-1"><b>聽音辨字</b><span>國小・易混淆字</span></button>
-        <button class="play-tab" type="button" role="tab" id="tabCloze" aria-controls="panelCloze" aria-selected="false" tabindex="-1"><b>克漏字挑戰</b><span>國小／國中</span></button>
-        <button class="play-tab" type="button" role="tab" id="tabChecker" aria-controls="panelChecker" aria-selected="false" tabindex="-1"><b>作文體檢</b><span>國中・高中</span></button>
+        <button class="play-tab" type="button" role="tab" id="tabCards" aria-controls="panelCards" aria-selected="true"><b>單字卡</b><span>國小到高中</span></button>
+        <button class="play-tab" type="button" role="tab" id="tabListen" aria-controls="panelListen" aria-selected="false" tabindex="-1"><b>聽音辨字</b><span>國小・國中</span></button>
+        <button class="play-tab" type="button" role="tab" id="tabCloze" aria-controls="panelCloze" aria-selected="false" tabindex="-1"><b>克漏字挑戰</b><span>國小到高中</span></button>
+        <button class="play-tab" type="button" role="tab" id="tabGrammar" aria-controls="panelGrammar" aria-selected="false" tabindex="-1"><b>文法快測</b><span>國中・高中</span></button>
+        <button class="play-tab" type="button" role="tab" id="tabChecker" aria-controls="panelChecker" aria-selected="false" tabindex="-1"><b>作文體檢</b><span>附升級句型</span></button>
       </div>
       <div class="drawer-body" id="drawerBody">
         <!-- 幫我選書 -->
@@ -712,6 +715,10 @@
 
           <!-- 單字卡 -->
           <div class="play-panel" role="tabpanel" id="panelCards" aria-labelledby="tabCards">
+            <div class="lv-row">
+              <div class="seg" id="fcLevel" role="group" aria-label="選擇程度"></div>
+              <p class="lv-src" id="fcSrc"></p>
+            </div>
             <div class="fc-top">
               <div class="fc-units" id="fcUnits" role="group" aria-label="選擇單元"></div>
               <label class="fc-filter"><input type="checkbox" id="fcOnlyNew" /><span>只看還不熟的</span></label>
@@ -719,13 +726,13 @@
             <div class="fc-layout">
               <div class="fc-main">
                 <div class="fc-stage">
-                  <div class="fc-card" id="fcCard" role="button" tabindex="0" aria-label="翻面看中文">
+                  <div class="fc-card" id="fcCard" role="button" tabindex="0">
                     <div class="fc-inner">
                       <div class="fc-face fc-front">
                         <span class="fc-idx mono" id="fcIdx"></span>
                         <p class="fc-word" id="fcWord" lang="en"></p>
                         <p class="fc-syl" id="fcSyl" lang="en"></p>
-                        <p class="fc-hint">點卡片看中文</p>
+                        <p class="fc-hint" id="fcHint">點卡片看中文</p>
                       </div>
                       <div class="fc-face fc-back" aria-hidden="true">
                         <p class="fc-zh"><span class="fc-pos" id="fcPos"></span><span id="fcZh"></span></p>
@@ -735,7 +742,7 @@
                     </div>
                     <span class="fc-known-tag" id="fcKnownTag" hidden>已會</span>
                   </div>
-                  <button class="fc-say" id="fcSay" type="button" aria-label="播放發音"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg><span id="fcSayText">發音</span></button>
+                  <button class="fc-say" id="fcSay" type="button" aria-label="發音（播放單字的發音）"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg><span id="fcSayText">發音</span></button>
                   <div class="fc-empty" id="fcEmpty" hidden>
                     <p><b>這個單元都會了！</b>可以換下一個單元，或取消「只看還不熟的」再複習一次。</p>
                     <button class="btn btn-ghost" type="button" id="fcNextUnit">換下一個單元</button>
@@ -755,12 +762,13 @@
                   <div class="meter-track"><div class="meter-fill" id="fcBar"></div></div>
                 </div>
                 <ol class="fc-list" id="fcList"></ol>
+                <button class="btn btn-ghost fc-print" type="button" id="fcPrint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 9V4h10v5"/><rect x="4" y="9" width="16" height="7" rx="1.5"/><path d="M7 14h10v6H7z"/></svg>列印單字學習單（可存 PDF）</button>
                 <button class="btn-text fc-reset" type="button" id="fcReset">清除這個單元的紀錄</button>
               </aside>
             </div>
-            <div class="tool-cta play-cta" data-cta="CS-EL-EN-V01">
+            <div class="tool-cta play-cta" id="fcCta" data-cta="CS-EL-EN-V01">
               <div data-cta-book></div>
-              <p>這裡是其中 3 個單元。<strong>《國小必背單字總整理》</strong>有 10 個生活主題 120 個字，另外收錄自然發音 8 大規則、15 組易混淆字和 40 個高頻小字。</p>
+              <p data-cta-text>這裡是其中 3 個單元。<strong>《國小必背單字總整理》</strong>有 10 個生活主題 120 個字，另外收錄自然發音 8 大規則、15 組易混淆字和 40 個高頻小字。</p>
               <div class="cta-btns">
                 <button class="btn btn-ghost" type="button" data-preview="CS-EL-EN-V01">免費試閱 3 頁</button>
                 <a class="btn btn-solid" href="#" data-buy="CS-EL-EN-V01" target="_blank" rel="noopener noreferrer">前往蝦皮購買</a>
@@ -770,6 +778,10 @@
 
           <!-- 聽音辨字 -->
           <div class="play-panel" role="tabpanel" id="panelListen" aria-labelledby="tabListen" hidden>
+            <div class="lv-row">
+              <div class="seg" id="lsLevel" role="group" aria-label="選擇程度"></div>
+              <p class="lv-src" id="lsSrc"></p>
+            </div>
             <div class="ls-top">
               <div class="seg" id="lsMode" role="group" aria-label="出題方式">
                 <button type="button" data-mode="audio" aria-pressed="true">聽發音選字</button>
@@ -789,9 +801,9 @@
               <p class="ls-tip" id="lsTip">沒有聲音的話，手機請先關掉靜音，或改用「看中文選字」。</p>
             </div>
             <div class="play-end" id="lsEnd" hidden></div>
-            <div class="tool-cta play-cta" data-cta="CS-EL-EN-V01">
+            <div class="tool-cta play-cta" id="lsCta" data-cta="CS-EL-EN-V01">
               <div data-cta-book></div>
-              <p>這些字來自<strong>《國小必背單字總整理》</strong>附錄「15 組易混淆單字」，書裡每一組都標出嘴型和母音的差別。</p>
+              <p data-cta-text>這些字來自<strong>《國小必背單字總整理》</strong>附錄「15 組易混淆單字」，書裡每一組都標出嘴型和母音的差別。</p>
               <div class="cta-btns">
                 <button class="btn btn-ghost" type="button" data-preview="CS-EL-EN-V01">免費試閱 3 頁</button>
                 <a class="btn btn-solid" href="#" data-buy="CS-EL-EN-V01" target="_blank" rel="noopener noreferrer">前往蝦皮購買</a>
@@ -805,6 +817,7 @@
               <div class="seg" id="czLevel" role="group" aria-label="選擇程度"></div>
               <ol class="cz-dots" id="czDots" aria-label="作答進度"></ol>
             </div>
+            <div class="cz-sets" id="czSets" role="group" aria-label="選擇文章" hidden></div>
             <div class="cz-grid">
               <article class="cz-passage" id="czPassage"></article>
               <div class="cz-q" id="czQ" aria-live="polite"></div>
@@ -812,7 +825,7 @@
             <div class="play-end" id="czEnd" hidden></div>
             <div class="tool-cta play-cta" id="czCta" data-cta="CS-EL-EN-W01">
               <div data-cta-book></div>
-              <p id="czCtaText"></p>
+              <p id="czCtaText" data-cta-text></p>
               <div class="cta-btns">
                 <button class="btn btn-ghost" type="button" data-preview="CS-EL-EN-W01" id="czCtaPreview">免費試閱 3 頁</button>
                 <a class="btn btn-solid" href="#" data-buy="CS-EL-EN-W01" target="_blank" rel="noopener noreferrer" id="czCtaBuy">前往蝦皮購買</a>
@@ -820,8 +833,55 @@
             </div>
           </div>
 
+          <!-- 文法快測 -->
+          <div class="play-panel" role="tabpanel" id="panelGrammar" aria-labelledby="tabGrammar" hidden>
+            <div class="lv-row">
+              <div class="seg" id="grLevel" role="group" aria-label="選擇程度"></div>
+              <p class="ls-status gr-status"><span class="mono" id="grRound"></span><span id="grScore"></span></p>
+            </div>
+            <div class="gr-topics" id="grTopics" role="group" aria-label="選擇文法主題"></div>
+            <div class="gr-grid" id="grGrid">
+              <details class="gr-rule" id="grRule"><summary>文法小抄<span>先看重點再作答</span></summary><ul id="grRuleList"></ul></details>
+              <div class="cz-q gr-q" id="grQ" aria-live="polite"></div>
+            </div>
+            <div class="play-end" id="grEnd" hidden></div>
+            <div class="tool-cta play-cta" id="grCta" data-cta="CS-JH-EN-W01">
+              <div data-cta-book></div>
+              <p data-cta-text></p>
+              <div class="cta-btns">
+                <button class="btn btn-ghost" type="button" data-preview="CS-JH-EN-W01">免費試閱 3 頁</button>
+                <a class="btn btn-solid" href="#" data-buy="CS-JH-EN-W01" target="_blank" rel="noopener noreferrer">前往蝦皮購買</a>
+              </div>
+            </div>
+          </div>
+
         <!-- 作文體檢 -->
         <div class="play-panel" role="tabpanel" id="panelChecker" aria-labelledby="tabChecker" hidden>
+          <div class="lv-row">
+            <div class="seg" id="ckMode" role="group" aria-label="切換功能">
+              <button type="button" data-ck="check" aria-pressed="true">作文體檢</button>
+              <button type="button" data-ck="phrases" aria-pressed="false">升級句型</button>
+            </div>
+          </div>
+          <div class="pb" id="phraseBank" hidden>
+            <p class="panel-intro">同一個意思，國中、高中、進階三種寫法。例句都圍繞同一個題目「學生該不該用手機」，可以直接看出程度的差別。</p>
+            <div class="seg pb-filter" id="pbLevel" role="group" aria-label="只看某個程度">
+              <button type="button" data-pb="all" aria-pressed="true">全部</button>
+              <button type="button" data-pb="國中" aria-pressed="false">國中</button>
+              <button type="button" data-pb="高中" aria-pressed="false">高中</button>
+              <button type="button" data-pb="進階" aria-pressed="false">進階</button>
+            </div>
+            <div class="pb-list" id="pbList"></div>
+            <div class="tool-cta play-cta" data-cta="CS-MS-EN-T01">
+              <div data-cta-book></div>
+              <p>想看這些句型放進整篇作文：<strong>《國高中英文寫作分級實戰講義》</strong>16 個單元，每個題目都有國中、高中、進階三個程度的範文對照。</p>
+              <div class="cta-btns">
+                <button class="btn btn-ghost" type="button" data-preview="CS-MS-EN-T01">免費試閱 3 頁</button>
+                <a class="btn btn-solid" href="#" data-buy="CS-MS-EN-T01" target="_blank" rel="noopener noreferrer">前往蝦皮購買</a>
+              </div>
+            </div>
+          </div>
+          <div class="ck-main" id="ckMain">
           <p class="panel-intro">把作文貼進來，會標出重複太多次的簡單字並附上替換說法，也會檢查 although…but、there have 這類常見錯誤。</p>
         <div class="tool">
           <div class="tool-bar">
@@ -891,6 +951,7 @@
             </div>
           </aside>
         </div>
+          </div>
         </div>
       </div>
     </div>
