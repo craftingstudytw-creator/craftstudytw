@@ -33,7 +33,7 @@
         <a class="m-link" href="#cap">會考怎麼考<span aria-hidden="true">→</span></a>
         <a class="m-link" href="#about">關於琢學堂<span aria-hidden="true">→</span></a>
         <a class="m-link" href="#faq">常見問題<span aria-hidden="true">→</span></a>
-        <button class="m-link m-tool" type="button" data-open-drawer="tabCards" aria-haspopup="dialog" aria-controls="practiceDrawer">免費練習<span class="mono">單字・文法・克漏字・作文</span></button>
+        <button class="m-link m-tool" type="button" data-open-drawer="auto" aria-haspopup="dialog" aria-controls="practiceDrawer">免費練習<span class="mono">今日一題・單字・文法・克漏字</span></button>
         <div class="m-actions">
           <a class="btn btn-solid" href="#" data-channel="shopee" data-presale="上架通知我" data-presale-subject="上架通知" target="_blank" rel="noopener noreferrer">前往蝦皮賣場</a>
           <a class="btn btn-ghost" href="#" data-channel="line" target="_blank" rel="noopener noreferrer">加入官方 LINE</a>
@@ -50,7 +50,7 @@
           <p class="hero-pill"><span>國小・國中・高中｜108 課綱各版本適用</span></p>
           <h1 id="heroTitle"><span class="line"><span>自己讀，</span></span><span class="line"><span>也<em class="hl">讀得懂</em>的講義。</span></span></h1>
           <p class="hero-lede">琢學堂的講義從題目、詳解到排版都是自己寫的。A4 黑白印刷，詳解一步一步寫清楚。<span data-sale="on">現在有國小單字、國小與國中克漏字，以及國高中英文寫作，每一本都能先免費試閱 3 頁。</span><span data-sale="pre">第一批國小單字、國小與國中克漏字，以及國高中英文寫作正在製作，即將在蝦皮上架；現在每一本都能先免費試閱 3 頁。</span></p>
-          <p class="hero-lede-m">原創英文講義，詳解一步一步寫清楚。<span data-sale="pre"><br>即將上架，現在可以先免費試閱 3 頁。</span></p>
+          <p class="hero-lede-m">原創講義，詳解一步一步寫清楚。<span data-sale="pre"><br>即將上架，現在可以先免費試閱 3 頁。</span></p>
           <div class="stage-grid" aria-label="依年級找講義">
             <a class="stage" href="#catalog" data-goto-cat="EL" data-count-cat="EL"><span class="stage-k">國小</span><span class="stage-ar" aria-hidden="true">→</span></a>
             <a class="stage" href="#catalog" data-goto-cat="JH" data-count-cat="JH"><span class="stage-k">國中</span><span class="stage-ar" aria-hidden="true">→</span></a>
@@ -237,7 +237,7 @@
               </div>
               <div id="q-upcoming" class="faq-item">
                 <button class="faq-q" type="button" aria-expanded="false"><span class="q">未來還會推出哪些書？</span><span class="ic" aria-hidden="true"></span></button>
-                <div class="faq-a"><div><p>目前以英文系列為主，會陸續推出國中到大學、語言檢定與課外主題的教材，以及書桌文具、數位模板等選物。書目區的「出版預告」可以看到正在籌備的書，<span data-line-text="加入官方 LINE">來信留下想看的書目</span>，上架時就會收到通知。</p></div></div>
+                <div class="faq-a"><div><p>目前的書以英文為主，接下來會推出國中數學、理化、生物、地理，以及大學與語言檢定的教材；之後也會有課外主題、書桌文具和數位模板等選物。書目區的「出版預告」可以看到正在籌備的書，<span data-line-text="加入官方 LINE">來信留下想看的書目</span>，上架時就會收到通知。</p></div></div>
               </div>
             </div>
             <div class="faq-group" data-tab="購買與售後"><p class="faq-cat">購買與售後</p>
@@ -285,6 +285,10 @@
               </div>
             </div>
             <div class="faq-group" data-tab="免費練習"><p class="faq-cat">免費練習與作文體檢</p>
+              <div id="q-daily" class="faq-item">
+                <button class="faq-q" type="button" aria-expanded="false"><span class="q">「今日一題」是什麼？需要登入嗎？</span><span class="ic" aria-hidden="true"></span></button>
+                <div class="faq-a"><div><p>每天 00:00（台灣時間）換一題，國小、國中、高中各一題，從單字、文法和克漏字挑戰題輪流出，大家同一天拿到的是同一題。不用登入；答錯的題目會自動收進「錯題本」，連續練習的天數也會記下來，這些紀錄只存在你自己的這台裝置。<a href="#daily">打開今日一題</a></p></div></div>
+              </div>
               <div id="q-no-sound" class="faq-item">
                 <button class="faq-q" type="button" aria-expanded="false"><span class="q">免費練習按了發音卻沒有聲音？</span><span class="ic" aria-hidden="true"></span></button>
                 <div class="faq-a"><div><p>發音用的是手機或電腦內建的英文語音，不需要下載任何東西。iPhone 請先關掉側邊的靜音開關並調高音量；電腦請確認瀏覽器沒有被設成靜音。少數瀏覽器不支援語音，這時可以改用「看中文選字」模式練習。單字卡標記「我會了」的紀錄只存在你自己的瀏覽器裡，不會上傳。</p></div></div>
@@ -320,7 +324,7 @@
           <div>
             <p class="name">琢學堂｜CraftStudy</p>
             <p class="sub">升學複習・課外精進</p>
-            <p class="f-intro">國小到高中的原創英文講義，從題目、詳解到排版都自己編寫。</p>
+            <p class="f-intro">國小到高中的原創講義，從題目、詳解到排版都自己編寫。</p>
             <div class="f-mail">
               <a href="mailto:craftingstudytw@gmail.com" data-mail id="footerMail">craftingstudytw@gmail.com</a>
               <button type="button" id="copyMail">複製信箱</button>
@@ -335,6 +339,9 @@
               <li><a href="#catalog" data-goto-cat="EL">國小講義</a></li>
               <li><a href="#catalog" data-goto-cat="JH">國中講義</a></li>
               <li><a href="#catalog" data-goto-cat="MS">國中～高中講義</a></li>
+              <li><a href="#catalog" data-goto-cat="SH">高中講義</a></li>
+              <li><a href="#catalog" data-goto-cat="UNI">大學講義</a></li>
+              <li><a href="#catalog" data-goto-cat="EXAM">語言檢定</a></li>
               <li><a href="#upcoming" data-goto-cat="ALL">出版預告</a></li>
             </ul>
           </div>
@@ -353,6 +360,7 @@
           <div class="f-col">
             <p class="f-title">免費資源</p>
             <ul>
+              <li><button type="button" data-open-drawer="tabDaily" aria-haspopup="dialog" aria-controls="practiceDrawer">今日一題</button></li>
               <li><button type="button" data-open-drawer="tabCards" aria-haspopup="dialog" aria-controls="practiceDrawer">單字卡</button></li>
               <li><button type="button" data-open-drawer="tabListen" aria-haspopup="dialog" aria-controls="practiceDrawer">聽音辨字</button></li>
               <li><button type="button" data-open-drawer="tabCloze" aria-haspopup="dialog" aria-controls="practiceDrawer">克漏字挑戰</button></li>
@@ -411,7 +419,7 @@
   </div>
 
   <!-- ================= 免費練習夾層（側邊抽屜：選書、單字卡、聽音辨字、克漏字、作文體檢） ================= -->
-  <button class="side-tab" id="sideTab" type="button" data-open-drawer="tabCards" aria-haspopup="dialog" aria-controls="practiceDrawer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="1.5"/><path d="M8 10h8M8 14h5"/></svg><span>免費練習</span></button>
+  <button class="side-tab" id="sideTab" type="button" data-open-drawer="auto" aria-haspopup="dialog" aria-controls="practiceDrawer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="1.5"/><path d="M8 10h8M8 14h5"/></svg><span>免費練習</span></button>
   <!-- 會考怎麼考（夾層）：導覽列「會考」、首頁倒數的會考格、手機選單、頁尾、常見問題的連結才打開 -->
   <div class="drawer drawer-side drawer-cap" id="cap" role="dialog" aria-modal="true" aria-labelledby="capTitle" hidden>
     <div class="drawer-backdrop" data-side-close></div>
@@ -592,6 +600,7 @@
         </div>
       </div>
       <div class="play-tabs" role="tablist" aria-label="練習項目">
+        <button class="play-tab" type="button" role="tab" id="tabDaily" aria-controls="panelDaily" aria-selected="false" tabindex="-1"><b>今日一題</b><span>每天換一題</span></button>
         <button class="play-tab" type="button" role="tab" id="tabFinder" aria-controls="panelFinder" aria-selected="false" tabindex="-1"><b>幫我選書</b><span>點兩下就知道</span></button>
         <button class="play-tab" type="button" role="tab" id="tabCards" aria-controls="panelCards" aria-selected="true"><b>單字卡</b><span>國小到高中</span></button>
         <button class="play-tab" type="button" role="tab" id="tabListen" aria-controls="panelListen" aria-selected="false" tabindex="-1"><b>聽音辨字</b><span>國小・國中</span></button>
@@ -601,6 +610,24 @@
         <button class="play-tab" type="button" role="tab" id="tabBook" aria-controls="panelBook" aria-selected="false" tabindex="-1"><b>錯題本</b><span>答錯自動收集</span></button>
       </div>
       <div class="drawer-body" id="drawerBody">
+        <!-- 今日一題：每天 00:00（台灣時間）換一題，每個程度各一題；答錯的自動收進錯題本 -->
+        <div class="play-panel" role="tabpanel" id="panelDaily" aria-labelledby="tabDaily" hidden>
+          <div class="lv-row dq-row">
+            <div class="seg" id="dqLevel" role="group" aria-label="選擇程度"></div>
+            <p class="ls-status dq-status"><span id="dqDate"></span></p>
+          </div>
+          <div class="cz-q dq-q" id="dqBox" aria-live="polite"></div>
+          <div class="dq-after" id="dqAfter" hidden></div>
+          <div class="tool-cta play-cta" id="dqCta" data-cta="CS-JH-EN-W01" hidden>
+            <div data-cta-book></div>
+            <p data-cta-text></p>
+            <div class="cta-btns">
+              <button class="btn btn-ghost" type="button" data-preview="CS-JH-EN-W01">免費試閱 3 頁</button>
+              <a class="btn btn-solid" href="#" data-buy="CS-JH-EN-W01" target="_blank" rel="noopener noreferrer">前往蝦皮購買</a>
+            </div>
+          </div>
+        </div>
+
         <!-- 幫我選書 -->
         <div class="play-panel" role="tabpanel" id="panelFinder" aria-labelledby="tabFinder" hidden>
           <div class="finder" id="finder">
@@ -904,7 +931,7 @@
   </div>
 
   <!-- ================= 浮動按鈕 ================= -->
-  <div class="fab">
+  <div class="fab" role="complementary" aria-label="快速按鈕">
     <button class="fab-top" id="toTop" type="button" aria-label="回到頁首">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
     </button>

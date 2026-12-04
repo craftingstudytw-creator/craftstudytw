@@ -2882,3 +2882,30 @@ html:not(.is-presale) [data-sale="pre"], .is-presale [data-sale="on"] { display:
   .bk-filter { gap: 6px; }
   .bk-filter .chip { padding: 0 13px; min-height: 38px; font-size: .875rem; }
 }
+
+/* ==========================================================================
+   v33：今日一題、分頁列提示
+   ========================================================================== */
+/* 分頁列在手機上左右滑：兩邊還有分頁時淡出邊緣；鍵盤焦點框畫在分頁裡面，不會被切掉 */
+.drawer .play-tabs.is-more-r { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 56px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 56px), transparent); }
+.drawer .play-tabs.is-more-l { -webkit-mask-image: linear-gradient(to left, #000 calc(100% - 56px), transparent); mask-image: linear-gradient(to left, #000 calc(100% - 56px), transparent); }
+.drawer .play-tabs.is-more-l.is-more-r { -webkit-mask-image: linear-gradient(to right, transparent, #000 56px, #000 calc(100% - 56px), transparent); mask-image: linear-gradient(to right, transparent, #000 56px, #000 calc(100% - 56px), transparent); }
+.drawer .play-tab:focus-visible { outline-offset: -4px; }
+
+/* 今日一題 */
+.dq-status { color: var(--muted); }
+.dq-q { max-width: 760px; }
+.dq-q .cz-qh { font-size: .9375rem; color: var(--muted); }
+.dq-q .dq-card { margin-bottom: 0; }
+.dq-q .cz-fb .vq-say { margin-top: 12px; }
+.dq-after { max-width: 760px; margin-top: 16px; padding: 18px 20px; border: 1px solid var(--rule); border-radius: var(--r-lg); background: #fff; animation: frIn .4s var(--ease); }
+.dq-done { margin: 0; color: var(--charcoal); line-height: 1.85; }
+.dq-done b { display: block; margin-bottom: 2px; color: var(--ink); font-size: 1.0625rem; letter-spacing: .04em; }
+.dq-btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+.dq-btns .btn { min-height: 46px; }
+@media (min-width: 820px) { .dq-row, .dq-q, .dq-after { max-width: 760px; margin-left: auto; margin-right: auto; } }
+@media (max-width: 479px) { .dq-btns { gap: 8px; } .dq-btns .btn { flex: 1 1 0; min-width: 0; padding-left: 10px; padding-right: 10px; } .dq-btns .btn-solid { flex-basis: 100%; } .dq-after { padding: 16px; } }
+@media (max-width: 374px) { .dq-btns .btn { flex-basis: 100%; } }
+
+/* 電腦版右側「免費練習」標籤：今日一題還沒做的小點 */
+.side-tab.has-new::before { content: ''; position: absolute; top: 9px; left: 9px; width: 7px; height: 7px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 2px var(--accent); }
