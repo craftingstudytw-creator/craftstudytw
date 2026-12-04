@@ -2254,3 +2254,11 @@ a.cd-item:hover .cd-go { color: var(--ink); }
 .faq-a a[data-channel] { color: var(--ink); text-decoration: underline; text-underline-offset: .3em; text-decoration-thickness: 1px; }
 /* 團購試算：還沒在網站上標價的書，說明裡的蝦皮賣場連結 */
 .calc-off-note a { color: var(--ink); text-decoration: underline; text-underline-offset: .3em; text-decoration-thickness: 1px; }
+/* ===== v14.1：書還在製作（即將上架）===== */
+/* 兩種說法只顯示一種：上架前（html.is-presale）藏「已上架」的文字，上架後藏「上架前」的文字 */
+html:not(.is-presale) [data-sale="pre"], .is-presale [data-sale="on"] { display: none !important; }
+/* 書封左上角的「即將上架」：白底深色框，比一般標籤清楚 */
+.card-badge.is-coming { background: #fff; border-color: var(--ink); color: var(--ink); font-weight: 600; }
+/* 價格前的「預計售價」「預計」 */
+.price-pre { font-size: .8125rem; color: var(--muted); letter-spacing: .04em; }
+.pre-tag { align-self: center; font-size: .75rem; line-height: 1; padding: 4px 8px; border: 1px solid var(--rule-strong); border-radius: 999px; color: var(--charcoal); background: #fff; }

@@ -23,7 +23,7 @@
         <a href="#standards" data-spy="standards">關於琢學堂</a>
         <a href="#faq" data-spy="faq">常見問題</a>
       </nav>
-      <a class="btn btn-solid header-cta" href="#" data-channel="shopee" target="_blank" rel="noopener noreferrer">蝦皮賣場</a>
+      <a class="btn btn-solid header-cta" href="#" data-channel="shopee" data-presale="上架通知" data-presale-subject="上架通知" target="_blank" rel="noopener noreferrer">蝦皮賣場</a>
       <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="mobileNav" aria-label="開啟選單"><span></span><span></span></button>
     </div>
     <nav class="mobile-nav" id="mobileNav" aria-label="手機選單" hidden>
@@ -35,7 +35,7 @@
         <a class="m-link" href="#faq">常見問題<span aria-hidden="true">→</span></a>
         <button class="m-link m-tool" type="button" data-open-drawer="tabCards" aria-haspopup="dialog" aria-controls="practiceDrawer">免費練習<span class="mono">單字卡・克漏字・作文體檢</span></button>
         <div class="m-actions">
-          <a class="btn btn-solid" href="#" data-channel="shopee" target="_blank" rel="noopener noreferrer">前往蝦皮賣場</a>
+          <a class="btn btn-solid" href="#" data-channel="shopee" data-presale="上架通知我" data-presale-subject="上架通知" target="_blank" rel="noopener noreferrer">前往蝦皮賣場</a>
           <a class="btn btn-ghost" href="#" data-channel="line" target="_blank" rel="noopener noreferrer">加入官方 LINE</a>
         </div>
       </div>
@@ -49,8 +49,8 @@
         <div class="hero-copy">
           <p class="hero-pill"><span>國小・國中・高中英文｜108 課綱各版本適用</span></p>
           <h1 id="heroTitle"><span class="line"><span>自己讀，</span></span><span class="line"><span>也<em class="hl">讀得懂</em>的講義。</span></span></h1>
-          <p class="hero-lede">琢學堂的講義從題目、詳解到排版都是自己寫的。A4 黑白印刷，詳解一步一步寫清楚。現在有國小單字、國小與國中克漏字，以及國高中英文寫作，每一本都能先免費試閱 3 頁。</p>
-          <p class="hero-lede-m">原創英文講義，詳解一步一步寫清楚。<br>每一本都能先免費試閱 3 頁。</p>
+          <p class="hero-lede">琢學堂的講義從題目、詳解到排版都是自己寫的。A4 黑白印刷，詳解一步一步寫清楚。<span data-sale="on">現在有國小單字、國小與國中克漏字，以及國高中英文寫作，每一本都能先免費試閱 3 頁。</span><span data-sale="pre">第一批國小單字、國小與國中克漏字，以及國高中英文寫作正在製作，即將在蝦皮上架；現在每一本都能先免費試閱 3 頁。</span></p>
+          <p class="hero-lede-m">原創英文講義，詳解一步一步寫清楚。<br><span data-sale="on">每一本都能先免費試閱 3 頁。</span><span data-sale="pre">即將上架，現在可以先免費試閱 3 頁。</span></p>
           <div class="stage-grid" aria-label="依年級找講義">
             <a class="stage" href="#catalog" data-goto-cat="EL"><span class="stage-k">國小</span><span class="stage-d">單字・克漏字</span><span class="stage-n" data-count-cat="EL">2 本講義</span><span class="stage-ar" aria-hidden="true">→</span></a>
             <a class="stage" href="#catalog" data-goto-cat="JH"><span class="stage-k">國中</span><span class="stage-d">會考克漏字</span><span class="stage-n" data-count-cat="JH">1 本講義</span><span class="stage-ar" aria-hidden="true">→</span></a>
@@ -227,21 +227,21 @@
         <div class="plans-grid">
           <article class="plan reveal">
             <h3>單本</h3>
-            <p class="plan-price"><span class="big" id="planSingleFrom">NT$ 349</span><span class="unit">起</span></p>
+            <p class="plan-price"><span class="pre-tag" data-sale="pre">預計</span><span class="big" id="planSingleFrom">NT$ 349</span><span class="unit">起</span></p>
             <ul class="checklist">
-              <li>在蝦皮官方賣場下單</li>
+              <li><span data-sale="pre">上架後</span>在蝦皮官方賣場下單</li>
               <li>可以超商取貨付款</li>
               <li>用氣泡紙和護角包好再寄出</li>
             </ul>
             <div class="plan-actions">
-              <a class="btn btn-ghost btn-block" href="#" data-channel="shopee" target="_blank" rel="noopener noreferrer">去蝦皮賣場</a>
+              <a class="btn btn-ghost btn-block" href="#" data-channel="shopee" data-presale="上架通知我" data-presale-subject="上架通知" target="_blank" rel="noopener noreferrer">去蝦皮賣場</a>
             </div>
           </article>
 
           <article class="plan plan-featured reveal">
             <span class="plan-flag">推薦</span>
             <h3>雙冊套組</h3>
-            <p class="plan-price"><s id="planBundleOld">NT$ 779</s><span class="big" id="planBundleNow">NT$ 669</span></p>
+            <p class="plan-price"><span class="pre-tag" data-sale="pre">預計</span><s id="planBundleOld" data-sale="on">NT$ 779</s><span class="big" id="planBundleNow">NT$ 669</span></p>
             <ul class="checklist">
               <li>克漏字題本＋寫作講義</li>
               <li id="planBundleSave">比單本特惠價分開買再省 NT$ 39</li>
@@ -461,7 +461,7 @@
             <div class="faq-group"><p class="faq-cat">購買與付款</p>
               <div id="q-how-to-buy" class="faq-item">
                 <button class="faq-q" type="button" aria-expanded="false"><span class="q">要怎麼購買？需要註冊會員嗎？</span><span class="ic" aria-hidden="true"></span></button>
-                <div class="faq-a"><div><p>不需要註冊。請點書目卡片上的「前往蝦皮購買」，在<a href="#" data-channel="shopee" target="_blank" rel="noopener noreferrer">蝦皮官方賣場</a>下單<span data-needs="pdf">；PDF 電子檔請點「前往 Portaly 購買」</span>。本網站不設會員、不蒐集個人資料，付款都在蝦皮<span data-needs="pdf">與 Portaly </span>等第三方平台完成。</p></div></div>
+                <div class="faq-a"><div><p>不需要註冊。<span data-sale="pre">講義還在製作中，上架後會在<a href="#" data-channel="shopee" target="_blank" rel="noopener noreferrer">蝦皮官方賣場</a>販售；現在可以先點書目卡片上的「上架通知我」寄信登記，上架時會通知你</span><span data-sale="on">請點書目卡片上的「前往蝦皮購買」，在<a href="#" data-channel="shopee" target="_blank" rel="noopener noreferrer">蝦皮官方賣場</a>下單</span><span data-needs="pdf">；PDF 電子檔請點「前往 Portaly 購買」</span>。本網站不設會員、不蒐集個人資料，付款都在蝦皮<span data-needs="pdf">與 Portaly </span>等第三方平台完成。</p></div></div>
               </div>
               <div id="q-cod" class="faq-item">
                 <button class="faq-q" type="button" aria-expanded="false"><span class="q">購買實體書支援貨到付款嗎？</span><span class="ic" aria-hidden="true"></span></button>

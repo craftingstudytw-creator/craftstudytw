@@ -33,6 +33,8 @@
 
   <script>
 /*__CONFIG__*/
+/* 書都還沒上架（status 都是 '即將上架'）時，先在 <html> 加上 is-presale，首頁文字一開始就顯示「即將上架」的版本、不會閃一下 */
+try { if (!PRODUCTS.some(function (p) { return p.show !== false && !/籌備|即將/.test(p.status || '') && (p.format === 'print' || p.format === 'pdf'); })) document.documentElement.classList.add('is-presale'); } catch (e) {}
   </script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
