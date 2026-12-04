@@ -19,7 +19,7 @@
       <nav class="main-nav" aria-label="主要導覽">
         <a href="#catalog" data-spy="catalog">全部教材</a>
         <a href="#plans" data-spy="plans">價格與團購</a>
-        <a href="#cap" data-spy="cap">會考</a>
+        <a href="#cap">會考</a>
         <a href="#about">關於琢學堂</a>
         <a href="#faq" data-spy="faq">常見問題</a>
       </nav>
@@ -264,110 +264,16 @@
             <div class="plan-actions">
               <a class="btn btn-solid btn-block" href="#" data-channel="line" data-alt="來信洽詢團購" data-alt-subject="團購洽詢" target="_blank" rel="noopener noreferrer">加 LINE 洽詢團購</a>
               <button class="btn btn-ghost btn-block" type="button" id="copyGroupText">複製揪團訊息</button>
+              <a class="btn btn-text plan-calc" href="#calc">團購試算：算總金額和平均每本 →</a>
               <button class="btn btn-text plan-print" type="button" id="printSignup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 9V3.5h10V9"/><rect x="3.5" y="9" width="17" height="8" rx="1.5"/><path d="M7 14h10v6.5H7z"/></svg>列印團購登記表（可存 PDF）</button>
             </div>
           </article>
         </div>
 
-        <div class="calc reveal" id="calc">
-          <div class="calc-head">
-            <h3>團購試算</h3>
-            <p>按 ＋ － 選本數，運費和折扣會自動算好，算完可以直接複製清單。</p>
-          </div>
-          <div class="calc-grid">
-            <ul class="calc-rows" id="calcRows"></ul>
-            <aside class="calc-sum" aria-live="polite">
-              <div class="calc-track" aria-hidden="true">
-                <div class="calc-fill" id="calcFill"></div>
-                <span class="calc-mark" style="left:50%"><i></i>5 本免運</span>
-                <span class="calc-mark" style="left:100%"><i></i>10 本 9 折</span>
-              </div>
-              <p class="calc-next" id="calcNext"></p>
-              <dl class="calc-lines" id="calcLines"></dl>
-              <div class="calc-actions">
-                <button class="btn btn-solid btn-block" type="button" id="calcCopy">複製這份清單</button>
-                <a class="btn btn-ghost btn-block" href="#" id="calcMail">寄信詢問這份團購</a>
-              </div>
-              <p class="calc-note">試算以單本特價計算，實際金額以下單頁面為準。</p>
-            </aside>
-          </div>
-        </div>
         <p class="plan-note">不同的書可以合起來算本數。數量、取貨門市和寄出時間，<span data-line-text="可以先用官方 LINE">可以先來信</span>確認再下單。</p>
       </div>
     </section>
 
-    <!-- ================= 區塊 6｜關於琢學堂（編寫流程四道把關） ================= -->
-    <section class="section section-cap" id="cap" aria-labelledby="capTitle">
-      <div class="container">
-        <header class="section-head reveal">
-          <h2 id="capTitle"><span data-cap-year>116</span> 會考怎麼考</h2>
-          <p class="section-desc"><span data-cap-dates>2027 年 5 月 15、16 日（六、日）</span>兩天，考 5 科加寫作測驗。</p>
-        </header>
-        <div class="cap-grid reveal">
-          <article class="cap-card cap-sched" aria-labelledby="capDaysTitle">
-            <div class="cap-h"><h3 id="capDaysTitle">兩天考程與題數</h3><span class="cap-en-tip"><i aria-hidden="true"></i>灰底是英語科</span></div>
-            <div class="cap-days">
-              <div class="cap-day">
-                <p class="cap-dh">第一天<span data-cap-day="1">5/15（六）</span></p>
-                <ol class="cap-rows">
-                  <li><span class="cap-t">08:30–09:40</span><span class="cap-s"><b>社會</b><i>4 選 1・50～60 題</i></span><span class="cap-m">70 分鐘</span></li>
-                  <li><span class="cap-t">10:30–11:50</span><span class="cap-s"><b>數學</b><i>選擇 23～28 題＋非選 2 題</i></span><span class="cap-m">80 分鐘</span></li>
-                  <li><span class="cap-t">13:50–15:00</span><span class="cap-s"><b>國文</b><i>4 選 1・38～46 題</i></span><span class="cap-m">70 分鐘</span></li>
-                  <li><span class="cap-t">15:50–16:40</span><span class="cap-s"><b>寫作測驗</b><i>引導寫作 1 篇</i></span><span class="cap-m">50 分鐘</span></li>
-                </ol>
-              </div>
-              <div class="cap-day">
-                <p class="cap-dh">第二天<span data-cap-day="2">5/16（日）</span></p>
-                <ol class="cap-rows">
-                  <li><span class="cap-t">08:30–09:40</span><span class="cap-s"><b>自然</b><i>4 選 1・45～55 題</i></span><span class="cap-m">70 分鐘</span></li>
-                  <li class="is-en"><span class="cap-t">10:30–11:30</span><span class="cap-s"><b>英語（閱讀）</b><i>4 選 1・40～45 題</i></span><span class="cap-m">60 分鐘</span></li>
-                  <li class="is-en"><span class="cap-t">12:05–12:30</span><span class="cap-s"><b>英語（聽力）</b><i>3 選 1・20～30 題</i></span><span class="cap-m">25 分鐘</span></li>
-                </ol>
-              </div>
-            </div>
-            <p class="cap-note">時間照 115 年考程、題數是官方公布的範圍；116 年以簡章為準。</p>
-          </article>
-          <article class="cap-card cap-score" aria-labelledby="capScoreTitle">
-            <h3 id="capScoreTitle">成績怎麼算</h3>
-            <div class="cs-grid">
-              <div class="cs-block">
-                <p class="cs-k">3 個等級</p>
-                <ul class="cap-levels">
-                  <li><b>精熟</b><span>A++</span><span>A+</span><span>A</span></li>
-                  <li><b>基礎</b><span>B++</span><span>B+</span><span>B</span></li>
-                  <li><b>待加強</b><span>C</span></li>
-                </ul>
-                <p class="cs-d">5 科都這樣分；A++ 是精熟的前 25%，A+ 是前 26～50%，B++、B+ 同理。</p>
-              </div>
-              <div class="cs-block">
-                <p class="cs-k">英語、數學怎麼合分</p>
-                <div class="wt">
-                  <p class="wt-k">英語</p>
-                  <div class="wt-bar" aria-hidden="true"><i class="w80"></i></div>
-                  <p class="wt-l"><span class="on">閱讀 80%</span><span>聽力 20%</span></p>
-                </div>
-                <div class="wt">
-                  <p class="wt-k">數學</p>
-                  <div class="wt-bar" aria-hidden="true"><i class="w85"></i></div>
-                  <p class="wt-l"><span class="on">選擇題 85%</span><span>非選擇題 15%</span></p>
-                </div>
-              </div>
-              <div class="cs-block">
-                <p class="cs-k">另外要知道</p>
-                <ul class="cap-points">
-                  <li><b>寫作測驗</b>一到六級分，和國文分開計。</li>
-                  <li><b>不考特定版本</b>依十二年國教課綱命題（考綱不考本）；英語以課綱的最基本 1,200 字詞為基礎。</li>
-                </ul>
-              </div>
-            </div>
-          </article>
-        </div>
-        <div class="cap-foot reveal">
-          <p class="cap-src">整理自<a href="https://cap.rcpet.edu.tw/" target="_blank" rel="noopener">國中教育會考網站</a>的公告資料。</p>
-          <p class="cap-cta" data-cap-cta>準備英語閱讀？<button class="cap-link" type="button" data-preview="CS-JH-EN-W01">免費試閱《國中英文時事素養克漏字》→</button></p>
-        </div>
-      </div>
-    </section>
 
 
     <!-- ================= 區塊 7｜常見問題 ================= -->
@@ -593,16 +499,134 @@
 
   <!-- ================= 免費練習夾層（側邊抽屜：選書、單字卡、聽音辨字、克漏字、作文體檢） ================= -->
   <button class="side-tab" id="sideTab" type="button" data-open-drawer="tabCards" aria-haspopup="dialog" aria-controls="practiceDrawer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="1.5"/><path d="M8 10h8M8 14h5"/></svg><span>免費練習</span></button>
+  <!-- 會考怎麼考（夾層）：導覽列「會考」、首頁倒數的會考格、手機選單、頁尾、常見問題的連結才打開 -->
+  <div class="drawer drawer-side drawer-cap" id="cap" role="dialog" aria-modal="true" aria-labelledby="capTitle" hidden>
+    <div class="drawer-backdrop" data-side-close></div>
+    <div class="drawer-panel">
+      <div class="drawer-head">
+        <div>
+          <h2 id="capTitle"><span data-cap-year>116</span> 會考怎麼考</h2>
+          <p><span data-cap-dates>2027 年 5 月 15、16 日（六、日）</span>兩天，考 5 科加寫作測驗。</p>
+        </div>
+        <button class="icon-btn drawer-close" type="button" data-side-close aria-label="關閉會考怎麼考"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      </div>
+      <div class="drawer-body" tabindex="0" aria-label="會考怎麼考內容">
+        <div class="side-body">
+        <div class="cap-grid">
+          <article class="cap-card cap-sched" aria-labelledby="capDaysTitle">
+            <div class="cap-h"><h3 id="capDaysTitle">兩天考程與題數</h3><span class="cap-en-tip"><i aria-hidden="true"></i>灰底是英語科</span></div>
+            <div class="cap-days">
+              <div class="cap-day">
+                <p class="cap-dh">第一天<span data-cap-day="1">5/15（六）</span></p>
+                <ol class="cap-rows">
+                  <li><span class="cap-t">08:30–09:40</span><span class="cap-s"><b>社會</b><i>4 選 1・50～60 題</i></span><span class="cap-m">70 分鐘</span></li>
+                  <li><span class="cap-t">10:30–11:50</span><span class="cap-s"><b>數學</b><i>選擇 23～28 題＋非選 2 題</i></span><span class="cap-m">80 分鐘</span></li>
+                  <li><span class="cap-t">13:50–15:00</span><span class="cap-s"><b>國文</b><i>4 選 1・38～46 題</i></span><span class="cap-m">70 分鐘</span></li>
+                  <li><span class="cap-t">15:50–16:40</span><span class="cap-s"><b>寫作測驗</b><i>引導寫作 1 篇</i></span><span class="cap-m">50 分鐘</span></li>
+                </ol>
+              </div>
+              <div class="cap-day">
+                <p class="cap-dh">第二天<span data-cap-day="2">5/16（日）</span></p>
+                <ol class="cap-rows">
+                  <li><span class="cap-t">08:30–09:40</span><span class="cap-s"><b>自然</b><i>4 選 1・45～55 題</i></span><span class="cap-m">70 分鐘</span></li>
+                  <li class="is-en"><span class="cap-t">10:30–11:30</span><span class="cap-s"><b>英語（閱讀）</b><i>4 選 1・40～45 題</i></span><span class="cap-m">60 分鐘</span></li>
+                  <li class="is-en"><span class="cap-t">12:05–12:30</span><span class="cap-s"><b>英語（聽力）</b><i>3 選 1・20～30 題</i></span><span class="cap-m">25 分鐘</span></li>
+                </ol>
+              </div>
+            </div>
+            <p class="cap-note">時間照 115 年考程、題數是官方公布的範圍；116 年以簡章為準。</p>
+          </article>
+          <article class="cap-card cap-score" aria-labelledby="capScoreTitle">
+            <h3 id="capScoreTitle">成績怎麼算</h3>
+            <div class="cs-grid">
+              <div class="cs-block">
+                <p class="cs-k">3 個等級</p>
+                <ul class="cap-levels">
+                  <li><b>精熟</b><span>A++</span><span>A+</span><span>A</span></li>
+                  <li><b>基礎</b><span>B++</span><span>B+</span><span>B</span></li>
+                  <li><b>待加強</b><span>C</span></li>
+                </ul>
+                <p class="cs-d">5 科都這樣分；A++ 是精熟的前 25%，A+ 是前 26～50%，B++、B+ 同理。</p>
+              </div>
+              <div class="cs-block">
+                <p class="cs-k">英語、數學怎麼合分</p>
+                <div class="wt">
+                  <p class="wt-k">英語</p>
+                  <div class="wt-bar" aria-hidden="true"><i class="w80"></i></div>
+                  <p class="wt-l"><span class="on">閱讀 80%</span><span>聽力 20%</span></p>
+                </div>
+                <div class="wt">
+                  <p class="wt-k">數學</p>
+                  <div class="wt-bar" aria-hidden="true"><i class="w85"></i></div>
+                  <p class="wt-l"><span class="on">選擇題 85%</span><span>非選擇題 15%</span></p>
+                </div>
+              </div>
+              <div class="cs-block">
+                <p class="cs-k">另外要知道</p>
+                <ul class="cap-points">
+                  <li><b>寫作測驗</b>一到六級分，和國文分開計。</li>
+                  <li><b>不考特定版本</b>依十二年國教課綱命題（考綱不考本）；英語以課綱的最基本 1,200 字詞為基礎。</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+        </div>
+        <div class="cap-foot">
+          <p class="cap-src">整理自<a href="https://cap.rcpet.edu.tw/" target="_blank" rel="noopener">國中教育會考網站</a>的公告資料。</p>
+          <p class="cap-cta" data-cap-cta>準備英語閱讀？<button class="cap-link" type="button" data-preview="CS-JH-EN-W01">免費試閱《國中英文時事素養克漏字》→</button></p>
+        </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 團購試算（夾層）：「價格與團購 → 班級團購」卡片、頁尾的「團購試算」才打開 -->
+  <div class="drawer drawer-side drawer-calc" id="calc" role="dialog" aria-modal="true" aria-labelledby="calcTitle" hidden>
+    <div class="drawer-backdrop" data-side-close></div>
+    <div class="drawer-panel">
+      <div class="drawer-head">
+        <div>
+          <h2 id="calcTitle">團購試算</h2>
+          <p>按 ＋ － 選本數，運費和折扣會自動算好，算完可以直接複製清單。</p>
+        </div>
+        <button class="icon-btn drawer-close" type="button" data-side-close aria-label="關閉團購試算"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      </div>
+      <div class="drawer-body" tabindex="0" aria-label="團購試算內容">
+        <div class="side-body">
+          <div class="calc">
+          <div class="calc-grid">
+            <ul class="calc-rows" id="calcRows"></ul>
+            <aside class="calc-sum" aria-live="polite">
+              <div class="calc-track" aria-hidden="true">
+                <div class="calc-fill" id="calcFill"></div>
+                <span class="calc-mark" style="left:50%"><i></i>5 本免運</span>
+                <span class="calc-mark" style="left:100%"><i></i>10 本 9 折</span>
+              </div>
+              <p class="calc-next" id="calcNext"></p>
+              <dl class="calc-lines" id="calcLines"></dl>
+              <div class="calc-actions">
+                <button class="btn btn-solid btn-block" type="button" id="calcCopy">複製這份清單</button>
+                <a class="btn btn-ghost btn-block" href="#" id="calcMail">寄信詢問這份團購</a>
+              </div>
+              <p class="calc-note">試算以單本特價計算，實際金額以下單頁面為準。</p>
+            </aside>
+          </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- 關於琢學堂（夾層）：主畫面不放，點導覽列「關於琢學堂」、手機選單或頁尾才打開 -->
-  <div class="drawer drawer-about" id="aboutDrawer" role="dialog" aria-modal="true" aria-labelledby="aboutTitle" hidden>
-    <div class="drawer-backdrop" data-about-close></div>
+  <div class="drawer drawer-side drawer-about" id="aboutDrawer" role="dialog" aria-modal="true" aria-labelledby="aboutTitle" hidden>
+    <div class="drawer-backdrop" data-side-close></div>
     <div class="drawer-panel">
       <div class="drawer-head">
         <div>
           <h2 id="aboutTitle">關於琢學堂</h2>
           <p class="about-editor"><span>策劃人</span>來自國立臺灣師範大學資訊工程學系</p>
         </div>
-        <button class="icon-btn drawer-close" type="button" data-about-close aria-label="關閉關於琢學堂"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+        <button class="icon-btn drawer-close" type="button" data-side-close aria-label="關閉關於琢學堂"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
       </div>
       <div class="drawer-body" tabindex="0" aria-label="關於琢學堂內容">
         <div class="about-body">

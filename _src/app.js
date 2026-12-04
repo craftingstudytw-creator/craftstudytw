@@ -1735,7 +1735,12 @@
     var books = SHOWN.filter(function (p) { return p.format === 'print' && !isSoon(p); });
     var priced = books.filter(hasPrice);
     var calcBox = $('#calc');
-    if (!priced.length) { if (calcBox) calcBox.hidden = true; return; }
+    if (!priced.length) {
+      // 沒有標價的書可以算：試算夾層和所有入口都藏起來
+      if (calcBox) calcBox.hidden = true;
+      $$('a[href="#calc"]').forEach(function (a) { (a.parentElement && a.parentElement.tagName === 'LI' ? a.parentElement : a).hidden = true; });
+      return;
+    }
     var qty = {};
     priced.forEach(function (p) { qty[p.sku] = 0; });
     var unpriced = books.filter(function (p) { return !hasPrice(p); });
@@ -2134,55 +2139,67 @@
     fromHash();
   }
 
-  /* ---------- 關於琢學堂（夾層） ---------- */
-  // 主畫面不放「關於」；點導覽列、手機選單、頁尾的「關於琢學堂」（#about，舊連結 #standards 也可以）才從側邊打開
-  function initAboutDrawer() {
-    var dr = $('#aboutDrawer');
-    if (!dr) return;
-    var panel = $('.drawer-panel', dr), opener = null, timer = 0;
-    function isOpen() { return !dr.hidden && dr.classList.contains('is-open'); }
+  /* ---------- 收起來的內容（夾層）：關於琢學堂、會考怎麼考、團購試算 ---------- */
+  // 主畫面不放這三塊；點對應的連結（#about、#cap、#calc，舊連結 #standards 也可以）才從側邊（手機從下方）打開
+  function initSideDrawers() {
+    var SIDES = [
+      { el: $('#aboutDrawer'), hashes: ['#about', '#standards'] },
+      { el: $('#cap'), hashes: ['#cap'] },
+      { el: $('#calc'), hashes: ['#calc'] }
+    ].filter(function (d) { return d.el && d.el.classList.contains('drawer'); });
+    if (!SIDES.length) return;
+    var cur = null, opener = null;
+    function find(h) { return SIDES.filter(function (d) { return d.hashes.indexOf(h) >= 0; })[0] || null; }
     function setHash(h) { try { history.replaceState(null, '', location.pathname + location.search + (h || '')); } catch (e) { /* ignore */ } }
-    function open(from) {
+    function hide(d, keepLock) {
+      var dr = d.el;
+      dr.classList.remove('is-open');
+      if (!keepLock) lockScroll(false);
+      clearTimeout(d.t);
+      d.t = setTimeout(function () { if (!dr.classList.contains('is-open')) dr.hidden = true; }, RM ? 0 : 420);
+    }
+    function open(d, from) {
       if (drawerApi) drawerApi.close();
       var mn = $('#mobileNav'), mt = $('#menuToggle');
       if (mn && !mn.hidden && mt) mt.click();
-      clearTimeout(timer);
-      if (!isOpen()) {
-        opener = from || document.activeElement;
-        dr.hidden = false;
-        lockScroll(true);
-        void dr.offsetWidth;
-        dr.classList.add('is-open');
-      }
-      setHash('#about');
-      setTimeout(function () { var c = $('.drawer-close', dr); if (c) c.focus({ preventScroll: true }); }, RM ? 0 : 320);
+      if (cur === d) return;
+      if (cur) hide(cur, true); else { opener = from || document.activeElement; lockScroll(true); }
+      cur = d;
+      clearTimeout(d.t);
+      d.el.hidden = false;
+      void d.el.offsetWidth;
+      d.el.classList.add('is-open');
+      setHash(d.hashes[0]);
+      d.el.querySelector('.drawer-body').scrollTop = 0;
+      setTimeout(function () { var c = $('.drawer-close', d.el); if (c) c.focus({ preventScroll: true }); }, RM ? 0 : 320);
     }
     function close() {
-      if (dr.hidden) return;
-      dr.classList.remove('is-open');
-      lockScroll(false);
+      if (!cur) return;
+      hide(cur, false);
+      cur = null;
       setHash('');
-      timer = setTimeout(function () { dr.hidden = true; }, RM ? 0 : 420);
       if (opener && opener.focus && document.contains(opener)) { try { opener.focus({ preventScroll: true }); } catch (e) { /* ignore */ } }
     }
     document.addEventListener('click', function (e) {
-      var a = e.target.closest ? e.target.closest('a[href="#about"], a[href="#standards"]') : null;
-      if (a) { e.preventDefault(); open(a); }
+      var a = e.target.closest ? e.target.closest('a[href^="#"]') : null;
+      var d = a ? find(a.getAttribute('href')) : null;
+      if (d) { e.preventDefault(); open(d, a); }
     });
-    $$('[data-about-close]', dr).forEach(function (b) { b.addEventListener('click', close); });
+    SIDES.forEach(function (d) { $$('[data-side-close]', d.el).forEach(function (b) { b.addEventListener('click', close); }); });
     document.addEventListener('keydown', function (e) {
-      if (!isOpen()) return;
-      var vp = $('#viewPick'), mm = $('#mailModal');
-      if ((vp && !vp.hidden) || (mm && !mm.hidden)) return;
+      if (!cur) return;
+      var tops = ['#viewPick', '#mailModal', '#pvModal', '#copyModal'].map(function (q) { return $(q); });
+      if (tops.some(function (m) { return m && !m.hidden; })) return; // 上面還有彈窗時，先交給它處理
       if (e.key === 'Escape') { e.preventDefault(); e.stopImmediatePropagation(); close(); }
-      else if (e.key === 'Tab') { e.stopImmediatePropagation(); trapFocus(e, panel); }
+      else if (e.key === 'Tab') { e.stopImmediatePropagation(); trapFocus(e, $('.drawer-panel', cur.el)); }
     }, true);
-    var head = $('.drawer-head', dr), sy = 0;
-    if (head) {
+    SIDES.forEach(function (d) {
+      var head = $('.drawer-head', d.el), sy = 0;
+      if (!head) return;
       head.addEventListener('touchstart', function (e) { sy = e.touches[0].clientY; }, { passive: true });
       head.addEventListener('touchend', function (e) { if (e.changedTouches[0].clientY - sy > 70) close(); }, { passive: true });
-    }
-    function fromHash() { if (location.hash === '#about' || location.hash === '#standards') open(null); }
+    });
+    function fromHash() { var d = find(location.hash); if (d) open(d, null); }
     window.addEventListener('hashchange', fromHash);
     fromHash();
   }
@@ -2412,7 +2429,7 @@
   later('書封傾斜', initTilt);
   later('結構化資料', injectJsonLd);
   safe('免費練習夾層', initDrawer);
-  safe('關於琢學堂夾層', initAboutDrawer);
+  safe('收起來的內容（夾層）', initSideDrawers);
   safe('分享試閱連結', openFromUrl);
   scheduleLater();
 })();

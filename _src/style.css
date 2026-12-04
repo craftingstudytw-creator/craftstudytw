@@ -2299,3 +2299,15 @@ html:not(.is-presale) [data-sale="pre"], .is-presale [data-sale="on"] { display:
   .drawer-about .as-item + .as-item { border-left: 1px solid var(--rule); }
 }
 
+/* ===== v18：會考怎麼考、團購試算也收進夾層 ===== */
+.drawer-cap .drawer-panel { width: min(1080px, 100%); }
+.drawer-calc .drawer-panel { width: min(960px, 100%); }
+.drawer-cap .drawer-head h2 { font-size: 1.5rem; }
+.side-body { padding: 20px 16px 40px; }
+.drawer-cap .side-body { background: var(--paper); min-height: 100%; }
+.drawer-calc .calc { margin-top: 0; box-shadow: none; }
+.drawer-calc .calc-note { margin-bottom: 0; }
+.plan-calc { display: block; width: 100%; margin-top: 4px; text-align: center; }
+@media (min-width: 768px) {
+  .side-body { padding: 28px 32px 48px; }
+}
