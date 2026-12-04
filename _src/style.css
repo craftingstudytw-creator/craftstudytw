@@ -2659,8 +2659,12 @@ html:not(.is-presale) [data-sale="pre"], .is-presale [data-sale="on"] { display:
 }
 /* 小筆電（960–1199）：右欄加寬，四本書排一列，按鈕也不會被右邊的「免費練習」擋到 */
 @media (min-width: 960px) and (max-width: 1199px) {
-  .inside-grid { grid-template-columns: 1.1fr .9fr; gap: 44px; }
+  .inside-grid { grid-template-columns: minmax(0, 1fr) 380px; gap: 36px; }   /* v35：右欄固定寬，書多分到一點寬度（1190 寬時書大約大兩成） */
   .inside-copy { padding-right: 30px; }
+  .ib-pick { gap: 14px 12px; margin-bottom: 18px; }
+  .inside-copy h2 { margin-bottom: 16px; }
+  .inside-ctrl { margin-top: 22px; }
+  .ib-preview { margin-top: 12px; }
 }
 .fab.is-tucked .fab-line.is-visible { opacity: 0; transform: translateY(8px); pointer-events: none; }
 
@@ -2909,3 +2913,22 @@ html:not(.is-presale) [data-sale="pre"], .is-presale [data-sale="on"] { display:
 
 /* 電腦版右側「免費練習」標籤：今日一題還沒做的小點 */
 .side-tab.has-new::before { content: ''; position: absolute; top: 9px; left: 9px; width: 7px; height: 7px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 2px var(--accent); }
+
+/* ==========================================================================
+   v35：翻開來看——操作校正
+   ========================================================================== */
+/* 只有書上才是可以點的手指游標；書外面的空白不翻頁 */
+.inside-stage { cursor: default; }
+.inside-stage[data-zone="open"], .inside-stage[data-zone="next"], .inside-stage[data-zone="prev"], .inside-stage[data-zone="end"] { cursor: pointer; }
+.inside-stage.is-dragging { cursor: grabbing; }
+/* 滑鼠移到書上：書下面寫「翻下一頁 →」「← 上一頁」 */
+.ob-hint {
+  position: absolute; z-index: 6; left: 50%; top: 0; transform: translate(-50%, 4px); padding: 5px 13px 6px; border-radius: 999px;
+  background: var(--ink); color: #fff; font-size: .8125rem; line-height: 1.4; letter-spacing: .08em; white-space: nowrap;
+  box-shadow: 0 8px 18px -10px rgba(22, 22, 22, .55); opacity: 0; pointer-events: none; transition: opacity .18s ease, transform .22s var(--ease);
+}
+.ob-hint.is-on { opacity: 1; transform: translate(-50%, 0); }
+@media (prefers-reduced-motion: reduce) { .ob-hint { transition: none; } }
+/* 書頁裡的表格：窄欄位不要只剩一個字掉到下一行；字數、組別這種短的不換行 */
+.ob .sp-table td:not(.strong):not(.nw) { text-wrap: balance; }
+.sp-table td.nw, .sp-table th.nw { white-space: nowrap; }

@@ -2790,7 +2790,7 @@
     for (var n = 0; n < L; n++) {
       var lel = $('[data-leaf="' + n + '"]', book), front = $('.ob-front', lel), back = $('.ob-back', lel);
       var lf = { i: n, el: lel, front: front, back: back, fs: mk('ob-shade', front), bs: mk('ob-shade', back),
-        cr: mk('ob-cast ob-cast-r', body), cl: n > 0 ? mk('ob-cast ob-cast-l', body) : null, t: 0, anims: null, from: 0, to: 0 };
+        cr: mk('ob-cast ob-cast-r', body), cl: n > 0 ? mk('ob-cast ob-cast-l', body) : null, t: 0, anims: null, from: 0, to: 0, goal: 0, hv: 0, ht: 0 };
       lf.cr.style.transform = 'translateZ(' + ((n + 1 < L ? zc(n + 1) : 0) + GAP / 2) + 'px)';
       if (lf.cl) lf.cl.style.transform = 'translateZ(' + (zt(n - 1) + GAP / 2) + 'px)';
       leaves.push(lf);
@@ -2919,7 +2919,7 @@
       if (base) base.style.visibility = '';
     }
     function occlude() {
-      if (busy() || (drag && drag.lf)) return;
+      if (busy() || (drag && drag.lf) || lifted()) return;
       leaves.forEach(function (lf) {
         var turned = lf.t === 1, top = turned ? lf.i === target - 1 : lf.i === target;
         lf.front.style.visibility = !turned && top ? '' : 'hidden';
@@ -2929,6 +2929,7 @@
     }
     function run(lf, a, b, dur, delay, easing) {
       if (lf.anims) { var old = lf.anims; lf.anims = null; old.forEach(function (x) { x.cancel(); }); }
+      lf.goal = b;
       if (RM || !CAN_ANIM || a === b) { setLeaf(lf, b); lf.t = b; return; }
       reveal();
       var N = 14, keys = { leaf: [], fs: [], bs: [], cr: [], cl: [], body: [], shadow: [], stack: [] };
@@ -2960,16 +2961,16 @@
     }
     function commit(lf, list) {
       if (lf.anims !== list) return;
-      var t = list[0].playbackRate < 0 ? lf.from : lf.to;
+      var t = lf.goal;
       lf.anims = null;
       setLeaf(lf, t);
       list.forEach(function (x) { x.cancel(); });
       lf.t = t;
-      if (!busy()) { stage.classList.remove('is-moving'); occlude(); }
+      if (!busy()) { stage.classList.remove('is-moving'); occlude(); hoverAgain(); }
     }
     // 封面微微翹起一下又放回去：提示「可以翻開」（只在第一次看到時做一次）
     function peek() {
-      if (RM || !CAN_ANIM || target !== 0 || busy() || (drag && drag.lf)) return;
+      if (RM || !CAN_ANIM || target !== 0 || busy() || (drag && drag.lf) || hz || lifted()) return;
       var lf = leaves[0], N = 16, kl = [], ks = [];
       for (var k = 0; k <= N; k++) { var f = frame(0, 0.075 * Math.sin(Math.PI * k / N)); kl.push({ offset: k / N, transform: f.leaf }); ks.push({ offset: k / N, opacity: f.fs }); }
       reveal();
@@ -2981,35 +2982,40 @@
       if (!peekAnim) return;
       var a = peekAnim; peekAnim = null;
       a.forEach(function (x) { x.cancel(); });
-      setLeaf(leaves[0], leaves[0].t);
+      setLeaf(leaves[0], leaves[0].t + leaves[0].hv);
       occlude();
     }
     function navigate(goal) {
       if (stage.classList.contains('is-swap')) return;
       stopPeek();
       goal = clamp(goal, 0, L);
+      if (goal !== target) { lastDir = goal > target ? 1 : -1; }
       target = goal;
       ui();
-      var fw = [], bw = [];
+      hideHint();
+      var fw = [], bw = [], from = {};
+      leaves.forEach(function (lf) { from[lf.i] = lf.t + lf.hv; lf.hv = lf.ht = 0; });   // 滑鼠移上去翹起的頁角：從翹起的位置接著翻
       leaves.forEach(function (lf) {
         var want = lf.i < goal ? 1 : 0;
         if (lf.anims) {
-          var heading = lf.anims[0].playbackRate < 0 ? lf.from : lf.to;
-          if (heading !== want) lf.anims.forEach(function (x) { x.reverse(); });
+          if (lf.goal !== want) { lf.anims.forEach(function (x) { x.reverse(); }); lf.goal = want; }
           return;
         }
         if (lf.t !== want) (want ? fw : bw).push(lf);
+        else if (from[lf.i] !== lf.t) setLeaf(lf, lf.t);
       });
-      fw.sort(function (p, q) { return p.i - q.i; }).forEach(function (lf, k) { run(lf, lf.t, 1, DUR, k * STAGGER); });
-      bw.sort(function (p, q) { return q.i - p.i; }).forEach(function (lf, k) { run(lf, lf.t, 0, DUR, k * STAGGER); });
+      fw.sort(function (p, q) { return p.i - q.i; }).forEach(function (lf, k) { run(lf, from[lf.i], 1, DUR, k * STAGGER); });
+      bw.sort(function (p, q) { return q.i - p.i; }).forEach(function (lf, k) { run(lf, from[lf.i], 0, DUR, k * STAGGER); });
       occlude();
     }
     function next() { navigate(target >= L ? 0 : target + 1); }
     function prev() { if (target > 0) navigate(target - 1); }
+    // 不繞回封面的版本：滑觸控板、按方向鍵、翻頁途中又點一下時用
+    function step(d) { if (d > 0 ? target < L : target > 0) navigate(target + d); }
 
     // ── 換書：書淡出、換成新的一本（停在封面）、再淡入 ──
     function swap() {
-      leaves.forEach(function (lf) { if (lf.anims) { var a = lf.anims; lf.anims = null; a.forEach(function (x) { x.cancel(); }); } lf.t = 0; setLeaf(lf, 0); });
+      leaves.forEach(function (lf) { if (lf.anims) { var a = lf.anims; lf.anims = null; a.forEach(function (x) { x.cancel(); }); } lf.t = lf.goal = lf.hv = lf.ht = 0; setLeaf(lf, 0); });
       stage.classList.remove('is-moving');
       target = 0;
       fill(BOOKS[cur]);
@@ -3022,15 +3028,87 @@
       cur = k;
       info();
       stopPeek();
+      hideHint();
       clearTimeout(swapT);
       if (RM || !CAN_ANIM) { swap(); return; }
       stage.classList.add('is-swap');
       swapT = setTimeout(swap, 210);
     }
 
-    // ── 拖曳、點擊、按鈕、鍵盤 ──
-    var drag = null, skipClick = 0;
+    // ── 拖曳、點擊、滑鼠提示、觸控板、按鈕、鍵盤 ──
+    var drag = null, skipClick = 0, lastDir = 0, ptr = null, lastPT = 'mouse';
+    // 書實際在畫面上的位置：闔起來時是置中的封面；翻開後書背在正中間，左右各一頁
+    function zoneAt(x, y) {
+      var r = book.getBoundingClientRect(), pad = 14, w = r.width, mid = r.left + w / 2;
+      if (!w || y < r.top - pad || y > r.bottom + pad) return '';
+      if (target === 0) return x >= r.left - pad && x <= r.right + pad ? 'open' : '';
+      if (x < mid - w - pad || x > mid + w + pad) return '';
+      return x >= mid ? (target >= L ? 'end' : 'next') : 'prev';
+    }
+
+    // 滑鼠移到書上：游標變手指、那一頁的頁角輕輕翹起，下面寫要做什麼（手機沒有滑鼠，不顯示）
+    var hint = document.createElement('span');
+    hint.className = 'ob-hint';
+    stage.appendChild(hint);
+    var hz = '', hoverRaf = 0, hoverAt = 0;
+    var CAN_HOVER = !window.matchMedia || window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    function lifted() { return leaves.some(function (lf) { return lf.hv !== 0 || lf.ht !== 0; }); }
+    function liftLeaf(z) {
+      if (z === 'open' || z === 'next') return leaves[target] || null;
+      if (z === 'prev') return leaves[target - 1] || null;
+      return null;
+    }
+    function hoverTick(now) {
+      var dt = Math.min(64, now - (hoverAt || now)), k = 1 - Math.exp(-dt / 70), more = false;
+      hoverAt = now;
+      leaves.forEach(function (lf) {
+        if (lf.anims || lf.hv === lf.ht) return;
+        lf.hv += (lf.ht - lf.hv) * k;
+        if (Math.abs(lf.ht - lf.hv) < 0.0008) lf.hv = lf.ht; else more = true;
+        setLeaf(lf, lf.t + lf.hv);
+      });
+      if (more) hoverRaf = requestAnimationFrame(hoverTick);
+      else { hoverRaf = 0; hoverAt = 0; if (!lifted()) occlude(); }
+    }
+    function setLift(z) {
+      if (RM) return;
+      var on = liftLeaf(z);
+      leaves.forEach(function (lf) { lf.ht = lf === on && !lf.anims ? (lf.t === 1 ? -0.035 : 0.04) : 0; });
+      if (on) reveal();
+      if (!hoverRaf && leaves.some(function (lf) { return lf.hv !== lf.ht; })) hoverRaf = requestAnimationFrame(hoverTick);
+    }
+    var HINT = { open: '翻開這本', next: '翻下一頁 →', prev: '← 上一頁', end: '回到封面' };
+    function showHint(z) {
+      if (z === hz) return;
+      hz = z;
+      stage.setAttribute('data-zone', z);
+      setLift(z);
+      if (!z) { hint.classList.remove('is-on'); return; }
+      var r = book.getBoundingClientRect(), sr = stage.getBoundingClientRect(), w = r.width, mid = r.left + w / 2;
+      var cx = z === 'open' ? mid : z === 'prev' ? mid - w / 2 : mid + w / 2;
+      hint.textContent = z === 'prev' && target === 1 ? '← 回到封面' : HINT[z];
+      hint.style.left = Math.round(cx - sr.left) + 'px';
+      hint.style.top = Math.round(r.bottom - sr.top + 16) + 'px';
+      hint.classList.add('is-on');
+    }
+    function hideHint() {
+      if (!hz && !lifted()) return;
+      hz = '';
+      stage.setAttribute('data-zone', '');
+      hint.classList.remove('is-on');
+      setLift('');
+    }
+    function hoverAgain() { if (ptr && CAN_HOVER && !drag && !busy() && !stage.classList.contains('is-swap')) showHint(zoneAt(ptr.x, ptr.y)); }
+    stage.addEventListener('pointermove', function (e) {
+      if (e.pointerType !== 'mouse' || !CAN_HOVER) return;
+      ptr = { x: e.clientX, y: e.clientY };
+      if (drag || busy() || stage.classList.contains('is-swap')) return;
+      showHint(zoneAt(e.clientX, e.clientY));
+    });
+    stage.addEventListener('pointerleave', function () { ptr = null; hideHint(); });
+
     stage.addEventListener('pointerdown', function (e) {
+      lastPT = e.pointerType || 'mouse';
       if (e.pointerType === 'mouse' && e.button !== 0) return;
       drag = { id: e.pointerId, x: e.clientX, y: e.clientY, lf: null, dir: 0, p: 0, lx: e.clientX, lt: performance.now(), vx: 0 };
     });
@@ -3043,6 +3121,8 @@
         if (Math.abs(dy) >= Math.abs(dx) || busy() || stage.classList.contains('is-swap')) { drag = null; return; }
         var dir = dx < 0 ? 1 : -1;
         if ((dir > 0 && target >= L) || (dir < 0 && target <= 0)) { drag = null; return; }
+        hideHint();
+        leaves.forEach(function (lf) { if (lf.hv) { lf.hv = lf.ht = 0; setLeaf(lf, lf.t); } });
         drag.lf = leaves[dir > 0 ? target : target - 1];
         drag.dir = dir;
         reveal();
@@ -3065,27 +3145,58 @@
       var flick = -d.vx * d.dir > 0.45;
       var done = !cancelled && (d.p > 0.33 || flick);
       var tNow = d.dir > 0 ? d.p : 1 - d.p, goalT = (d.dir > 0) === done ? 1 : 0;
-      if (done) { target = d.dir > 0 ? d.lf.i + 1 : d.lf.i; ui(); }
+      if (done) { lastDir = d.dir; target = d.dir > 0 ? d.lf.i + 1 : d.lf.i; ui(); }
       run(d.lf, tNow, goalT, clamp(Math.abs(goalT - tNow) * DUR * 0.9, 200, DUR), 0, EASE_OUT);
-      if (!d.lf.anims) occlude();
+      if (!d.lf.anims) { occlude(); hoverAgain(); }
     }
     stage.addEventListener('dragstart', function (e) { e.preventDefault(); });
     stage.addEventListener('pointerup', function (e) { endDrag(e, false); });
     stage.addEventListener('pointercancel', function (e) { endDrag(e, true); });
+    // 點書：
+    // ・滑鼠雙擊只算一次（第二下不再翻）；手機快速點兩下還是翻兩次
+    // ・翻頁途中又點一下：照剛剛的方向繼續翻，不會倒回去（剛翻開時封面會往右移，原本點的地方會變成左頁）
+    // ・平常：點右頁翻下一頁、點左頁回上一頁；點到書外面的空白不翻
     stage.addEventListener('click', function (e) {
-      if (performance.now() < skipClick || stage.classList.contains('is-swap')) return;
-      var r = stage.getBoundingClientRect();
-      if (target === 0 || e.clientX >= r.left + r.width / 2) next(); else prev();
+      if (performance.now() < skipClick || stage.classList.contains('is-swap') || (e.detail > 1 && lastPT === 'mouse')) return;
+      if (busy() && lastDir) { step(lastDir); return; }
+      var z = zoneAt(e.clientX, e.clientY);
+      if (z === 'prev') prev();
+      else if (z) next();
     });
+
+    // 觸控板兩指左右滑：一次滑動翻一頁；也擋掉瀏覽器「上一頁」的手勢
+    var wheelSum = 0, wheelHold = false, wheelT = 0;
+    stage.addEventListener('wheel', function (e) {
+      var dx = e.deltaX * (e.deltaMode === 1 ? 16 : 1), dy = e.deltaY * (e.deltaMode === 1 ? 16 : 1);
+      if (e.ctrlKey || Math.abs(dx) <= Math.abs(dy)) return;
+      e.preventDefault();
+      clearTimeout(wheelT);
+      wheelT = setTimeout(function () { wheelSum = 0; wheelHold = false; }, 220);
+      if (wheelHold || stage.classList.contains('is-swap') || drag) return;
+      wheelSum += dx;
+      if (Math.abs(wheelSum) < 40) return;
+      wheelHold = true;
+      hideHint();
+      step(wheelSum > 0 ? 1 : -1);
+      wheelSum = 0;
+    }, { passive: false });
+
     if (el.prev) el.prev.addEventListener('click', prev);
     if (el.next) el.next.addEventListener('click', next);
     var STEPS = ['封面', '扉頁和第 1 頁', '第 2、3 頁'];
     el.dots.innerHTML = STEPS.map(function (s, k) { return '<button type="button" data-turn="' + k + '" aria-label="' + s + '"></button>'; }).join('');
     el.dots.addEventListener('click', function (e) { var b = e.target.closest('[data-turn]'); if (b) navigate(+b.getAttribute('data-turn')); });
-    var ctrl = $('.inside-ctrl', sec);
-    if (ctrl) ctrl.addEventListener('keydown', function (e) {
-      if (e.key === 'ArrowRight') { e.preventDefault(); next(); }
-      else if (e.key === 'ArrowLeft') { e.preventDefault(); prev(); }
+    // 左右方向鍵：這一區在畫面上、沒有在打字、沒有開著其他視窗時都可以翻
+    var inView = false;
+    if (HAS_IO) new IntersectionObserver(function (es) { inView = es[0].isIntersecting; }, { threshold: 0.5 }).observe(stage);
+    document.addEventListener('keydown', function (e) {
+      if ((e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+      var a = document.activeElement, inSec = a && sec.contains(a);
+      if (!inSec && (!inView || (a && a !== document.body && a !== document.documentElement))) return;
+      if (a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)) return;
+      if (document.body.classList.contains('is-locked')) return;
+      e.preventDefault();
+      step(e.key === 'ArrowRight' ? 1 : -1);
     });
     el.pick.innerHTML = BOOKS.map(function (p, k) {
       return '<button class="ib-book" type="button" data-book="' + k + '" aria-pressed="' + (k === cur) + '">' +
@@ -3098,6 +3209,9 @@
 
     function layout() {
       stopPeek();
+      hideHint();
+      if (hoverRaf) { cancelAnimationFrame(hoverRaf); hoverRaf = 0; hoverAt = 0; }
+      leaves.forEach(function (lf) { lf.hv = lf.ht = 0; });
       var sw = stage.clientWidth, sh = stage.clientHeight || 420;
       W = Math.max(130, Math.floor(Math.min(340, (sw - 24) / 2.08, (sh - 44) / 1.414)));
       book.style.setProperty('--bw', W + 'px');

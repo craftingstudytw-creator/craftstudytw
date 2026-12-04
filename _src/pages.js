@@ -17,19 +17,19 @@ const SAMPLE_PAGES = {
         </div>
         <h5 class="sp-h">全書目錄</h5>
         <div class="sp-scroll"><table class="sp-table">
-          <thead><tr><th>單元</th><th>內容主題</th><th>字數</th></tr></thead>
+          <thead><tr><th>單元</th><th>內容主題</th><th class="nw">字數</th></tr></thead>
           <tbody>
-            <tr><td class="strong">基礎規則</td><td>自然發音 8 大規則</td><td>8 規則</td></tr>
-            <tr><td class="strong">UNIT 01</td><td>校園與教室（School &amp; Classroom）</td><td>12 字</td></tr>
-            <tr><td class="strong">UNIT 02</td><td>家人、朋友與職業（Family, People &amp; Jobs）</td><td>12 字</td></tr>
-            <tr><td class="strong">UNIT 03</td><td>食物與飲料（Food &amp; Drinks）</td><td>12 字</td></tr>
-            <tr><td class="strong">UNIT 04</td><td>動物（Animals）</td><td>12 字</td></tr>
-            <tr><td class="strong">UNIT 05</td><td>身體部位與健康（Body &amp; Health）</td><td>12 字</td></tr>
-            <tr><td class="strong">UNIT 06</td><td>天氣、季節與自然（Weather, Seasons &amp; Nature）</td><td>12 字</td></tr>
-            <tr><td class="strong">UNIT 07</td><td>時間與星期（Time &amp; Days）</td><td>12 字</td></tr>
-            <tr><td class="strong">UNIT 08</td><td>居家環境與用品（Home &amp; Things）</td><td>12 字</td></tr>
-            <tr><td class="strong">UNIT 09</td><td>城市地點與交通工具（Places &amp; Transport）</td><td>12 字</td></tr>
-            <tr><td class="strong">UNIT 10</td><td>常用動詞與感受（Actions &amp; Feelings）</td><td>12 字</td></tr>
+            <tr><td class="strong">基礎規則</td><td>自然發音 8 大規則</td><td class="nw">8 規則</td></tr>
+            <tr><td class="strong">UNIT 01</td><td>校園與教室（School &amp; Classroom）</td><td class="nw">12 字</td></tr>
+            <tr><td class="strong">UNIT 02</td><td>家人、朋友與職業（Family, People &amp; Jobs）</td><td class="nw">12 字</td></tr>
+            <tr><td class="strong">UNIT 03</td><td>食物與飲料（Food &amp; Drinks）</td><td class="nw">12 字</td></tr>
+            <tr><td class="strong">UNIT 04</td><td>動物（Animals）</td><td class="nw">12 字</td></tr>
+            <tr><td class="strong">UNIT 05</td><td>身體部位與健康（Body &amp; Health）</td><td class="nw">12 字</td></tr>
+            <tr><td class="strong">UNIT 06</td><td>天氣、季節與自然（Weather, Seasons &amp; Nature）</td><td class="nw">12 字</td></tr>
+            <tr><td class="strong">UNIT 07</td><td>時間與星期（Time &amp; Days）</td><td class="nw">12 字</td></tr>
+            <tr><td class="strong">UNIT 08</td><td>居家環境與用品（Home &amp; Things）</td><td class="nw">12 字</td></tr>
+            <tr><td class="strong">UNIT 09</td><td>城市地點與交通工具（Places &amp; Transport）</td><td class="nw">12 字</td></tr>
+            <tr><td class="strong">UNIT 10</td><td>常用動詞與感受（Actions &amp; Feelings）</td><td class="nw">12 字</td></tr>
             <tr><td class="strong">附錄一</td><td>15 組易混淆單字對照</td><td>30 字</td></tr>
             <tr><td class="strong">附錄二</td><td>40 個高頻必備小字</td><td>40 字</td></tr>
           </tbody>
@@ -70,11 +70,11 @@ const SAMPLE_PAGES = {
         <div class="sp-scroll"><table class="sp-table">
           <thead><tr><th>組別</th><th>單字 A</th><th>單字 B</th><th>差異重點</th></tr></thead>
           <tbody>
-            <tr><td class="c strong">01</td><td>big 大的</td><td>pig 豬</td><td>字首差異：b（有聲 /b/）vs. p（無聲 /p/）</td></tr>
-            <tr><td class="c strong">08</td><td>sheep 綿羊</td><td>ship 大船</td><td>長短音差異：ee（長音 /i/）vs. i（短音 /ɪ/）</td></tr>
-            <tr><td class="c strong">10</td><td>right 正確的；右邊</td><td>write 寫字</td><td>同音異字：write 的 w 不發音</td></tr>
-            <tr><td class="c strong">13</td><td>hear 聽見</td><td>here 這裡</td><td>同音異字：hear 裡面有 ear（耳朵）</td></tr>
-            <tr><td class="c strong">14</td><td>tree 樹</td><td>three 三</td><td>發音差異：t（/t/）vs. th（咬舌 /θ/）</td></tr>
+            <tr><td class="c strong">01</td><td>big 大的</td><td class="nw">pig 豬</td><td>字首差異：b（有聲 /b/）vs. p（無聲 /p/）</td></tr>
+            <tr><td class="c strong">08</td><td>sheep 綿羊</td><td class="nw">ship 大船</td><td>長短音差異：ee（長音 /i/）vs. i（短音 /ɪ/）</td></tr>
+            <tr><td class="c strong">10</td><td>right 正確的；右邊</td><td class="nw">write 寫字</td><td>同音異字：write 的 w 不發音</td></tr>
+            <tr><td class="c strong">13</td><td>hear 聽見</td><td class="nw">here 這裡</td><td>同音異字：hear 裡面有 ear（耳朵）</td></tr>
+            <tr><td class="c strong">14</td><td>tree 樹</td><td class="nw">three 三</td><td>發音差異：t（/t/）vs. th（咬舌 /θ/）</td></tr>
           </tbody>
         </table></div>
         <h5 class="sp-h">附錄二｜40 個高頻必備小字・A 代名詞與指示詞（節錄）</h5>
