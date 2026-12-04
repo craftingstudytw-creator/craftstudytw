@@ -2738,3 +2738,21 @@ html:not(.is-presale) [data-sale="pre"], .is-presale [data-sale="on"] { display:
 .catalog-empty .ce-k { margin: 0; padding: 2px 10px; border: 1px solid var(--rule-strong); border-radius: 999px; font-size: .75rem; letter-spacing: .12em; color: var(--muted); }
 .catalog-empty .ce-t { margin: 4px 0 0; font-family: var(--serif); font-weight: 700; font-size: 1.25rem; line-height: 1.5; letter-spacing: .04em; color: var(--ink); }
 .catalog-empty .ce-d { margin: 0 0 8px; max-width: 26em; font-size: .9375rem; line-height: 1.8; color: var(--muted); }
+
+/* ==========================================================================
+   v30：「班級團購」不再單獨一格。兩張卡片（單本、雙冊套組），
+   下面一句「若有大量需求，可以加官方 LINE 或寫電子郵件」。
+   ========================================================================== */
+@media (min-width: 760px) { #plans .plans-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 900px; } }
+#plans .plan-bulk { max-width: 900px; margin-top: 22px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 18px; }
+#plans .pb-text { flex: 1 1 22em; margin: 0; font-size: .9375rem; line-height: 1.8; color: var(--charcoal); }
+#plans .pb-btns { display: flex; flex-wrap: wrap; gap: 10px; }
+@media (max-width: 639px) {
+  #plans .plan-bulk { margin-top: 18px; gap: 10px; }
+  #plans .pb-text { font-size: .875rem; }
+  #plans .pb-btns { width: 100%; gap: 8px; }
+  #plans .pb-btns .pt-btn { flex: 1 1 0; }
+}
+#plans a.pt-btn { text-decoration: none; }
+/* 考試日期：很窄的手機（320 左右）放不下星期，只留日期 */
+@media (max-width: 359px) { .cd-w { display: none; } }

@@ -1057,6 +1057,10 @@
     var ps = $('#printSignup');
     if (ps) ps.addEventListener('click', printSignup);
     $$('[data-print-signup]').forEach(function (el) { el.addEventListener('click', printSignup); });
+    var bm = $('#bulkMail');
+    if (bm) {
+      bm.setAttribute('href', mailto('大量訂購洽詢', '你好，我想詢問大量訂購：\n\n書名和本數：\n收件地區或取貨門市：\n希望收到的日期：\n\n謝謝！'));
+    }
     tuckFab($('#plans'));
     // 電腦版三張卡片並排：上面的名稱／價格區用同一個高度，下面的分隔線和項目才會對齊
     var heads = $$('#plans .plan-head'), wide = window.matchMedia ? window.matchMedia('(min-width: 980px)') : null, ht = 0;
@@ -2868,6 +2872,12 @@
     return m ? Date.UTC(+m[1], +m[2] - 1, +m[3]) : NaN;
   }
   function mdw(ms) { var d = new Date(ms); return (d.getUTCMonth() + 1) + '/' + d.getUTCDate() + '（' + WEEK.charAt(d.getUTCDay()) + '）'; }
+  // 考試期間：1/22–24（五～日）；跨月寫成 1/31–2/1（六～日）；只有一天就寫 5/15（六）
+  function span(s, e) {
+    if (!(e > s)) return mdw(s);
+    var a = new Date(s), b = new Date(e), m1 = a.getUTCMonth() + 1, m2 = b.getUTCMonth() + 1;
+    return m1 + '/' + a.getUTCDate() + '–' + (m2 === m1 ? '' : m2 + '/') + b.getUTCDate() + '<span class="cd-w">（' + WEEK.charAt(a.getUTCDay()) + '～' + WEEK.charAt(b.getUTCDay()) + '）</span>';
+  }
   function initCountdown() {
     var boxes = $$('.exam-cd');
     if (!boxes.length) return;
@@ -2885,7 +2895,7 @@
       var name = (x.year ? esc(String(x.year)) + ' ' : '') + esc(String(x.name || '考試'));
       var est = x.estimated ? '<span class="cd-est">預估</span>' : '';
       var num, sub;
-      if (d > 0) { num = '<b>' + d + '</b>天'; sub = mdw(it.s) + '開考'; }
+      if (d > 0) { num = '<b>' + d + '</b>天'; sub = span(it.s, it.e); }
       else if (d === 0) { num = '<b class="cd-word">今天開考</b>'; sub = '加油，穩穩寫！'; }
       else { num = '<b class="cd-word">考試中</b>'; sub = '考到 ' + mdw(it.e) + '，加油！'; }
       var inner = '<p class="cd-k">' + name + (d > 0 ? '倒數' : '') + est + '</p>' +
