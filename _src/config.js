@@ -13,8 +13,8 @@ const SITE_CONFIG = {
   // ② 外部通路網址：把 '' 換成你的真實連結（整串貼上，要以 https:// 開頭）
   //    還沒填的通路，訪客點了會看到「即將開放，歡迎先來信洽詢」，網站不會壞掉。
   shopeeUrl: 'https://shopee.tw/shop/338019070',   // 蝦皮官方賣場首頁（12-04 設定；你給的分享短網址 https://tw.shp.ee/xctaZa9k 就是開到這裡）
-  lineUrl: '',     // 官方 LINE 加好友連結　例：'https://lin.ee/AbCdEfG'
-  lineId: '',      // 官方 LINE ID（選填，會顯示在頁尾）　例：'@craftstudy'
+  lineUrl: 'https://lin.ee/YVtuo3W',     // 官方 LINE 加好友連結（12-04 設定）　例：'https://lin.ee/AbCdEfG'
+  lineId: '@347pvdvk',      // 官方 LINE ID（選填，會顯示在頁尾）　例：'@craftstudy'
   portalyUrl: 'https://portaly.cc/craftingstudy',  // Portaly 電子檔館（沿用你舊網站的連結，請確認正確）
   myshipUrl: '',   // 7-11 賣貨便賣場（選填；團購通常由 LINE 確認後另開專屬連結）
 

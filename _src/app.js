@@ -175,7 +175,7 @@
   function lineReady() { return !!channelUrl('line'); }
   function productUrl(p) {
     if (!p) return '';
-    if (notYet(p)) return notifyMail(p.title);
+    if (notYet(p)) return lineReady() ? channelUrl('line') : notifyMail(p.title);
     if (isUrl(p.buyUrl)) return p.buyUrl.trim();
     if (p.buy === 'line' && !lineReady()) return mailto('預約通知｜' + p.title);
     return channelUrl(p.buy || 'shopee');
@@ -202,7 +202,8 @@
       var name = a.getAttribute('data-channel');
       if (PRESALE && a.hasAttribute('data-presale')) {
         // 書都還沒上架：蝦皮按鈕先改成「上架通知」寄信登記，不把人帶到空的賣場
-        wireLink(a, mailto(a.getAttribute('data-presale-subject') || '上架通知', '你好，講義上架時請通知我，謝謝！'), '');
+        // 有官方 LINE 就請訪客加 LINE（上架時用 LINE 通知），沒有才寄信
+        wireLink(a, lineReady() ? channelUrl('line') : mailto(a.getAttribute('data-presale-subject') || '上架通知', '你好，講義上架時請通知我，謝謝！'), '');
         a.textContent = a.getAttribute('data-presale');
         return;
       }
