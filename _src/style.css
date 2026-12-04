@@ -2276,4 +2276,26 @@ html:not(.is-presale) [data-sale="pre"], .is-presale [data-sale="on"] { display:
 .copy-panel .mail-actions .btn { margin-top: 0; }
 .mail-actions .btn-text { justify-self: center; }
 .copy-panel .mail-note { margin: 14px 0 0; font-size: .8125rem; line-height: 1.7; }
+/* ===== v17：「關於琢學堂」改成夾層（主畫面不放） ===== */
+.drawer-about .drawer-panel { width: min(760px, 100%); }
+.drawer-about .about-editor { margin-top: 8px; }
+.about-body { padding: 26px 24px 40px; }
+.about-intro { margin: 0 0 8px; font-family: var(--serif); font-weight: 600; font-size: 1.1875rem; line-height: 1.95; letter-spacing: .02em; color: var(--ink); }
+.drawer-about .about-stats { grid-template-columns: repeat(2, 1fr); margin: 24px 0 26px; }
+.drawer-about .as-item { padding: 18px 14px 16px; border-left: 0; }
+.drawer-about .as-item:nth-child(odd) { border-right: 1px solid var(--rule); }
+.drawer-about .as-item:nth-child(-n+2) { border-bottom: 1px solid var(--rule); }
+.drawer-about .as-item b { font-size: 2.25rem; }
+.drawer-about .standards-grid { grid-template-columns: 1fr; }
+.drawer-about .std, .drawer-about .std:nth-child(odd), .drawer-about .std:first-child { display: grid; grid-template-columns: 3rem 1fr; column-gap: 10px; padding: 16px 0; border-left: 0; border-bottom: 1px solid var(--rule); }
+.drawer-about .std-no { grid-row: span 2; font-size: 1.5rem; line-height: 1.4; color: var(--muted); }
+.drawer-about .std h3 { margin: 0 0 2px; font-size: 1.125rem; }
+.drawer-about .std p { font-size: .9375rem; line-height: 1.8; }
+@media (min-width: 768px) {
+  .about-body { padding: 34px 40px 48px; }
+  .drawer-about .about-stats { grid-template-columns: repeat(4, 1fr); }
+  .drawer-about .as-item:nth-child(odd) { border-right: 0; }
+  .drawer-about .as-item:nth-child(-n+2) { border-bottom: 0; }
+  .drawer-about .as-item + .as-item { border-left: 1px solid var(--rule); }
+}
 
