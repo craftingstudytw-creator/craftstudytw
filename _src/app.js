@@ -440,7 +440,9 @@
   function upcomingHTML(list) {
     var merch = list.filter(function (p) { return p.format === 'merch'; }).length;
     var title = merch === list.length ? '品牌選物預告' : (merch ? '出版預告與品牌選物' : '出版預告');
-    return '<section class="upcoming" id="upcoming" aria-label="' + title + '">' +
+    // 手機上出版預告超過 4 本時先收起來，按「看全部出版預告」再展開
+    var cap = list.length > 4;
+    return '<section class="upcoming' + (cap ? ' is-capped' : '') + '" id="upcoming" aria-label="' + title + '">' +
       '<div class="up-head"><div><h3>' + title + '</h3></div>' +
       '<p>還在編寫中的書。' + (lineReady() ? '加入官方 LINE，上架時會通知你。' : '想先預約的話，可以來信告訴我們。') + '</p></div>' +
       '<ul class="up-list">' + list.map(function (p) {
@@ -452,6 +454,7 @@
           '<a class="up-link" href="#" data-buy="' + esc(keyOf(p)) + '" target="_blank" rel="noopener noreferrer">' + (lineReady() ? '' : '來信') + (p.format === 'merch' ? '搶先通知' : '預約通知') + ICON_ARROW + '</a>' +
         '</li>';
       }).join('') + '</ul>' +
+      (cap ? '<button class="up-more" type="button" aria-expanded="false" aria-controls="upcoming">看全部出版預告</button>' : '') +
       '<div class="up-cta"><a class="btn btn-ghost" href="#" data-channel="line" data-alt="來信預約上架通知" data-alt-subject="預約上架通知" target="_blank" rel="noopener noreferrer">加入官方 LINE，預約上架通知</a></div>' +
     '</section>';
   }
@@ -459,8 +462,8 @@
     var bar = $('#filterBar');
     if (!bar) return;
     bar.innerHTML = CATS.filter(function (c) {
-      // 大學、語言檢定：還沒有書也先放上來（點進去是「準備中」）
-      return c.id === 'ALL' || c.always || SHOWN.some(function (p) { return p.category === c.id && !isSoon(p) && p.format !== 'bundle'; });
+      // 有書（包含出版預告裡籌備中的書）的分類就放上來；大學、語言檢定沒有書也先放（點進去是「準備中」）
+      return c.id === 'ALL' || c.always || SHOWN.some(function (p) { return p.category === c.id && p.format !== 'bundle'; });
     }).map(function (c) {
       return '<button class="chip" type="button" data-cat="' + c.id + '" aria-pressed="' + (c.id === activeCat) + '">' +
         esc(c.label) + '</button>';
@@ -498,6 +501,15 @@
     if (grid) grid.addEventListener('click', function (e) {
       var sh = e.target.closest ? e.target.closest('[data-share]') : null;
       if (sh) { shareBook(sh.getAttribute('data-share')); return; }
+      var upm = e.target.closest ? e.target.closest('.up-more') : null;
+      if (upm) {
+        var sec = upm.closest('.upcoming'), open = !sec.classList.contains('is-open');
+        sec.classList.toggle('is-open', open);
+        upm.setAttribute('aria-expanded', String(open));
+        upm.textContent = open ? '收起出版預告' : '看全部出版預告';
+        if (!open) sec.scrollIntoView({ block: 'start', behavior: RM ? 'auto' : 'smooth' });
+        return;
+      }
       var more = e.target.closest ? e.target.closest('.card-more') : null;
       if (!more) return;
       var card = more.closest('.card'), open = !card.classList.contains('is-open');

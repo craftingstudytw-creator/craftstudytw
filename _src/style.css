@@ -2756,3 +2756,13 @@ html:not(.is-presale) [data-sale="pre"], .is-presale [data-sale="on"] { display:
 #plans a.pt-btn { text-decoration: none; }
 /* 考試日期：很窄的手機（320 左右）放不下星期，只留日期 */
 @media (max-width: 359px) { .cd-w { display: none; } }
+
+/* v31：出版預告在手機上先顯示 4 本，其餘按「看全部出版預告」展開 */
+.up-more { display: none; }
+@media (max-width: 639px) {
+  .upcoming.is-capped:not(.is-open) .up-item:nth-child(n+5) { display: none; }
+  .upcoming.is-capped:not(.is-open) .up-item:nth-child(4) { border-bottom: 0; }
+  .upcoming.is-capped .up-more { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 44px; margin: 4px 0 0; padding: 0 16px; border: 0; background: none; color: var(--ink); font: inherit; font-size: .875rem; font-weight: 600; letter-spacing: .04em; cursor: pointer; }
+  .upcoming.is-capped .up-more::after { content: ''; width: 7px; height: 7px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: translateY(-2px) rotate(45deg); transition: transform .2s; }
+  .upcoming.is-open .up-more::after { transform: translateY(2px) rotate(-135deg); }
+}
