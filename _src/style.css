@@ -2932,3 +2932,32 @@ html:not(.is-presale) [data-sale="pre"], .is-presale [data-sale="on"] { display:
 /* 書頁裡的表格：窄欄位不要只剩一個字掉到下一行；字數、組別這種短的不換行 */
 .ob .sp-table td:not(.strong):not(.nw) { text-wrap: balance; }
 .sp-table td.nw, .sp-table th.nw { white-space: nowrap; }
+
+/* ==========================================================================
+   v36：導覽列加「免費資源」，蝦皮賣場旁邊加「賣貨便」「電子檔」
+   ========================================================================== */
+.main-nav .nav-free {
+  position: relative; padding: 6px 0; border: 0; background: none; cursor: pointer;
+  font: inherit; font-size: .96875rem; color: var(--charcoal); letter-spacing: .06em; transition: color .25s;
+}
+.main-nav .nav-free::after {
+  content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--accent);
+  transform: scaleX(0); transform-origin: left; transition: transform .35s var(--ease);
+}
+.main-nav .nav-free:hover { color: var(--ink); }
+.main-nav .nav-free:hover::after { transform: scaleX(1); }
+/* 三個購買通路排在一起：蝦皮（主要，黑底）、賣貨便、電子檔（白底細框） */
+.header-ch { display: none; min-height: 44px; padding: .5em 1.05em; font-size: .9375rem; margin-left: -10px; }
+@media (min-width: 768px) { .header-ch { display: inline-flex; } }
+/* 小筆電：導覽列字距收一點，七個入口排得下 */
+@media (min-width: 1080px) and (max-width: 1279px) {
+  .main-nav { gap: 22px; }
+  .header-cta { padding: .5em 1.05em; }
+  .header-ch { padding: .5em .85em; }
+}
+@media (min-width: 1080px) and (max-width: 1159px) { .brand-name .en, .brand-name .sep { display: none; } }
+/* 手機選單：四個按鈕排成兩排 */
+.mobile-nav .m-actions { flex-wrap: wrap; }
+.mobile-nav .m-actions > * { flex: 1 1 calc(50% - 5px); padding-left: 1em; padding-right: 1em; }
+@media (max-width: 374px) { .mobile-nav .m-actions .m-sub { display: none; } }
+@media (max-width: 359px) { .mobile-nav .m-actions > * { padding-left: .7em; padding-right: .7em; font-size: .9375rem; letter-spacing: .02em; } }
