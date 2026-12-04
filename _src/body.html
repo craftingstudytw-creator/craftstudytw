@@ -141,26 +141,32 @@
 
         <div class="plans-grid">
           <article class="plan reveal">
-            <h3>單本</h3>
-            <p class="plan-price"><span class="pre-tag" data-sale="pre">預計</span><span class="big" id="planSingleFrom">NT$ 349</span><span class="unit">起</span></p>
-            <ul class="checklist">
-              <li><span data-sale="pre">上架後</span>在蝦皮官方賣場下單</li>
-              <li>可以超商取貨付款</li>
-              <li>用氣泡紙和護角包好再寄出</li>
+            <div class="plan-head">
+              <div class="plan-name"><h3>單本</h3></div>
+              <p class="plan-sub">挑需要的那一本</p>
+              <p class="plan-price"><span class="pre-tag" data-sale="pre">預計售價</span><span class="pp-main"><span class="pp-cur">NT$</span><span class="pp-num" id="planSingleFrom">349</span><span class="pp-unit">起</span></span></p>
+            </div>
+            <ul class="plan-rows">
+              <li><span class="pr-k">下單</span><i class="pr-dots" aria-hidden="true"></i><span class="pr-v"><span data-sale="pre">上架後・</span>蝦皮官方賣場</span></li>
+              <li><span class="pr-k">付款</span><i class="pr-dots" aria-hidden="true"></i><span class="pr-v">可以超商取貨付款</span></li>
+              <li><span class="pr-k">包裝</span><i class="pr-dots" aria-hidden="true"></i><span class="pr-v">氣泡紙＋護角</span></li>
             </ul>
             <div class="plan-actions">
               <a class="btn btn-ghost btn-block" href="#" data-channel="shopee" data-presale="上架通知我" data-presale-subject="上架通知" target="_blank" rel="noopener noreferrer">去蝦皮賣場</a>
+              <a class="btn btn-text" href="#catalog">看每一本的價格和內容</a>
             </div>
           </article>
 
           <article class="plan plan-featured reveal">
-            <span class="plan-flag">推薦</span>
-            <h3>雙冊套組</h3>
-            <p class="plan-price"><span class="pre-tag" data-sale="pre">預計</span><s id="planBundleOld" data-sale="on">NT$ 779</s><span class="big" id="planBundleNow">NT$ 669</span></p>
-            <ul class="checklist">
-              <li>克漏字題本＋寫作講義</li>
-              <li id="planBundleSave">比單本特惠價分開買再省 NT$ 39</li>
-              <li>一樣可以超商取貨付款</li>
+            <div class="plan-head">
+              <div class="plan-name"><h3>雙冊套組</h3><span class="plan-flag">推薦</span></div>
+              <p class="plan-sub"><span class="nw">國中克漏字＋</span><span class="nw">寫作講義</span></p>
+              <p class="plan-price"><span class="pre-tag" data-sale="pre">預計售價</span><span class="pp-main"><span class="pp-cur">NT$</span><span class="pp-num" id="planBundleNow">669</span></span><span class="pp-save" id="planBundleSave">省 NT$ 39</span></p>
+            </div>
+            <ul class="plan-rows" id="planBundleRows">
+              <li><span class="pr-k">國中克漏字</span><i class="pr-dots" aria-hidden="true"></i><span class="pr-v">NT$ 349</span></li>
+              <li><span class="pr-k">寫作講義</span><i class="pr-dots" aria-hidden="true"></i><span class="pr-v">NT$ 359</span></li>
+              <li class="is-sum"><span class="pr-k">兩本分開買</span><i class="pr-dots" aria-hidden="true"></i><span class="pr-v">NT$ 708</span></li>
             </ul>
             <div class="plan-actions">
               <a class="btn btn-solid btn-block" href="#" data-buy="CS-JH-EN-B01" target="_blank" rel="noopener noreferrer">去蝦皮買套組</a>
@@ -169,23 +175,31 @@
           </article>
 
           <article class="plan reveal">
-            <h3>班級團購</h3>
-            <p class="plan-price"><span class="big-cn">9 折</span><span class="unit">10 本以上</span></p>
-            <ul class="checklist">
-              <li>5 本以上免運</li>
-              <li>10 本以上整單打 9 折，主揪再送 1 本</li>
-              <li><span data-line-text="透過官方 LINE 確認">來信確認</span>書目後，會給你 7-11 賣貨便的下單連結</li>
+            <div class="plan-head">
+              <div class="plan-name"><h3>班級團購</h3></div>
+              <p class="plan-sub">揪同學一起買</p>
+              <p class="plan-price"><span class="pp-main"><span class="pp-num">9</span><span class="pp-cn">折</span></span><span class="pp-note">10 本以上</span></p>
+            </div>
+            <ul class="plan-rows">
+              <li><span class="pr-k">5 本以上</span><i class="pr-dots" aria-hidden="true"></i><span class="pr-v">免運</span></li>
+              <li><span class="pr-k">10 本以上</span><i class="pr-dots" aria-hidden="true"></i><span class="pr-v">9 折＋主揪送 1 本</span></li>
+              <li><span class="pr-k">不同的書</span><i class="pr-dots" aria-hidden="true"></i><span class="pr-v">可以合起來算本數</span></li>
             </ul>
             <div class="plan-actions">
-              <a class="btn btn-solid btn-block" href="#" data-channel="line" data-alt="來信洽詢團購" data-alt-subject="團購洽詢" target="_blank" rel="noopener noreferrer">加 LINE 洽詢團購</a>
-              <button class="btn btn-ghost btn-block" type="button" id="copyGroupText">複製揪團訊息</button>
-              <a class="btn btn-text plan-calc" href="#calc">團購試算：算總金額和平均每本 →</a>
-              <button class="btn btn-text plan-print" type="button" id="printSignup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 9V3.5h10V9"/><rect x="3.5" y="9" width="17" height="8" rx="1.5"/><path d="M7 14h10v6.5H7z"/></svg>列印團購登記表（可存 PDF）</button>
+              <a class="btn btn-ghost btn-block" href="#" data-channel="line" data-alt="來信洽詢團購" data-alt-subject="團購洽詢" target="_blank" rel="noopener noreferrer">加 LINE 洽詢團購</a>
+              <a class="btn btn-text plan-calc" href="#calc">團購試算：算總金額和平均每本</a>
             </div>
           </article>
         </div>
 
-        <p class="plan-note">不同的書可以合起來算本數。數量、取貨門市和寄出時間，<span data-line-text="可以先用官方 LINE">可以先來信</span>確認再下單。</p>
+        <div class="plan-tools reveal">
+          <p class="pt-lead">要揪團的話</p>
+          <div class="pt-btns">
+            <button class="pt-btn" type="button" id="copyGroupText"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5V6A1.5 1.5 0 0 0 14 4.5H6A1.5 1.5 0 0 0 4.5 6v8A1.5 1.5 0 0 0 6 15.5h2.5"/></svg>複製揪團訊息</button>
+            <button class="pt-btn" type="button" id="printSignup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 9V3.5h10V9"/><rect x="3.5" y="9" width="17" height="8" rx="1.5"/><path d="M7 14h10v6.5H7z"/></svg><span>列印團購登記表<span class="pt-pdf">（可存 PDF）</span></span></button>
+          </div>
+          <p class="pt-note"><span data-line-text="加官方 LINE 確認">來信確認</span>書目和本數後，會給你 7-11 賣貨便的下單連結，一樣可以超商取貨付款。</p>
+        </div>
       </div>
     </section>
 

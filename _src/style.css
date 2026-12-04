@@ -2663,3 +2663,60 @@ html:not(.is-presale) [data-sale="pre"], .is-presale [data-sale="on"] { display:
   .inside-copy { padding-right: 30px; }
 }
 .fab.is-tucked .fab-line.is-visible { opacity: 0; transform: translateY(8px); pointer-events: none; }
+
+/* ==========================================================================
+   v28：價格與團購——三張卡片同一種排法：名稱和說明在左、價格在右，
+   下面三行「項目……內容」，最後一個主要按鈕＋一個文字連結。價格用和標題一樣的襯線字。
+   ========================================================================== */
+#plans .plans-grid { gap: 16px; }
+@media (min-width: 980px) { #plans .plans-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; align-items: stretch; } }
+#plans .plan { padding: 26px 26px 20px; border: 1px solid var(--rule); border-radius: var(--r-lg); background: #fff; box-shadow: none; transform: none; }
+#plans .plan-featured { border-color: var(--ink); box-shadow: 0 22px 40px -30px rgba(22, 22, 22, .45); }
+#plans .plan-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 14px; align-items: start; }
+#plans .plan-name { grid-column: 1; grid-row: 1; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; min-width: 0; }
+#plans .plan h3 { margin: 0; font-size: 1.3125rem; line-height: 1.4; letter-spacing: .05em; }
+#plans .plan-flag { position: static; padding: 1px 9px 2px; border: 1px solid var(--ink); border-radius: 999px; background: #fff; color: var(--ink); font-size: .75rem; font-weight: 600; letter-spacing: .12em; line-height: 1.5; }
+#plans .plan-sub { grid-column: 1; grid-row: 2; margin: 4px 0 0; font-size: .875rem; line-height: 1.6; letter-spacing: .03em; color: var(--muted); text-wrap: balance; }
+#plans .plan-sub .nw { white-space: nowrap; }
+#plans .plan-price { grid-column: 2; grid-row: 1 / span 2; display: flex; flex-direction: column; align-items: flex-end; gap: 7px; margin: 2px 0 0; padding: 0; border: 0; text-align: right; }
+#plans .pp-main { display: inline-flex; align-items: baseline; gap: 5px; white-space: nowrap; }
+#plans .pp-cur { font-size: .8125rem; font-weight: 600; letter-spacing: .04em; color: var(--muted); }
+#plans .pp-num { font-family: var(--serif); font-weight: 700; font-size: 2.125rem; line-height: 1; letter-spacing: .01em; color: var(--price); font-variant-numeric: lining-nums tabular-nums; }
+#plans .pp-unit { font-size: .875rem; color: var(--muted); }
+#plans .pp-cn { font-family: var(--serif); font-weight: 700; font-size: 1.3125rem; line-height: 1; color: var(--price); }
+#plans .pp-note { font-size: .8125rem; color: var(--muted); white-space: nowrap; }
+#plans .pp-save { padding: 2px 9px; border-radius: 999px; background: var(--tint); color: var(--ink); font-size: .75rem; font-weight: 600; letter-spacing: .04em; white-space: nowrap; }
+#plans .plan-price > .pre-tag { align-self: flex-end; margin: 0; }
+#plans .plan-rows { list-style: none; margin: 18px 0 18px; padding: 14px 0 0; border-top: 1px solid var(--rule); display: grid; gap: 4px; }
+#plans .plan-rows li { display: flex; align-items: baseline; gap: 8px; font-size: .9375rem; line-height: 1.8; color: var(--charcoal); }
+#plans .pr-k { flex: none; }
+#plans .pr-dots { flex: 1 1 auto; min-width: 14px; border-bottom: 1px dotted #BDBDB8; transform: translateY(-4px); }
+#plans .pr-v { flex: none; max-width: 72%; text-align: right; font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; }
+#plans .plan-rows .is-sum, #plans .plan-rows .is-sum .pr-v { color: var(--muted); font-weight: 500; }
+#plans .plan-actions { margin-top: auto; display: grid; gap: 2px; }
+#plans .plan-actions .btn-block { min-height: 48px; }
+#plans .plan-actions .btn-text { justify-self: center; width: auto; min-height: 40px; margin: 0; font-size: .875rem; }
+/* 揪團小工具：從團購卡片拿出來，放在三張卡片下面 */
+#plans .plan-tools { margin-top: 28px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 14px; text-align: center; }
+#plans .pt-lead { margin: 0; font-size: .875rem; letter-spacing: .06em; color: var(--muted); }
+#plans .pt-btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+#plans .pt-btn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; white-space: nowrap; min-height: 42px; padding: 0 16px; border: 1px solid var(--rule-strong); border-radius: 999px; background: #fff; color: var(--ink); font: inherit; font-size: .875rem; letter-spacing: .03em; cursor: pointer; transition: border-color .2s, background .2s; }
+#plans .pt-btn:hover { border-color: var(--ink); }
+#plans .pt-btn svg { width: 16px; height: 16px; flex: none; }
+#plans .pt-note { flex-basis: 100%; margin: 2px 0 0; font-size: .8125rem; line-height: 1.8; color: var(--muted); }
+@media (max-width: 639px) {
+  #plans .plans-grid { gap: 12px; }
+  #plans .plan { padding: 20px 18px 14px; }
+  #plans .plan h3 { font-size: 1.1875rem; }
+  #plans .pp-num { font-size: 1.875rem; }
+  #plans .pp-cn { font-size: 1.1875rem; }
+  #plans .plan-rows { margin: 14px 0 14px; padding-top: 10px; gap: 0; }
+  #plans .plan-rows li { font-size: .875rem; }
+  #plans .plan-actions .btn-block { min-height: 46px; font-size: .9375rem; }
+  #plans .plan-tools { margin-top: 20px; gap: 10px; }
+  #plans .pt-lead { flex-basis: 100%; }
+  #plans .pt-btn { min-height: 40px; padding: 0 14px; font-size: .8125rem; }
+  #plans .pt-btns { gap: 8px; }
+  #plans .pt-pdf { display: none; }
+}
+

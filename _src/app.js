@@ -33,6 +33,23 @@
   }
   function pad2(n) { return (n < 10 ? '0' : '') + n; }
   function money(n) { return 'NT$ ' + Number(n).toLocaleString('en-US'); }
+  // 書的短名（翻開來看的選書列、價格卡片共用）
+  var SHORT_NAME = { 'CS-EL-EN-V01': '國小單字', 'CS-EL-EN-W01': '國小克漏字', 'CS-JH-EN-W01': '國中克漏字', 'CS-MS-EN-T01': '寫作講義' };
+  // 這些區塊在畫面最下面那一段時，右下角的「LINE 諮詢」先收起來，免得蓋住按鈕
+  var fabSeen = [], fabIO = null;
+  function tuckFab(el) {
+    var fab = $('.fab');
+    if (!el || !fab || typeof IntersectionObserver === 'undefined') return;
+    fabIO = fabIO || new IntersectionObserver(function (es) {
+      es.forEach(function (x) {
+        var k = fabSeen.indexOf(x.target);
+        if (x.isIntersecting && k < 0) fabSeen.push(x.target);
+        else if (!x.isIntersecting && k >= 0) fabSeen.splice(k, 1);
+      });
+      fab.classList.toggle('is-tucked', fabSeen.length > 0);
+    }, { rootMargin: '-78% 0px 0px 0px' });
+    fabIO.observe(el);
+  }
   function isUrl(u) { return typeof u === 'string' && /^https?:\/\/\S+$/i.test(u.trim()); }
   function hasPrice(p) { return p && typeof p.price === 'number' && p.price > 0; }
   function keyOf(p) { return p.sku || p.code || p.title; }
@@ -1004,26 +1021,41 @@
     var prints = SHOWN.filter(function (p) { return p.format === 'print' && hasPrice(p) && !isSoon(p); });
     var from = $('#planSingleFrom');
     var minP = prints.length ? Math.min.apply(null, prints.map(function (p) { return p.price; })) : 0;
-    if (from && minP) from.textContent = money(minP);
+    function num(n) { return Number(n).toLocaleString('en-US'); }
+    function row(k, v, cls) { return '<li' + (cls ? ' class="' + cls + '"' : '') + '><span class="pr-k">' + esc(k) + '</span><i class="pr-dots" aria-hidden="true"></i><span class="pr-v">' + esc(v) + '</span></li>'; }
+    if (from && minP) from.textContent = num(minP);
     $$('[data-price-from]').forEach(function (el) { if (minP) el.textContent = (PRESALE ? '預計 ' : '') + money(minP) + ' 起'; });
     var b = findItem('CS-JH-EN-B01');
     if (b && hasPrice(b)) {
-      var now = $('#planBundleNow'), old = $('#planBundleOld'), save = $('#planBundleSave');
-      if (now) now.textContent = money(b.price);
-      if (old) { if (b.priceOriginal > b.price) old.textContent = money(b.priceOriginal); else old.hidden = true; }
-      var parts = (b.includes || []).map(findItem).filter(hasPrice);
-      var sum = parts.reduce(function (s, x) { return s + x.price; }, 0);
-      if (save) {
-        if (parts.length && parts.length === (b.includes || []).length && sum > b.price) save.textContent = (notYet(b) ? '比兩本分開買省 ' : '比單本特惠價分開買再省 ') + money(sum - b.price);
-        else if (b.priceOriginal > b.price) save.textContent = '比原價合計省 ' + money(b.priceOriginal - b.price);
-        else save.hidden = true;
+      var now = $('#planBundleNow'), save = $('#planBundleSave'), rows = $('#planBundleRows');
+      if (now) now.textContent = num(b.price);
+      // 套組卡片：列出兩本各自的價格和分開買的合計，省多少一眼看得出來
+      var parts = (b.includes || []).map(findItem).filter(Boolean), priced = parts.filter(hasPrice);
+      var sum = priced.reduce(function (t, x) { return t + x.price; }, 0), full = parts.length > 0 && priced.length === parts.length;
+      if (rows) {
+        if (full) rows.innerHTML = parts.map(function (x) { return row(SHORT_NAME[x.sku] || x.title, money(x.price)); }).join('') + row(parts.length === 2 ? '兩本分開買' : '分開買合計', money(sum), 'is-sum');
+        else rows.hidden = true;
       }
+      if (save) { if (full && sum > b.price) save.textContent = '省 ' + money(sum - b.price); else save.hidden = true; }
     }
     var btn = $('#copyGroupText');
     if (btn) btn.addEventListener('click', function () { copyText(groupText(), '已複製揪團文案，直接貼到班級群組就可以了！'); });
     var ps = $('#printSignup');
     if (ps) ps.addEventListener('click', printSignup);
     $$('[data-print-signup]').forEach(function (el) { el.addEventListener('click', printSignup); });
+    tuckFab($('#plans'));
+    // 電腦版三張卡片並排：上面的名稱／價格區用同一個高度，下面的分隔線和項目才會對齊
+    var heads = $$('#plans .plan-head'), wide = window.matchMedia ? window.matchMedia('(min-width: 980px)') : null, ht = 0;
+    function even() {
+      heads.forEach(function (h) { h.style.minHeight = ''; });
+      if (!wide || !wide.matches || heads.length < 2) return;
+      var m = Math.max.apply(null, heads.map(function (h) { return h.offsetHeight; }));
+      heads.forEach(function (h) { h.style.minHeight = m + 'px'; });
+    }
+    function later2() { clearTimeout(ht); ht = setTimeout(even, 80); }
+    even();
+    window.addEventListener('resize', later2);
+    if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', later2);
   }
 
   /* ---------- 12. 常見問題 ---------- */
@@ -2182,7 +2214,7 @@
     if (!sec || !book || !stage) return;
     var BOOKS = SHOWN.filter(function (p) { return p.format === 'print' && !isSoon(p) && canPreview(p) && PAGES[p.sku].length >= 3; });
     if (!BOOKS.length) { sec.hidden = true; return; }
-    var SHORT = { 'CS-EL-EN-V01': '國小單字', 'CS-EL-EN-W01': '國小克漏字', 'CS-JH-EN-W01': '國中克漏字', 'CS-MS-EN-T01': '寫作講義' };
+    var SHORT = SHORT_NAME;
     var body = $('.ob-body', book), shadow = $('.ob-shadow', book), stackL = $('.ob-stack-l', book), base = $('.ob-base', book), spine = $('.ob-spine', book);
     var L = 2, GAP = 1.5, DUR = 860, STAGGER = 150, SHEET = 520, COVER = 186;
     var EASE = 'cubic-bezier(.55,.06,.25,1)', EASE_OUT = 'cubic-bezier(.2,.7,.3,1)';
@@ -2534,11 +2566,7 @@
       if (document.fonts.ready && document.fonts.status !== 'loaded') document.fonts.ready.then(refit);
       if (document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', refit);
     }
-    // 翻頁按鈕在畫面最下面那一段時，右下角的「LINE 諮詢」先收起來，免得蓋住按鈕
-    var fab = $('.fab'), ctrlRow = $('.inside-ctrl', sec);
-    if (fab && ctrlRow && HAS_IO) {
-      new IntersectionObserver(function (es) { fab.classList.toggle('is-tucked', es[0].isIntersecting); }, { rootMargin: '-78% 0px 0px 0px' }).observe(ctrlRow);
-    }
+    tuckFab($('.inside-ctrl', sec));
     // 第一次看到這一區：停在封面，封面微微翹一下提示可以翻開
     if (HAS_IO && !RM) {
       var io = new IntersectionObserver(function (es) {
