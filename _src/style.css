@@ -2460,3 +2460,59 @@ html:not(.is-presale) [data-sale="pre"], .is-presale [data-sale="on"] { display:
 /* 中間書溝：靠裝訂線比較深、往外淡出 */
 .pg::before { width: 18%; background: linear-gradient(90deg, rgba(0, 0, 0, .14), rgba(0, 0, 0, .04) 35%, rgba(0, 0, 0, 0)); }
 .pg.pg-left::before { background: linear-gradient(270deg, rgba(0, 0, 0, .14), rgba(0, 0, 0, .04) 35%, rgba(0, 0, 0, 0)); }
+
+/* ==========================================================================
+   v25：書的質感——紙張紋理、書溝弧度、紙邊、光影（維持實際的 A4 膠裝講義，不畫精裝書）
+   ========================================================================== */
+.ob { --paper: #F9F8F4; --edge-a: #E6E4DD; --edge-b: #FBFAF6; --edge-c: #D7D5CD;
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.95' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .17 0 0 0 0 .16 0 0 0 0 .14 0 0 0 .085 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+/* 紙：微暖的米白＋細細的紙紋 */
+.ob .pg, .ob .ob-base { background-color: var(--paper); background-image: var(--grain); background-size: 160px 160px; }
+.ob .ob-cover { background-color: #FBFAF7; background-image: linear-gradient(128deg, rgba(255, 255, 255, .75), rgba(255, 255, 255, 0) 42%), var(--grain); background-size: auto, 160px 160px; }
+/* 書溝：靠裝訂線最暗、紙往上彎的地方有一道亮光、再慢慢攤平 */
+.ob .pg::before { width: 24%; background: linear-gradient(90deg, rgba(34, 31, 26, .30) 0%, rgba(34, 31, 26, .12) 3%, rgba(255, 255, 255, .5) 7.5%, rgba(255, 255, 255, 0) 14%, rgba(34, 31, 26, .04) 34%, rgba(34, 31, 26, 0) 100%); }
+.ob .pg.pg-left::before { background: linear-gradient(270deg, rgba(34, 31, 26, .30) 0%, rgba(34, 31, 26, .12) 3%, rgba(255, 255, 255, .5) 7.5%, rgba(255, 255, 255, 0) 14%, rgba(34, 31, 26, .04) 34%, rgba(34, 31, 26, 0) 100%); }
+/* 外緣：紙往下彎一點點；上方受光 */
+.ob .pg::after { content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: linear-gradient(270deg, rgba(34, 31, 26, .06), rgba(34, 31, 26, 0) 6%), linear-gradient(180deg, rgba(255, 255, 255, .28), rgba(255, 255, 255, 0) 26%, rgba(34, 31, 26, 0) 80%, rgba(34, 31, 26, .035)); }
+.ob .pg.pg-left::after { background: linear-gradient(90deg, rgba(34, 31, 26, .06), rgba(34, 31, 26, 0) 6%), linear-gradient(180deg, rgba(255, 255, 255, .28), rgba(255, 255, 255, 0) 26%, rgba(34, 31, 26, 0) 80%, rgba(34, 31, 26, .035)); }
+/* 書頁靠書溝的上下緣微微往內彎（攤開的書頁不會是完美的長方形） */
+.ob .ob-front:not(.ob-cover), .ob .ob-base { clip-path: polygon(0 1.2%, 1.5% .7%, 3.5% .36%, 6% .14%, 9% .04%, 13% 0, 100% 0, 100% 100%, 13% 100%, 9% 99.96%, 6% 99.86%, 3.5% 99.64%, 1.5% 99.3%, 0 98.8%); }
+.ob .ob-back { clip-path: polygon(0 0, 87% 0, 91% .04%, 94% .14%, 96.5% .36%, 98.5% .7%, 100% 1.2%, 100% 98.8%, 98.5% 99.3%, 96.5% 99.64%, 94% 99.86%, 91% 99.96%, 87% 100%, 0 100%); }
+/* 紙邊：外側和下緣一層一層的紙；靠書溝的地方顏色深一點 */
+.ob .ob-stack { background: linear-gradient(90deg, #CFCDC5, var(--edge-a) 10%, var(--edge-b) 30%); }
+.ob .ob-stack-l { background: linear-gradient(270deg, #CFCDC5, var(--edge-a) 10%, var(--edge-b) 30%); }
+.ob .ob-stack-r { box-shadow: 1px 1px 0 var(--edge-a), 2px 2px 0 var(--edge-b), 3px 3px 0 var(--edge-a), 4px 4px 0 var(--edge-b), 5px 5px 0 var(--edge-a), 6px 6px 0 var(--edge-b), 7px 7px 0 var(--edge-c); }
+.ob .ob-stack-l { box-shadow: -1px 1px 0 var(--edge-a), -2px 2px 0 var(--edge-b), -3px 3px 0 var(--edge-a), -4px 4px 0 var(--edge-b), -5px 5px 0 var(--edge-a), -6px 6px 0 var(--edge-b), -7px 7px 0 var(--edge-c); }
+/* 影子：貼著桌面的一圈＋柔和的大陰影 */
+.ob .ob-shadow { box-shadow: 0 1px 2px rgba(22, 20, 16, .10), 0 8px 14px -6px rgba(22, 20, 16, .18), 0 26px 44px -18px rgba(22, 20, 16, .30), 0 60px 90px -40px rgba(22, 20, 16, .22); }
+/* 翻動中的頁面：暖灰色的明暗 */
+.ob .ob-front .ob-shade { background: linear-gradient(90deg, rgba(34, 31, 26, .22), rgba(34, 31, 26, .07) 45%, rgba(255, 255, 255, .14)); }
+.ob .ob-back .ob-shade { background: linear-gradient(270deg, rgba(34, 31, 26, .22), rgba(34, 31, 26, .07) 45%, rgba(255, 255, 255, .14)); }
+.ob .ob-cast-r { background: linear-gradient(90deg, rgba(34, 31, 26, .24), rgba(34, 31, 26, .08) 30%, rgba(34, 31, 26, 0) 70%); }
+.ob .ob-cast-l { background: linear-gradient(270deg, rgba(34, 31, 26, .24), rgba(34, 31, 26, .08) 30%, rgba(34, 31, 26, 0) 70%); }
+/* 桌面打光：書後面一圈柔和的亮光 */
+.inside-stage::before { content: ''; position: absolute; left: 4%; right: 4%; top: 6%; bottom: 0; pointer-events: none;
+  background: radial-gradient(ellipse 55% 50% at 50% 48%, rgba(255, 255, 255, .85), rgba(255, 255, 255, 0) 70%); }
+/* 內頁排版細節 */
+.ob .pg-k { color: #6B6A66; }
+.ob .pg-h { letter-spacing: .06em; }
+.ob .pg-checks { gap: 0; border-top: 1px solid #DAD8D1; }
+.ob .pg-checks li { padding: .62em .1em; border: 0; border-bottom: 1px solid #DAD8D1; font-weight: 500; letter-spacing: .04em; }
+.ob .pg-checks b { min-width: 1.9em; font-weight: 600; color: #8A8883; }
+.ob .pg-sign { color: #8A8883; }
+.ob .pg-run { color: #8A8883; border-bottom-color: #DEDCD5; }
+.ob .pg-words li { border-bottom-color: #E4E2DB; }
+.ob .pg > :not(.ob-shade) { z-index: 2; }
+/* 書背底部：左右兩疊紙邊中間露出的書背（膠裝的封面包著書背） */
+.ob { --ed: 7px; }
+.ob-spine { position: absolute; left: calc(var(--ed) * -1); top: 100%; width: calc(var(--ed) * 2); height: var(--ed); pointer-events: none;
+  transform: translateZ(-1.2px); clip-path: polygon(50% 0, 100% 100%, 0 100%); background: linear-gradient(180deg, #CDCBC3, #B7B5AD); }
+/* 內頁的灰底方塊改成和紙張同色調 */
+.ob .pg-ans div, .ob .pg-note { background: rgba(34, 31, 26, .045); }
+/* 手機：書比較小，紙邊只留 4 層，不會像階梯 */
+@media (max-width: 639px) {
+  .ob { --ed: 4px; }
+  .ob .ob-stack-r { box-shadow: 1px 1px 0 var(--edge-a), 2px 2px 0 var(--edge-b), 3px 3px 0 var(--edge-a), 4px 4px 0 var(--edge-c); }
+  .ob .ob-stack-l { box-shadow: -1px 1px 0 var(--edge-a), -2px 2px 0 var(--edge-b), -3px 3px 0 var(--edge-a), -4px 4px 0 var(--edge-c); }
+}

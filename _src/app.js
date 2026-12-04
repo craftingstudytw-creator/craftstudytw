@@ -2371,7 +2371,7 @@
 
     function layout() {
       var sw = stage.clientWidth, sh = stage.clientHeight || 420;
-      W = Math.max(130, Math.floor(Math.min(320, (sw - 16) / 2.06, (sh - 36) / 1.414)));
+      W = Math.max(130, Math.floor(Math.min(340, (sw - 24) / 2.08, (sh - 44) / 1.414)));
       book.style.setProperty('--bw', W + 'px');
       leaves.forEach(function (lf) {
         if (lf.anims) lf.anims.forEach(function (x) { x.finish(); });
