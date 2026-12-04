@@ -329,7 +329,6 @@ try { if (!PRODUCTS.some(function (p) { return p.show !== false && !/籌備|即�
       <nav class="main-nav" aria-label="主要導覽">
         <a href="#catalog" data-spy="catalog">全部教材</a>
         <a href="#plans" data-spy="plans">價格與團購</a>
-        <a href="#cap">會考</a>
         <a href="#about">關於琢學堂</a>
         <a href="#faq" data-spy="faq">常見問題</a>
       </nav>
@@ -340,7 +339,6 @@ try { if (!PRODUCTS.some(function (p) { return p.show !== false && !/籌備|即�
       <div class="container">
         <a class="m-link" href="#catalog">全部教材<span aria-hidden="true">→</span></a>
         <a class="m-link" href="#plans">價格與團購<span aria-hidden="true">→</span></a>
-        <a class="m-link" href="#cap">會考怎麼考<span aria-hidden="true">→</span></a>
         <a class="m-link" href="#about">關於琢學堂<span aria-hidden="true">→</span></a>
         <a class="m-link" href="#faq">常見問題<span aria-hidden="true">→</span></a>
         <button class="m-link m-tool" type="button" data-open-drawer="auto" aria-haspopup="dialog" aria-controls="practiceDrawer">免費練習<span class="mono">今日一題・單字・文法・克漏字</span></button>
@@ -730,7 +728,7 @@ try { if (!PRODUCTS.some(function (p) { return p.show !== false && !/籌備|即�
 
   <!-- ================= 免費練習夾層（側邊抽屜：選書、單字卡、聽音辨字、克漏字、作文體檢） ================= -->
   <button class="side-tab" id="sideTab" type="button" data-open-drawer="auto" aria-haspopup="dialog" aria-controls="practiceDrawer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="1.5"/><path d="M8 10h8M8 14h5"/></svg><span>免費練習</span></button>
-  <!-- 會考怎麼考（夾層）：導覽列「會考」、首頁倒數的會考格、手機選單、頁尾、常見問題的連結才打開 -->
+  <!-- 會考怎麼考（夾層）：首頁倒數的會考格、頁尾、常見問題的連結才打開（v34 起導覽列和手機選單不放「會考」） -->
   <div class="drawer drawer-side drawer-cap" id="cap" role="dialog" aria-modal="true" aria-labelledby="capTitle" hidden>
     <div class="drawer-backdrop" data-side-close></div>
     <div class="drawer-panel">
