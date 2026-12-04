@@ -442,9 +442,8 @@
     bar.innerHTML = CATS.filter(function (c) {
       return c.id === 'ALL' || SHOWN.some(function (p) { return p.category === c.id && !isSoon(p) && p.format !== 'bundle'; });
     }).map(function (c) {
-      var n = SHOWN.filter(function (p) { return (c.id === 'ALL' || p.category === c.id) && !isSoon(p); }).length;
       return '<button class="chip" type="button" data-cat="' + c.id + '" aria-pressed="' + (c.id === activeCat) + '">' +
-        esc(c.label) + ' <span class="count">' + n + '</span></button>';
+        esc(c.label) + '</button>';
     }).join('');
   }
   function renderCatalog() {
@@ -510,8 +509,8 @@
     $$('[data-count-cat]').forEach(function (el) {
       var c = el.getAttribute('data-count-cat');
       var k = SHOWN.filter(function (p) { return p.category === c && !isSoon(p) && p.format !== 'bundle'; }).length;
-      if (k) el.textContent = k + ' 本講義';
-      else { var tile = el.closest('.stage'); if (tile) tile.hidden = true; }
+      // 年級入口只放簡單標題；這個年級還沒有書時整格收起來
+      if (!k) el.hidden = true;
     });
     var cta = $('#ctaBook');
     var t01 = findItem('CS-MS-EN-T01');
@@ -1073,7 +1072,7 @@
         c.type = 'button';
         c.className = 'chip faq-tab';
         c.setAttribute('aria-controls', 'faqList');
-        c.innerHTML = '<span>' + label + '</span><span class="count"><span class="sr-only">，共 </span>' + n + '<span class="sr-only"> 題</span></span>';
+        c.textContent = label;
         c._group = g;
         c.addEventListener('click', function () {
           active = g;
@@ -1364,7 +1363,7 @@
     if (!TTS.ok) el.say.hidden = true;
 
     el.units.innerHTML = units.map(function (u, i) {
-      return '<button class="chip" type="button" data-u="' + i + '" aria-pressed="' + (i === 0) + '">' + esc(u.title) + '<span class="count">' + u.words.length + '</span></button>';
+      return '<button class="chip" type="button" data-u="' + i + '" aria-pressed="' + (i === 0) + '">' + esc(u.title) + '</button>';
     }).join('');
 
     function words() { return units[st.u].words; }
