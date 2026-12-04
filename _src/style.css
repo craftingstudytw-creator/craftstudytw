@@ -2558,3 +2558,108 @@ html:not(.is-presale) [data-sale="pre"], .is-presale [data-sale="on"] { display:
   .ob .ob-stack-r { box-shadow: 1px 1px 0 var(--edge-a), 2px 2px 0 var(--edge-b), 3px 3px 0 var(--edge-c); }
   .ob .ob-stack-l { box-shadow: -1px 1px 0 var(--edge-a), -2px 2px 0 var(--edge-b), -3px 3px 0 var(--edge-c); }
 }
+
+/* ==========================================================================
+   v27：翻開來看——可以選書，先看封面，書名一目瞭然
+   ========================================================================== */
+/* 選書：四本小書封 */
+.ib-pick { display: flex; flex-wrap: wrap; gap: 14px 16px; margin: 4px 0 24px; }
+.ib-book { display: grid; justify-items: center; gap: 8px; padding: 4px 2px 0; background: none; border: 0; cursor: pointer; font: inherit; color: var(--muted); -webkit-tap-highlight-color: transparent; }
+.ib-cv { position: relative; display: block; width: 58px; height: 82px; overflow: hidden; border-radius: 2px; background: #fff;
+  box-shadow: 0 1px 2px rgba(22, 22, 22, .12), 0 6px 12px -6px rgba(22, 22, 22, .28); transition: transform .3s var(--ease), box-shadow .3s; }
+.ib-cv .mini-book { position: absolute; left: 0; top: 0; transform-origin: 0 0; transform: scale(.3118); box-shadow: none; transition: none; }
+.ib-name { font-size: .8125rem; letter-spacing: .04em; white-space: nowrap; transition: color .2s; }
+.ib-book:hover .ib-cv { transform: translateY(-3px); }
+.ib-book[aria-pressed="true"] .ib-cv { transform: translateY(-4px); box-shadow: 0 0 0 2px var(--ink), 0 12px 18px -8px rgba(22, 22, 22, .35); }
+.ib-book[aria-pressed="true"] .ib-name { color: var(--ink); font-weight: 600; }
+.ib-book:focus-visible { outline: none; }
+.ib-book:focus-visible .ib-cv { box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--accent); }
+/* 正在看哪一本 */
+.ib-info { margin: 0; }
+.ib-meta { margin: 0 0 6px; font-size: .8125rem; letter-spacing: .04em; color: var(--muted); }
+.ib-title { margin: 0 0 10px; font-family: var(--serif); font-weight: 700; font-size: clamp(1.3125rem, 2vw, 1.625rem); line-height: 1.45; letter-spacing: .04em; color: var(--ink); }
+.ib-desc { margin: 0 0 16px; max-width: 30em; font-size: .9375rem; line-height: 1.85; color: var(--charcoal); }
+.ib-now { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 10px; font-size: .9375rem; }
+.ib-now span { padding: 1px 9px; border: 1px solid var(--rule-strong); border-radius: 999px; font-size: .75rem; letter-spacing: .1em; color: var(--muted); }
+.ib-now b { font-weight: 600; color: var(--ink); }
+.ib-preview { margin-top: 18px; }
+@media (min-width: 960px) { .inside-copy h2 { margin-bottom: 22px; } }
+/* 換書：淡出再淡入 */
+.inside-stage .ob { transition: opacity .2s ease, transform .25s var(--ease); }
+.inside-stage.is-swap .ob { opacity: 0; transform: translateY(8px); }
+/* 書頁內容的容器：內容自己排版，不用原本的內距 */
+.ob .pg { padding: 0; }
+.ob-pc { position: absolute; inset: 0; }
+/* 封面：和書目一樣的書封，放大到整頁 */
+.ob-cv { position: absolute; left: 0; top: 0; width: 186px; transform-origin: 0 0; transform: scale(var(--kc, 1.8)); }
+.ob-cv .mini-book { width: 186px; box-shadow: none; transition: none; }
+.ob-cv::after { content: ''; position: absolute; inset: 0; z-index: 9; pointer-events: none; background: linear-gradient(128deg, rgba(255, 255, 255, .32), rgba(255, 255, 255, 0) 40%); }
+/* 扉頁：和試閱頁一樣先照 A4 比例排好再縮小，手機上比例也不會跑掉 */
+.ob-tp { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0 64px 130px; text-align: center; }
+.tp-k { margin: 0; font-family: var(--mono); font-size: 11px; letter-spacing: .22em; text-transform: uppercase; color: #8A8A8A; }
+.tp-t { margin: 22px 0 20px; font-family: var(--serif); font-weight: 700; font-size: 34px; line-height: 1.55; letter-spacing: .08em; color: var(--ink); }
+.tp-rule { display: block; width: 52px; height: 1.5px; background: var(--ink); }
+.tp-s { margin: 20px 0 0; font-size: 14px; letter-spacing: .2em; color: #555; }
+.tp-foot { position: absolute; left: 0; right: 0; bottom: 52px; display: grid; justify-items: center; gap: 8px; }
+.tp-logo { width: 46px; height: 46px; }
+.tp-logo > * { display: block; width: 100%; height: 100%; object-fit: contain; }
+.tp-foot p { margin: 0; font-family: var(--serif); font-size: 13px; letter-spacing: .12em; color: #555; }
+.tp-foot .tp-sku { font-family: var(--mono); font-size: 10px; letter-spacing: .06em; color: #9A9A9A; }
+/* 試閱頁：照 A4 比例排好再縮小，和「免費試閱」看到的是同一頁 */
+.ob-sheet { position: absolute; left: 0; top: 0; width: 520px; height: 735px; transform-origin: 0 0; transform: scale(var(--k, .6)); color: var(--ink); font-size: 15px; line-height: 1.75; text-align: left; }
+.obs-run { display: flex; justify-content: space-between; gap: 12px; padding: 22px 34px 9px; border-bottom: 1px solid rgba(22, 22, 22, .25); font-size: 11px; color: #7A7A7A; }
+.obs-run b { font-family: var(--serif); font-weight: 700; color: var(--ink); white-space: nowrap; }
+.obs-run span { font-family: var(--mono); font-size: 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.obs-body { position: relative; height: 650px; padding: 20px 34px 0; overflow: hidden; }
+.ob-cut { display: none !important; }
+.ob .sp-more { display: none; }
+.obs-foot { position: absolute; left: 34px; right: 34px; bottom: 16px; display: flex; justify-content: space-between; font-family: var(--mono); font-size: 10px; letter-spacing: .08em; color: #8A8A8A; }
+.ob .sp-scroll { overflow: hidden; }
+.ob .sp-table { min-width: 0; }
+@media (max-width: 639px) {
+  .ib-pick { gap: 10px 12px; margin-bottom: 18px; justify-content: space-between; }
+  .ib-cv { width: 52px; height: 74px; }
+  .ib-cv .mini-book { transform: scale(.2796); }
+  .ib-name { font-size: .75rem; }
+  .ib-title { font-size: 1.1875rem; margin-bottom: 8px; }
+  .ib-desc { font-size: .875rem; margin-bottom: 12px; }
+}
+/* 手機、平板：選書 → 書名 → 書 → 翻頁按鈕 排在一起，翻頁時看得到書 */
+@media (max-width: 959px) {
+  .inside-grid { gap: 0; }
+  .inside-copy, .ib-info { display: contents; }
+  .inside-copy .ic-k { order: 1; }
+  .inside-copy h2 { order: 2; }
+  .ib-pick { order: 3; }
+  .ib-head { order: 4; display: flex; flex-direction: column; justify-content: flex-end; }
+  .inside-stage { order: 5; }
+  .ib-now { order: 6; justify-content: center; margin-top: 2px; }
+  .inside-ctrl { order: 7; justify-content: center; margin-top: 14px; }
+  .ib-desc { order: 8; margin: 24px 0 0; }
+  .ib-preview { order: 9; justify-self: start; margin-top: 12px; }
+  .ib-title { margin-bottom: 0; }
+}
+@media (max-width: 639px) {
+  .inside-stage { height: 272px; }
+  .ib-pick { margin-bottom: 16px; }
+  .ib-meta { margin-bottom: 4px; font-size: .75rem; }
+  .ib-desc { margin-top: 20px; }
+}
+/* 按鈕文字不換行；很窄的手機把頁點縮小一點 */
+.ic-next { white-space: nowrap; }
+@media (max-width: 359px) {
+  .inside-ctrl { gap: 10px; }
+  .inside .inside-dots { gap: 4px; }
+  .inside-dots button { width: 20px; }
+  .ib-pick { gap: 8px; }
+  .ib-cv { width: 48px; height: 68px; }
+  .ib-cv .mini-book { transform: scale(.2581); }
+  .ib-name { font-size: .6875rem; }
+  .inside-stage { height: 236px; }
+}
+/* 小筆電（960–1199）：右欄加寬，四本書排一列，按鈕也不會被右邊的「免費練習」擋到 */
+@media (min-width: 960px) and (max-width: 1199px) {
+  .inside-grid { grid-template-columns: 1.1fr .9fr; gap: 44px; }
+  .inside-copy { padding-right: 30px; }
+}
+.fab.is-tucked .fab-line.is-visible { opacity: 0; transform: translateY(8px); pointer-events: none; }

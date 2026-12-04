@@ -2177,42 +2177,138 @@
 
   /* ---------- 23. 翻開來看：3D 書（進入畫面時自動打開一次，之後用按鈕、點書或滑動翻頁） ---------- */
   function initInside() {
-    // v24 重做：書平放不歪斜；翻頁交給瀏覽器的動畫（Web Animations），手機可以用手指拖著翻
+    // v27：可以選書。先看到那一本的封面（和書目一樣的書封），翻開是扉頁和 3 頁試閱，右邊大大寫著書名
     var sec = $('#inside'), book = $('#openBook'), stage = $('#insideStage');
     if (!sec || !book || !stage) return;
-    paintLogos(sec);
+    var BOOKS = SHOWN.filter(function (p) { return p.format === 'print' && !isSoon(p) && canPreview(p) && PAGES[p.sku].length >= 3; });
+    if (!BOOKS.length) { sec.hidden = true; return; }
+    var SHORT = { 'CS-EL-EN-V01': '國小單字', 'CS-EL-EN-W01': '國小克漏字', 'CS-JH-EN-W01': '國中克漏字', 'CS-MS-EN-T01': '寫作講義' };
     var body = $('.ob-body', book), shadow = $('.ob-shadow', book), stackL = $('.ob-stack-l', book), base = $('.ob-base', book), spine = $('.ob-spine', book);
-    var L = 3, GAP = 1.5, DUR = 860, STAGGER = 150;
+    var L = 2, GAP = 1.5, DUR = 860, STAGGER = 150, SHEET = 520, COVER = 186;
     var EASE = 'cubic-bezier(.55,.06,.25,1)', EASE_OUT = 'cubic-bezier(.2,.7,.3,1)';
     var CAN_ANIM = typeof Element !== 'undefined' && typeof Element.prototype.animate === 'function';
-    var caps = $$('.inside-cap', sec), dots = $$('[data-spread]', sec);
-    var prevBtn = $('#insidePrev'), nextBtn = $('#insideNext'), nextLabel = nextBtn ? $('span', nextBtn) : null;
-    var W = 300, target = 0;
+    var el = { pick: $('#insidePick'), meta: $('#insideMeta'), title: $('#insideBook'), desc: $('#insideDesc'), now: $('#insideNow'),
+      dots: $('#insideDots'), prev: $('#insidePrev'), next: $('#insideNext'), pv: $('#insidePreview') };
+    var nextLabel = el.next ? $('span', el.next) : null;
+    var W = 300, target = 0, cur = 0, peekAnim = null, swapT = 0;
     function mk(cls, parent) { var x = document.createElement('i'); x.className = cls; x.setAttribute('aria-hidden', 'true'); parent.appendChild(x); return x; }
-    function zc(i) { return (L - i) * GAP; }   // 還沒翻：前面的頁在上面
-    function zt(i) { return (i + 1) * GAP; }   // 翻過去：後翻的頁在上面
+    // 每一面放內容的容器（換書時只換裡面，翻頁的明暗層保留）
+    var slot = {};
+    $$('[data-page]', book).forEach(function (f) { var d = document.createElement('div'); d.className = 'ob-pc'; f.appendChild(d); slot[f.getAttribute('data-page')] = d; });
+    function zc(i) { return (L - i) * GAP; }
+    function zt(i) { return (i + 1) * GAP; }
     var leaves = [];
     for (var n = 0; n < L; n++) {
-      var el = $('[data-leaf="' + n + '"]', book), front = $('.ob-front', el), back = $('.ob-back', el);
-      var lf = { i: n, el: el, front: front, back: back, fs: mk('ob-shade', front), bs: mk('ob-shade', back),
+      var lel = $('[data-leaf="' + n + '"]', book), front = $('.ob-front', lel), back = $('.ob-back', lel);
+      var lf = { i: n, el: lel, front: front, back: back, fs: mk('ob-shade', front), bs: mk('ob-shade', back),
         cr: mk('ob-cast ob-cast-r', body), cl: n > 0 ? mk('ob-cast ob-cast-l', body) : null, t: 0, anims: null, from: 0, to: 0 };
-      // 翻頁時落在下面那一頁的陰影：右邊蓋在下一頁上、左邊蓋在前一頁上
       lf.cr.style.transform = 'translateZ(' + ((n + 1 < L ? zc(n + 1) : 0) + GAP / 2) + 'px)';
       if (lf.cl) lf.cl.style.transform = 'translateZ(' + (zt(n - 1) + GAP / 2) + 'px)';
       leaves.push(lf);
     }
+
+    // ── 內容 ──
+    function specOf(p) { var r = (p.facts || []).filter(function (x) { return x[0] === '規格'; })[0]; return r ? r[1] : (p.spec || ''); }
+    function sheetHTML(pg, no) {
+      return '<div class="ob-sheet"><div class="obs-run"><b>琢學堂｜CraftStudy</b><span>' + esc(pg.run || '') + '</span></div>' +
+        '<div class="obs-body">' + (pg.html || '') + '</div><div class="obs-foot"><span>CRAFTSTUDY</span><span>' + pad2(no) + '</span></div></div>';
+    }
+    function titleHTML(p) {
+      var c = p.cover || {}, lines = (c.lines && c.lines.length ? c.lines : [p.title]).map(esc).join('<br>'), spec = specOf(p);
+      return '<div class="ob-sheet ob-tp"><p class="tp-k">' + esc(c.en || 'CraftStudy') + '</p><p class="tp-t">' + lines + '</p><i class="tp-rule"></i>' +
+        '<p class="tp-s">' + esc([p.stageLabel, p.subject].filter(Boolean).join('・')) + '</p>' +
+        '<div class="tp-foot"><div class="tp-logo" data-logo></div><p>琢學堂｜CraftStudy</p><p class="tp-sku">NO. ' + esc(p.sku) + (spec ? '・' + esc(spec) : '') + '</p></div></div>';
+    }
+    // 頁尾不切半行：放不下的那一列／那一段和後面的內容收起來；最後如果只剩標題，標題也一起收
+    var SPLIT = /^(TABLE|TBODY)$/, SPLIT_CLS = /(^|\s)(sp-scroll|sp-essay|sp-two)(\s|$)/;
+    function topIn(n, root) { var y = 0; while (n && n !== root) { y += n.offsetTop; n = n.offsetParent; } return n === root ? y : -1; }
+    var HEAD_CLS = /(^|\s)(sp-h|sp-block|sp-passage-head|sp-kicker|eh|qh)(\s|$)/;
+    function isHead(n) { return /^(H[1-6]|THEAD)$/.test(n.tagName) || HEAD_CLS.test(n.className); }
+    function shown(n) { return !n.classList.contains('ob-cut') && n.offsetHeight > 0; }
+    function trim(body) {
+      $$('.ob-cut', body).forEach(function (x) { x.classList.remove('ob-cut'); });
+      var limit = body.clientHeight - 8, n = body, cut = null;
+      while (!cut && n) {
+        var into = null;
+        for (var c = n.firstElementChild; c; c = c.nextElementSibling) {
+          if (!shown(c)) continue;
+          var top = topIn(c, body);
+          if (top < 0 || top + c.offsetHeight <= limit) continue;
+          if (top < limit && c.firstElementChild && (SPLIT.test(c.tagName) || SPLIT_CLS.test(c.className))) into = c; else cut = c;
+          break;
+        }
+        if (!into) break;
+        n = into;
+      }
+      if (!cut) return;
+      for (var x = cut; x; x = x.nextElementSibling) x.classList.add('ob-cut');
+      for (var par = cut.parentNode; par && par !== body; par = par.parentNode) {
+        for (var y = par.nextElementSibling; y; y = y.nextElementSibling) y.classList.add('ob-cut');
+      }
+      // 容器裡只剩標題（或什麼都不剩）→ 整個容器收起來
+      for (par = cut.parentNode; par && par !== body; par = par.parentNode) {
+        var left = [].filter.call(par.children, shown);
+        if (left.length && !left.every(isHead)) break;
+        par.classList.add('ob-cut');
+      }
+      // 頁面最後一個看得到的東西是小標題 → 收起來（不要在頁尾留下孤單的標題）
+      var kids = [].filter.call(body.children, shown);
+      while (kids.length > 1 && isHead(kids[kids.length - 1])) kids.pop().classList.add('ob-cut');
+    }
+    function trimAll() { $$('.obs-body', book).forEach(trim); }
+    function fill(p) {
+      var pages = PAGES[p.sku];
+      slot.cover.innerHTML = '<div class="ob-cv">' + miniBook(p) + '</div>';
+      slot['0'].innerHTML = titleHTML(p);
+      slot['1'].innerHTML = sheetHTML(pages[0], 1);
+      slot['2'].innerHTML = sheetHTML(pages[1], 2);
+      slot['3'].innerHTML = sheetHTML(pages[2], 3);
+      paintLogos(book);
+      trimAll();
+    }
+    function nowText() {
+      var pages = PAGES[BOOKS[cur].sku];
+      if (target === 0) return '封面';
+      if (target === 1) return '扉頁・' + (pages[0].tab || '第 1 頁');
+      return (pages[1].tab || '第 2 頁') + '・' + (pages[2].tab || '第 3 頁');
+    }
+    function texts(p) {
+      el.meta.textContent = [[p.stageLabel, p.subject].filter(Boolean).join('・'), specOf(p)].filter(Boolean).join('｜');
+      el.title.textContent = p.title;
+      el.desc.textContent = p.points || '';
+    }
+    // 換書時下面的按鈕不要跳：標題和說明的高度先用四本裡最高的那本撐住
+    var head = $('.ib-head', sec), infoBox = $('#insideInfo'), WIDE = window.matchMedia ? window.matchMedia('(min-width: 960px)') : null;
+    function hold() {
+      if (!head || !infoBox) return;
+      [head, el.desc, infoBox].forEach(function (x) { x.style.minHeight = ''; });
+      var mh = 0, md = 0, mi = 0;
+      BOOKS.forEach(function (p) { texts(p); mh = Math.max(mh, head.offsetHeight); md = Math.max(md, el.desc.offsetHeight); mi = Math.max(mi, infoBox.offsetHeight); });
+      texts(BOOKS[cur]);
+      if (WIDE && WIDE.matches) infoBox.style.minHeight = mi + 'px';
+      else { head.style.minHeight = mh + 'px'; el.desc.style.minHeight = md + 'px'; }
+    }
+    function info() {
+      var p = BOOKS[cur];
+      texts(p);
+      if (el.pv) el.pv.setAttribute('data-preview', p.sku);
+      $$('[data-book]', el.pick).forEach(function (b, k) { b.setAttribute('aria-pressed', String(k === cur)); });
+    }
+    function ui() {
+      el.now.textContent = nowText();
+      $$('[data-turn]', el.dots).forEach(function (d) { d.setAttribute('aria-current', String(+d.getAttribute('data-turn') === target)); });
+      if (el.prev) el.prev.disabled = target <= 0;
+      if (nextLabel) nextLabel.textContent = target === 0 ? '翻開這本' : target >= L ? '回到封面' : '翻下一頁';
+    }
+
+    // ── 翻頁（同 v24 的做法） ──
     function smooth(x) { return x * x * (3 - 2 * x); }
-    // 第 i 頁翻到 t（0＝平放在右邊、1＝平放在左邊）時，每個部分的樣子
     function frame(i, t) {
       var z = zc(i) + (zt(i) - zc(i)) * t + Math.sin(Math.PI * t) * W * 0.05;
-      var f = {
-        leaf: 'translateZ(' + z.toFixed(2) + 'px) rotateY(' + (-180 * t).toFixed(2) + 'deg)',
-        fo: t < 0.5 ? 1 : 0, bo: t < 0.5 ? 0 : 1,
-        fs: Math.min(1, t / 0.5), bs: Math.min(1, (1 - t) / 0.5),
-        cr: t < 0.55 ? Math.sin(Math.PI * t / 0.55) * 0.9 : 0,
-        cl: t > 0.45 ? Math.sin(Math.PI * (t - 0.45) / 0.55) * 0.9 : 0
-      };
-      if (i === 0) {   // 封面：翻開時整本書往右移到中間，地上的影子跟著變寬
+      var f = { leaf: 'translateZ(' + z.toFixed(2) + 'px) rotateY(' + (-180 * t).toFixed(2) + 'deg)',
+        fo: t < 0.5 ? 1 : 0, bo: t < 0.5 ? 0 : 1, fs: Math.min(1, t / 0.5), bs: Math.min(1, (1 - t) / 0.5),
+        cr: t < 0.55 ? Math.sin(Math.PI * t / 0.55) * 0.9 : 0, cl: t > 0.45 ? Math.sin(Math.PI * (t - 0.45) / 0.55) * 0.9 : 0 };
+      if (i === 0) {
         var e = smooth(t);
         f.body = 'translate3d(' + (W / 2 * e).toFixed(2) + 'px,0,0)';
         f.shadow = 'translateZ(-2px) scaleX(' + (0.5 + 0.5 * e).toFixed(4) + ')';
@@ -2228,8 +2324,7 @@
       lf.cr.style.opacity = f.cr; if (lf.cl) lf.cl.style.opacity = f.cl;
       if (f.body) { body.style.transform = f.body; shadow.style.transform = f.shadow; if (stackL) stackL.style.opacity = f.stack; if (spine) spine.style.opacity = f.stack; }
     }
-    function busy() { return leaves.some(function (lf) { return !!lf.anims; }); }
-    // 停下來時，被蓋住、看不到的頁面直接藏起來（少畫一點，也不會被當成網頁上的小字）；開始翻頁前再全部打開
+    function busy() { return !!peekAnim || leaves.some(function (lf) { return !!lf.anims; }); }
     function reveal() {
       leaves.forEach(function (lf) { lf.front.style.visibility = ''; lf.back.style.visibility = ''; });
       if (base) base.style.visibility = '';
@@ -2243,7 +2338,6 @@
       });
       if (base) base.style.visibility = target >= L ? '' : 'hidden';
     }
-    // 用好幾個取樣點組成關鍵影格，翻頁的弧度、陰影深淺、正反面切換都在同一條時間軸上
     function run(lf, a, b, dur, delay, easing) {
       if (lf.anims) { var old = lf.anims; lf.anims = null; old.forEach(function (x) { x.cancel(); }); }
       if (RM || !CAN_ANIM || a === b) { setLeaf(lf, b); lf.t = b; return; }
@@ -2256,7 +2350,6 @@
         keys.cr.push({ offset: off, opacity: f.cr }); keys.cl.push({ offset: off, opacity: f.cl });
         if (f.body) { keys.body.push({ offset: off, transform: f.body }); keys.shadow.push({ offset: off, transform: f.shadow }); keys.stack.push({ offset: off, opacity: f.stack }); }
       }
-      // 正反面在頁面立起來（90 度）的那一刻切換
       function faceKeys(v0, v1) {
         var oc = (0.5 - a) / (b - a);
         if (!(oc > 0 && oc < 1)) return [{ opacity: v0 }, { opacity: v0 }];
@@ -2270,7 +2363,7 @@
       if (lf.i === 0) {
         list.push(body.animate(keys.body, opts), shadow.animate(keys.shadow, opts));
         if (stackL) list.push(stackL.animate(keys.stack, opts));
-        if (spine) list.push(spine.animate(keys.stack, opts));   // 書背只有翻開時才看得到
+        if (spine) list.push(spine.animate(keys.stack, opts));
       }
       lf.from = a; lf.to = b; lf.anims = list;
       stage.classList.add('is-moving');
@@ -2280,21 +2373,32 @@
       if (lf.anims !== list) return;
       var t = list[0].playbackRate < 0 ? lf.from : lf.to;
       lf.anims = null;
-      setLeaf(lf, t);   // 先寫好停下來的樣子，再拿掉動畫，不會閃一下
+      setLeaf(lf, t);
       list.forEach(function (x) { x.cancel(); });
       lf.t = t;
       if (!busy()) { stage.classList.remove('is-moving'); occlude(); }
     }
-    function ui() {
-      var s = Math.max(1, target);
-      caps.forEach(function (c, i) { c.classList.toggle('is-active', i === s - 1); c.setAttribute('aria-hidden', String(i !== s - 1)); });
-      dots.forEach(function (d) { d.setAttribute('aria-current', +d.getAttribute('data-spread') === s ? 'true' : 'false'); });
-      if (prevBtn) prevBtn.disabled = s <= 1;
-      if (nextLabel) nextLabel.textContent = s >= L ? '回到第一頁' : '翻下一頁';
+    // 封面微微翹起一下又放回去：提示「可以翻開」（只在第一次看到時做一次）
+    function peek() {
+      if (RM || !CAN_ANIM || target !== 0 || busy() || (drag && drag.lf)) return;
+      var lf = leaves[0], N = 16, kl = [], ks = [];
+      for (var k = 0; k <= N; k++) { var f = frame(0, 0.075 * Math.sin(Math.PI * k / N)); kl.push({ offset: k / N, transform: f.leaf }); ks.push({ offset: k / N, opacity: f.fs }); }
+      reveal();
+      var opts = { duration: 1300, easing: 'ease-in-out' };
+      peekAnim = [lf.el.animate(kl, opts), lf.fs.animate(ks, opts)];
+      peekAnim[0].onfinish = stopPeek;
     }
-    // 翻到第 goal 個攤開頁（＝前 goal 張已經翻過去）；翻到一半又改方向時，直接反向播放
+    function stopPeek() {
+      if (!peekAnim) return;
+      var a = peekAnim; peekAnim = null;
+      a.forEach(function (x) { x.cancel(); });
+      setLeaf(leaves[0], leaves[0].t);
+      occlude();
+    }
     function navigate(goal) {
-      goal = clamp(goal, 1, L);
+      if (stage.classList.contains('is-swap')) return;
+      stopPeek();
+      goal = clamp(goal, 0, L);
       target = goal;
       ui();
       var fw = [], bw = [];
@@ -2311,10 +2415,31 @@
       bw.sort(function (p, q) { return q.i - p.i; }).forEach(function (lf, k) { run(lf, lf.t, 0, DUR, k * STAGGER); });
       occlude();
     }
-    function next() { navigate(target >= L ? 1 : target + 1); }
-    function prev() { if (target > 1) navigate(target - 1); }
+    function next() { navigate(target >= L ? 0 : target + 1); }
+    function prev() { if (target > 0) navigate(target - 1); }
 
-    // 拖曳翻頁（手指或滑鼠）：頁面跟著移動，放開後超過三分之一或甩得夠快就翻過去，否則彈回來
+    // ── 換書：書淡出、換成新的一本（停在封面）、再淡入 ──
+    function swap() {
+      leaves.forEach(function (lf) { if (lf.anims) { var a = lf.anims; lf.anims = null; a.forEach(function (x) { x.cancel(); }); } lf.t = 0; setLeaf(lf, 0); });
+      stage.classList.remove('is-moving');
+      target = 0;
+      fill(BOOKS[cur]);
+      occlude();
+      ui();
+      stage.classList.remove('is-swap');
+    }
+    function pick(k) {
+      if (k === cur || !BOOKS[k]) return;
+      cur = k;
+      info();
+      stopPeek();
+      clearTimeout(swapT);
+      if (RM || !CAN_ANIM) { swap(); return; }
+      stage.classList.add('is-swap');
+      swapT = setTimeout(swap, 210);
+    }
+
+    // ── 拖曳、點擊、按鈕、鍵盤 ──
     var drag = null, skipClick = 0;
     stage.addEventListener('pointerdown', function (e) {
       if (e.pointerType === 'mouse' && e.button !== 0) return;
@@ -2325,9 +2450,10 @@
       var dx = e.clientX - drag.x, dy = e.clientY - drag.y;
       if (!drag.lf) {
         if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
-        if (Math.abs(dy) >= Math.abs(dx) || busy()) { drag = null; return; }   // 上下滑是要捲動頁面
+        stopPeek();
+        if (Math.abs(dy) >= Math.abs(dx) || busy() || stage.classList.contains('is-swap')) { drag = null; return; }
         var dir = dx < 0 ? 1 : -1;
-        if ((dir > 0 && target >= L) || (dir < 0 && target <= 1)) { drag = null; return; }
+        if ((dir > 0 && target >= L) || (dir < 0 && target <= 0)) { drag = null; return; }
         drag.lf = leaves[dir > 0 ? target : target - 1];
         drag.dir = dir;
         reveal();
@@ -2344,7 +2470,7 @@
       if (!drag || e.pointerId !== drag.id) return;
       var d = drag;
       drag = null;
-      if (!d.lf) return;   // 沒拖動：當成點一下，交給 click
+      if (!d.lf) return;
       skipClick = performance.now() + 450;
       stage.classList.remove('is-dragging');
       var flick = -d.vx * d.dir > 0.45;
@@ -2352,45 +2478,72 @@
       var tNow = d.dir > 0 ? d.p : 1 - d.p, goalT = (d.dir > 0) === done ? 1 : 0;
       if (done) { target = d.dir > 0 ? d.lf.i + 1 : d.lf.i; ui(); }
       run(d.lf, tNow, goalT, clamp(Math.abs(goalT - tNow) * DUR * 0.9, 200, DUR), 0, EASE_OUT);
+      if (!d.lf.anims) occlude();
     }
     stage.addEventListener('dragstart', function (e) { e.preventDefault(); });
     stage.addEventListener('pointerup', function (e) { endDrag(e, false); });
     stage.addEventListener('pointercancel', function (e) { endDrag(e, true); });
     stage.addEventListener('click', function (e) {
-      if (performance.now() < skipClick) return;
+      if (performance.now() < skipClick || stage.classList.contains('is-swap')) return;
       var r = stage.getBoundingClientRect();
-      if (target < 1 || e.clientX >= r.left + r.width / 2) next(); else prev();
+      if (target === 0 || e.clientX >= r.left + r.width / 2) next(); else prev();
     });
-    if (prevBtn) prevBtn.addEventListener('click', prev);
-    if (nextBtn) nextBtn.addEventListener('click', next);
-    dots.forEach(function (d) { d.addEventListener('click', function () { navigate(+d.getAttribute('data-spread')); }); });
+    if (el.prev) el.prev.addEventListener('click', prev);
+    if (el.next) el.next.addEventListener('click', next);
+    var STEPS = ['封面', '扉頁和第 1 頁', '第 2、3 頁'];
+    el.dots.innerHTML = STEPS.map(function (s, k) { return '<button type="button" data-turn="' + k + '" aria-label="' + s + '"></button>'; }).join('');
+    el.dots.addEventListener('click', function (e) { var b = e.target.closest('[data-turn]'); if (b) navigate(+b.getAttribute('data-turn')); });
     var ctrl = $('.inside-ctrl', sec);
     if (ctrl) ctrl.addEventListener('keydown', function (e) {
       if (e.key === 'ArrowRight') { e.preventDefault(); next(); }
       else if (e.key === 'ArrowLeft') { e.preventDefault(); prev(); }
     });
+    el.pick.innerHTML = BOOKS.map(function (p, k) {
+      return '<button class="ib-book" type="button" data-book="' + k + '" aria-pressed="' + (k === cur) + '">' +
+        '<span class="ib-cv">' + miniBook(p) + '</span><span class="ib-name">' + esc(SHORT[p.sku] || p.title) + '</span>' +
+        '<span class="sr-only">：《' + esc(p.title) + '》</span></button>';
+    }).join('');
+    el.pick.hidden = BOOKS.length < 2;
+    paintLogos(el.pick);
+    el.pick.addEventListener('click', function (e) { var b = e.target.closest('[data-book]'); if (b) pick(+b.getAttribute('data-book')); });
 
     function layout() {
+      stopPeek();
       var sw = stage.clientWidth, sh = stage.clientHeight || 420;
       W = Math.max(130, Math.floor(Math.min(340, (sw - 24) / 2.08, (sh - 44) / 1.414)));
       book.style.setProperty('--bw', W + 'px');
+      book.style.setProperty('--k', (W / SHEET).toFixed(4));
+      book.style.setProperty('--kc', (W / COVER).toFixed(4));
       leaves.forEach(function (lf) {
         if (lf.anims) lf.anims.forEach(function (x) { x.finish(); });
         else setLeaf(lf, lf.t);
       });
       occlude();
     }
-    var rt = 0;
-    window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(layout, 80); });
+    var rt = 0, ft = 0;
+    window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { layout(); hold(); }, 80); });
+    fill(BOOKS[cur]);
+    info();
     layout();
     ui();
+    hold();
     book.classList.add('is-ready');
-    if (RM || !HAS_IO) navigate(1);
-    else {
-      // 書進到畫面裡，封面自己翻開到第一頁（只做一次；使用者先動手就不自動翻）
+    // 字型載入後字寬會變：重新排一次頁尾和標題高度
+    if (document.fonts) {
+      var refit = function () { clearTimeout(ft); ft = setTimeout(function () { trimAll(); hold(); }, 60); };
+      if (document.fonts.ready && document.fonts.status !== 'loaded') document.fonts.ready.then(refit);
+      if (document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', refit);
+    }
+    // 翻頁按鈕在畫面最下面那一段時，右下角的「LINE 諮詢」先收起來，免得蓋住按鈕
+    var fab = $('.fab'), ctrlRow = $('.inside-ctrl', sec);
+    if (fab && ctrlRow && HAS_IO) {
+      new IntersectionObserver(function (es) { fab.classList.toggle('is-tucked', es[0].isIntersecting); }, { rootMargin: '-78% 0px 0px 0px' }).observe(ctrlRow);
+    }
+    // 第一次看到這一區：停在封面，封面微微翹一下提示可以翻開
+    if (HAS_IO && !RM) {
       var io = new IntersectionObserver(function (es) {
-        if (es[0].isIntersecting && target === 0) { io.disconnect(); setTimeout(function () { if (target === 0) navigate(1); }, 250); }
-      }, { threshold: 0.45 });
+        if (es[0].isIntersecting) { io.disconnect(); setTimeout(peek, 600); }
+      }, { threshold: 0.5 });
       io.observe(stage);
     }
   }
