@@ -2516,3 +2516,45 @@ html:not(.is-presale) [data-sale="pre"], .is-presale [data-sale="on"] { display:
   .ob .ob-stack-r { box-shadow: 1px 1px 0 var(--edge-a), 2px 2px 0 var(--edge-b), 3px 3px 0 var(--edge-a), 4px 4px 0 var(--edge-c); }
   .ob .ob-stack-l { box-shadow: -1px 1px 0 var(--edge-a), -2px 2px 0 var(--edge-b), -3px 3px 0 var(--edge-a), -4px 4px 0 var(--edge-c); }
 }
+
+/* ==========================================================================
+   v26：照實際的書調整——A4、黑白印刷、膠裝（約 40～70 頁，2.5～4 mm 厚）
+   ========================================================================== */
+/* 白色書寫紙＋黑白印刷：紙、光影、灰底都改成中性灰，不帶暖色 */
+.ob { --paper: #FCFCFB; --edge-a: #E2E2E0; --edge-b: #FAFAF9; --edge-c: #C9C9C6; --ed: 5px;
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .1 0 0 0 0 .1 0 0 0 0 .1 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+.ob .pg, .ob .ob-base { background-size: 140px 140px; }
+.ob .ob-cover { background-color: #FDFDFC; background-image: linear-gradient(128deg, rgba(255, 255, 255, .8), rgba(255, 255, 255, 0) 42%), var(--grain); background-size: auto, 140px 140px; }
+/* 膠裝打不到全平：書溝比較深，紙往上彎的亮光離裝訂線遠一點 */
+.ob .pg::before { width: 26%; background: linear-gradient(90deg, rgba(18, 18, 18, .34) 0%, rgba(18, 18, 18, .15) 3.5%, rgba(255, 255, 255, .55) 9%, rgba(255, 255, 255, 0) 16%, rgba(18, 18, 18, .045) 36%, rgba(18, 18, 18, 0) 100%); }
+.ob .pg.pg-left::before { background: linear-gradient(270deg, rgba(18, 18, 18, .34) 0%, rgba(18, 18, 18, .15) 3.5%, rgba(255, 255, 255, .55) 9%, rgba(255, 255, 255, 0) 16%, rgba(18, 18, 18, .045) 36%, rgba(18, 18, 18, 0) 100%); }
+.ob .pg::after { background: linear-gradient(270deg, rgba(18, 18, 18, .06), rgba(18, 18, 18, 0) 6%), linear-gradient(180deg, rgba(255, 255, 255, .3), rgba(255, 255, 255, 0) 26%, rgba(18, 18, 18, 0) 80%, rgba(18, 18, 18, .035)); }
+.ob .pg.pg-left::after { background: linear-gradient(90deg, rgba(18, 18, 18, .06), rgba(18, 18, 18, 0) 6%), linear-gradient(180deg, rgba(255, 255, 255, .3), rgba(255, 255, 255, 0) 26%, rgba(18, 18, 18, 0) 80%, rgba(18, 18, 18, .035)); }
+.ob .ob-front:not(.ob-cover), .ob .ob-base { clip-path: polygon(0 1.6%, 1.5% .95%, 3.5% .5%, 6% .2%, 9.5% .05%, 14% 0, 100% 0, 100% 100%, 14% 100%, 9.5% 99.95%, 6% 99.8%, 3.5% 99.5%, 1.5% 99.05%, 0 98.4%); }
+.ob .ob-back { clip-path: polygon(0 0, 86% 0, 90.5% .05%, 94% .2%, 96.5% .5%, 98.5% .95%, 100% 1.6%, 100% 98.4%, 98.5% 99.05%, 96.5% 99.5%, 94% 99.8%, 90.5% 99.95%, 86% 100%, 0 100%); }
+/* 紙邊：薄薄幾層內頁，最外面一層是比較厚的封面紙 */
+.ob .ob-stack { background: linear-gradient(90deg, #C6C6C3, var(--edge-a) 10%, var(--edge-b) 30%); }
+.ob .ob-stack-l { background: linear-gradient(270deg, #C6C6C3, var(--edge-a) 10%, var(--edge-b) 30%); }
+.ob .ob-stack-r { box-shadow: 1px 1px 0 var(--edge-a), 2px 2px 0 var(--edge-b), 3px 3px 0 var(--edge-a), 4px 4px 0 var(--edge-b), 5px 5px 0 var(--edge-c); }
+.ob .ob-stack-l { box-shadow: -1px 1px 0 var(--edge-a), -2px 2px 0 var(--edge-b), -3px 3px 0 var(--edge-a), -4px 4px 0 var(--edge-b), -5px 5px 0 var(--edge-c); }
+.ob-spine { background: linear-gradient(180deg, #CFCFCC, #B5B5B2); }
+/* 封面靠書背的壓線（膠裝封面打開的摺線） */
+.ob .ob-cover::after { content: ''; position: absolute; top: 0; bottom: 0; left: 0; width: 5%; z-index: 4; pointer-events: none;
+  background: linear-gradient(90deg, rgba(18, 18, 18, .07), rgba(18, 18, 18, 0) 40%, rgba(18, 18, 18, .09) 62%, rgba(255, 255, 255, .7) 74%, rgba(18, 18, 18, .05) 86%, rgba(18, 18, 18, 0)); }
+/* 影子、翻頁明暗：中性灰 */
+.ob .ob-shadow { box-shadow: 0 1px 2px rgba(18, 18, 18, .10), 0 8px 14px -6px rgba(18, 18, 18, .18), 0 26px 44px -18px rgba(18, 18, 18, .28), 0 60px 90px -40px rgba(18, 18, 18, .2); }
+.ob .ob-front .ob-shade { background: linear-gradient(90deg, rgba(18, 18, 18, .22), rgba(18, 18, 18, .07) 45%, rgba(255, 255, 255, .14)); }
+.ob .ob-back .ob-shade { background: linear-gradient(270deg, rgba(18, 18, 18, .22), rgba(18, 18, 18, .07) 45%, rgba(255, 255, 255, .14)); }
+.ob .ob-cast-r { background: linear-gradient(90deg, rgba(18, 18, 18, .24), rgba(18, 18, 18, .08) 30%, rgba(18, 18, 18, 0) 70%); }
+.ob .ob-cast-l { background: linear-gradient(270deg, rgba(18, 18, 18, .24), rgba(18, 18, 18, .08) 30%, rgba(18, 18, 18, 0) 70%); }
+/* 內頁：黑白印刷的灰 */
+.ob .pg-ans div, .ob .pg-note { background: rgba(0, 0, 0, .05); }
+.ob .pg-k, .ob .pg-checks b, .ob .pg-sign, .ob .pg-run { color: #7A7A7A; }
+.ob .pg-checks, .ob .pg-checks li { border-color: #D4D4D4; }
+.ob .pg-run { border-bottom-color: #DADADA; }
+.ob .pg-words li { border-bottom-color: #E2E2E2; }
+@media (max-width: 639px) {
+  .ob { --ed: 3px; }
+  .ob .ob-stack-r { box-shadow: 1px 1px 0 var(--edge-a), 2px 2px 0 var(--edge-b), 3px 3px 0 var(--edge-c); }
+  .ob .ob-stack-l { box-shadow: -1px 1px 0 var(--edge-a), -2px 2px 0 var(--edge-b), -3px 3px 0 var(--edge-c); }
+}

@@ -2181,7 +2181,7 @@
     var sec = $('#inside'), book = $('#openBook'), stage = $('#insideStage');
     if (!sec || !book || !stage) return;
     paintLogos(sec);
-    var body = $('.ob-body', book), shadow = $('.ob-shadow', book), stackL = $('.ob-stack-l', book), base = $('.ob-base', book);
+    var body = $('.ob-body', book), shadow = $('.ob-shadow', book), stackL = $('.ob-stack-l', book), base = $('.ob-base', book), spine = $('.ob-spine', book);
     var L = 3, GAP = 1.5, DUR = 860, STAGGER = 150;
     var EASE = 'cubic-bezier(.55,.06,.25,1)', EASE_OUT = 'cubic-bezier(.2,.7,.3,1)';
     var CAN_ANIM = typeof Element !== 'undefined' && typeof Element.prototype.animate === 'function';
@@ -2226,7 +2226,7 @@
       lf.front.style.opacity = f.fo; lf.back.style.opacity = f.bo;
       lf.fs.style.opacity = f.fs; lf.bs.style.opacity = f.bs;
       lf.cr.style.opacity = f.cr; if (lf.cl) lf.cl.style.opacity = f.cl;
-      if (f.body) { body.style.transform = f.body; shadow.style.transform = f.shadow; if (stackL) stackL.style.opacity = f.stack; }
+      if (f.body) { body.style.transform = f.body; shadow.style.transform = f.shadow; if (stackL) stackL.style.opacity = f.stack; if (spine) spine.style.opacity = f.stack; }
     }
     function busy() { return leaves.some(function (lf) { return !!lf.anims; }); }
     // 停下來時，被蓋住、看不到的頁面直接藏起來（少畫一點，也不會被當成網頁上的小字）；開始翻頁前再全部打開
@@ -2270,6 +2270,7 @@
       if (lf.i === 0) {
         list.push(body.animate(keys.body, opts), shadow.animate(keys.shadow, opts));
         if (stackL) list.push(stackL.animate(keys.stack, opts));
+        if (spine) list.push(spine.animate(keys.stack, opts));   // 書背只有翻開時才看得到
       }
       lf.from = a; lf.to = b; lf.anims = list;
       stage.classList.add('is-moving');
