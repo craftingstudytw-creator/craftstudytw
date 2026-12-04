@@ -2430,3 +2430,33 @@ html:not(.is-presale) [data-sale="pre"], .is-presale [data-sale="on"] { display:
   .pw-ans { margin: 5mm 0 0; padding-top: 2mm; border-top: .6pt dashed #888; font-size: 7.8pt; color: #333; transform: rotate(180deg); text-align: right; }
   .pw-ans b { margin-left: 2mm; }
 }
+
+/* ==========================================================================
+   v24：翻開來看的 3D 書重做——平放不歪、翻頁更順、手機可以拖著翻
+   ========================================================================== */
+.inside-stage { touch-action: pan-y; -webkit-user-select: none; user-select: none; }
+.inside-stage.is-dragging { cursor: grabbing; }
+.ob-rot { transform: none; will-change: auto; }
+.ob-body, .ob-leaf { will-change: auto; }
+.ob-face::after { content: none; }
+/* 地上的影子（只畫外圍，翻開時跟著變寬） */
+.ob-shadow {
+  inset: 0 0 0 -100%; transform-origin: 100% 50%; transform: translateZ(-2px) scaleX(.5);
+  background: none; border-radius: 2px;
+  box-shadow: 0 26px 46px -20px rgba(22, 22, 22, .34), 0 8px 16px -8px rgba(22, 22, 22, .14);
+}
+/* 書頁的厚度：右邊、左邊各一疊，露出外側和下緣的紙邊 */
+.ob-stack { position: absolute; top: 0; bottom: 0; width: 100%; pointer-events: none; transform: translateZ(-1px); background: #FBFBF8; }
+.ob-stack-r { left: 0; box-shadow: 1px 1px 0 #DCDCD6, 2px 2px 0 #FBFBF8, 3px 3px 0 #DCDCD6, 4px 4px 0 #FBFBF8, 5px 5px 0 #D2D2CB; }
+.ob-stack-l { left: -100%; opacity: 0; box-shadow: -1px 1px 0 #DCDCD6, -2px 2px 0 #FBFBF8, -3px 3px 0 #DCDCD6, -4px 4px 0 #FBFBF8, -5px 5px 0 #D2D2CB; }
+/* 翻動中的頁面：淡淡的明暗，不再整頁變灰 */
+.ob-shade { position: absolute; inset: 0; z-index: 5; pointer-events: none; opacity: 0; }
+.ob-front .ob-shade { background: linear-gradient(90deg, rgba(24, 24, 24, .2), rgba(24, 24, 24, .06) 45%, rgba(255, 255, 255, .12)); }
+.ob-back .ob-shade { background: linear-gradient(270deg, rgba(24, 24, 24, .2), rgba(24, 24, 24, .06) 45%, rgba(255, 255, 255, .12)); }
+/* 翻頁時落在下面那一頁的影子 */
+.ob-cast { position: absolute; top: 0; bottom: 0; width: 100%; pointer-events: none; opacity: 0; }
+.ob-cast-r { left: 0; background: linear-gradient(90deg, rgba(24, 24, 24, .2), rgba(24, 24, 24, .06) 32%, rgba(24, 24, 24, 0) 72%); }
+.ob-cast-l { left: -100%; background: linear-gradient(270deg, rgba(24, 24, 24, .2), rgba(24, 24, 24, .06) 32%, rgba(24, 24, 24, 0) 72%); }
+/* 中間書溝：靠裝訂線比較深、往外淡出 */
+.pg::before { width: 18%; background: linear-gradient(90deg, rgba(0, 0, 0, .14), rgba(0, 0, 0, .04) 35%, rgba(0, 0, 0, 0)); }
+.pg.pg-left::before { background: linear-gradient(270deg, rgba(0, 0, 0, .14), rgba(0, 0, 0, .04) 35%, rgba(0, 0, 0, 0)); }

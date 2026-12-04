@@ -394,8 +394,7 @@
     var cover = preview
       ? '<button class="card-cover" type="button" data-preview="' + esc(p.sku) + '">' + coverInner + '<span class="sr-only">免費試閱《' + esc(p.title) + '》</span></button>'
       : '<div class="card-cover">' + coverInner + '</div>';
-    var actions = '<div class="card-actions' + (preview ? ' two' : '') + '">' +
-      (preview ? '<button class="btn btn-ghost" type="button" data-preview="' + esc(p.sku) + '">免費試閱 3 頁</button>' : '') +
+    var actions = '<div class="card-actions">' +
       '<a class="btn ' + (soon ? 'btn-ghost' : 'btn-solid') + '" href="#" data-buy="' + esc(keyOf(p)) + '" target="_blank" rel="noopener noreferrer">' + esc(buyText(p)) + ICON_ARROW + '</a>' +
     '</div>';
     return '<article class="card" style="animation-delay:' + Math.min(i, 8) * 70 + 'ms">' +
@@ -1047,16 +1046,6 @@
       item._sync = sync;
       btn.addEventListener('click', function () { item.classList.toggle('is-open'); sync(); });
       sync();
-      // 每一題都有固定網址（#q-…），回覆客人時可以直接傳這題的連結
-      var inner = ans.firstElementChild;
-      if (item.id && inner) {
-        var link = document.createElement('button');
-        link.type = 'button';
-        link.className = 'faq-link';
-        link.innerHTML = ICON_LINK + '<span>複製這題的連結</span>';
-        link.addEventListener('click', function () { copyText(SITE_URL.replace(/#.*$/, '') + '#' + item.id, '已複製這題的連結，可以直接傳給對方。'); });
-        inner.appendChild(link);
-      }
     });
     list.classList.add('is-ready');
     $$('.faq-item[data-needs]', list).forEach(function (item) { if (item.hidden) item._needsOff = true; });
@@ -2188,133 +2177,221 @@
 
   /* ---------- 23. 翻開來看：3D 書（進入畫面時自動打開一次，之後用按鈕、點書或滑動翻頁） ---------- */
   function initInside() {
+    // v24 重做：書平放不歪斜；翻頁交給瀏覽器的動畫（Web Animations），手機可以用手指拖著翻
     var sec = $('#inside'), book = $('#openBook'), stage = $('#insideStage');
     if (!sec || !book || !stage) return;
     paintLogos(sec);
-    var rot = $('.ob-rot', book), body = $('.ob-body', book), shadow = $('.ob-shadow', book), base = $('.ob-base', book);
-    var leaves = [0, 1, 2].map(function (i) {
-      var lf = $('[data-leaf="' + i + '"]', book);
-      return { el: lf, front: $('.ob-front', lf), back: $('.ob-back', lf) };
-    });
+    var body = $('.ob-body', book), shadow = $('.ob-shadow', book), stackL = $('.ob-stack-l', book), base = $('.ob-base', book);
+    var L = 3, GAP = 1.5, DUR = 860, STAGGER = 150;
+    var EASE = 'cubic-bezier(.55,.06,.25,1)', EASE_OUT = 'cubic-bezier(.2,.7,.3,1)';
+    var CAN_ANIM = typeof Element !== 'undefined' && typeof Element.prototype.animate === 'function';
     var caps = $$('.inside-cap', sec), dots = $$('[data-spread]', sec);
     var prevBtn = $('#insidePrev'), nextBtn = $('#insideNext'), nextLabel = nextBtn ? $('span', nextBtn) : null;
-    // 每一個攤開頁在時間軸上的範圍（沿用 paint 的時間軸）
-    var SPREAD = [null, [0.32, 0.46], [0.58, 0.70], [0.82, 0.90]];
-    var W = 300, px = 0, py = 0, tpx = 0, tpy = 0;
-    var cur = 0, from = 0, to = 0, t0 = 0, dur = 1, spread = 1, opened = false, dirty = true;
-
-    function layout() {
-      var sw = stage.clientWidth, sh = stage.clientHeight || 420;
-      W = Math.floor(Math.min(320, (sw - 8) / 2.08, (sh - 40) / 1.414 / 1.06));
-      W = Math.max(130, W);
-      book.style.setProperty('--bw', W + 'px');
-      dirty = true;
+    var W = 300, target = 0;
+    function mk(cls, parent) { var x = document.createElement('i'); x.className = cls; x.setAttribute('aria-hidden', 'true'); parent.appendChild(x); return x; }
+    function zc(i) { return (L - i) * GAP; }   // 還沒翻：前面的頁在上面
+    function zt(i) { return (i + 1) * GAP; }   // 翻過去：後翻的頁在上面
+    var leaves = [];
+    for (var n = 0; n < L; n++) {
+      var el = $('[data-leaf="' + n + '"]', book), front = $('.ob-front', el), back = $('.ob-back', el);
+      var lf = { i: n, el: el, front: front, back: back, fs: mk('ob-shade', front), bs: mk('ob-shade', back),
+        cr: mk('ob-cast ob-cast-r', body), cl: n > 0 ? mk('ob-cast ob-cast-l', body) : null, t: 0, anims: null, from: 0, to: 0 };
+      // 翻頁時落在下面那一頁的陰影：右邊蓋在下一頁上、左邊蓋在前一頁上
+      lf.cr.style.transform = 'translateZ(' + ((n + 1 < L ? zc(n + 1) : 0) + GAP / 2) + 'px)';
+      if (lf.cl) lf.cl.style.transform = 'translateZ(' + (zt(n - 1) + GAP / 2) + 'px)';
+      leaves.push(lf);
     }
-    function vis(el, on) { if (el) el.style.visibility = on ? '' : 'hidden'; }
-    function paint(p) {
-      var t0e = easeIO(seg(p, 0.02, 0.17));
-      var o = [easeIO(seg(p, 0.18, 0.32)), easeIO(seg(p, 0.46, 0.58)), easeIO(seg(p, 0.70, 0.82))];
-      var rx = 58 - 50 * t0e - py * 4;
-      var rz = 20 * (1 - t0e);
-      var ry = px * 7 * t0e;
-      var sc = 0.8 + 0.2 * t0e;
-      var lift = 40 * (1 - t0e);
-      rot.style.transform = 'translate3d(0,' + lift.toFixed(1) + 'px,0) rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg) rotateZ(' + rz.toFixed(2) + 'deg) scale(' + sc.toFixed(3) + ')';
-      body.style.transform = 'translate3d(' + (o[0] * W / 2).toFixed(1) + 'px,0,0)';
-      shadow.style.transform = 'scaleX(' + (1 + o[0]).toFixed(3) + ')';
-      shadow.style.opacity = (0.55 + 0.45 * t0e).toFixed(3);
-      leaves.forEach(function (lf, i) {
-        var t = o[i], zc = (3 - i) * 1.2, zt = (i + 1) * 1.2;
-        var z = zc + (zt - zc) * t + Math.sin(t * Math.PI) * W * 0.09;
-        lf.el.style.transform = 'translateZ(' + z.toFixed(2) + 'px) rotateY(' + (-180 * t).toFixed(2) + 'deg)';
-        lf.el.style.setProperty('--shade', (Math.sin(t * Math.PI) * 0.42).toFixed(3));
-        // 不靠瀏覽器的背面隱藏：轉過一半才顯示背面，被蓋住的頁面直接隱藏（避免封面字反著透出來）
-        vis(lf.front, t < 0.5 && (i === 0 || o[i - 1] > 0.001));
-        vis(lf.back, t >= 0.5 && (i === leaves.length - 1 || o[i + 1] < 0.999));
+    function smooth(x) { return x * x * (3 - 2 * x); }
+    // 第 i 頁翻到 t（0＝平放在右邊、1＝平放在左邊）時，每個部分的樣子
+    function frame(i, t) {
+      var z = zc(i) + (zt(i) - zc(i)) * t + Math.sin(Math.PI * t) * W * 0.05;
+      var f = {
+        leaf: 'translateZ(' + z.toFixed(2) + 'px) rotateY(' + (-180 * t).toFixed(2) + 'deg)',
+        fo: t < 0.5 ? 1 : 0, bo: t < 0.5 ? 0 : 1,
+        fs: Math.min(1, t / 0.5), bs: Math.min(1, (1 - t) / 0.5),
+        cr: t < 0.55 ? Math.sin(Math.PI * t / 0.55) * 0.9 : 0,
+        cl: t > 0.45 ? Math.sin(Math.PI * (t - 0.45) / 0.55) * 0.9 : 0
+      };
+      if (i === 0) {   // 封面：翻開時整本書往右移到中間，地上的影子跟著變寬
+        var e = smooth(t);
+        f.body = 'translate3d(' + (W / 2 * e).toFixed(2) + 'px,0,0)';
+        f.shadow = 'translateZ(-2px) scaleX(' + (0.5 + 0.5 * e).toFixed(4) + ')';
+        f.stack = clamp((t - 0.55) / 0.45, 0, 1);
+      }
+      return f;
+    }
+    function setLeaf(lf, t) {
+      var f = frame(lf.i, t);
+      lf.el.style.transform = f.leaf;
+      lf.front.style.opacity = f.fo; lf.back.style.opacity = f.bo;
+      lf.fs.style.opacity = f.fs; lf.bs.style.opacity = f.bs;
+      lf.cr.style.opacity = f.cr; if (lf.cl) lf.cl.style.opacity = f.cl;
+      if (f.body) { body.style.transform = f.body; shadow.style.transform = f.shadow; if (stackL) stackL.style.opacity = f.stack; }
+    }
+    function busy() { return leaves.some(function (lf) { return !!lf.anims; }); }
+    // 停下來時，被蓋住、看不到的頁面直接藏起來（少畫一點，也不會被當成網頁上的小字）；開始翻頁前再全部打開
+    function reveal() {
+      leaves.forEach(function (lf) { lf.front.style.visibility = ''; lf.back.style.visibility = ''; });
+      if (base) base.style.visibility = '';
+    }
+    function occlude() {
+      if (busy() || (drag && drag.lf)) return;
+      leaves.forEach(function (lf) {
+        var turned = lf.t === 1, top = turned ? lf.i === target - 1 : lf.i === target;
+        lf.front.style.visibility = !turned && top ? '' : 'hidden';
+        lf.back.style.visibility = turned && top ? '' : 'hidden';
       });
-      vis(base, o[2] > 0.001);
+      if (base) base.style.visibility = target >= L ? '' : 'hidden';
+    }
+    // 用好幾個取樣點組成關鍵影格，翻頁的弧度、陰影深淺、正反面切換都在同一條時間軸上
+    function run(lf, a, b, dur, delay, easing) {
+      if (lf.anims) { var old = lf.anims; lf.anims = null; old.forEach(function (x) { x.cancel(); }); }
+      if (RM || !CAN_ANIM || a === b) { setLeaf(lf, b); lf.t = b; return; }
+      reveal();
+      var N = 14, keys = { leaf: [], fs: [], bs: [], cr: [], cl: [], body: [], shadow: [], stack: [] };
+      for (var k = 0; k <= N; k++) {
+        var f = frame(lf.i, a + (b - a) * k / N), off = k / N;
+        keys.leaf.push({ offset: off, transform: f.leaf });
+        keys.fs.push({ offset: off, opacity: f.fs }); keys.bs.push({ offset: off, opacity: f.bs });
+        keys.cr.push({ offset: off, opacity: f.cr }); keys.cl.push({ offset: off, opacity: f.cl });
+        if (f.body) { keys.body.push({ offset: off, transform: f.body }); keys.shadow.push({ offset: off, transform: f.shadow }); keys.stack.push({ offset: off, opacity: f.stack }); }
+      }
+      // 正反面在頁面立起來（90 度）的那一刻切換
+      function faceKeys(v0, v1) {
+        var oc = (0.5 - a) / (b - a);
+        if (!(oc > 0 && oc < 1)) return [{ opacity: v0 }, { opacity: v0 }];
+        return [{ offset: 0, opacity: v0 }, { offset: oc, opacity: v0 }, { offset: oc, opacity: v1 }, { offset: 1, opacity: v1 }];
+      }
+      var fa = frame(lf.i, a), fb = frame(lf.i, b);
+      var opts = { duration: dur, delay: delay || 0, easing: easing || EASE, fill: 'both' };
+      var list = [lf.el.animate(keys.leaf, opts), lf.front.animate(faceKeys(fa.fo, fb.fo), opts), lf.back.animate(faceKeys(fa.bo, fb.bo), opts),
+        lf.fs.animate(keys.fs, opts), lf.bs.animate(keys.bs, opts), lf.cr.animate(keys.cr, opts)];
+      if (lf.cl) list.push(lf.cl.animate(keys.cl, opts));
+      if (lf.i === 0) {
+        list.push(body.animate(keys.body, opts), shadow.animate(keys.shadow, opts));
+        if (stackL) list.push(stackL.animate(keys.stack, opts));
+      }
+      lf.from = a; lf.to = b; lf.anims = list;
+      stage.classList.add('is-moving');
+      list[0].onfinish = function () { commit(lf, list); };
+    }
+    function commit(lf, list) {
+      if (lf.anims !== list) return;
+      var t = list[0].playbackRate < 0 ? lf.from : lf.to;
+      lf.anims = null;
+      setLeaf(lf, t);   // 先寫好停下來的樣子，再拿掉動畫，不會閃一下
+      list.forEach(function (x) { x.cancel(); });
+      lf.t = t;
+      if (!busy()) { stage.classList.remove('is-moving'); occlude(); }
     }
     function ui() {
-      caps.forEach(function (c, i) { c.classList.toggle('is-active', i === spread - 1); c.setAttribute('aria-hidden', String(i !== spread - 1)); });
-      dots.forEach(function (d) { var on = +d.getAttribute('data-spread') === spread; d.setAttribute('aria-current', on ? 'true' : 'false'); });
-      if (prevBtn) prevBtn.disabled = spread <= 1;
-      if (nextLabel) nextLabel.textContent = spread >= 3 ? '回到第一頁' : '翻下一頁';
+      var s = Math.max(1, target);
+      caps.forEach(function (c, i) { c.classList.toggle('is-active', i === s - 1); c.setAttribute('aria-hidden', String(i !== s - 1)); });
+      dots.forEach(function (d) { d.setAttribute('aria-current', +d.getAttribute('data-spread') === s ? 'true' : 'false'); });
+      if (prevBtn) prevBtn.disabled = s <= 1;
+      if (nextLabel) nextLabel.textContent = s >= L ? '回到第一頁' : '翻下一頁';
     }
-    function tweenTo(goal) {
-      from = cur; to = goal; t0 = performance.now();
-      dur = RM ? 1 : Math.max(650, Math.abs(goal - cur) / 0.12 * 950);
-      dirty = true;
-    }
-    function goSpread(k) {
-      k = clamp(k, 1, 3);
-      var r = SPREAD[k];
-      // 先跳到目前這一頁靜止區間的邊緣，按下去馬上開始翻，不會空等
-      if (to === cur) {
-        for (var j = 1; j <= 3; j++) {
-          var R = SPREAD[j];
-          if (cur >= R[0] - 1e-6 && cur <= R[1] + 1e-6) { if (r[0] > R[1]) cur = R[1]; else if (r[1] < R[0]) cur = R[0]; break; }
+    // 翻到第 goal 個攤開頁（＝前 goal 張已經翻過去）；翻到一半又改方向時，直接反向播放
+    function navigate(goal) {
+      goal = clamp(goal, 1, L);
+      target = goal;
+      ui();
+      var fw = [], bw = [];
+      leaves.forEach(function (lf) {
+        var want = lf.i < goal ? 1 : 0;
+        if (lf.anims) {
+          var heading = lf.anims[0].playbackRate < 0 ? lf.from : lf.to;
+          if (heading !== want) lf.anims.forEach(function (x) { x.reverse(); });
+          return;
         }
-      }
-      spread = k; opened = true; ui();
-      tweenTo(cur < r[0] ? r[0] : cur > r[1] ? r[1] : cur);
+        if (lf.t !== want) (want ? fw : bw).push(lf);
+      });
+      fw.sort(function (p, q) { return p.i - q.i; }).forEach(function (lf, k) { run(lf, lf.t, 1, DUR, k * STAGGER); });
+      bw.sort(function (p, q) { return q.i - p.i; }).forEach(function (lf, k) { run(lf, lf.t, 0, DUR, k * STAGGER); });
+      occlude();
     }
-    function next() { goSpread(spread >= 3 ? 1 : spread + 1); }
-    function prev() { goSpread(spread - 1); }
+    function next() { navigate(target >= L ? 1 : target + 1); }
+    function prev() { if (target > 1) navigate(target - 1); }
 
+    // 拖曳翻頁（手指或滑鼠）：頁面跟著移動，放開後超過三分之一或甩得夠快就翻過去，否則彈回來
+    var drag = null, skipClick = 0;
+    stage.addEventListener('pointerdown', function (e) {
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      drag = { id: e.pointerId, x: e.clientX, y: e.clientY, lf: null, dir: 0, p: 0, lx: e.clientX, lt: performance.now(), vx: 0 };
+    });
+    stage.addEventListener('pointermove', function (e) {
+      if (!drag || e.pointerId !== drag.id) return;
+      var dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+      if (!drag.lf) {
+        if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
+        if (Math.abs(dy) >= Math.abs(dx) || busy()) { drag = null; return; }   // 上下滑是要捲動頁面
+        var dir = dx < 0 ? 1 : -1;
+        if ((dir > 0 && target >= L) || (dir < 0 && target <= 1)) { drag = null; return; }
+        drag.lf = leaves[dir > 0 ? target : target - 1];
+        drag.dir = dir;
+        reveal();
+        try { stage.setPointerCapture(e.pointerId); } catch (err) { /* ignore */ }
+        stage.classList.add('is-dragging');
+      }
+      var now = performance.now();
+      drag.vx = (e.clientX - drag.lx) / Math.max(8, now - drag.lt);
+      drag.lx = e.clientX; drag.lt = now;
+      drag.p = clamp(-dx * drag.dir / (W * 1.15), 0, 1);
+      setLeaf(drag.lf, drag.dir > 0 ? drag.p : 1 - drag.p);
+    });
+    function endDrag(e, cancelled) {
+      if (!drag || e.pointerId !== drag.id) return;
+      var d = drag;
+      drag = null;
+      if (!d.lf) return;   // 沒拖動：當成點一下，交給 click
+      skipClick = performance.now() + 450;
+      stage.classList.remove('is-dragging');
+      var flick = -d.vx * d.dir > 0.45;
+      var done = !cancelled && (d.p > 0.33 || flick);
+      var tNow = d.dir > 0 ? d.p : 1 - d.p, goalT = (d.dir > 0) === done ? 1 : 0;
+      if (done) { target = d.dir > 0 ? d.lf.i + 1 : d.lf.i; ui(); }
+      run(d.lf, tNow, goalT, clamp(Math.abs(goalT - tNow) * DUR * 0.9, 200, DUR), 0, EASE_OUT);
+    }
+    stage.addEventListener('dragstart', function (e) { e.preventDefault(); });
+    stage.addEventListener('pointerup', function (e) { endDrag(e, false); });
+    stage.addEventListener('pointercancel', function (e) { endDrag(e, true); });
+    stage.addEventListener('click', function (e) {
+      if (performance.now() < skipClick) return;
+      var r = stage.getBoundingClientRect();
+      if (target < 1 || e.clientX >= r.left + r.width / 2) next(); else prev();
+    });
     if (prevBtn) prevBtn.addEventListener('click', prev);
     if (nextBtn) nextBtn.addEventListener('click', next);
-    dots.forEach(function (d) { d.addEventListener('click', function () { goSpread(+d.getAttribute('data-spread')); }); });
-    stage.addEventListener('click', function (e) {
-      if (swiped) return;
-      var r = stage.getBoundingClientRect();
-      if (!opened || e.clientX >= r.left + r.width / 2) next(); else prev();
-    });
-    var sx = 0, sy = 0, swiped = false;
-    stage.addEventListener('touchstart', function (e) { var t = e.touches[0]; sx = t.clientX; sy = t.clientY; swiped = false; }, { passive: true });
-    stage.addEventListener('touchend', function (e) {
-      var t = e.changedTouches[0], dx = t.clientX - sx, dy = t.clientY - sy;
-      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.4) { swiped = true; if (dx < 0) next(); else prev(); setTimeout(function () { swiped = false; }, 350); }
-    }, { passive: true });
+    dots.forEach(function (d) { d.addEventListener('click', function () { navigate(+d.getAttribute('data-spread')); }); });
     var ctrl = $('.inside-ctrl', sec);
     if (ctrl) ctrl.addEventListener('keydown', function (e) {
       if (e.key === 'ArrowRight') { e.preventDefault(); next(); }
       else if (e.key === 'ArrowLeft') { e.preventDefault(); prev(); }
     });
-    if (FINE && !RM) {
-      sec.addEventListener('pointermove', function (e) {
-        tpx = clamp((e.clientX / innerWidth) * 2 - 1, -1, 1);
-        tpy = clamp((e.clientY / innerHeight) * 2 - 1, -1, 1);
+
+    function layout() {
+      var sw = stage.clientWidth, sh = stage.clientHeight || 420;
+      W = Math.max(130, Math.floor(Math.min(320, (sw - 16) / 2.06, (sh - 36) / 1.414)));
+      book.style.setProperty('--bw', W + 'px');
+      leaves.forEach(function (lf) {
+        if (lf.anims) lf.anims.forEach(function (x) { x.finish(); });
+        else setLeaf(lf, lf.t);
       });
-      sec.addEventListener('pointerleave', function () { tpx = 0; tpy = 0; });
+      occlude();
     }
-    window.addEventListener('resize', layout);
+    var rt = 0;
+    window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(layout, 80); });
     layout();
     ui();
-    if (RM || !HAS_IO) { cur = to = SPREAD[1][0]; opened = true; paint(cur); book.classList.add('is-ready'); }
+    book.classList.add('is-ready');
+    if (RM || !HAS_IO) navigate(1);
     else {
-      paint(0);
-      book.classList.add('is-ready');
-      // 書本進到畫面中間時，自動從桌上立起並打開到第一頁（只做一次）
+      // 書進到畫面裡，封面自己翻開到第一頁（只做一次；使用者先動手就不自動翻）
       var io = new IntersectionObserver(function (es) {
-        if (es[0].isIntersecting && !opened) { io.disconnect(); setTimeout(function () { if (!opened) goSpread(1); }, 250); }
+        if (es[0].isIntersecting && target === 0) { io.disconnect(); setTimeout(function () { if (target === 0) navigate(1); }, 250); }
       }, { threshold: 0.45 });
       io.observe(stage);
     }
-    inViewLoop(sec, function (now) {
-      var moved = false;
-      if (FINE && !RM) {
-        var nx = px + (tpx - px) * 0.07, ny = py + (tpy - py) * 0.07;
-        if (Math.abs(nx - px) > 0.0005 || Math.abs(ny - py) > 0.0005) moved = true;
-        px = nx; py = ny;
-      }
-      if (cur !== to) {
-        var k = clamp((now - t0) / dur, 0, 1);
-        cur = from + (to - from) * k;
-        if (k >= 1) cur = to;
-        moved = true;
-      }
-      if (moved || dirty) { paint(cur); dirty = false; }
-    });
   }
 
   /* ---------- 24. 數字跳動 ---------- */
