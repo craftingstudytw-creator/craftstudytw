@@ -15,7 +15,7 @@ const SITE_CONFIG = {
   shopeeUrl: 'https://shopee.tw/shop/338019070',   // 蝦皮官方賣場首頁（12-04 設定；你給的分享短網址 https://tw.shp.ee/xctaZa9k 就是開到這裡）
   lineUrl: 'https://lin.ee/YVtuo3W',     // 官方 LINE 加好友連結（12-04 設定）　例：'https://lin.ee/AbCdEfG'
   lineId: '@347pvdvk',      // 官方 LINE ID（選填，會顯示在頁尾）　例：'@craftstudy'
-  portalyUrl: 'https://portaly.cc/craftingstudy',  // Portaly 電子檔館（沿用你舊網站的連結，請確認正確）
+  portalyUrl: 'https://portaly.cc/craftingstudy',  // Portaly 電子檔館（12-04 使用者確認）
   myshipUrl: 'https://myship.7-11.com.tw/general/detail/GM2612040661489',   // 7-11 賣貨便賣場（12-04 設定）（選填；團購通常由 LINE 確認後另開專屬連結）
 
   // ③ 聯絡信箱
@@ -75,7 +75,7 @@ const PRODUCTS = [
     sku: 'CS-EL-EN-V01',
     title: '國小必背單字總整理',
     category: 'EL', stageLabel: '國小', subject: '英文單字',
-    format: 'print', status: '即將上架',
+    format: 'print', status: '現貨',
     points: '先學自然發音 8 個規則，再用 10 個生活主題背 120 個必備單字。每個字都有發音切分、常用短語和用法提醒。',
     facts: [['適用', '國小學生'], ['內容', '自然發音 8 規則・10 主題 120 字'], ['附錄', '15 組易混淆字・40 個高頻小字'], ['規格', 'A4 黑白膠裝・約 15 頁']],
     priceOriginal: null, price: null,
@@ -88,7 +88,7 @@ const PRODUCTS = [
     sku: 'CS-EL-EN-W01',
     title: '國小英文知識素養特訓｜克漏字 50 篇全真題本',
     category: 'EL', stageLabel: '國小', subject: '英文閱讀',
-    format: 'print', status: '即將上架',
+    format: 'print', status: '現貨',
     points: '動物、美食、校園、自然、太空五個主題，50 篇知識短文共 220 題。每單元先看文法小抄再作答，書末有每一題的白話詳解。',
     facts: [['適用', '國小中高年級'], ['內容', '50 篇知識短文・共 220 題'], ['題型', '三選一・小小博士挑戰題'], ['規格', 'A4 黑白膠裝・48 頁・附詳解']],
     priceOriginal: null, price: null,
@@ -103,7 +103,7 @@ const PRODUCTS = [
     sku: 'CS-JH-EN-W01',
     title: '國中英文時事素養克漏字 50 篇全真題本',
     category: 'JH', stageLabel: '國中會考', subject: '英文閱讀',
-    format: 'print', status: '即將上架',
+    format: 'print', status: '現貨',
     points: '50 篇原創時事短文，共 220 題，每個單元最後有 4 題比較難的挑戰題。書末附每一題的詳解和錯題訂正表。',
     facts: [['適用', '國中七～九年級・會考'], ['內容', '50 篇時事短文・共 220 題'], ['題型', '四選一・A++ 挑戰題'], ['規格', 'A4 黑白膠裝・約 40 頁・附詳解']],
     priceOriginal: 380, price: 349,
@@ -118,7 +118,7 @@ const PRODUCTS = [
     sku: 'CS-MS-EN-T01',
     title: '國高中英文寫作分級實戰講義',
     category: 'MS', stageLabel: '國中～高中', subject: '英文寫作',
-    format: 'print', status: '即將上架',
+    format: 'print', status: '現貨',
     points: '社會議題、個人經驗、書信、圖表四種題型，共 16 個單元。同一個題目寫成國中、高中、進階三個程度的範文，一看就知道差在哪裡。',
     facts: [['適用', '國中段考～高中學測'], ['內容', '4 種題型・16 個單元'], ['特色', '每題都有三個程度的範文'], ['規格', 'A4 黑白膠裝・約 70 頁']],
     priceOriginal: 399, price: 359,
@@ -133,7 +133,7 @@ const PRODUCTS = [
     sku: 'CS-JH-EN-B01',
     title: '國中英文雙冊套組（克漏字＋寫作）',
     category: 'JH', stageLabel: '國中', subject: '英文',
-    format: 'bundle', status: '即將上架',
+    format: 'bundle', status: '現貨',
     points: '克漏字題本加寫作講義，一起買比分開買便宜。',
     priceOriginal: 779, price: 669,
     buy: 'shopee', buyUrl: '',

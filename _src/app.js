@@ -1171,7 +1171,7 @@
       email: EMAIL,
       logo: SITE_URL + 'logo.png',
       contactPoint: { '@type': 'ContactPoint', contactType: 'customer service', email: EMAIL, areaServed: 'TW', availableLanguage: ['zh-Hant'] },
-      sameAs: [channelUrl('shopee'), channelUrl('line')].filter(Boolean),
+      sameAs: [channelUrl('shopee'), channelUrl('line'), channelUrl('portaly')].filter(Boolean),
       description: '專注編寫高結構、重素養、零廢話的台灣升學與課外自學原創教材。'
     }];
     var sellable = SHOWN.filter(function (p) { return hasPrice(p) && forSale(p); });
