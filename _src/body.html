@@ -359,6 +359,7 @@
               <li><button type="button" data-open-drawer="tabGrammar" aria-haspopup="dialog" aria-controls="practiceDrawer">文法快測</button></li>
               <li><button type="button" data-open-drawer="tabChecker" aria-haspopup="dialog" aria-controls="practiceDrawer">作文體檢機</button></li>
               <li><button type="button" data-open-drawer="tabChecker" data-play-level="phrases" aria-haspopup="dialog" aria-controls="practiceDrawer">作文升級句型</button></li>
+              <li><button type="button" data-open-drawer="tabBook" aria-haspopup="dialog" aria-controls="practiceDrawer">我的錯題本</button></li>
               <li><button type="button" data-open-drawer="tabFinder" aria-haspopup="dialog" aria-controls="practiceDrawer">選書小幫手</button></li>
               <li><a href="#cap">會考怎麼考</a></li>
             </ul>
@@ -583,9 +584,12 @@
       <div class="drawer-head">
         <div>
           <h2 id="drawerTitle">免費練習</h2>
-          <p>國小到高中都有，打開就能練、不用登入。關掉就回到剛剛看的地方。</p>
+          <p>國小到高中都有，打開就能練、不用登入。<span class="dh-more">關掉就回到剛剛看的地方。</span></p>
         </div>
-        <button class="icon-btn drawer-close" type="button" data-drawer-close aria-label="關閉免費練習"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+        <div class="drawer-tools">
+          <button class="tts-slow" type="button" id="ttsSlow" aria-pressed="false" aria-label="慢速發音" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9.5a3.5 3.5 0 0 1 0 5"/></svg>慢速<span class="tts-x">發音</span></button>
+          <button class="icon-btn drawer-close" type="button" data-drawer-close aria-label="關閉免費練習"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+        </div>
       </div>
       <div class="play-tabs" role="tablist" aria-label="練習項目">
         <button class="play-tab" type="button" role="tab" id="tabFinder" aria-controls="panelFinder" aria-selected="false" tabindex="-1"><b>幫我選書</b><span>點兩下就知道</span></button>
@@ -594,6 +598,7 @@
         <button class="play-tab" type="button" role="tab" id="tabCloze" aria-controls="panelCloze" aria-selected="false" tabindex="-1"><b>克漏字挑戰</b><span>國小到高中</span></button>
         <button class="play-tab" type="button" role="tab" id="tabGrammar" aria-controls="panelGrammar" aria-selected="false" tabindex="-1"><b>文法快測</b><span>國中・高中</span></button>
         <button class="play-tab" type="button" role="tab" id="tabChecker" aria-controls="panelChecker" aria-selected="false" tabindex="-1"><b>作文體檢</b><span>附升級句型</span></button>
+        <button class="play-tab" type="button" role="tab" id="tabBook" aria-controls="panelBook" aria-selected="false" tabindex="-1"><b>錯題本</b><span>答錯自動收集</span></button>
       </div>
       <div class="drawer-body" id="drawerBody">
         <!-- 幫我選書 -->
@@ -630,6 +635,11 @@
           <div class="play-panel" role="tabpanel" id="panelCards" aria-labelledby="tabCards">
             <div class="lv-row">
               <div class="seg" id="fcLevel" role="group" aria-label="選擇程度"></div>
+              <div class="seg seg-mode" id="fcMode" role="group" aria-label="練習方式">
+                <button type="button" data-mode="flip" aria-pressed="true">翻卡</button>
+                <button type="button" data-mode="choice" aria-pressed="false">選擇題</button>
+                <button type="button" data-mode="spell" aria-pressed="false">聽音拼字</button>
+              </div>
               <p class="lv-src" id="fcSrc"></p>
             </div>
             <div class="fc-top">
@@ -679,6 +689,7 @@
                 <button class="btn-text fc-reset" type="button" id="fcReset">清除這個單元的紀錄</button>
               </aside>
             </div>
+            <div class="vq" id="vqBox" hidden aria-live="polite"></div>
             <div class="tool-cta play-cta" id="fcCta" data-cta="CS-EL-EN-V01">
               <div data-cta-book></div>
               <p data-cta-text>這裡是其中 3 個單元。<strong>《國小必背單字總整理》</strong>有 10 個生活主題 120 個字，另外收錄自然發音 8 大規則、15 組易混淆字和 40 個高頻小字。</p>
@@ -769,6 +780,28 @@
           </div>
 
         <!-- 作文體檢 -->
+        <!-- 錯題本：各個練習答錯的題目自動收在這裡（只存在這台裝置） -->
+        <div class="play-panel" role="tabpanel" id="panelBook" aria-labelledby="tabBook" hidden>
+          <div class="bk-stats" id="mbStats"></div>
+          <p class="bk-intro">單字測驗、聽音辨字、克漏字、文法快測答錯的題目，會自動收在這裡；之後在練習裡答對，就會自動移出。紀錄只存在這台裝置。</p>
+          <div class="bk-bar">
+            <div class="bk-filter" id="mbFilter" role="group" aria-label="篩選錯題"></div>
+            <label class="fc-filter"><input type="checkbox" id="mbHide" checked /><span>先遮住答案</span></label>
+          </div>
+          <ol class="bk-list" id="mbList"></ol>
+          <div class="bk-empty" id="mbEmpty" hidden>
+            <p><b>目前沒有錯題。</b>去做一次單字測驗或文法快測吧，答錯的題目會自動收進來。</p>
+            <div class="cta-btns">
+              <button class="btn btn-ghost" type="button" data-book-go="tabCards">單字測驗</button>
+              <button class="btn btn-ghost" type="button" data-book-go="tabGrammar">文法快測</button>
+            </div>
+          </div>
+          <div class="bk-actions" id="mbActions">
+            <button class="btn btn-ghost" type="button" id="mbPrint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 9V4h10v5"/><rect x="4" y="9" width="16" height="7" rx="1.5"/><path d="M7 14h10v6H7z"/></svg>列印錯題本（可存 PDF）</button>
+            <button class="btn-text" type="button" id="mbClear">全部清除</button>
+          </div>
+        </div>
+
         <div class="play-panel" role="tabpanel" id="panelChecker" aria-labelledby="tabChecker" hidden>
           <div class="lv-row">
             <div class="seg" id="ckMode" role="group" aria-label="切換功能">
