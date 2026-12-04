@@ -2311,3 +2311,17 @@ html:not(.is-presale) [data-sale="pre"], .is-presale [data-sale="on"] { display:
 @media (min-width: 768px) {
   .side-body { padding: 28px 32px 48px; }
 }
+
+/* ==========================================================================
+   v20：常見問題分主題——一次只看一類，搜尋時才列出所有分類的結果
+   ========================================================================== */
+.faq-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: -10px 0 22px; }
+.faq-tabs[hidden] { display: none; }
+.faq-tab { min-height: 42px; padding: 0 16px; justify-content: center; }
+.faq-list.is-tabbed:not(.is-search) .faq-cat { display: none; }
+.faq-list.is-tabbed:not(.is-search) .faq-group { border-top: 1px solid var(--rule-strong); }
+@media (max-width: 639px) {
+  .faq-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 10px 0 14px; }
+  .faq-tab { min-height: 44px; padding: 0 10px; font-size: .9375rem; }
+}
+.faq-search input::-webkit-search-cancel-button { filter: grayscale(1); opacity: .6; cursor: pointer; }

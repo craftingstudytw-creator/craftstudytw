@@ -1059,24 +1059,62 @@
       }
     });
     list.classList.add('is-ready');
-    if (box) box.addEventListener('input', function () {
-      var q = box.value.trim().toLowerCase(), shown = 0;
+    $$('.faq-item[data-needs]', list).forEach(function (item) { if (item.hidden) item._needsOff = true; });
+
+    // 依主題分頁：一次只顯示一類，搜尋時才把所有分類的結果一起列出來
+    var groups = $$('.faq-group', list), tabs = $('#faqTabs'), active = groups[0], chips = [];
+    function live(g) { return $$('.faq-item', g).filter(function (i) { return !i._needsOff; }); }
+    if (tabs && groups.length > 1) {
+      groups.forEach(function (g) {
+        var n = live(g).length;
+        if (!n) return;
+        var label = g.getAttribute('data-tab') || ($('.faq-cat', g) || {}).textContent || '';
+        var c = document.createElement('button');
+        c.type = 'button';
+        c.className = 'chip faq-tab';
+        c.setAttribute('aria-controls', 'faqList');
+        c.innerHTML = '<span>' + label + '</span><span class="count"><span class="sr-only">，共 </span>' + n + '<span class="sr-only"> 題</span></span>';
+        c._group = g;
+        c.addEventListener('click', function () {
+          active = g;
+          if (box && box.value) box.value = '';
+          render();
+        });
+        g._chip = c;
+        chips.push(c);
+        tabs.appendChild(c);
+      });
+      if (chips.length > 1) { tabs.hidden = false; list.classList.add('is-tabbed'); active = chips[0]._group; }
+      else chips = [];
+    }
+    function render() {
+      var q = box ? box.value.trim().toLowerCase() : '', shown = 0;
       $$('.faq-item', list).forEach(function (item) {
-        if (item.hasAttribute('data-needs') && item.hidden && item._needsOff) return;
+        if (item._needsOff) return;
         var hit = !q || (item._text || item.textContent.toLowerCase()).indexOf(q) !== -1;
         item.hidden = !hit;
         if (hit) shown++;
       });
-      $$('.faq-group', list).forEach(function (g) { g.hidden = !$$('.faq-item', g).some(function (i) { return !i.hidden; }); });
+      groups.forEach(function (g) {
+        var any = $$('.faq-item', g).some(function (i) { return !i.hidden; });
+        g.hidden = (q || !chips.length) ? !any : g !== active;
+      });
+      list.classList.toggle('is-search', !!q);
+      chips.forEach(function (c) { c.setAttribute('aria-pressed', String(!q && c._group === active)); });
       if (empty) empty.hidden = shown > 0;
-    });
-    $$('.faq-item[data-needs]', list).forEach(function (item) { if (item.hidden) item._needsOff = true; });
+    }
+    if (box) box.addEventListener('input', render);
+    render();
+
     function openFromHash() {
       var h = location.hash || '';
       if (!/^#q-[a-z0-9-]+$/.test(h)) return;
       var item = document.getElementById(h.slice(1));
       if (!item || !item.classList.contains('faq-item') || item._needsOff) return;
-      if (box && box.value) { box.value = ''; box.dispatchEvent(new Event('input')); }
+      if (box) box.value = '';
+      var g = item.closest('.faq-group');
+      if (g && g._chip) active = g;
+      render();
       item.classList.add('is-open');
       if (item._sync) item._sync();
       item.classList.remove('is-target'); void item.offsetWidth; item.classList.add('is-target');

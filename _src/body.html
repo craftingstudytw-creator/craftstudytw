@@ -299,8 +299,9 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
             <input type="search" id="faqSearch" placeholder="搜尋：貨到付款、詳解、團購…" aria-label="搜尋常見問題" autocomplete="off" />
           </div>
+          <div class="faq-tabs" id="faqTabs" role="group" aria-label="依主題分類常見問題" hidden></div>
           <div class="faq-list" id="faqList">
-            <div class="faq-group"><p class="faq-cat">選書與內容</p>
+            <div class="faq-group" data-tab="選書與內容"><p class="faq-cat">選書與內容</p>
               <div id="q-version" class="faq-item is-open">
                 <button class="faq-q" type="button" aria-expanded="true"><span class="q">這些講義適用康軒、翰林、南一哪一個版本？</span><span class="ic" aria-hidden="true"></span></button>
                 <div class="faq-a"><div><p>全系列依 108 課綱學習重點編寫，不分版本皆適用；會考也是依課綱命題、不考特定版本（見<a href="#cap">會考怎麼考</a>）。本品牌教材均為原創編寫，非各教科書出版社官方出版品，亦不含任何課本原文。</p></div></div>
@@ -321,8 +322,12 @@
                 <button class="faq-q" type="button" aria-expanded="false"><span class="q">實體書與 PDF 電子檔該怎麼選？</span><span class="ic" aria-hidden="true"></span></button>
                 <div class="faq-a"><div><p>會考主力的題本與講義推薦 A4 實體膠裝本，方便直接手寫、反覆翻閱；大學專業筆記與考前急救包提供 PDF 電子檔，付款後自動發檔，適合匯入 iPad 做筆記。每本書提供哪一種版本，都標示在書目卡片上。</p></div></div>
               </div>
+              <div id="q-upcoming" class="faq-item">
+                <button class="faq-q" type="button" aria-expanded="false"><span class="q">未來還會推出哪些書？</span><span class="ic" aria-hidden="true"></span></button>
+                <div class="faq-a"><div><p>目前以英文系列為主，會陸續推出國中到大學、語言檢定與課外主題的教材，以及書桌文具、數位模板等選物。書目區的「出版預告」可以看到正在籌備的書，<span data-line-text="加入官方 LINE">來信留下想看的書目</span>，上架時就會收到通知。</p></div></div>
+              </div>
             </div>
-            <div class="faq-group"><p class="faq-cat">購買與付款</p>
+            <div class="faq-group" data-tab="購買與售後"><p class="faq-cat">購買與售後</p>
               <div id="q-how-to-buy" class="faq-item">
                 <button class="faq-q" type="button" aria-expanded="false"><span class="q">要怎麼購買？需要註冊會員嗎？</span><span class="ic" aria-hidden="true"></span></button>
                 <div class="faq-a"><div><p>不需要註冊。<span data-sale="pre">講義還在製作中，上架後會在<a href="#" data-channel="shopee" target="_blank" rel="noopener noreferrer">蝦皮官方賣場</a>販售；現在可以先點書目卡片上的「上架通知我」<span data-line-text="加入官方 LINE ">寄信</span>登記，上架時會通知你</span><span data-sale="on">請點書目卡片上的「前往蝦皮購買」，在<a href="#" data-channel="shopee" target="_blank" rel="noopener noreferrer">蝦皮官方賣場</a>下單</span><span data-needs="pdf">；PDF 電子檔請點「前往 Portaly 購買」</span>。本網站不設會員、不蒐集個人資料，付款都在蝦皮<span data-needs="pdf">與 Portaly </span>等第三方平台完成。</p></div></div>
@@ -335,12 +340,6 @@
                 <button class="faq-q" type="button" aria-expanded="false"><span class="q">PDF 電子檔付款後怎麼拿到？可以自己印嗎？</span><span class="ic" aria-hidden="true"></span></button>
                 <div class="faq-a"><div><p>透過 Portaly 結帳後，系統會自動寄出下載連結。檔案為 A4 黑白排版，可以匯入 iPad（GoodNotes／Notability）手寫，也可以由購買者本人自行列印練習。</p></div></div>
               </div>
-              <div id="q-receipt" class="faq-item">
-                <button class="faq-q" type="button" aria-expanded="false"><span class="q">學校或補習班需要報帳單據怎麼辦？</span><span class="ic" aria-hidden="true"></span></button>
-                <div class="faq-a"><div><p>有報帳需求的團體訂購，請在下單前<span data-line-text="透過官方 LINE 或來信">來信 craftingstudytw@gmail.com</span>，告知抬頭與數量，我們確認後再為你安排。</p></div></div>
-              </div>
-            </div>
-            <div class="faq-group"><p class="faq-cat">出貨與售後</p>
               <div id="q-shipping" class="faq-item">
                 <button class="faq-q" type="button" aria-expanded="false"><span class="q">下單後多久會收到？</span><span class="ic" aria-hidden="true"></span></button>
                 <div class="faq-a"><div><p>實體書依蝦皮訂單頁顯示的出貨時間寄出，隨時可以在蝦皮查看物流進度；選擇超商取貨的話，到店後會收到取貨通知。團購數量較多時，交期會在確認訂單時另外告知。</p></div></div>
@@ -358,17 +357,21 @@
                 <div class="faq-a"><div><p>PDF 屬於數位內容，下載後無法收回，因此購買前請先利用免費試閱確認內容是否適合。若下載連結失效或檔案無法開啟，<span data-line-text="請透過官方 LINE 或來信">請來信 craftingstudytw@gmail.com</span>，我們會協助重新提供。</p></div></div>
               </div>
             </div>
-            <div class="faq-group"><p class="faq-cat">團購與授權</p>
+            <div class="faq-group" data-tab="團購與授權"><p class="faq-cat">團購與授權</p>
               <div id="q-group-buy" class="faq-item">
                 <button class="faq-q" type="button" aria-expanded="false"><span class="q">家長或家教老師想團購，怎麼算優惠？</span><span class="ic" aria-hidden="true"></span></button>
                 <div class="faq-a"><div><p>不同書目可以混搭累計本數：揪滿 5 本免運，滿 10 本全單 9 折，主揪另贈 1 本樣書。團購透過 7-11 賣貨便專屬連結下單，一樣支援取貨付款。「團購方案」區有一鍵複製揪團文案，可以直接貼到班級群組。</p></div></div>
+              </div>
+              <div id="q-receipt" class="faq-item">
+                <button class="faq-q" type="button" aria-expanded="false"><span class="q">學校或補習班需要報帳單據怎麼辦？</span><span class="ic" aria-hidden="true"></span></button>
+                <div class="faq-a"><div><p>有報帳需求的團體訂購，請在下單前<span data-line-text="透過官方 LINE 或來信">來信 craftingstudytw@gmail.com</span>，告知抬頭與數量，我們確認後再為你安排。</p></div></div>
               </div>
               <div id="q-copying" class="faq-item">
                 <button class="faq-q" type="button" aria-expanded="false"><span class="q">可以影印分享給同學，或給補習班、家教班使用嗎？</span><span class="ic" aria-hidden="true"></span></button>
                 <div class="faq-a"><div><p>每一本講義都是原創著作，購買僅限本人學習使用，請勿轉售、上傳檔案或大量影印。學校、補習班或家教班有團體使用需求，歡迎<span data-line-text="透過官方 LINE 或來信">來信 craftingstudytw@gmail.com</span>洽詢團體授權。</p></div></div>
               </div>
             </div>
-            <div class="faq-group"><p class="faq-cat">免費練習與作文體檢</p>
+            <div class="faq-group" data-tab="免費練習"><p class="faq-cat">免費練習與作文體檢</p>
               <div id="q-no-sound" class="faq-item">
                 <button class="faq-q" type="button" aria-expanded="false"><span class="q">免費練習按了發音卻沒有聲音？</span><span class="ic" aria-hidden="true"></span></button>
                 <div class="faq-a"><div><p>發音用的是手機或電腦內建的英文語音，不需要下載任何東西。iPhone 請先關掉側邊的靜音開關並調高音量；電腦請確認瀏覽器沒有被設成靜音。少數瀏覽器不支援語音，這時可以改用「看中文選字」模式練習。單字卡標記「我會了」的紀錄只存在你自己的瀏覽器裡，不會上傳。</p></div></div>
@@ -380,12 +383,6 @@
               <div id="q-checker-score" class="faq-item">
                 <button class="faq-q" type="button" aria-expanded="false"><span class="q">體檢結果等於作文分數嗎？</span><span class="ic" aria-hidden="true"></span></button>
                 <div class="faq-a"><div><p>不是。體檢機會找出重複的平庸字與常見的台式英文錯誤，幫你在交卷前先抓問題，但無法判斷內容與段落結構，不能取代老師批改。想系統練習寫作，可以搭配《寫作分級實戰講義》。</p></div></div>
-              </div>
-            </div>
-            <div class="faq-group"><p class="faq-cat">新書與選物</p>
-              <div id="q-upcoming" class="faq-item">
-                <button class="faq-q" type="button" aria-expanded="false"><span class="q">未來還會推出哪些書？</span><span class="ic" aria-hidden="true"></span></button>
-                <div class="faq-a"><div><p>目前以英文系列為主，會陸續推出國中到大學、語言檢定與課外主題的教材，以及書桌文具、數位模板等選物。書目區的「出版預告」可以看到正在籌備的書，<span data-line-text="加入官方 LINE">來信留下想看的書目</span>，上架時就會收到通知。</p></div></div>
               </div>
             </div>
           </div>
