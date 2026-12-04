@@ -48,7 +48,7 @@ const SITE_CONFIG = {
      show          true 顯示；false 隱藏
      sku           書號（CS-階段-科目-書種編號）
      title         完整書名
-     category      分類：'EL' 國小｜'JH' 國中｜'MS' 國高中｜'SH' 高中｜'EXUN' 檢定與大學
+     category      分類：'EL' 國小｜'JH' 國中｜'MS' 國高中｜'SH' 高中｜'UNI' 大學｜'EXAM' 語言檢定
      stageLabel    卡片上的分類文字
      subject       科目
      format        'print' 實體書｜'pdf' 電子檔｜'bundle' 套組｜'merch' 選物
@@ -182,7 +182,7 @@ const PRODUCTS = [
   {
     show: true,
     sku: 'CS-EX-EN-G01', title: '全民英檢初級通關講義',
-    category: 'EXUN', stageLabel: '語言檢定', subject: '英文',
+    category: 'EXAM', stageLabel: '語言檢定', subject: '英文',
     format: 'print', status: '籌備中', spec: '實體本／電子檔',
     points: '全民英檢初級聽說讀寫一冊整理。',
     priceOriginal: null, price: null, buy: 'line', buyUrl: '', preview: false,
@@ -203,7 +203,7 @@ const PRODUCTS = [
   {
     show: false,
     sku: 'CS-UN-CS-G01', title: '系統程式期中期末滿分精華筆記（SIC／SIC/XE）',
-    category: 'EXUN', stageLabel: '大學專業', subject: '資工',
+    category: 'UNI', stageLabel: '大學專業', subject: '資工',
     format: 'pdf', status: 'PDF',
     points: 'SIC 與 SIC/XE 架構、nixbpe 位移手算、Two-Pass Assembler 和 Object Program，期中期末前複習用。',
     facts: [['適用', '大學資工必修'], ['內容', 'SIC/XE・組譯器・Loader'], ['規格', 'PDF 電子檔']],
@@ -213,7 +213,7 @@ const PRODUCTS = [
   {
     show: false,
     sku: 'CS-EX-EN-G02', title: '商用英文與多益 990 滿分聖經',
-    category: 'EXUN', stageLabel: '語言檢定', subject: '英文',
+    category: 'EXAM', stageLabel: '語言檢定', subject: '英文',
     format: 'pdf', status: '籌備中', spec: 'PDF 電子檔',
     points: '商務情境搭配詞、書信改寫與多益題型拆解。',
     priceOriginal: null, price: null, buy: 'line', buyUrl: '', preview: false,

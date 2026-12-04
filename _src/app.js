@@ -11,6 +11,8 @@
   var RAW_ITEMS = read(function () { return PRODUCTS; }, null);
   var ITEMS_OK = Array.isArray(RAW_ITEMS);
   var ITEMS = ITEMS_OK ? RAW_ITEMS.filter(function (p) { return p && typeof p === 'object' && p.title; }) : [];
+  // 舊的分類「檢定與大學」(EXUN) 已拆成「大學」(UNI) 和「語言檢定」(EXAM)；設定裡還寫 EXUN 的自動歸類
+  ITEMS.forEach(function (p) { if (p.category === 'EXUN') p.category = /大學/.test(p.stageLabel || '') ? 'UNI' : 'EXAM'; });
   var SHOWN = ITEMS.filter(function (p) { return p.show !== false; });
   // 還沒有任何一本書可以買（都是 '即將上架'）＝上架前模式
   var PRESALE = !SHOWN.some(function (p) { return forSale(p) && (p.format === 'print' || p.format === 'pdf'); });
@@ -325,7 +327,8 @@
     { id: 'JH', label: '國中' },
     { id: 'MS', label: '國中～高中' },
     { id: 'SH', label: '高中' },
-    { id: 'EXUN', label: '檢定與大學' },
+    { id: 'UNI', label: '大學', always: true },
+    { id: 'EXAM', label: '語言檢定', always: true },
     { id: 'SHOP', label: '品牌選物' }
   ];
   var activeCat = 'ALL';
@@ -456,11 +459,20 @@
     var bar = $('#filterBar');
     if (!bar) return;
     bar.innerHTML = CATS.filter(function (c) {
-      return c.id === 'ALL' || SHOWN.some(function (p) { return p.category === c.id && !isSoon(p) && p.format !== 'bundle'; });
+      // 大學、語言檢定：還沒有書也先放上來（點進去是「準備中」）
+      return c.id === 'ALL' || c.always || SHOWN.some(function (p) { return p.category === c.id && !isSoon(p) && p.format !== 'bundle'; });
     }).map(function (c) {
       return '<button class="chip" type="button" data-cat="' + c.id + '" aria-pressed="' + (c.id === activeCat) + '">' +
         esc(c.label) + '</button>';
     }).join('');
+  }
+  // 這個分類還沒有書：顯示「準備中」，可以加 LINE 等上架通知
+  function emptyHTML(id) {
+    var cat = CATS.filter(function (c) { return c.id === id; })[0], name = cat && cat.id !== 'ALL' ? cat.label : '這個分類';
+    return '<div class="catalog-empty"><p class="ce-k">準備中</p>' +
+      '<h3 class="ce-t">' + esc(name) + '的講義正在編寫中</h3>' +
+      '<p class="ce-d">' + (lineReady() ? '加入官方 LINE，上架時會第一時間通知你。' : '想先預約的話，可以來信告訴我們，上架時會通知你。') + '</p>' +
+      '<a class="btn btn-ghost" href="#" data-channel="line" data-alt="來信預約上架通知" data-alt-subject="預約上架通知" target="_blank" rel="noopener noreferrer">加入官方 LINE，上架通知我</a></div>';
   }
   function renderCatalog() {
     var grid = $('#catalogGrid');
@@ -475,7 +487,7 @@
     var html = '';
     if (ready.length) html += '<div class="catalog-grid">' + ready.map(cardHTML).join('') + '</div>';
     if (soon.length) html += upcomingHTML(soon);
-    grid.innerHTML = html || '<div class="catalog-empty">這個分類的商品正在準備中，加入官方 LINE 就能第一時間收到上架通知。</div>';
+    grid.innerHTML = html || emptyHTML(activeCat);
     paintLogos(grid);
     bindLinks(grid);
   }
@@ -525,8 +537,10 @@
     $$('[data-count-cat]').forEach(function (el) {
       var c = el.getAttribute('data-count-cat');
       var k = SHOWN.filter(function (p) { return p.category === c && !isSoon(p) && p.format !== 'bundle'; }).length;
-      // 年級入口只放簡單標題；這個年級還沒有書時整格收起來
-      if (!k) el.hidden = true;
+      // 年級入口只放名稱。還沒有書：標了 data-keep 的（大學、語言檢定）留著並標「準備中」，其他的整格收起來
+      var soonTag = $('.stage-soon', el);
+      if (k) { if (soonTag) soonTag.parentNode.removeChild(soonTag); }
+      else if (!el.hasAttribute('data-keep')) el.hidden = true;
     });
     var cta = $('#ctaBook');
     var t01 = findItem('CS-MS-EN-T01');
