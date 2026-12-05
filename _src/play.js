@@ -350,7 +350,7 @@ var PLAY_DATA = {
       ],
       bonusLabel: '學測挑戰',
       bonus: [
-        { stem: 'Not until I got home ______ that I had left my phone at school.', options: ['I realized', 'I did realize', 'realized I', 'did I realize'], answer: 3, why: 'Not until 放句首，主要子句要倒裝：助動詞 did ＋ 主詞 I ＋ 原形動詞 realize。' },
+        { stem: 'Not until I got home ______ that I had left my phone at school.', options: ['I realized', 'I did realize', 'realized I', 'did I realize'], answer: 3, why: 'Not until 放句首，主要子句要倒裝：助動詞 did ＋ 主詞 I ＋ 原形動詞 realize → did I realize。' },
         { stem: 'Had I known the answer, I ______ you.', options: ['would have told', 'will tell', 'would tell', 'had told'], answer: 0, why: 'Had I known ＝ If I had known，是與過去事實相反，主要子句用 would have ＋ p.p.，所以是 would have told。' }
       ],
       cta: '學測克漏字之外，作文也可以一起顧好：《國高中英文寫作分級實戰講義》每個題目都有國中、高中、進階三個程度的範文對照。',
@@ -388,7 +388,7 @@ var PLAY_DATA = {
       passage: 'Thanks to fast fashion, we can buy trendy clothes at surprisingly low prices. However, this convenience {1} a heavy price for the environment. Producing a single cotton T-shirt can take about 2,700 liters of water, and many cheap garments are {2} after being worn only a few times. To make matters worse, most of these clothes end up in landfills, {3} they may take decades to break down. Some brands now encourage customers to return old clothes for recycling, but critics argue that this does little to {4} the real problem: we simply buy too much. Perhaps the most effective solution is also the simplest one: buy less, choose well, and make our clothes {5}.',
       vocab: 'trendy 時髦的｜convenience 便利｜garment 衣物｜landfill 垃圾掩埋場｜break down 分解｜critic 批評者',
       questions: [
-        { options: ['results from', 'depends on', 'comes at', 'takes over'], answer: 2, why: '「付出很大的代價」是 come at a heavy price；result from 由…造成、depend on 依賴、take over 接管，放進去都說不通。' },
+        { options: ['results from', 'depends on', 'comes at', 'takes over'], answer: 2, why: '「付出很大的代價」是 come at a heavy price，主詞 this convenience 是單數，所以用 comes at；result from 由…造成、depend on 依賴、take over 接管，放進去都說不通。' },
         { options: ['given up', 'thrown away', 'put off', 'taken in'], answer: 1, why: '衣服穿沒幾次就被「丟掉」：throw away 的被動 are thrown away；give up 放棄、put off 延期、take in 吸收或收留。' },
         { options: ['which', 'when', 'that', 'where'], answer: 3, why: '先行詞 landfills 是地點，後面的 they may take decades to break down 是完整的句子，用關係副詞 where；逗號後面不能用 that。' },
         { options: ['address', 'ignore', 'create', 'admire'], answer: 0, why: 'address the problem 是「處理問題」；ignore 忽略、create 製造、admire 欣賞，都不合「這樣做沒什麼用」的語意。' },
@@ -976,9 +976,9 @@ var PLAY_DATA = {
       { topic: '臺灣・地形', q: '臺灣西部的平原（例如嘉南平原）主要是怎麼形成的？', o: ['火山噴發', '冰河侵蝕', '河川沖積', '珊瑚礁堆積'], a: 2,
         why: '西部平原是河川從山區帶下大量泥沙，堆積而成的沖積平原；嘉南平原是臺灣面積最大的平原。' },
       { topic: '世界・氣候', q: '赤道附近終年高溫多雨，屬於哪一種氣候？', o: ['沙漠氣候', '熱帶雨林氣候', '地中海型氣候', '溫帶海洋性氣候'], a: 1,
-        why: '赤道附近太陽照射強、終年高溫，空氣受熱上升形成對流雨，所以全年都多雨。' },
+        why: '赤道附近太陽照射強、終年高溫，空氣受熱上升形成對流雨，所以全年都多雨，這就是熱帶雨林氣候。' },
       { topic: '世界・氣候', q: '地中海型氣候的降雨有什麼特色？', o: ['夏雨冬乾', '夏乾冬雨', '全年多雨', '全年乾燥'], a: 1,
-        why: '夏季受副熱帶高壓籠罩，乾燥炎熱；冬季受西風帶影響，溫和多雨。這種氣候適合種葡萄、橄欖等耐旱的作物。' },
+        why: '夏季受副熱帶高壓籠罩，乾燥炎熱；冬季受西風帶影響，溫和多雨，所以是夏乾冬雨。這種氣候適合種葡萄、橄欖等耐旱的作物。' },
       { topic: '地圖・比例尺', q: '比例尺 1 : 50,000 的地圖上，兩地相距 4 公分，實際距離是多少？', o: ['200 公尺', '2 公里', '20 公里', '200 公里'], a: 1,
         why: '4 公分 × 50,000 = 200,000 公分 = 2,000 公尺 = 2 公里。' },
       { topic: '臺灣・人口', q: '臺灣人口最多的直轄市是？', o: ['臺北市', '臺中市', '高雄市', '新北市'], a: 3,
