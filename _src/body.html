@@ -60,12 +60,17 @@
             <a class="stage" href="#catalog" data-goto-cat="MS" data-count-cat="MS"><span class="stage-k">國中～高中</span><span class="stage-ar" aria-hidden="true">→</span></a>
             <a class="stage" href="#catalog" data-goto-cat="UNI" data-count-cat="UNI" data-keep><span class="stage-k">大學</span><span class="stage-soon">準備中</span><span class="stage-ar" aria-hidden="true">→</span></a>
             <a class="stage" href="#catalog" data-goto-cat="EXAM" data-count-cat="EXAM" data-keep><span class="stage-k">語言檢定</span><span class="stage-soon">準備中</span><span class="stage-ar" aria-hidden="true">→</span></a>
+            <a class="stage" href="#catalog" data-goto-cat="CERT" data-count-cat="CERT" data-keep><span class="stage-k">其他檢定</span><span class="stage-soon">準備中</span><span class="stage-ar" aria-hidden="true">→</span></a>
           </div>
           <div class="exam-cd" id="examCd" role="group" aria-label="考試倒數"></div>
         </div>
 
         <div class="hero-visual">
-          <div class="shelf-wrap"><div class="shelf" id="heroShelf" aria-label="主力講義"></div></div>
+          <!-- v39 書牆：三排書封慢慢上下捲動（現在可以買的書＋出版預告），滑鼠移上去會停。書封只給滑鼠和手指點；鍵盤、讀屏用下面的書目（一樣的書、一樣能試閱），這裡只留暫停鈕 -->
+          <div class="wall" id="heroWall">
+            <div class="wall-cols" id="heroWallCols" aria-hidden="true"></div>
+            <button class="wall-pause" type="button" id="wallPause" aria-pressed="false" aria-label="暫停書牆捲動" hidden><svg class="wp-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="7" y="6" width="3.2" height="12" rx="1"/><rect x="13.8" y="6" width="3.2" height="12" rx="1"/></svg><svg class="wp-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8.5 6.2v11.6a.8.8 0 0 0 1.2.7l9.2-5.8a.8.8 0 0 0 0-1.4L9.7 5.5a.8.8 0 0 0-1.2.7z"/></svg></button>
+          </div>
           <div class="exam-cd exam-cd-side" role="group" aria-label="考試倒數"></div>
         </div>
       </div>
@@ -240,7 +245,7 @@
               </div>
               <div id="q-upcoming" class="faq-item">
                 <button class="faq-q" type="button" aria-expanded="false"><span class="q">未來還會推出哪些書？</span><span class="ic" aria-hidden="true"></span></button>
-                <div class="faq-a"><div><p>目前的書以英文為主，接下來會推出國中數學、理化、生物、地理，以及大學與語言檢定的教材；之後也會有課外主題、書桌文具和數位模板等選物。書目區的「出版預告」可以看到正在籌備的書，<span data-line-text="加入官方 LINE">來信留下想看的書目</span>，上架時就會收到通知。</p></div></div>
+                <div class="faq-a"><div><p>目前的書以英文為主，接下來會推出國中數學、理化、生物、地理，以及大學、語言檢定和其他檢定的教材；之後也會有課外主題、書桌文具和數位模板等選物。書目區的「出版預告」可以看到正在籌備的書，<span data-line-text="加入官方 LINE">來信留下想看的書目</span>，上架時就會收到通知。</p></div></div>
               </div>
             </div>
             <div class="faq-group" data-tab="購買與售後"><p class="faq-cat">購買與售後</p>
@@ -345,6 +350,7 @@
               <li><a href="#catalog" data-goto-cat="SH">高中講義</a></li>
               <li><a href="#catalog" data-goto-cat="UNI">大學講義</a></li>
               <li><a href="#catalog" data-goto-cat="EXAM">語言檢定</a></li>
+              <li><a href="#catalog" data-goto-cat="CERT">其他檢定</a></li>
               <li><a href="#upcoming" data-goto-cat="ALL">出版預告</a></li>
             </ul>
           </div>

@@ -3010,3 +3010,66 @@ html:not(.is-presale) [data-sale="pre"], .is-presale [data-sale="on"] { display:
 /* 試閱視窗：內容區、寬表格可以用鍵盤捲動；焦點框畫在裡面，不會被視窗邊緣切掉 */
 .pv-stage:focus-visible { outline-offset: -3px; }
 .sp-scroll:focus-visible { outline-offset: 2px; }
+
+
+/* ==========================================================================
+   v39：首頁右邊的書牆（取代原本排成兩排的四本書）
+   三排書封慢慢上下捲動，上下邊緣淡出；滑鼠移到書上、按暫停鈕都會停
+   ========================================================================== */
+.wall { position: relative; width: 100%; }
+.wall[hidden] { display: none; }
+.wall-cols {
+  display: grid; grid-template-columns: repeat(3, var(--cw, 140px)); justify-content: center; column-gap: var(--wg, 16px);
+  height: 100%; overflow: hidden;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 9%, #000 91%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 9%, #000 91%, transparent 100%);
+}
+.wall-col { min-width: 0; }
+.wall-track { display: flex; flex-direction: column; will-change: transform; }
+.wall-col.is-up .wall-track { animation: wallUp var(--dur, 60s) linear var(--delay, 0s) infinite; }
+.wall-col.is-down .wall-track { animation: wallDown var(--dur, 60s) linear var(--delay, 0s) infinite; }
+@keyframes wallUp { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(0, -50%, 0); } }
+@keyframes wallDown { from { transform: translate3d(0, -50%, 0); } to { transform: translate3d(0, 0, 0); } }
+.wall-cols:hover .wall-track, .wall.is-paused .wall-track, .wall.is-off .wall-track { animation-play-state: paused; }
+/* 一本書：裡面是書目同一款書封（186px 寬），照欄寬等比例縮小 */
+.wb {
+  position: relative; display: block; flex: none; width: var(--cw, 140px); height: calc(var(--cw, 140px) * 1.4143);
+  margin: 0 0 var(--wg, 16px); padding: 0; border: 0; border-radius: 0; background: none; color: inherit; text-align: left;
+  cursor: pointer; -webkit-tap-highlight-color: transparent; text-decoration: none;
+}
+.wb:hover, .wb:focus-visible { text-decoration: none; }
+.wb-in { display: block; width: 186px; transform: scale(var(--s, .75)); transform-origin: 0 0; transition: transform .35s var(--ease), opacity .3s; }
+.wb:hover .wb-in { transform: translateY(-6px) scale(var(--s, .75)); }
+.wb.is-soon .wb-in { opacity: .74; }
+.wb.is-soon:hover .wb-in { opacity: 1; }
+.wb-tag {
+  position: absolute; top: 7px; right: 7px; padding: 0 7px; border: 1px solid var(--rule-strong); border-radius: 999px;
+  background: rgba(255, 255, 255, .95); font-size: .6875rem; line-height: 18px; letter-spacing: .06em; color: var(--muted);
+}
+.wb-hint {
+  position: absolute; left: 50%; bottom: 12px; padding: 4px 11px; border-radius: 999px; background: var(--ink); color: #fff;
+  font-size: .75rem; line-height: 18px; letter-spacing: .06em; white-space: nowrap; pointer-events: none;
+  opacity: 0; transform: translate(-50%, 6px); transition: opacity .25s, transform .25s var(--ease);
+}
+.wb:hover .wb-hint { opacity: 1; transform: translate(-50%, 0); }
+/* 暫停鈕：右下角，看得到但不搶眼 */
+.wall-pause {
+  position: absolute; right: 0; bottom: 0; z-index: 3; display: grid; place-items: center; width: 36px; height: 36px; padding: 0;
+  border: 1px solid var(--rule-strong); border-radius: 50%; background: rgba(255, 255, 255, .94); color: var(--ink); cursor: pointer;
+  opacity: .72; transition: opacity .2s, border-color .2s;
+}
+.wall-pause[hidden] { display: none; }
+.wall-pause:hover, .wall-pause:focus-visible { opacity: 1; border-color: var(--ink); }
+.wall-pause svg { width: 16px; height: 16px; }
+.wall-pause .wp-play, .wall-pause[aria-pressed="true"] .wp-pause { display: none; }
+.wall-pause[aria-pressed="true"] .wp-play { display: block; }
+/* 電腦版：書牆和左邊一樣高，下面接考試倒數 */
+@media (min-width: 60em) {
+  .hero-visual { align-self: stretch; justify-content: flex-start; }
+  .wall { flex: 1 1 0; min-height: 380px; }
+  .exam-cd-side { flex: none; width: 100%; }
+}
+/* 減少動態效果：書牆不動，停在一開始的位置 */
+@media (prefers-reduced-motion: reduce) {
+  .wall-track { animation: none !important; transform: translate3d(0, var(--y0, 0px), 0); }
+}

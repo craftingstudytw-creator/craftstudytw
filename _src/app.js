@@ -331,6 +331,7 @@
     { id: 'SH', label: '高中' },
     { id: 'UNI', label: '大學', always: true },
     { id: 'EXAM', label: '語言檢定', always: true },
+    { id: 'CERT', label: '其他檢定', always: true },
     { id: 'SHOP', label: '品牌選物' }
   ];
   var activeCat = 'ALL';
@@ -464,7 +465,7 @@
     var bar = $('#filterBar');
     if (!bar) return;
     bar.innerHTML = CATS.filter(function (c) {
-      // 有書（包含出版預告裡籌備中的書）的分類就放上來；大學、語言檢定沒有書也先放（點進去是「準備中」）
+      // 有書（包含出版預告裡籌備中的書）的分類就放上來；大學、語言檢定、其他檢定沒有書也先放（點進去是「準備中」）
       return c.id === 'ALL' || c.always || SHOWN.some(function (p) { return p.category === c.id && p.format !== 'bundle'; });
     }).map(function (c) {
       return '<button class="chip" type="button" data-cat="' + c.id + '" aria-pressed="' + (c.id === activeCat) + '">' +
@@ -535,23 +536,10 @@
       $$('.chip', bar).forEach(function (c) { c.setAttribute('aria-pressed', String(c.getAttribute('data-cat') === activeCat)); });
       renderCatalog();
     });
-    var shelf = $('#heroShelf');
-    if (shelf) {
-      var books = SHOWN.filter(function (p) { return !isSoon(p) && canPreview(p) && p.format !== 'bundle'; }).slice(0, 4);
-      var n = books.length, mid = (n - 1) / 2;
-      shelf.innerHTML = books.map(function (p, k) {
-        var d = k - mid;
-        return '<button class="shelf-book" type="button" data-preview="' + esc(p.sku) + '" ' +
-          'style="--x:' + (k * 84) + 'px;--y:' + Math.round(Math.abs(d) * 18 + 8) + 'px;--r:' + (d * 5.5).toFixed(1) + 'deg;--z:' + (k + 1) + ';--i:' + k + '">' +
-          '<span class="sr-only">免費試閱《' + esc(p.title) + '》</span><span class="sb-float"><span class="sb3d">' + miniBook(p) + '<span class="sb-edge"></span><span class="sb-spine"></span><span class="sb-top"></span><span class="sb-bottom"></span></span></span></button>';
-      }).join('');
-      shelf.style.setProperty('--w', ((n - 1) * 84 + 186) + 'px');
-      paintLogos(shelf);
-    }
     $$('[data-count-cat]').forEach(function (el) {
       var c = el.getAttribute('data-count-cat');
       var k = SHOWN.filter(function (p) { return p.category === c && !isSoon(p) && p.format !== 'bundle'; }).length;
-      // 年級入口只放名稱。還沒有書：標了 data-keep 的（大學、語言檢定）留著並標「準備中」，其他的整格收起來
+      // 年級入口只放名稱。還沒有書：標了 data-keep 的（大學、語言檢定、其他檢定）留著並標「準備中」，其他的整格收起來
       var soonTag = $('.stage-soon', el);
       if (k) { if (soonTag) soonTag.parentNode.removeChild(soonTag); }
       else if (!el.hasAttribute('data-keep')) el.hidden = true;
@@ -2746,36 +2734,81 @@
     }, { rootMargin: '120px 0px' }).observe(el);
   }
 
-  /* ---------- 22. 首頁立體書：跟著滑鼠轉、手機自動輕晃、往下捲時視差 ---------- */
-  function initHeroMotion() {
-    var hero = $('#hero'), shelf = $('#heroShelf'), vis = $('.hero-visual');
-    if (!hero || !shelf || RM) return;
-    var tx = 0, ty = 0, x = 0, y = 0;
-    if (FINE) {
-      hero.addEventListener('pointermove', function (e) {
-        tx = clamp((e.clientX - innerWidth * 0.62) / (innerWidth * 0.45), -1, 1);
-        ty = clamp((e.clientY - innerHeight * 0.5) / (innerHeight * 0.5), -1, 1);
-      });
-      hero.addEventListener('pointerleave', function () { tx = 0; ty = 0; });
+  /* ---------- 22. 首頁書牆（v39）：書封排成幾排，慢慢上下捲動 ----------
+     - 現在可以買的書排在每一排最上面，後面接出版預告；點可以買的書打開試閱，點籌備中的書跳到那一類的出版預告
+     - 滑鼠移到書上、按右下角的暫停鈕（鍵盤也按得到），都會停下來；不在畫面上時也停（省電）
+     - 有開「減少動態效果」的人看到的是不動的書牆 */
+  function initWall() {
+    var wall = $('#heroWall'), box = $('#heroWallCols'), btn = $('#wallPause');
+    if (!wall || !box) return;
+    var ready = SHOWN.filter(function (p) { return !isSoon(p) && canPreview(p) && p.format === 'print'; });
+    var soon = SHOWN.filter(function (p) { return isSoon(p) && p.format !== 'bundle' && p.format !== 'merch'; });
+    var all = ready.concat(soon);
+    if (!all.length) { wall.hidden = true; return; }
+    var GAP = 16, SPEED = [19, 15, 21];   // 每秒移動幾 px：每排速度不一樣，看起來比較自然
+    var nCols = 0, lastCw = 0;
+    // 書封一直在動，鍵盤停上去會看不到，所以不放進 Tab 順序（整個書牆對讀屏是隱藏的；同樣的書在下面的書目都有）
+    function item(p) {
+      var inner = '<span class="wb-in">' + miniBook(p) + '</span>';
+      if (!isSoon(p)) {
+        return '<button class="wb" type="button" tabindex="-1" data-preview="' + esc(p.sku) + '">' + inner + '<span class="wb-hint">試閱 3 頁</span></button>';
+      }
+      return '<a class="wb is-soon" href="#catalog" tabindex="-1" data-goto-cat="' + esc(p.category) + '">' + inner +
+        '<span class="wb-tag">籌備中</span><span class="wb-hint">看出版預告</span></a>';
     }
-    // 手機沒有滑鼠：交給 CSS 動畫輕晃（由顯示卡處理，不佔主執行緒）
-    if (!FINE) { shelf.classList.add('is-sway'); return; }
-    var lastY = -1;
-    inViewLoop(hero, function () {
-      var dx = tx - x, dy = ty - y;
-      if (Math.abs(dx) > 0.0006 || Math.abs(dy) > 0.0006) {
-        x += dx * 0.065; y += dy * 0.065;
-        shelf.style.setProperty('--px', x.toFixed(4));
-        shelf.style.setProperty('--py', y.toFixed(4));
-        shelf.style.setProperty('--gx', (30 + x * 38).toFixed(1) + '%');
-        shelf.style.setProperty('--gy', (22 + y * 30).toFixed(1) + '%');
+    function build() {
+      var w = wall.clientWidth;
+      if (!w) return;   // 手機、平板版這一塊是藏起來的
+      var n = (w - GAP * 2) / 3 >= 118 ? 3 : 2;
+      var cw = Math.min(150, Math.floor((w - GAP * (n - 1)) / n));
+      wall.style.setProperty('--cw', cw + 'px');
+      wall.style.setProperty('--s', (cw / 186).toFixed(4));
+      wall.style.setProperty('--wg', GAP + 'px');
+      var rebuilt = false;
+      if (n !== nCols) {
+        nCols = n; rebuilt = true;
+        var cols = [];
+        for (var k = 0; k < n; k++) cols.push([]);
+        all.forEach(function (p, i) { cols[i % n].push(p); });
+        // 每排放兩組一模一樣的書，捲完一組剛好接上第二組，看起來沒有盡頭
+        box.innerHTML = cols.map(function (list, k) {
+          return '<div class="wall-col ' + (k % 2 ? 'is-down' : 'is-up') + '"><div class="wall-track">' +
+            list.map(item).join('') + list.map(item).join('') +
+            '</div></div>';
+        }).join('');
+        box.style.gridTemplateColumns = 'repeat(' + n + ', var(--cw))';
+        paintLogos(box);
       }
-      var sy = Math.min(window.scrollY || 0, innerHeight);
-      if (vis && sy !== lastY) {
-        lastY = sy;
-        vis.style.transform = mq('(min-width: 60em)', innerWidth >= 960) ? 'translate3d(0,' + (sy * 0.14).toFixed(1) + 'px,0)' : '';
-      }
-    });
+      if (!rebuilt && cw === lastCw) return;
+      lastCw = cw;
+      // 動畫時間＝一組書的高度 ÷ 速度（書變大變小時速度不變）。
+      // 一開始每排第一本書都在淡出區下面一點、三排高低錯開；捲動是循環的，用負的延遲讓動畫從那個位置開始
+      var h = cw * 297 / 210, P0 = Math.round(h * 0.22), offs = [P0, P0 + Math.round(h * 0.46), P0 + Math.round(h * 0.17)];
+      $$('.wall-col', box).forEach(function (col, k) {
+        var setH = ($$('.wb', col).length / 2) * (h + GAP), dur = setH / SPEED[k % SPEED.length];
+        var P = offs[k % offs.length] % setH, up = col.classList.contains('is-up');
+        var phase = up ? (setH - P) / setH : P / setH;
+        col.style.setProperty('--dur', dur.toFixed(2) + 's');
+        col.style.setProperty('--delay', (-phase * dur).toFixed(2) + 's');
+        col.style.setProperty('--y0', (P - setH).toFixed(1) + 'px');   // 不動的書牆（減少動態效果）就停在這個位置
+      });
+    }
+    build();
+    if (window.ResizeObserver) new ResizeObserver(function () { build(); }).observe(wall);
+    else window.addEventListener('resize', build);
+    if (btn && !RM) {
+      btn.hidden = false;
+      btn.title = '暫停捲動';
+      btn.addEventListener('click', function () {
+        var on = !wall.classList.contains('is-paused');
+        wall.classList.toggle('is-paused', on);
+        btn.setAttribute('aria-pressed', String(on));
+        btn.title = on ? '繼續捲動' : '暫停捲動';
+      });
+    }
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (es) { wall.classList.toggle('is-off', !es[0].isIntersecting); }).observe(wall);
+    }
   }
 
   /* ---------- 23. 翻開來看：3D 書（進入畫面時自動打開一次，之後用按鈕、點書或滑動翻頁） ---------- */
@@ -3697,7 +3730,7 @@
   safe('會考介紹', initCap);
   safe('試閱', initPreview);
   safe('團購方案', initPlans);
-  safe('首頁立體書', initHeroMotion);
+  safe('首頁書牆', initWall);
   safe('翻開一本琢學堂', initInside);
   safe('進場動畫', initReveal);
   later('免費練習分頁', initPlayTabs);
