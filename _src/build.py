@@ -4,10 +4,16 @@ The settings block (config.js) is copied as-is, so the Shopee link stays on
 line 49 and the LINE link on line 50 for hand editing. Styles and the app
 script are minified; readable sources live next to this script.
 
+play.js (all free-practice questions) is written as its own file next to
+index.html. The page downloads it after it has appeared on screen, or at once
+when someone opens the free-practice drawer, so adding questions never makes
+the home page heavier. Its URL carries a version taken from its contents, so
+browsers never use an old copy.
+
 Usage:  python3 build.py            (minified, for publishing)
         python3 build.py --pretty   (readable, for debugging)
 """
-import pathlib, re, subprocess, sys
+import hashlib, pathlib, re, subprocess, sys
 
 B = pathlib.Path(__file__).resolve().parent
 A = B / 'assets'
@@ -19,8 +25,9 @@ head = (B / 'head.html').read_text(encoding='utf-8')
 body = (B / 'body.html').read_text(encoding='utf-8')
 config = (B / 'config.js').read_text(encoding='utf-8').rstrip()
 style = (B / 'style.css').read_text(encoding='utf-8').rstrip()
-pages = (B / 'pages.js').read_text(encoding='utf-8').rstrip() + '\n\n' + (B / 'play.js').read_text(encoding='utf-8').rstrip()
+pages = (B / 'pages.js').read_text(encoding='utf-8').rstrip()
 app = (B / 'app.js').read_text(encoding='utf-8').rstrip()
+play = (B / 'play.js').read_text(encoding='utf-8').rstrip()
 logo = (A / 'logo_inline.png.b64').read_text().strip()
 fav = (A / 'favicon.png.b64').read_text().strip()
 
@@ -36,7 +43,14 @@ def run(cmd, text):
     return r.stdout.strip()
 
 
-app = app.replace('__LOGO__', logo)
+if not PRETTY:
+    play = run(['terser', '--compress', '--mangle', '--ecma', '2017', '--comments', 'false'], play)
+if 'PLAY_DATA' not in play:
+    sys.exit('play.js must define PLAY_DATA')
+(OUT / 'play.js').write_text(play + '\n', encoding='utf-8')
+play_url = 'play.js?v=' + hashlib.sha1(play.encode('utf-8')).hexdigest()[:10]
+
+app = app.replace('__LOGO__', logo).replace('__PLAYJS__', play_url)
 if not PRETTY:
     style = run(['csso', '--no-restructure'], style)
     pages = run(['terser', '--compress', '--mangle', '--ecma', '2017', '--comments', 'false'], pages)

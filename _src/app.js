@@ -1308,7 +1308,51 @@
   }
 
   /* ---------- 14. 互動共用：發音、紀錄、洗牌 ---------- */
-  var PLAY = read(function () { return PLAY_DATA; }, {});
+  // 免費練習的題目放在另一個檔案（play.js）：首頁顯示出來之後才在背景下載，打開免費練習時則馬上下載，
+  // 所以題目再多，首頁也不會變慢。網址後面的版本號由 build.py 依內容產生，換題目後不會拿到舊檔。
+  var PLAY = {};
+  var PLAY_SRC = '__PLAYJS__';
+  var play = { st: 0, q: [] }; // st：0 還沒載、1 載入中、2 好了、3 失敗
+  var DATA_LATER = []; // 要等題目的模組：題目到了才排進 LATER
+  function afterData(name, fn) { DATA_LATER.push([name, fn]); }
+  function playReady() { return play.st === 2; }
+  function loadPlay(cb) {
+    if (cb) play.q.push(cb);
+    if (play.st === 2) { flushPlay(true); return; }
+    if (play.st === 1) return;
+    var have = read(function () { return PLAY_DATA; }, null);
+    if (have) { usePlay(have); return; }
+    play.st = 1;
+    var s = document.createElement('script');
+    s.src = PLAY_SRC;
+    s.async = true;
+    s.onload = function () { var d = read(function () { return PLAY_DATA; }, null); if (d) usePlay(d); else failPlay(s); };
+    s.onerror = function () { failPlay(s); };
+    document.head.appendChild(s);
+  }
+  function usePlay(d) {
+    Object.keys(d).forEach(function (k) { PLAY[k] = d[k]; });
+    play.st = 2;
+    while (DATA_LATER.length) LATER.push(DATA_LATER.shift());
+    flushPlay(true);
+    scheduleLater();
+  }
+  function failPlay(s) { play.st = 3; if (s && s.parentNode) s.parentNode.removeChild(s); flushPlay(false); }
+  function flushPlay(ok) { var q = play.q; play.q = []; q.forEach(function (f) { safe('載入練習題', function () { f(ok); }); }); }
+  // 夾層裡：題目還沒下載好就先顯示「題目載入中…」，好了再接著做；下載失敗可以再試一次
+  function whenPlay(fn) {
+    if (playReady()) { flushLater(); fn(); return; }
+    var box = $('#drawerWait');
+    if (box) { box.innerHTML = '<p>題目載入中…</p>'; box.hidden = false; }
+    loadPlay(function (ok) {
+      if (ok) { if (box) box.hidden = true; flushLater(); fn(); return; }
+      if (!box) return;
+      box.innerHTML = '<p>題目沒有載入成功，可能是網路不太穩。</p><button class="btn btn-ghost" type="button" data-play-retry>再試一次</button>';
+      box.hidden = false;
+      var b = $('[data-play-retry]', box);
+      if (b) b.addEventListener('click', function () { whenPlay(fn); });
+    });
+  }
   var store = {
     get: function (k, d) { try { var v = window.localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
     set: function (k, v) { try { window.localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* 無痕模式等情況：不記錄 */ } }
@@ -1482,7 +1526,7 @@
   }
 
   /* ---------- 15. 免費練習：分頁 ---------- */
-  var playTabs = { select: function () {}, on: function () {}, onLevel: function () {}, level: function () {} };
+  var playTabs = { select: function () {}, go: function () {}, mark: function () { return 0; }, isLast: function () { return true; }, on: function () {}, onLevel: function () {}, level: function () {} };
   var drawerApi = { open: function () {}, close: function () {} };
   function initPlayTabs() {
     var list = $('.play-tabs');
@@ -1525,8 +1569,25 @@
       if (db) db.scrollTop = 0;
       if (hooks[id]) hooks[id]();
     }
+    // 切分頁的共用入口：需要題目的分頁，題目還沒下載好時先切過去顯示「題目載入中…」，到了再接著顯示內容
+    // （錯題本、幫我選書不用等題目）。後來又切到別的分頁，就不再接著做先前那一次。
+    var FREE = { tabBook: 1, tabFinder: 1 }, seq = 0;
+    function go(id, focus, lv, instant) {
+      var n = ++seq;
+      select(id, focus, instant);
+      if (lv !== undefined) playTabs.level(id, lv);
+      if (FREE[id] || playReady()) { var w = $('#drawerWait'); if (w) w.hidden = true; return; }
+      whenPlay(function () {
+        if (n !== seq) return;
+        select(id, false, true);
+        if (lv !== undefined) playTabs.level(id, lv);
+      });
+    }
     playTabs = {
       select: select,
+      go: go,
+      mark: function () { return ++seq; },
+      isLast: function (n) { return n === seq; },
       current: function () { return cur; },
       on: function (id, fn) { hooks[id] = fn; },
       // 各練習登記「切換程度」的方法；從選書小幫手、頁尾連結打開時可以直接跳到指定程度
@@ -1537,7 +1598,7 @@
     list.addEventListener('scroll', edges, { passive: true });
     window.addEventListener('resize', function () { showTab($('[aria-selected="true"]', list), true); });
     tabs.forEach(function (t) {
-      t.addEventListener('click', function () { select(t.id); });
+      t.addEventListener('click', function () { go(t.id); });
       t.addEventListener('keydown', function (e) {
         var vis = tabs.filter(function (x) { return !x.hidden; }), i = vis.indexOf(t), k = e.key, n = null;
         if (i < 0) return;
@@ -1545,13 +1606,13 @@
         else if (k === 'ArrowLeft') n = vis[(i - 1 + vis.length) % vis.length];
         else if (k === 'Home') n = vis[0];
         else if (k === 'End') n = vis[vis.length - 1];
-        if (n) { e.preventDefault(); select(n.id, true); }
+        if (n) { e.preventDefault(); go(n.id, true); }
       });
     });
     // 夾層裡的連結：<button data-play-tab="tabCloze"> 直接切到指定練習
     document.addEventListener('click', function (e) {
       var a = e.target.closest ? e.target.closest('[data-play-tab]') : null;
-      if (a) { select(a.getAttribute('data-play-tab')); playTabs.level(a.getAttribute('data-play-tab'), a.getAttribute('data-play-level')); }
+      if (a) go(a.getAttribute('data-play-tab'), false, a.getAttribute('data-play-level'));
     });
     fillCtas($('#practiceDrawer'));
     bindLinks($('#practiceDrawer'));
@@ -2376,7 +2437,7 @@
     // ---- 複習 ----
     var VOCAB = null;
     function meanings() {
-      if (VOCAB) return VOCAB;
+      if (VOCAB && VOCAB.length) return VOCAB; // 題目檔還沒到時是空的，不要記住空清單
       var seen = {}; VOCAB = [];
       (PLAY.units || []).forEach(function (u) { (u.words || []).forEach(function (w) { var m = (w[2] ? w[2] + ' ' : '') + w[3]; if (!seen[m]) { seen[m] = 1; VOCAB.push(m); } }); });
       return VOCAB;
@@ -2493,7 +2554,7 @@
       if (sy) { TTS.say(sy.getAttribute('data-mb-say')); return; }
       if (e.target.closest('[data-mb-done]')) { li.classList.add('is-leaving'); setTimeout(function () { practice.remove(k); toast('已經移出錯題本。'); }, RM ? 0 : 180); }
     });
-    panel.addEventListener('click', function (e) { var g = e.target.closest('[data-book-go]'); if (g) playTabs.select(g.getAttribute('data-book-go'), true); });
+    panel.addEventListener('click', function (e) { var g = e.target.closest('[data-book-go]'); if (g) playTabs.go(g.getAttribute('data-book-go'), true); });
     el.print.addEventListener('click', function () {
       var b = practice.book().filter(function (e) { return cur === 'all' || e.t === cur; });
       if (!b.length) return;
@@ -2779,16 +2840,16 @@
         if (!el.soon.hidden) $('[data-soon-text]', el.soon).innerHTML = ctaHTML(c.text);
       }
     }
-    function setLevel(k, only) {
+    function setLevel(k, only, quiet) {
       st.lv = k;
       st.list = only && only.length ? only : data.filter(function (t) { return t.level === k; });
       st.i = 0; st.res = {};
       el.end.hidden = true; card.hidden = false;
       setCtaFor(k);
-      render(true);
+      render(true, quiet);
     }
     var markLevel = levelSeg(el.level, levels, st.lv, function (k) { setLevel(k); });
-    function render(fresh) {
+    function render(fresh, quiet) {
       var t = st.list[st.i], r = st.res[t.id];
       el.round.textContent = '第 ' + (st.i + 1) + ' / ' + st.list.length + ' 句';
       el.score.textContent = '寫對 ' + okCount();
@@ -2825,7 +2886,7 @@
       card.innerHTML = h;
       var inp = $('#trInput', card);
       if (fresh) {
-        drawerReveal(card, 'start');
+        if (!quiet) drawerReveal(card, 'start'); // 第一次顯示（剛下載好題目）時不捲動，模式切換鈕留在畫面上
         var fine = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
         if (inp && !r && fine && !wrap.hidden) inp.focus({ preventScroll: true });
       }
@@ -2884,7 +2945,7 @@
       var inp = $('#trInput', card), fine = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
       if (inp && fine && !inp.readOnly) setTimeout(function () { inp.focus({ preventScroll: true }); }, 60);
     });
-    setLevel(st.lv);
+    setLevel(st.lv, null, true);
   }
 
   /* ---------- 18-6. 會考加練（v40）：數學、自然、地理各 10 題 ---------- */
@@ -3788,9 +3849,7 @@
     }
     function open(tabId, from) {
       flushLater();
-      if (!tabId || tabId === 'auto') tabId = autoTab();
-      var tab = document.getElementById(tabId);
-      if (!tab || tab.hidden) tabId = 'tabCards';
+      loadPlay(); // 題目檔還沒下載就馬上開始下載
       var lv = from && from.getAttribute ? from.getAttribute('data-play-level') : '';
       var HLV = { '#phrases': 'phrases', '#translate': 'translate' };
       if (!lv && HLV[location.hash]) lv = HLV[location.hash];
@@ -3805,8 +3864,19 @@
         void dr.offsetWidth;
         dr.classList.add('is-open');
       }
-      playTabs.select(tabId, false, fresh);
-      playTabs.level(tabId, lv);
+      var auto = !tabId || tabId === 'auto';
+      if (auto && !playReady()) {
+        // 「免費練習」入口要看今日一題做了沒，先等題目下載好再決定開哪一項
+        var n = playTabs.mark();
+        whenPlay(function () { if (playTabs.isLast(n) && isOpen()) show(autoTab(), lv, true); });
+        return;
+      }
+      show(auto ? autoTab() : tabId, lv, fresh);
+    }
+    function show(tabId, lv, instant) {
+      var tab = document.getElementById(tabId);
+      if (!tab || tab.hidden) tabId = 'tabCards';
+      playTabs.go(tabId, false, lv, instant);
       setHash(lv === 'phrases' ? '#phrases' : lv === 'translate' ? '#translate' : (SLUG[tabId] || '#play-cards'));
       setTimeout(function () { var t = $('.play-tab[aria-selected="true"]', dr); if (t) t.focus({ preventScroll: true }); }, RM ? 0 : 320);
     }
@@ -4146,16 +4216,17 @@
   safe('翻開一本琢學堂', initInside);
   safe('進場動畫', initReveal);
   later('免費練習分頁', initPlayTabs);
-  later('今日一題', initDaily);
   later('選書小幫手', initFinder);
-  later('單字卡', initCards);
-  later('聽音辨字', initListen);
-  later('克漏字挑戰', initCloze);
-  later('文法快測', initGrammar);
-  later('作文升級句型', initPhrases);
-  later('中譯英練習', initTranslate);
-  later('會考加練', initSubjects);
   later('錯題本', initBook);
+  // 這幾個要等題目檔（play.js）下載好才開始
+  afterData('今日一題', initDaily);
+  afterData('單字卡', initCards);
+  afterData('聽音辨字', initListen);
+  afterData('克漏字挑戰', initCloze);
+  afterData('文法快測', initGrammar);
+  afterData('作文升級句型', initPhrases);
+  afterData('中譯英練習', initTranslate);
+  afterData('會考加練', initSubjects);
   later('慢速發音', initSlowSpeech);
   later('作文體檢機', initChecker);
   later('團購試算', initCalc);
@@ -4168,4 +4239,12 @@
   safe('收起來的內容（夾層）', initSideDrawers);
   safe('分享試閱連結', openFromUrl);
   scheduleLater();
+  // 首頁顯示出來之後，有空時才在背景下載題目檔，不和首頁搶網路；打開免費練習時則會馬上下載
+  function prefetchPlay() {
+    setTimeout(function () {
+      var ric = window.requestIdleCallback || function (cb) { return setTimeout(cb, 1); };
+      ric(function () { loadPlay(); }, { timeout: 3000 });
+    }, 400);
+  }
+  if (document.readyState === 'complete') prefetchPlay(); else window.addEventListener('load', prefetchPlay);
 })();

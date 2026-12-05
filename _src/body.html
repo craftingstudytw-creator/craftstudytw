@@ -630,6 +630,8 @@
         <button class="play-tab" type="button" role="tab" id="tabBook" aria-controls="panelBook" aria-selected="false" tabindex="-1"><b>錯題本</b><span>答錯自動收集</span></button>
       </div>
       <div class="drawer-body" id="drawerBody">
+        <!-- 題目檔（play.js）還沒下載好時的提示：首頁顯示後會在背景先下載，通常不會看到 -->
+        <div class="drawer-wait" id="drawerWait" role="status" hidden></div>
         <!-- 今日一題：每天 00:00（台灣時間）換一題，每個程度各一題；答錯的自動收進錯題本 -->
         <div class="play-panel" role="tabpanel" id="panelDaily" aria-labelledby="tabDaily" hidden>
           <div class="lv-row dq-row">
