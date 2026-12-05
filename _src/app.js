@@ -337,6 +337,7 @@
   var activeCat = 'ALL';
   var ICON_SHARE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 14.5V3.5"/><path d="M7.5 8L12 3.5 16.5 8"/><path d="M5 12.5v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>';
   var ICON_LINK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1"/><path d="M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1"/></svg>';
+  var ICON_SPEAK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9.5a3.5 3.5 0 0 1 0 5"/><path d="M18 7a7 7 0 0 1 0 10"/></svg>';
   var ICON_ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>';
   var MERCH_ICONS = {
     desk: '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="15" y="8" width="34" height="48" rx="1"/><path d="M22 8v48"/><path d="M28 20h15M28 27h15M28 34h15M28 41h10"/></svg>',
@@ -1348,20 +1349,27 @@
   var practice = (function () {
     var BOOK = 'cs-mistakes', ACT = 'cs-activity', subs = [];
     function day(ms) { return new Date((ms || Date.now()) + 8 * 3600e3).toISOString().slice(0, 10); }  // 台灣日期
+    function addDays(d, n) { var t = Date.parse(d + 'T00:00:00Z'); return isNaN(t) ? day() : new Date(t + n * 864e5).toISOString().slice(0, 10); }
     function book() { var b = store.get(BOOK, []); return Array.isArray(b) ? b : []; }
     function act() { var a = store.get(ACT, {}); return a && typeof a === 'object' && !Array.isArray(a) ? a : {}; }
     function emit() { subs.forEach(function (f) { try { f(); } catch (e) { /* ignore */ } }); }
-    function log(ok, e) {
+    function bump() {
       var a = act(), t = day();
       a[t] = (a[t] || 0) + 1;
       var ks = Object.keys(a).sort();
       while (ks.length > 120) delete a[ks.shift()];
       store.set(ACT, a);
+    }
+    // v40 每天複習：答錯的題目 bx = 1，隔天複習；複習答對 → 3 天後、7 天後再複習；三次都對就算學會（移出）
+    function dueOf(e) { return e.due || (e.d ? addDays(e.d, 1) : day()); }
+    function log(ok, e) {
+      bump();
       if (e && e.k) {
         var b = book(), old = null;
         b = b.filter(function (x) { if (x && x.k === e.k) { old = x; return false; } return !!x; });
         if (!ok) {
-          e.d = t; e.n = (old && old.n ? old.n : 0) + 1;
+          e.d = day(); e.n = (old && old.n ? old.n : 0) + 1;
+          e.bx = 1; e.due = addDays(e.d, 1);
           b.unshift(e);
           if (b.length > 200) b.length = 200;
         }
@@ -1369,15 +1377,48 @@
       }
       emit();
     }
+    // 複習一題：回傳 'done'（學會了，移出）、'up'（下次再複習）、'reset'（答錯，明天重來）
+    function review(k, ok) {
+      bump();
+      var t = day(), res = '', next = '';
+      var b = book().filter(function (x) {
+        if (!x || x.k !== k) return !!x;
+        if (ok) {
+          x.bx = (x.bx || 1) + 1;
+          if (x.bx > 3) { res = 'done'; return false; }
+          x.due = addDays(t, x.bx === 2 ? 3 : 7); res = 'up';
+        } else {
+          x.bx = 1; x.due = addDays(t, 1); x.n = (x.n || 1) + 1; res = 'reset';
+        }
+        next = x.due;
+        return true;
+      });
+      store.set(BOOK, b);
+      emit();
+      return { res: res, due: next };
+    }
+    function due() { var t = day(); return book().filter(function (e) { return dueOf(e) <= t; }); }
+    // 還沒到期的題目裡，最早的那一天和題數
+    function nextDue() {
+      var t = day(), d = '', n = 0;
+      book().forEach(function (e) { var x = dueOf(e); if (x <= t) return; if (!d || x < d) { d = x; n = 1; } else if (x === d) n++; });
+      return d ? { d: d, n: n, tomorrow: d === addDays(t, 1) } : null;
+    }
+    // 最近 7 天每天練了幾題（最後一天是今天）
+    function week() {
+      var a = act(), out = [], t = day();
+      for (var i = 6; i >= 0; i--) { var d = addDays(t, -i); out.push({ d: d, n: a[d] || 0, today: i === 0 }); }
+      return out;
+    }
     function remove(k) { store.set(BOOK, book().filter(function (x) { return x && x.k !== k; })); emit(); }
     function clear() { store.set(BOOK, []); emit(); }
     function stats() {
       var a = act(), t = day(), streak = 0, ms = Date.now();
       if (!a[t]) ms -= 864e5;                       // 今天還沒練：從昨天往回算，連續紀錄不會斷
       while (a[day(ms)]) { streak++; ms -= 864e5; }
-      return { streak: streak, today: a[t] || 0, book: book().length };
+      return { streak: streak, today: a[t] || 0, book: book().length, due: due().length };
     }
-    return { log: log, book: book, remove: remove, clear: clear, stats: stats, on: function (f) { subs.push(f); } };
+    return { log: log, review: review, due: due, nextDue: nextDue, week: week, dueOf: dueOf, day: day, book: book, remove: remove, clear: clear, stats: stats, on: function (f) { subs.push(f); } };
   })();
   function shuffle(a) {
     for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; }
@@ -2251,33 +2292,74 @@
   function initBook() {
     var panel = $('#panelBook');
     if (!panel) return;
-    var el = { stats: $('#mbStats'), filter: $('#mbFilter'), hide: $('#mbHide'), list: $('#mbList'), empty: $('#mbEmpty'), actions: $('#mbActions'), print: $('#mbPrint'), clear: $('#mbClear') };
-    var TYPES = [['all', '全部'], ['vc', '單字'], ['ls', '聽音'], ['cz', '克漏字'], ['gr', '文法']];
-    var cur = 'all', open = {}, armT = 0;
+    var el = { stats: $('#mbStats'), week: $('#mbWeek'), review: $('#mbReview'), main: $('#mbMain'), filter: $('#mbFilter'), hide: $('#mbHide'), list: $('#mbList'),
+      empty: $('#mbEmpty'), actions: $('#mbActions'), print: $('#mbPrint'), clear: $('#mbClear'), tabSub: $('#tabBook span') };
+    var TYPES = [['all', '全部'], ['vc', '單字'], ['ls', '聽音'], ['cz', '克漏字'], ['gr', '文法'], ['tr', '中譯英'], ['sub', '會考加練']];
+    var WD = ['日', '一', '二', '三', '四', '五', '六'];
+    var cur = 'all', open = {}, armT = 0, rv = null;   // rv：正在複習時的狀態
+    function isMcq(e) { return e.t === 'gr' || e.t === 'cz' || e.t === 'sub'; }
+    function qLang(e) { return e.t === 'sub' || e.t === 'tr' ? '' : ' lang="en"'; }
     function md(d) { var p = String(d || '').split('-'); return p.length === 3 ? (+p[1]) + '/' + (+p[2]) : ''; }
+    function wd(d) { var t = Date.parse(d + 'T00:00:00Z'); return isNaN(t) ? '' : WD[new Date(t).getUTCDay()]; }
     function stemHTML(v) { return esc(v || '').replace(/_{3,}/g, '<span class="gr-blank">＿＿＿</span>'); }
+    function optLang(e) { return e.t === 'sub' ? '' : ' lang="en"'; }
     function ansHTML(e) {
-      if (e.t === 'gr' || e.t === 'cz') return '<p class="bk-a"><b>正解：(' + LETTERS[e.a] + ') <span lang="en">' + esc((e.o || [])[e.a] || '') + '</span></b></p>' + (e.why ? '<p class="bk-why">' + esc(e.why) + '</p>' : '');
+      if (isMcq(e)) return '<p class="bk-a"><b>正解：(' + LETTERS[e.a] + ') <span' + optLang(e) + '>' + esc((e.o || [])[e.a] || '') + '</span></b></p>' + (e.why ? '<p class="bk-why">' + esc(e.why) + '</p>' : '');
+      if (e.t === 'tr') return '<p class="bk-a"><span class="tr-tag">穩健寫法</span><b lang="en">' + esc(e.a || '') + '</b></p>' +
+        (e.x ? '<p class="bk-a"><span class="tr-tag">進階寫法</span><span lang="en">' + esc(e.x) + '</span></p>' : '') + (e.why ? '<p class="bk-why">' + esc(e.why) + '</p>' : '');
       return '<p class="bk-a"><b>' + esc(e.a || '') + '</b></p>' + (e.x ? '<p class="bk-why" lang="en">' + esc(e.x) + '</p>' : '');
     }
     function itemHTML(e) {
-      var mcq = e.t === 'gr' || e.t === 'cz';
+      var mcq = isMcq(e), dd = practice.dueOf(e), t = practice.day();
+      var when = dd <= t ? '今天要複習' : md(dd) + ' 複習';
       return '<li class="bk-item' + (open[e.k] ? ' is-shown' : '') + '" data-k="' + esc(e.k) + '">' +
-        '<p class="bk-top"><span class="bk-tag">' + esc(e.tag || '') + '</span><span class="bk-meta">' + (e.n > 1 ? '錯 ' + e.n + ' 次・' : '') + md(e.d) + '</span></p>' +
-        (mcq ? '<p class="bk-q" lang="en">' + stemHTML(e.q) + '</p><ol class="bk-opts">' + (e.o || []).map(function (o, i) { return '<li><span class="mono">(' + LETTERS[i] + ')</span> <span lang="en">' + esc(o) + '</span></li>'; }).join('') + '</ol>'
-          : '<p class="bk-q bk-word" lang="en">' + esc(e.q || '') + '</p>') +
+        '<p class="bk-top"><span class="bk-tag">' + esc(e.tag || '') + '</span><span class="bk-meta">' + (e.n > 1 ? '錯 ' + e.n + ' 次・' : '') + when + '</span></p>' +
+        (mcq ? '<p class="bk-q"' + qLang(e) + '>' + stemHTML(e.q) + '</p><ol class="bk-opts">' + (e.o || []).map(function (o, i) { return '<li><span class="mono">(' + LETTERS[i] + ')</span> <span' + optLang(e) + '>' + esc(o) + '</span></li>'; }).join('') + '</ol>'
+          : '<p class="bk-q' + (e.t === 'tr' ? ' bk-zh' : ' bk-word') + '"' + qLang(e) + '>' + esc(e.q || '') + '</p>') +
         '<div class="bk-ans">' + ansHTML(e) + '</div>' +
         '<div class="bk-btns">' +
           '<button class="btn-text bk-show" type="button" data-mb-show aria-expanded="' + (!!open[e.k]) + '">' + (open[e.k] ? '收起答案' : '看答案') + '</button>' +
-          (e.say && TTS.ok ? '<button class="btn-text" type="button" data-mb-say="' + esc(e.say) + '">' + (e.t === 'ls' ? '聽題目' : '聽發音') + '</button>' : '') +
+          (e.say && TTS.ok ? '<button class="btn-text" type="button" data-mb-say="' + esc(e.say) + '">' + (e.t === 'ls' ? '聽題目' : e.t === 'tr' ? '聽參考答案' : '聽發音') + '</button>' : '') +
           '<button class="btn-text" type="button" data-mb-done>我會了，移除</button>' +
         '</div></li>';
     }
+    function tabLabel() {
+      if (!el.tabSub) return;
+      var n = practice.due().length;
+      el.tabSub.textContent = n ? '今天複習 ' + n + ' 題' : '答錯自動收集';
+    }
+    function weekHTML() {
+      var w = practice.week(), tot = 0, max = 1;
+      w.forEach(function (x) { tot += x.n; if (x.n > max) max = x.n; });
+      if (!tot) return '';
+      return '<p class="wk-h">最近 7 天<span>共練了 ' + tot + ' 題</span></p><ol class="wk-bars">' + w.map(function (x) {
+        return '<li class="' + (x.today ? 'is-today' : '') + (x.n ? '' : ' is-zero') + '" aria-label="' + md(x.d) + '（' + wd(x.d) + '）' + x.n + ' 題">' +
+          '<span class="wk-n" aria-hidden="true">' + (x.n || '') + '</span><span class="wk-bar" aria-hidden="true" style="--h:' + Math.max(x.n ? 8 : 2, Math.round(x.n / max * 100)) + '%"></span>' +
+          '<span class="wk-d" aria-hidden="true">' + (x.today ? '今天' : wd(x.d)) + '</span></li>';
+      }).join('') + '</ol>';
+    }
+    function bannerHTML() {
+      var b = practice.book();
+      if (!b.length) return '';
+      var n = practice.due().length;
+      if (n) return '<div class="rv-bar"><div class="rv-txt"><p class="rv-k">今天要複習 <b>' + n + '</b> 題</p><p class="rv-d">答錯的題目隔天複習；答對後 3 天、7 天再各複習一次，三次都對就算學會。</p></div>' +
+        '<button class="btn btn-solid" type="button" data-rv-start>開始複習</button></div>';
+      var nx = practice.nextDue();
+      return '<div class="rv-bar is-quiet"><div class="rv-txt"><p class="rv-k">今天沒有要複習的題目</p><p class="rv-d">' +
+        (nx ? '下一次複習：' + (nx.tomorrow ? '明天' : md(nx.d) + '（' + wd(nx.d) + '）') + '，' + nx.n + ' 題。' : '') + '今天答錯的題目，明天會出現在這裡。</p></div></div>';
+    }
     function render() {
+      tabLabel();
       var b = practice.book(), s = practice.stats();
       el.stats.innerHTML = '<div class="bk-stat"><b>' + s.streak + '</b><span>連續練習天數</span></div>' +
         '<div class="bk-stat"><b>' + s.today + '</b><span>今天練習題數</span></div>' +
+        '<div class="bk-stat"><b>' + s.due + '</b><span>今天要複習</span></div>' +
         '<div class="bk-stat"><b>' + s.book + '</b><span>錯題本裡的題目</span></div>';
+      var wk = weekHTML();
+      el.week.innerHTML = wk; el.week.hidden = !wk || !!rv;
+      if (rv) { el.main.hidden = true; return; }
+      el.main.hidden = false;
+      el.review.innerHTML = bannerHTML();
       var have = {};
       b.forEach(function (e) { have[e.t] = 1; });
       if (cur !== 'all' && !have[cur]) cur = 'all';
@@ -2291,8 +2373,115 @@
       el.actions.hidden = !b.length;
       el.hide.closest('label').hidden = !b.length;
     }
-    playTabs.on('tabBook', render);
-    practice.on(function () { if (!panel.hidden) render(); });
+    // ---- 複習 ----
+    var VOCAB = null;
+    function meanings() {
+      if (VOCAB) return VOCAB;
+      var seen = {}; VOCAB = [];
+      (PLAY.units || []).forEach(function (u) { (u.words || []).forEach(function (w) { var m = (w[2] ? w[2] + ' ' : '') + w[3]; if (!seen[m]) { seen[m] = 1; VOCAB.push(m); } }); });
+      return VOCAB;
+    }
+    function prep(e) {
+      // 每一題準備好選項：單字從其他單字的中文挑 3 個當干擾選項；聽音辨字是那兩個字
+      var it = { e: e, pick: null, shown: false, self: null, res: null };
+      if (isMcq(e) && (e.o || []).length) { it.kind = 'mcq'; it.opts = e.o.slice(); it.ans = e.a; }
+      else if (e.t === 'vc') {
+        var pool = shuffle(meanings().filter(function (m) { return m !== e.a; })).slice(0, 3);
+        if (pool.length === 3) { it.kind = 'mcq'; it.opts = shuffle(pool.concat([e.a])); it.ans = it.opts.indexOf(e.a); it.vocab = true; }
+        else it.kind = 'self';
+      } else if (e.t === 'ls' && TTS.ok && e.say && String(e.q || '').indexOf('／') > 0) {
+        it.kind = 'mcq'; it.opts = String(e.q).split('／').map(function (x) { return x.trim(); }); it.ans = it.opts.indexOf(e.say); it.listen = true;
+        if (it.ans < 0) it.kind = 'self';
+      } else it.kind = 'self';
+      return it;
+    }
+    function startReview() {
+      var list = practice.due();
+      if (!list.length) return;
+      rv = { items: list.map(prep), i: 0, ok: 0, done: 0 };
+      render(); renderReview(true);
+    }
+    function stopReview() { rv = null; render(); var b = $('[data-rv-start]', el.review) || $('#tabBook'); if (b) b.focus({ preventScroll: true }); drawerReveal(el.stats, 'start'); }
+    function resLine(r) {
+      if (!r) return '';
+      if (r.res === 'done') return '<p class="rv-res">這題已經學會了，移出錯題本。</p>';
+      if (r.res === 'up') return '<p class="rv-res">下次複習：' + md(r.due) + '（' + wd(r.due) + '）。</p>';
+      return '<p class="rv-res">明天再複習一次。</p>';
+    }
+    function renderReview(fresh) {
+      var n = rv.items.length;
+      if (rv.i >= n) {
+        el.review.innerHTML = '<div class="rv-card play-end rv-end"><p class="pe-score"><b>' + rv.ok + '</b><span>/ ' + n + '</span></p>' +
+          '<p class="pe-msg">' + (rv.ok === n ? '今天的複習全對！' : '今天的複習完成了。') + '</p>' +
+          '<p class="rv-sum">' + (rv.done ? rv.done + ' 題已經學會，移出錯題本。' : '') + (rv.ok < n ? '答錯的 ' + (n - rv.ok) + ' 題明天會再出現。' : '') + '</p>' +
+          '<div class="pe-actions"><button class="btn btn-solid" type="button" data-rv-stop>回到錯題本</button></div></div>';
+        var bk = $('[data-rv-stop]', el.review); if (bk) bk.focus({ preventScroll: true });
+        drawerReveal(el.review, 'start');
+        return;
+      }
+      var it = rv.items[rv.i], e = it.e, answered = it.res !== null;
+      var stage = (e.bx || 1) >= 3 ? '最後一次複習' : '第 ' + (e.bx || 1) + ' 次複習';
+      var h = '<div class="rv-card"><div class="rv-head"><p class="rv-prog"><span class="mono">複習 ' + (rv.i + 1) + ' / ' + n + '</span><span>答對 ' + rv.ok + '</span></p>' +
+        '<button class="btn-text" type="button" data-rv-stop>結束複習</button></div>' +
+        '<p class="bk-top"><span class="bk-tag">' + esc(e.tag || '') + '</span><span class="bk-meta">' + stage + '</span></p>';
+      if (it.kind === 'mcq') {
+        if (it.listen) h += '<p class="cz-qh">聽聽看，是哪一個字？</p><p><button class="vq-say" type="button" data-rv-say="' + esc(e.say) + '">' + ICON_SPEAK + '再聽一次</button></p>';
+        else if (it.vocab) h += '<p class="rv-word" lang="en">' + esc(e.q) + '</p>' + (TTS.ok && e.say ? '<p><button class="vq-say" type="button" data-rv-say="' + esc(e.say) + '">' + ICON_SPEAK + '聽發音</button></p>' : '') + '<p class="cz-qh">選出正確的意思</p>';
+        else h += '<p class="cz-stem' + (e.t === 'sub' ? ' sj-stem' : '') + '"' + qLang(e) + '>' + stemHTML(e.q) + '</p>';
+        var en = !it.vocab && e.t !== 'sub';
+        h += '<div class="cz-opts">' + it.opts.map(function (o, k) {
+          var cls = '';
+          if (answered) { if (k === it.ans) cls = ' is-right'; else if (k === it.pick) cls = ' is-wrong'; }
+          return '<button class="cz-opt' + (en ? '' : ' sj-opt') + cls + '" type="button" data-rv-pick="' + k + '"' + (answered ? ' disabled' : '') + '><span class="mono">(' + LETTERS[k] + ')</span><span' + (en ? ' lang="en"' : '') + '>' + esc(o) + '</span></button>';
+        }).join('') + '</div>';
+        if (answered) {
+          var ok = it.pick === it.ans;
+          h += '<div class="cz-fb ' + (ok ? 'ok' : 'ng') + '"><b>' + (ok ? '答對了！' : '正解是 (' + LETTERS[it.ans] + ') ' + esc(it.opts[it.ans])) + '</b>' +
+            (it.vocab ? (e.x ? '<p lang="en">' + esc(e.x) + '</p>' : '') : it.listen ? '<p>' + esc(e.a || '') + '</p>' : (e.why ? '<p>' + esc(e.why) + '</p>' : '')) + resLine(it.res) + '</div>';
+        }
+      } else {
+        h += '<p class="rv-zh"' + qLang(e) + '>' + esc(e.q || '') + '</p>';
+        if (!it.shown) h += '<p class="rv-hint">' + (e.t === 'tr' ? '先在心裡或紙上寫出英文，再看答案。' : '先想一想答案，再打開來對。') + '</p><div class="cz-nav"><button class="btn btn-solid" type="button" data-rv-show>看答案</button></div>';
+        else {
+          h += '<div class="bk-ans rv-ans">' + ansHTML(e) + (TTS.ok && e.say ? '<p><button class="vq-say" type="button" data-rv-say="' + esc(e.say) + '">' + ICON_SPEAK + (e.t === 'tr' ? '聽參考答案' : '聽發音') + '</button></p>' : '') + '</div>';
+          if (!answered) h += '<div class="rv-self"><p>對照之後，你覺得？</p><button class="btn btn-solid" type="button" data-rv-self="1">我會了</button><button class="btn btn-ghost" type="button" data-rv-self="0">還不熟</button></div>';
+          else h += '<div class="cz-fb ' + (it.self ? 'ok' : 'ng') + '"><b>' + (it.self ? '很好！' : '沒關係，明天再複習。') + '</b>' + resLine(it.res) + '</div>';
+        }
+      }
+      if (answered) h += '<div class="cz-nav"><button class="btn btn-solid" type="button" data-rv-next>' + (rv.i + 1 < n ? '下一題' : '看結果') + '</button></div>';
+      h += '</div>';
+      el.review.innerHTML = h;
+      if (fresh) {
+        drawerReveal(el.review, 'start');
+        if (it.listen && TTS.ok) setTimeout(function () { TTS.say(e.say); }, 250);
+        var first = $('[data-rv-pick], [data-rv-show]', el.review); if (first) first.focus({ preventScroll: true });
+      } else {
+        var nb = $('[data-rv-next], [data-rv-self]', el.review); if (nb) { nb.focus({ preventScroll: true }); drawerReveal(nb); }
+      }
+    }
+    function grade(it, ok) {
+      if (it.res !== null) return;
+      if (ok) rv.ok++;
+      it.res = practice.review(it.e.k, ok);   // 會觸發 render()，複習畫面由下面重畫
+      if (it.res.res === 'done') rv.done++;
+      renderReview(false);
+    }
+    el.review.addEventListener('click', function (e) {
+      if (e.target.closest('[data-rv-start]')) { startReview(); return; }
+      if (e.target.closest('[data-rv-stop]')) { stopReview(); return; }
+      if (!rv) return;
+      var it = rv.items[rv.i];
+      var sy = e.target.closest('[data-rv-say]');
+      if (sy) { TTS.say(sy.getAttribute('data-rv-say')); return; }
+      var pk = e.target.closest('[data-rv-pick]');
+      if (pk && it && it.pick === null) { it.pick = +pk.getAttribute('data-rv-pick'); grade(it, it.pick === it.ans); return; }
+      if (e.target.closest('[data-rv-show]') && it) { it.shown = true; renderReview(false); var s1 = $('[data-rv-self]', el.review); if (s1) s1.focus({ preventScroll: true }); return; }
+      var sf = e.target.closest('[data-rv-self]');
+      if (sf && it) { it.self = sf.getAttribute('data-rv-self') === '1'; grade(it, it.self); return; }
+      if (e.target.closest('[data-rv-next]')) { rv.i++; renderReview(true); }
+    });
+    playTabs.on('tabBook', function () { if (!rv) render(); });
+    practice.on(function () { tabLabel(); if (!panel.hidden) render(); });
     el.filter.addEventListener('click', function (e) { var t = e.target.closest('[data-mb-type]'); if (t) { cur = t.getAttribute('data-mb-type'); render(); } });
     if (el.hide) el.hide.addEventListener('change', function () { open = {}; render(); });
     el.list.addEventListener('click', function (e) {
@@ -2309,14 +2498,15 @@
       var b = practice.book().filter(function (e) { return cur === 'all' || e.t === cur; });
       if (!b.length) return;
       var site = SITE_URL.replace(/^https?:\/\//, '').replace(/\/+$/, ''), qr = qrSVG(), now = new Date(Date.now() + 8 * 3600e3);
-      var items = b.map(function (e, i) {
-        var mcq = e.t === 'gr' || e.t === 'cz';
-        return '<li><p class="pm-tag">' + esc(e.tag || '') + '</p><p class="pm-q" lang="en">' + stemHTML(e.q) + '</p>' +
-          (mcq ? '<p class="pm-opts">' + (e.o || []).map(function (o, j) { return '(' + LETTERS[j] + ') <span lang="en">' + esc(o) + '</span>'; }).join('　') + '</p>' : '<p class="pm-line">中文：<i></i></p>') + '</li>';
+      var items = b.map(function (e) {
+        var mcq = isMcq(e);
+        return '<li><p class="pm-tag">' + esc(e.tag || '') + '</p><p class="pm-q"' + qLang(e) + '>' + stemHTML(e.q) + '</p>' +
+          (mcq ? '<p class="pm-opts">' + (e.o || []).map(function (o, j) { return '(' + LETTERS[j] + ') <span' + optLang(e) + '>' + esc(o) + '</span>'; }).join('　') + '</p>'
+            : '<p class="pm-line">' + (e.t === 'tr' ? '英文' : '中文') + '：<i></i></p>') + '</li>';
       }).join('');
-      var ans = b.map(function (e, i) {
-        var mcq = e.t === 'gr' || e.t === 'cz';
-        return '<li>' + (mcq ? '(' + LETTERS[e.a] + ') <span lang="en">' + esc((e.o || [])[e.a] || '') + '</span>' : esc(e.a || '')) + (e.why ? '<small>' + esc(e.why) + '</small>' : '') + '</li>';
+      var ans = b.map(function (e) {
+        var mcq = isMcq(e);
+        return '<li>' + (mcq ? '(' + LETTERS[e.a] + ') <span' + optLang(e) + '>' + esc((e.o || [])[e.a] || '') + '</span>' : esc(e.a || '')) + (e.why ? '<small>' + esc(e.why) + '</small>' : '') + '</li>';
       }).join('');
       printSheet('<div class="ps-page pm">' +
         '<header class="ps-head"><div class="ps-hl"><p class="ps-brand">琢學堂 CraftStudy・我的錯題本</p><h1>錯題複習（' + b.length + ' 題）</h1>' +
@@ -2542,10 +2732,14 @@
           '<button class="pb-copy" type="button" data-copy="' + esc(r[3]) + '">複製<span class="sr-only">例句：' + esc(r[3]) + '</span></button></div></li>';
       }).join('') + '</ul></section>';
     }).join('');
+    var tr = $('#trMain');
     function setMode(m) {
+      if (m === 'translate' && !tr) m = 'check';
       $$('[data-ck]', seg).forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-ck') === m)); });
       bank.hidden = m !== 'phrases';
-      main.hidden = m === 'phrases';
+      main.hidden = m !== 'check';
+      if (tr) tr.hidden = m !== 'translate';
+      if (m === 'translate') document.dispatchEvent(new CustomEvent('cs-translate-shown'));
     }
     seg.addEventListener('click', function (e) { var b = e.target.closest('[data-ck]'); if (b) setMode(b.getAttribute('data-ck')); });
     if (filter) filter.addEventListener('click', function (e) {
@@ -2561,7 +2755,224 @@
       var s = e.target.closest('[data-say]');
       if (s) TTS.say(s.getAttribute('data-say'), 0.9);
     });
-    playTabs.onLevel('tabChecker', function (k) { setMode(k === 'phrases' ? 'phrases' : 'check'); });
+    playTabs.onLevel('tabChecker', function (k) { setMode(k === 'phrases' || k === 'translate' ? k : 'check'); });
+  }
+
+  /* ---------- 18-5. 中譯英練習（v40）：看中文寫英文，檢查關鍵，附穩健寫法和進階寫法 ---------- */
+  function initTranslate() {
+    var data = (PLAY.translate || []).filter(function (t) { return t && t.zh && t.a1 && t.keys; });
+    var wrap = $('#trMain'), card = $('#trCard');
+    if (!wrap || !card || !data.length) { var mb = $('[data-ck="translate"]'); if (mb) mb.hidden = true; return; }
+    var levels = LEVEL_ORDER.filter(function (k) { return data.some(function (t) { return t.level === k; }); });
+    var el = { level: $('#trLevel'), round: $('#trRound'), score: $('#trScore'), end: $('#trEnd'), cta: $('#trCta'), soon: $('#trSoon') };
+    var st = { lv: levels.indexOf('sh') >= 0 ? 'sh' : levels[0], list: [], i: 0, text: {}, res: {} };
+    function norm(v) { return String(v || '').toLowerCase().replace(/[‘’ʼ]/g, "'").replace(/\s+/g, ' ').trim(); }
+    function hit(text, src) { try { return new RegExp(src, 'i').test(text); } catch (e) { return false; } }
+    function entry(t) { return { t: 'tr', k: 't:' + t.id, tag: '中譯英・' + lvLabel(t.level), q: t.zh, a: t.a1, x: t.a2 || '', why: t.note || '', say: t.a1 }; }
+    function okCount() { var n = 0; st.list.forEach(function (t) { if (st.res[t.id] && st.res[t.id].self === true) n++; }); return n; }
+    function setCtaFor(k) {
+      var c = (PLAY.translateCta || {})[k] || {};
+      var soonP = c.soon && findItem(c.soon);
+      if (c.book && el.cta) { setCta(el.cta, c.book, ctaHTML(c.text)); } else if (el.cta) el.cta.hidden = true;
+      if (el.soon) {
+        el.soon.hidden = !(soonP && isSoon(soonP));
+        if (!el.soon.hidden) $('[data-soon-text]', el.soon).innerHTML = ctaHTML(c.text);
+      }
+    }
+    function setLevel(k, only) {
+      st.lv = k;
+      st.list = only && only.length ? only : data.filter(function (t) { return t.level === k; });
+      st.i = 0; st.res = {};
+      el.end.hidden = true; card.hidden = false;
+      setCtaFor(k);
+      render(true);
+    }
+    var markLevel = levelSeg(el.level, levels, st.lv, function (k) { setLevel(k); });
+    function render(fresh) {
+      var t = st.list[st.i], r = st.res[t.id];
+      el.round.textContent = '第 ' + (st.i + 1) + ' / ' + st.list.length + ' 句';
+      el.score.textContent = '寫對 ' + okCount();
+      var h = '<p class="tr-src"><span>琢學堂免費加練</span>' + esc(lvLabel(t.level)) + (t.level === 'sh' ? '・學測程度' : '・基礎') + '</p>' +
+        '<p class="tr-zh">' + esc(t.zh) + '</p>' +
+        '<label class="tr-label" for="trInput">寫出英文</label>' +
+        '<textarea id="trInput" lang="en" rows="3" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="sentences" placeholder="Type your English here…"' + (r ? ' readonly' : '') + '>' + esc(st.text[t.id] || '') + '</textarea>';
+      if (!r) {
+        h += '<div class="tr-actions"><button class="btn btn-solid" type="button" data-tr-check>對照答案</button>' +
+          '<button class="btn-text" type="button" data-tr-skip>' + (st.i + 1 < st.list.length ? '跳過這句' : '先不寫，看結果') + '</button></div>';
+      } else {
+        var mine = norm(st.text[t.id]);
+        h += '<div class="tr-result">' +
+          '<p class="tr-k-h">這句的關鍵' + (mine ? '（寫到的打勾；只是提醒，不是評分）' : '（下次先自己寫寫看）') + '</p><ul class="tr-keys">' +
+          t.keys.map(function (k) {
+            var y = !!mine && hit(mine, k[1]);
+            return '<li class="' + (y ? 'is-hit' : 'is-miss') + '"><span class="tr-mark" aria-hidden="true">' + (y ? '✓' : '·') + '</span>' +
+              '<span class="sr-only">' + (y ? '有寫到：' : '沒寫到：') + '</span><b>' + esc(k[0]) + '</b><span class="tr-tip">' + esc(k[2] || '') + '</span></li>';
+          }).join('') + '</ul>' +
+          '<div class="tr-ans"><p><span class="tr-tag">穩健寫法</span><span lang="en">' + esc(t.a1) + '</span></p>' +
+          (t.a2 ? '<p><span class="tr-tag is-adv">進階寫法</span><span lang="en">' + esc(t.a2) + '</span></p>' : '') +
+          (TTS.ok ? '<p class="tr-say"><button class="vq-say" type="button" data-tr-say="' + esc(t.a1) + '">' + ICON_SPEAK + '聽穩健寫法</button>' +
+            (t.a2 ? '<button class="vq-say" type="button" data-tr-say="' + esc(t.a2) + '">' + ICON_SPEAK + '聽進階寫法</button>' : '') + '</p>' : '') + '</div>' +
+          (t.note ? '<p class="tr-note"><b>重點</b>' + esc(t.note) + '</p>' : '');
+        if (r.self === undefined) {
+          h += '<div class="rv-self tr-self"><p>對照之後，你覺得自己寫的？</p><button class="btn btn-solid" type="button" data-tr-self="1">寫對了</button>' +
+            '<button class="btn btn-ghost" type="button" data-tr-self="0">還要再練（收進錯題本）</button></div>';
+        } else {
+          h += '<div class="cz-fb ' + (r.self ? 'ok' : 'ng') + '"><b>' + (r.self ? '很好！' : '已經收進錯題本，明天會出現在「今天要複習」。') + '</b></div>' +
+            '<div class="cz-nav"><button class="btn btn-solid" type="button" data-tr-next>' + (st.i + 1 < st.list.length ? '下一句' : '看結果') + '</button></div>';
+        }
+        h += '</div>';
+      }
+      card.innerHTML = h;
+      var inp = $('#trInput', card);
+      if (fresh) {
+        drawerReveal(card, 'start');
+        var fine = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+        if (inp && !r && fine && !wrap.hidden) inp.focus({ preventScroll: true });
+      }
+    }
+    function check() {
+      var t = st.list[st.i], inp = $('#trInput', card);
+      if (inp) st.text[t.id] = inp.value;
+      st.res[t.id] = {};
+      render(false);
+      var s1 = $('[data-tr-self]', card); if (s1) { s1.focus({ preventScroll: true }); drawerReveal($('.tr-result', card)); }
+    }
+    function finish() {
+      var n = st.list.length, s = okCount();
+      var again = st.list.filter(function (t) { return !(st.res[t.id] && st.res[t.id].self === true); });
+      var other = levels.filter(function (k) { return k !== st.lv; })[0];
+      card.hidden = true;
+      el.round.textContent = ''; el.score.textContent = '';
+      el.end.innerHTML = '<p class="pe-score"><b>' + s + '</b><span>/ ' + n + '</span></p><p class="pe-msg">' +
+        (s === n ? '全部寫對！這些句型你已經會用了。' : s >= n / 2 ? '不錯！看一下「還要再練」的句子的重點。' : '先把參考答案多唸幾次，再寫一次會更穩。') + '</p>' +
+        '<div class="pe-actions">' + (again.length ? '<button class="btn btn-solid" type="button" data-tr-again>再練沒寫對的 ' + again.length + ' 句</button>' : '') +
+        '<button class="btn btn-ghost" type="button" data-tr-restart>整組重練</button>' +
+        (other ? '<button class="btn btn-ghost" type="button" data-tr-other="' + other + '">換' + esc(lvLabel(other)) + '的句子</button>' : '') + '</div>';
+      el.end.hidden = false;
+      el.end._again = again;
+      drawerReveal(el.end, 'start');
+    }
+    card.addEventListener('input', function (e) { if (e.target.id === 'trInput') st.text[st.list[st.i].id] = e.target.value; });
+    card.addEventListener('keydown', function (e) {
+      if (e.target.id === 'trInput' && e.key === 'Enter' && (e.metaKey || e.ctrlKey) && !st.res[st.list[st.i].id]) { e.preventDefault(); check(); }
+    });
+    card.addEventListener('click', function (e) {
+      var t = st.list[st.i];
+      if (e.target.closest('[data-tr-check]')) { check(); return; }
+      if (e.target.closest('[data-tr-skip]')) { if (st.i + 1 < st.list.length) { st.i++; render(true); } else finish(); return; }
+      var sy = e.target.closest('[data-tr-say]');
+      if (sy) { TTS.say(sy.getAttribute('data-tr-say'), 0.95); return; }
+      var sf = e.target.closest('[data-tr-self]');
+      if (sf && st.res[t.id] && st.res[t.id].self === undefined) {
+        var ok = sf.getAttribute('data-tr-self') === '1';
+        st.res[t.id].self = ok;
+        practice.log(ok, entry(t));
+        render(false);
+        var nb = $('[data-tr-next]', card); if (nb) { nb.focus({ preventScroll: true }); drawerReveal(nb); }
+        return;
+      }
+      if (e.target.closest('[data-tr-next]')) { if (st.i + 1 < st.list.length) { st.i++; render(true); } else finish(); }
+    });
+    el.end.addEventListener('click', function (e) {
+      if (e.target.closest('[data-tr-again]')) { setLevel(st.lv, (el.end._again || []).slice()); return; }
+      if (e.target.closest('[data-tr-restart]')) { setLevel(st.lv); return; }
+      var o = e.target.closest('[data-tr-other]');
+      if (o) { var k = o.getAttribute('data-tr-other'); markLevel(k); setLevel(k); }
+    });
+    // 切到「中譯英」時，電腦上把游標放進輸入框
+    document.addEventListener('cs-translate-shown', function () {
+      var inp = $('#trInput', card), fine = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+      if (inp && fine && !inp.readOnly) setTimeout(function () { inp.focus({ preventScroll: true }); }, 60);
+    });
+    setLevel(st.lv);
+  }
+
+  /* ---------- 18-6. 會考加練（v40）：數學、自然、地理各 10 題 ---------- */
+  function initSubjects() {
+    var subs = (PLAY.subjects || []).filter(function (x) { return x && x.items && x.items.length; });
+    var box = $('#sjQ');
+    if (!box || !subs.length) { var tb = $('#tabSubj'); if (tb) tb.hidden = true; return; }
+    var el = { seg: $('#sjSubj'), round: $('#sjRound'), score: $('#sjScore'), end: $('#sjEnd'), soon: $('#sjSoon') };
+    var st = { s: subs[0], qs: [], i: 0 };
+    // 算式裡運算符號前後的空白改成不換行空白，(x + 1)(x − 6) 這種式子不會被拆成兩行
+    function nb(v) { return String(v || '').replace(/ ([+\u2212\u00d7\u00f7=:<>]) /g, '\u00a0$1\u00a0'); }
+    subs.forEach(function (x) { x.items.forEach(function (q) { if (q._nb) return; q._nb = 1; q.q = nb(q.q); q.o = q.o.map(nb); q.why = nb(q.why); }); });
+    el.seg.innerHTML = subs.map(function (x, k) { return '<button type="button" data-sj="' + esc(x.id) + '" aria-pressed="' + (k === 0) + '">' + esc(x.name) + '</button>'; }).join('');
+    function right() { return st.qs.filter(function (x) { return x.pick !== null && x.pick === x.q.a; }).length; }
+    function setSoon() {
+      var books = (st.s.books || []).map(findItem).filter(function (p) { return p && p.show !== false && isSoon(p); });
+      el.soon.hidden = !books.length;
+      if (books.length) $('[data-soon-text]', el.soon).innerHTML = '這一科的講義正在編寫：' + books.map(function (p) { return '<strong>《' + esc(p.title) + '》</strong>'; }).join('、') + '。加入官方 LINE，上架時會通知你。';
+    }
+    function setSubj(id, only) {
+      var x = subs.filter(function (y) { return y.id === id; })[0] || subs[0];
+      st.s = x;
+      $$('[data-sj]', el.seg).forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-sj') === x.id)); });
+      st.qs = (only && only.length ? only : x.items).map(function (q) { return { q: q, pick: null }; });
+      st.i = 0;
+      box.hidden = false; el.end.hidden = true;
+      setSoon();
+      render();
+    }
+    function render() {
+      var c = st.qs[st.i], q = c.q;
+      el.round.textContent = '第 ' + (st.i + 1) + ' / ' + st.qs.length + ' 題';
+      el.score.textContent = '答對 ' + right();
+      var opts = q.o.map(function (o, k) {
+        var cls = '';
+        if (c.pick !== null) { if (k === q.a) cls = ' is-right'; else if (k === c.pick) cls = ' is-wrong'; }
+        return '<button class="cz-opt sj-opt' + cls + '" type="button" data-pick="' + k + '"' + (c.pick !== null ? ' disabled' : '') + '><span class="mono">(' + LETTERS[k] + ')</span><span>' + esc(o) + '</span></button>';
+      }).join('');
+      var fb = '', nav = '';
+      if (c.pick !== null) {
+        var ok = c.pick === q.a;
+        fb = '<div class="cz-fb ' + (ok ? 'ok' : 'ng') + '"><b>' + (ok ? '答對了！' : '正解是 (' + LETTERS[q.a] + ') ' + esc(q.o[q.a])) + '</b><p>' + esc(q.why || '') + '</p></div>';
+        nav = '<div class="cz-nav"><button class="btn btn-solid" type="button" data-next>' + (st.i + 1 < st.qs.length ? '下一題' : '看成績') + '</button></div>';
+      }
+      box.innerHTML = '<p class="cz-qh"><em>' + esc(st.s.name + '・' + (q.topic || '').replace(/^.*・/, '')) + '</em><span class="sj-src">琢學堂免費加練</span></p>' +
+        '<p class="cz-stem sj-stem">' + esc(q.q) + '</p><div class="cz-opts">' + opts + '</div>' + fb + nav;
+    }
+    function finish() {
+      var n = st.qs.length, s = right(), full = n === st.s.items.length;
+      var wrong = st.qs.filter(function (x) { return x.pick !== x.q.a; }).map(function (x) { return x.q; });
+      var k = subs.indexOf(st.s), nx = subs[(k + 1) % subs.length];
+      box.hidden = true;
+      el.round.textContent = ''; el.score.textContent = '';
+      el.end.innerHTML = '<p class="pe-score"><b>' + s + '</b><span>/ ' + n + '</span></p><p class="pe-msg">' +
+        (s === n ? (full ? '全對！這一科的基本觀念很穩。' : '答錯的題目都弄懂了！') : s >= n - 2 ? '很接近了，看一下錯的那幾題的解析。' : '先看解析把觀念補起來，再做一次。') + '</p>' +
+        '<div class="pe-actions">' + (wrong.length ? '<button class="btn btn-solid" type="button" data-sj-wrong>只練答錯的 ' + wrong.length + ' 題</button>' : '') +
+        '<button class="btn btn-ghost" type="button" data-sj-again>' + (full ? '再做一次' : '整科重做') + '</button>' +
+        (subs.length > 1 ? '<button class="btn ' + (wrong.length ? 'btn-ghost' : 'btn-solid') + '" type="button" data-sj-next="' + esc(nx.id) + '">下一科：' + esc(nx.name) + '</button>' : '') + '</div>';
+      el.end._wrong = wrong;
+      el.end.hidden = false;
+      drawerReveal(el.end, 'start');
+    }
+    el.seg.addEventListener('click', function (e) { var b = e.target.closest('[data-sj]'); if (b && b.getAttribute('aria-pressed') !== 'true') setSubj(b.getAttribute('data-sj')); });
+    box.addEventListener('click', function (e) {
+      var p = e.target.closest('[data-pick]');
+      if (p) {
+        var c = st.qs[st.i];
+        if (c.pick === null) {
+          c.pick = +p.getAttribute('data-pick');
+          practice.log(c.pick === c.q.a, { t: 'sub', k: 's:' + st.s.id + ':' + st.s.items.indexOf(c.q), tag: '會考加練・' + st.s.name + '・' + (c.q.topic || '').replace(/^.*・/, ''), q: c.q.q, o: c.q.o, a: c.q.a, why: c.q.why || '' });
+          render();
+          var nb = $('[data-next]', box);
+          if (nb) { nb.focus({ preventScroll: true }); drawerReveal(nb); }
+        }
+        return;
+      }
+      if (e.target.closest('[data-next]')) {
+        if (st.i + 1 < st.qs.length) { st.i++; render(); drawerReveal(box); var f = $('[data-pick]', box); if (f) f.focus({ preventScroll: true }); }
+        else finish();
+      }
+    });
+    el.end.addEventListener('click', function (e) {
+      if (e.target.closest('[data-sj-wrong]')) setSubj(st.s.id, (el.end._wrong || []).slice());
+      else if (e.target.closest('[data-sj-again]')) setSubj(st.s.id);
+      else { var nx = e.target.closest('[data-sj-next]'); if (nx) setSubj(nx.getAttribute('data-sj-next')); }
+    });
+    playTabs.onLevel('tabSubj', function (k) { if (k && subs.some(function (x) { return x.id === k; }) && k !== st.s.id) setSubj(k); });
+    setSubj(st.s.id);
   }
 
   /* ---------- 19. 選書小幫手 ---------- */
@@ -3365,8 +3776,8 @@
     if (!dr) return;
     var panel = $('.drawer-panel', dr), bodyEl = $('#drawerBody'), side = $('#sideTab');
     var opener = null, closeTimer = 0;
-    var HASH = { '#play': 'auto', '#practice': 'auto', '#daily': 'tabDaily', '#play-cards': 'tabCards', '#play-listen': 'tabListen', '#play-cloze': 'tabCloze', '#play-grammar': 'tabGrammar', '#mistakes': 'tabBook', '#checker': 'tabChecker', '#phrases': 'tabChecker', '#finder': 'tabFinder' };
-    var SLUG = { tabDaily: '#daily', tabCards: '#play-cards', tabListen: '#play-listen', tabCloze: '#play-cloze', tabGrammar: '#play-grammar', tabChecker: '#checker', tabFinder: '#finder', tabBook: '#mistakes' };
+    var HASH = { '#play': 'auto', '#practice': 'auto', '#daily': 'tabDaily', '#play-cards': 'tabCards', '#play-listen': 'tabListen', '#play-cloze': 'tabCloze', '#play-grammar': 'tabGrammar', '#mistakes': 'tabBook', '#checker': 'tabChecker', '#phrases': 'tabChecker', '#translate': 'tabChecker', '#subjects': 'tabSubj', '#finder': 'tabFinder' };
+    var SLUG = { tabDaily: '#daily', tabCards: '#play-cards', tabListen: '#play-listen', tabCloze: '#play-cloze', tabGrammar: '#play-grammar', tabChecker: '#checker', tabFinder: '#finder', tabBook: '#mistakes', tabSubj: '#subjects' };
     function isOpen() { return !dr.hidden && dr.classList.contains('is-open'); }
     function setHash(h) { try { history.replaceState(null, '', location.pathname + location.search + (h || '')); } catch (e) { /* ignore */ } }
     // 「免費練習」入口：今天的今日一題還沒做就先開今日一題，做過了就回到上次練的那一項
@@ -3381,7 +3792,8 @@
       var tab = document.getElementById(tabId);
       if (!tab || tab.hidden) tabId = 'tabCards';
       var lv = from && from.getAttribute ? from.getAttribute('data-play-level') : '';
-      if (!lv && location.hash === '#phrases') lv = 'phrases';
+      var HLV = { '#phrases': 'phrases', '#translate': 'translate' };
+      if (!lv && HLV[location.hash]) lv = HLV[location.hash];
       var mn = $('#mobileNav'), mt = $('#menuToggle');
       if (mn && !mn.hidden && mt) mt.click();
       clearTimeout(closeTimer);
@@ -3395,7 +3807,7 @@
       }
       playTabs.select(tabId, false, fresh);
       playTabs.level(tabId, lv);
-      setHash(lv === 'phrases' ? '#phrases' : (SLUG[tabId] || '#play-cards'));
+      setHash(lv === 'phrases' ? '#phrases' : lv === 'translate' ? '#translate' : (SLUG[tabId] || '#play-cards'));
       setTimeout(function () { var t = $('.play-tab[aria-selected="true"]', dr); if (t) t.focus({ preventScroll: true }); }, RM ? 0 : 320);
     }
     function close() {
@@ -3741,6 +4153,8 @@
   later('克漏字挑戰', initCloze);
   later('文法快測', initGrammar);
   later('作文升級句型', initPhrases);
+  later('中譯英練習', initTranslate);
+  later('會考加練', initSubjects);
   later('錯題本', initBook);
   later('慢速發音', initSlowSpeech);
   later('作文體檢機', initChecker);
