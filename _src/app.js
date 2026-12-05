@@ -1074,6 +1074,7 @@
       bm.setAttribute('href', mailto('大量訂購洽詢', '你好，我想詢問大量訂購：\n\n書名和本數：\n收件地區或取貨門市：\n希望收到的日期：\n\n謝謝！'));
     }
     tuckFab($('#plans'));
+    tuckFab($('.site-footer'));   // 手機：LINE 浮動按鈕到頁尾就收起來，不蓋住頁尾連結和「手機版／電腦版」切換
     // 電腦版三張卡片並排：上面的名稱／價格區用同一個高度，下面的分隔線和項目才會對齊
     var heads = $$('#plans .plan-head'), wide = window.matchMedia ? window.matchMedia('(min-width: 980px)') : null, ht = 0;
     function even() {
@@ -2494,16 +2495,16 @@
         playTabs.level(t, st.lv, it.kind === 'gr' ? it.t.id : it.kind === 'vc' ? it.u.id : it.c.id);
       }
     });
-    // 電腦版右側的「免費練習」標籤：練過的人，今天的題目還沒做時加一個小點提醒
-    var side = $('#sideTab'), dot = null;
-    if (side) { dot = document.createElement('span'); dot.className = 'sr-only'; side.appendChild(dot); }
+    // 「免費資源」入口（導覽列、手機選單、大螢幕右側標籤）：練過的人，今天的題目還沒做時加一個小點
+    var dots = $$('#sideTab, .main-nav .nav-free, .mobile-nav .m-tool').map(function (el) {
+      var sr = document.createElement('span'); sr.className = 'sr-only'; el.appendChild(sr);
+      return { el: el, sr: sr };
+    });
     dailyApi = {
       pending: function () { var s = load(), a = s.a[s.lv], x = itemFor(s.lv); return !(a && a.k === x.key); },
       sync: function () {
-        if (!side) return;
         var act = store.get('cs-activity', {}), on = !!(act && typeof act === 'object' && Object.keys(act).length) && dailyApi.pending();
-        side.classList.toggle('has-new', on);
-        dot.textContent = on ? '（今日一題還沒做）' : '';
+        dots.forEach(function (d) { d.el.classList.toggle('has-new', on); d.sr.textContent = on ? '（今日一題還沒做）' : ''; });
       }
     };
     playTabs.on('tabDaily', function () { st = load(); markLevel(st.lv); render(); });
