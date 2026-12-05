@@ -34,6 +34,8 @@
     });
   }
   function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  // 版面寬度判斷用 em（跟 CSS 一樣）：瀏覽器字體設成「大」時，版面會跟著提早換成適合大字的排法
+  function mq(q, fallback) { return window.matchMedia ? window.matchMedia(q).matches : !!fallback; }
   function money(n) { return 'NT$ ' + Number(n).toLocaleString('en-US'); }
   // 書的短名（翻開來看的選書列、價格卡片共用）
   var SHORT_NAME = { 'CS-EL-EN-V01': '國小單字', 'CS-EL-EN-W01': '國小克漏字', 'CS-JH-EN-W01': '國中克漏字', 'CS-MS-EN-T01': '寫作講義' };
@@ -292,9 +294,9 @@
       $$('a', nav).forEach(function (a) { a.addEventListener('click', function () { setMenu(false); }); });
       document.addEventListener('click', function (e) { if (!nav.hidden && header && !header.contains(e.target)) setMenu(false); });
       document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !nav.hidden) { setMenu(false); toggle.focus(); } });
-      window.addEventListener('resize', function () { if (window.innerWidth >= 1080 && !nav.hidden) setMenu(false); });
+      window.addEventListener('resize', function () { if (mq('(min-width: 67.5em)', window.innerWidth >= 1080) && !nav.hidden) setMenu(false); });
     }
-    if (topBtn) topBtn.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+    if (topBtn) topBtn.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: RM ? 'auto' : 'smooth' }); });
 
     if ('IntersectionObserver' in window) {
       var links = $$('[data-spy]');
@@ -524,7 +526,7 @@
       $$('.chip', bar).forEach(function (c) { c.setAttribute('aria-pressed', String(c === chip)); });
       renderCatalog();
       var left = chip.offsetLeft - (bar.clientWidth - chip.offsetWidth) / 2;
-      if (bar.scrollWidth > bar.clientWidth) bar.scrollTo({ left: Math.max(0, left), behavior: 'smooth' });
+      if (bar.scrollWidth > bar.clientWidth) bar.scrollTo({ left: Math.max(0, left), behavior: RM ? 'auto' : 'smooth' });
     });
     document.addEventListener('click', function (e) {
       var g = e.target.closest ? e.target.closest('[data-goto-cat]') : null;
@@ -600,6 +602,14 @@
     if (!p) return;
     shareLink(shareUrl(sku), '琢學堂｜' + p.title, '《' + p.title + '》可以先免費試閱 3 頁：', '已複製這本書的試閱連結，可以直接貼到 LINE 群組。');
   }
+  function markWide() {
+    $$('#pvBody .sp-scroll').forEach(function (w, k) {
+      var wide = w.scrollWidth > w.clientWidth + 1;
+      if (wide) { w.tabIndex = 0; w.setAttribute('role', 'region'); w.setAttribute('aria-label', '表格 ' + (k + 1) + '（可以左右捲動）'); }
+      else { w.removeAttribute('tabindex'); w.removeAttribute('role'); w.removeAttribute('aria-label'); }
+    });
+  }
+  window.addEventListener('resize', function () { var m = $('#pvModal'); if (m && !m.hidden) markWide(); });
   function renderPage(dir) {
     var pages = PAGES[pv.sku] || [];
     var pg = pages[pv.idx];
@@ -609,6 +619,8 @@
     void body.offsetWidth;
     body.innerHTML = pg.html || '';
     paintLogos(body);
+    // 手機上放不下的寬表格可以左右捲：讓鍵盤也停得到、捲得動（等視窗排好版再量）
+    setTimeout(markWide, 0);
     if (dir) body.classList.add(dir > 0 ? 'turn-next' : 'turn-prev');
     $('#pvRun').textContent = pg.run || '';
     $('#pvFolio').textContent = 'PAGE ' + pad2(pv.idx + 1) + ' / ' + pad2(pages.length);
@@ -1076,7 +1088,7 @@
     tuckFab($('#plans'));
     tuckFab($('.site-footer'));   // 手機：LINE 浮動按鈕到頁尾就收起來，不蓋住頁尾連結和「手機版／電腦版」切換
     // 電腦版三張卡片並排：上面的名稱／價格區用同一個高度，下面的分隔線和項目才會對齊
-    var heads = $$('#plans .plan-head'), wide = window.matchMedia ? window.matchMedia('(min-width: 980px)') : null, ht = 0;
+    var heads = $$('#plans .plan-head'), wide = window.matchMedia ? window.matchMedia('(min-width: 61.25em)') : null, ht = 0;
     function even() {
       heads.forEach(function (h) { h.style.minHeight = ''; });
       if (!wide || !wide.matches || heads.length < 2) return;
@@ -1279,7 +1291,8 @@
               name: p.title,
               sku: p.sku || p.code,
               description: p.points || '',
-              image: SITE_URL + 'og-image.png',
+              // 有自己分享頁的書用那本書的書封圖（b/書號/og.png），其他用網站的分享圖
+              image: hasSharePage(p) ? SITE_URL + 'b/' + String(p.sku).toLowerCase() + '/og.png' : SITE_URL + 'og-image.png',
               brand: { '@type': 'Brand', name: '琢學堂 CraftStudy' },
               offers: {
                 '@type': 'Offer',
@@ -2112,7 +2125,7 @@
       var b = e.target.closest('[data-go]');
       if (!b) return;
       goTo(+b.getAttribute('data-go'));
-      if (window.innerWidth < 980) drawerReveal(box);
+      if (!mq('(min-width: 61.25em)', window.innerWidth >= 980)) drawerReveal(box);
     });
     box.addEventListener('click', function (e) {
       var p = e.target.closest('[data-pick]');
@@ -2146,7 +2159,7 @@
       end: $('#grEnd'), round: $('#grRound'), score: $('#grScore'), cta: $('#grCta') };
     var st = { lv: levels[0], g: null, ti: 0, t: null, qs: [], i: 0, wrong: [] };
     // 電腦上文法小抄預設打開；手機先收起來，點一下再看
-    var wide = window.matchMedia ? window.matchMedia('(min-width: 820px)') : { matches: true };
+    var wide = window.matchMedia ? window.matchMedia('(min-width: 51.25em)') : { matches: true };
     if (el.rule) el.rule.open = !!wide.matches;
     function setLevel(k) {
       st.lv = k;
@@ -2760,7 +2773,7 @@
       var sy = Math.min(window.scrollY || 0, innerHeight);
       if (vis && sy !== lastY) {
         lastY = sy;
-        vis.style.transform = innerWidth >= 960 ? 'translate3d(0,' + (sy * 0.14).toFixed(1) + 'px,0)' : '';
+        vis.style.transform = mq('(min-width: 60em)', innerWidth >= 960) ? 'translate3d(0,' + (sy * 0.14).toFixed(1) + 'px,0)' : '';
       }
     });
   }
@@ -2868,7 +2881,7 @@
       el.desc.textContent = p.points || '';
     }
     // 換書時下面的按鈕不要跳：標題和說明的高度先用四本裡最高的那本撐住
-    var head = $('.ib-head', sec), infoBox = $('#insideInfo'), WIDE = window.matchMedia ? window.matchMedia('(min-width: 960px)') : null;
+    var head = $('.ib-head', sec), infoBox = $('#insideInfo'), WIDE = window.matchMedia ? window.matchMedia('(min-width: 60em)') : null;
     function hold() {
       if (!head || !infoBox) return;
       [head, el.desc, infoBox].forEach(function (x) { x.style.minHeight = ''; });
@@ -3540,6 +3553,14 @@
     var a = new Date(s), b = new Date(e), m1 = a.getUTCMonth() + 1, m2 = b.getUTCMonth() + 1;
     return m1 + '/' + a.getUTCDate() + '–' + (m2 === m1 ? '' : m2 + '/') + b.getUTCDate() + '<span class="cd-w">（' + WEEK.charAt(a.getUTCDay()) + '～' + WEEK.charAt(b.getUTCDay()) + '）</span>';
   }
+  // 頁尾版權年份：2027 年起自動寫成「2026–2027」（用台灣日期）
+  function initYear() {
+    var y = new Date(Date.now() + 8 * 36e5).getUTCFullYear();
+    $$('[data-year-from]').forEach(function (el) {
+      var f = parseInt(el.getAttribute('data-year-from'), 10);
+      if (f && y > f) el.textContent = f + '–' + y;
+    });
+  }
   function initCountdown() {
     var boxes = $$('.exam-cd');
     if (!boxes.length) return;
@@ -3666,6 +3687,7 @@
   // 第一個畫面需要的先跑；其餘（夾層裡的練習、常見問題、結構化資料…）等瀏覽器有空再跑，手機開啟更快
   safe('上架狀態', initSaleState);
   safe('考試倒數', initCountdown);
+  safe('版權年份', initYear);
   safe('Logo', initLogo);
   safe('手機版電腦版', initViewPick);
   safe('外部連結', initLinks);
