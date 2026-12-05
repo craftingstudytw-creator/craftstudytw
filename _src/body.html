@@ -831,11 +831,11 @@
         <!-- 作文體檢 -->
         <!-- 錯題本：各個練習答錯的題目自動收在這裡（只存在這台裝置） -->
         <div class="play-panel" role="tabpanel" id="panelBook" aria-labelledby="tabBook" hidden>
+          <div class="bk-review" id="mbReview"></div>
           <div class="bk-stats" id="mbStats"></div>
           <div class="bk-week" id="mbWeek" hidden></div>
-          <div class="bk-review" id="mbReview"></div>
           <div id="mbMain">
-          <p class="bk-intro">各個練習答錯的題目會自動收在這裡；複習三次都答對，或在練習裡再次答對，就會自動移出。紀錄只存在這台裝置。</p>
+          <p class="bk-intro">答錯的題目會自動收在這裡；複習三次都答對，或在練習裡再答對，就會移出。紀錄只存在這台裝置。</p>
           <div class="bk-bar">
             <div class="bk-filter" id="mbFilter" role="group" aria-label="篩選錯題"></div>
             <label class="fc-filter"><input type="checkbox" id="mbHide" checked /><span>先遮住答案</span></label>
@@ -857,7 +857,7 @@
 
         <!-- v40 會考加練：數學、自然、地理各 10 題（全部是琢學堂免費加練，不是講義內容） -->
         <div class="play-panel" role="tabpanel" id="panelSubj" aria-labelledby="tabSubj" hidden>
-          <p class="panel-intro">國中會考的數學、自然、地理，每一科 10 題重點觀念題，答完馬上看解析，答錯的會收進錯題本。題目是琢學堂另外寫的加練，不是講義內容。</p>
+          <p class="panel-intro">每科 10 題，答完看解析，答錯的收進錯題本。題目是琢學堂另外寫的加練，不是講義內容。</p>
           <div class="lv-row">
             <div class="seg" id="sjSubj" role="group" aria-label="選擇科目"></div>
             <p class="ls-status"><span class="mono" id="sjRound"></span><span id="sjScore"></span></p>
@@ -877,7 +877,7 @@
           </div>
           <!-- v40 中譯英練習：看中文寫英文，檢查有沒有寫到關鍵，附穩健寫法和進階寫法（全部是琢學堂免費加練） -->
           <div class="tr" id="trMain" hidden>
-            <p class="panel-intro">看中文，自己寫出英文，再按「對照答案」。會幫你檢查有沒有寫到這句的關鍵字詞和句型，並附上「穩健寫法」和「進階寫法」兩種參考答案。意思一樣的寫法不只一種，所以不打分數，最後由你自己判斷寫對了沒有。</p>
+            <p class="panel-intro">看中文寫英文，按「對照答案」會列出這句的關鍵寫法和兩種參考答案。只提醒、不打分數，寫對了沒由你自己判斷。</p>
             <div class="lv-row">
               <div class="seg" id="trLevel" role="group" aria-label="選擇程度"></div>
               <p class="ls-status"><span class="mono" id="trRound"></span><span id="trScore"></span></p>
@@ -895,7 +895,7 @@
             <div class="soon-cta" id="trSoon" hidden><p data-soon-text></p><a class="btn btn-ghost" href="#" data-channel="line" data-alt="來信預約上架通知" data-alt-subject="預約上架通知" target="_blank" rel="noopener noreferrer">加入官方 LINE，上架通知我</a></div>
           </div>
           <div class="pb" id="phraseBank" hidden>
-            <p class="panel-intro">同一個意思，國中、高中、進階三種寫法。例句都圍繞同一個題目「學生該不該用手機」，可以直接看出程度的差別。</p>
+            <p class="panel-intro">同一個意思的國中、高中、進階三種寫法，例句都圍繞「學生該不該用手機」，一眼看出程度差別。</p>
             <div class="seg pb-filter" id="pbLevel" role="group" aria-label="只看某個程度">
               <button type="button" data-pb="all" aria-pressed="true">全部</button>
               <button type="button" data-pb="國中" aria-pressed="false">國中</button>
@@ -913,7 +913,7 @@
             </div>
           </div>
           <div class="ck-main" id="ckMain">
-          <p class="panel-intro">把作文貼進來，會標出重複太多次的簡單字並附上替換說法，也會檢查 although…but、there have 這類常見錯誤。</p>
+          <p class="panel-intro">貼上英文作文，會標出太常重複的簡單字、附替換說法，也會抓 although…but、there have 這類常見錯誤。</p>
         <div class="tool">
           <div class="tool-bar">
             <p class="tool-name">作文體檢</p>
@@ -926,11 +926,11 @@
           <div class="tool-grid">
             <div class="tool-input">
               <label class="tool-label" for="essay">貼上或輸入你的英文作文<span class="mono" id="liveCount">0 words</span></label>
-              <textarea id="essay" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off" placeholder="例如：Nowadays, many students use AI to do their homework. I think..."></textarea>
               <div class="tool-actions">
                 <button class="btn btn-solid" type="button" id="fillSample">一鍵填入範例文章</button>
                 <button class="btn btn-ghost" type="button" id="clearEssay">清空</button>
               </div>
+              <textarea id="essay" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off" placeholder="例如：Nowadays, many students use AI to do their homework. I think..."></textarea>
 
               <div class="marked">
                 <div class="marked-head">

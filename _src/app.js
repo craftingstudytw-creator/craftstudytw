@@ -280,8 +280,35 @@
     }
     window.addEventListener('scroll', function () {
       if (!ticking) { ticking = true; window.requestAnimationFrame(onScroll); }
+      clearTimeout(guardT); guardT = setTimeout(guardFab, 90);
     }, { passive: true });
     onScroll();
+    // 右下角的浮動按鈕（LINE 諮詢、回到頁首）：捲動停下來時，下面剛好是按鈕或連結就先收起來，
+    // 免得點「前往蝦皮購買」、展開常見問題時點到浮動按鈕；捲開之後再出現
+    var guardT = 0, TAPPABLE = 'a[href], button, input, select, textarea, summary, label, [role="button"], [role="tab"]';
+    function covers(btn) {
+      if (!btn.classList.contains('is-visible')) return false;
+      var r = btn.getBoundingClientRect();
+      if (r.width < 1) return false;
+      var xs = [r.left + 6, r.left + r.width / 2, r.right - 6], ys = [r.top + 8, r.top + r.height / 2, r.bottom - 8];
+      for (var i = 0; i < xs.length; i++) {
+        for (var j = 0; j < ys.length; j++) {
+          var stack = document.elementsFromPoint ? document.elementsFromPoint(xs[i], ys[j]) : [];
+          for (var k = 0; k < stack.length; k++) {
+            var el = stack[k];
+            if (el.closest('.fab')) continue;
+            if (el.closest(TAPPABLE)) return true;
+            break; // 只看浮動按鈕正下方的那一層
+          }
+        }
+      }
+      return false;
+    }
+    function guardFab() {
+      [fabLine, topBtn].forEach(function (b) { if (b) b.classList.toggle('is-covering', covers(b)); });
+    }
+    window.addEventListener('resize', function () { clearTimeout(guardT); guardT = setTimeout(guardFab, 150); });
+    document.addEventListener('click', function () { clearTimeout(guardT); guardT = setTimeout(guardFab, 450); }); // 展開常見問題等內容變長時再看一次
 
     function setMenu(open) {
       if (!toggle || !nav) return;
@@ -2175,13 +2202,29 @@
       var nav = c.pick !== null
         ? '<div class="cz-nav"><button class="btn btn-solid" type="button" data-next>' + (nextIdx === -1 ? '看成績' : '下一題') + '</button></div>'
         : '';
-      box.innerHTML = head + '<div class="cz-opts">' + opts + '</div>' + fb + nav +
+      box.innerHTML = '<ol class="cz-dots cz-dots-in" aria-label="作答進度">' + el.dots.innerHTML + '</ol>' + head + (c.bonus ? '' : ctxHTML(s, c.n, c)) +
+        '<div class="cz-opts">' + opts + '</div>' + fb + nav +
         '<p class="cz-count mono">已作答 ' + answered + ' / ' + st.qs.length + '</p>';
     }
     function nextOpen() {
       for (var k = 1; k <= st.qs.length; k++) { var j = (st.i + k) % st.qs.length; if (st.qs[j].pick === null) return j; }
       return -1;
     }
+    // 文章和題目上下排（手機、平板直放）時，題目區直接顯示這一格所在的句子，不用捲回文章找空格。
+    // 同一句裡的其他格：答過的顯示選的答案，沒答的留空，不會先看到別格的答案。
+    function ctxHTML(s, n, c) {
+      var t = String(s.passage || ''), at = t.indexOf('{' + n + '}');
+      if (at < 0) return '';
+      var a = Math.max(t.lastIndexOf('.', at), t.lastIndexOf('!', at), t.lastIndexOf('?', at)) + 1, m = t.slice(at).search(/[.!?]/);
+      var one = t.slice(a, m < 0 ? t.length : at + m + 1).trim();
+      return '<p class="cz-ctx" lang="en">' + esc(one).replace(/\{(\d+)\}/g, function (_, k) {
+        k = +k;
+        if (k === n) return c.pick === null ? '<b class="cz-ctx-b">(' + k + ') ＿＿＿</b>' : '<b class="cz-ctx-b is-done">' + esc(c.q.options[c.q.answer]) + '</b>';
+        var x = st.qs[k - 1];
+        return x && !x.bonus && x.pick !== null ? esc(x.q.options[x.pick]) : '(' + k + ') ＿＿＿';
+      }) + '</p>';
+    }
+    function narrow() { return !mq('(min-width: 61.25em)', window.innerWidth >= 980); }
     function finish() {
       var n = st.qs.length, s = st.qs.filter(function (x) { return x.pick === x.q.answer; }).length;
       var msg = s === n ? '全對！這個程度你已經很穩了。' : s >= n - 2 ? '很接近滿分，看一下錯的那幾題的解析。' : '錯的題目都有解析，弄懂一次就不容易再錯。';
@@ -2215,9 +2258,11 @@
       var b = e.target.closest('[data-go]');
       if (!b) return;
       goTo(+b.getAttribute('data-go'));
-      if (!mq('(min-width: 61.25em)', window.innerWidth >= 980)) drawerReveal(box);
+      if (narrow()) drawerReveal(box, 'start');
     });
     box.addEventListener('click', function (e) {
+      var g = e.target.closest('.cz-dots-in [data-go]');
+      if (g) { goTo(+g.getAttribute('data-go')); return; }
       var p = e.target.closest('[data-pick]');
       if (p) {
         var c = st.qs[st.i];
@@ -2226,7 +2271,8 @@
       }
       if (e.target.closest('[data-next]')) {
         var nx = nextOpen();
-        if (nx === -1) finish(); else goTo(nx);
+        if (nx === -1) finish();
+        else { goTo(nx); if (narrow()) drawerReveal(box, 'start'); var f = $('[data-pick]', box); if (f) f.focus({ preventScroll: true }); }
       }
     });
     el.end.addEventListener('click', function (e) {
@@ -2388,6 +2434,7 @@
       if (!el.tabSub) return;
       var n = practice.due().length;
       el.tabSub.textContent = n ? '今天複習 ' + n + ' 題' : '答錯自動收集';
+      var tb = el.tabSub.parentNode; if (tb && tb.classList) tb.classList.toggle('has-due', n > 0); // 手機上副標收起來時，用小點提示今天有要複習的題目
     }
     function weekHTML() {
       var w = practice.week(), tot = 0, max = 1;
@@ -2412,10 +2459,10 @@
     function render() {
       tabLabel();
       var b = practice.book(), s = practice.stats();
-      el.stats.innerHTML = '<div class="bk-stat"><b>' + s.streak + '</b><span>連續練習天數</span></div>' +
-        '<div class="bk-stat"><b>' + s.today + '</b><span>今天練習題數</span></div>' +
-        '<div class="bk-stat"><b>' + s.due + '</b><span>今天要複習</span></div>' +
-        '<div class="bk-stat"><b>' + s.book + '</b><span>錯題本裡的題目</span></div>';
+      // 手機上四格排一排，用短一點的說明，不會把「天數」拆成兩行
+      function stat(n, full, short) { return '<div class="bk-stat"><b>' + n + '</b><span class="bk-s-full">' + full + '</span><span class="bk-s-short">' + short + '</span></div>'; }
+      el.stats.innerHTML = stat(s.streak, '連續練習天數', '連續天數') + stat(s.today, '今天練習題數', '今天練習') +
+        stat(s.due, '今天要複習', '今天複習') + stat(s.book, '錯題本裡的題目', '錯題本');
       var wk = weekHTML();
       el.week.innerHTML = wk; el.week.hidden = !wk || !!rv;
       if (rv) { el.main.hidden = true; return; }
@@ -2856,7 +2903,7 @@
       var h = '<p class="tr-src"><span>琢學堂免費加練</span>' + esc(lvLabel(t.level)) + (t.level === 'sh' ? '・學測程度' : '・基礎') + '</p>' +
         '<p class="tr-zh">' + esc(t.zh) + '</p>' +
         '<label class="tr-label" for="trInput">寫出英文</label>' +
-        '<textarea id="trInput" lang="en" rows="3" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="sentences" placeholder="Type your English here…"' + (r ? ' readonly' : '') + '>' + esc(st.text[t.id] || '') + '</textarea>';
+        '<textarea id="trInput" lang="en" rows="3" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="sentences" enterkeyhint="done" placeholder="Type your English here…"' + (r ? ' readonly' : '') + '>' + esc(st.text[t.id] || '') + '</textarea>';
       if (!r) {
         h += '<div class="tr-actions"><button class="btn btn-solid" type="button" data-tr-check>對照答案</button>' +
           '<button class="btn-text" type="button" data-tr-skip>' + (st.i + 1 < st.list.length ? '跳過這句' : '先不寫，看結果') + '</button></div>';
@@ -2914,8 +2961,11 @@
       drawerReveal(el.end, 'start');
     }
     card.addEventListener('input', function (e) { if (e.target.id === 'trInput') st.text[st.list[st.i].id] = e.target.value; });
+    // 按 Enter 就對照答案（一句話不需要換行；Shift＋Enter 才換行）；手機鍵盤上的按鍵顯示「完成」。
+    // 中文輸入法選字時按的 Enter 不算。
     card.addEventListener('keydown', function (e) {
-      if (e.target.id === 'trInput' && e.key === 'Enter' && (e.metaKey || e.ctrlKey) && !st.res[st.list[st.i].id]) { e.preventDefault(); check(); }
+      if (e.target.id !== 'trInput' || e.key !== 'Enter' || e.shiftKey || e.isComposing || e.keyCode === 229) return;
+      if (!st.res[st.list[st.i].id]) { e.preventDefault(); check(); }
     });
     card.addEventListener('click', function (e) {
       var t = st.list[st.i];

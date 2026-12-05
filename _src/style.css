@@ -2807,3 +2807,96 @@ html:not(.is-presale) [data-sale="pre"], .is-presale [data-sale="on"] { display:
 .drawer-wait { padding: 36px 8px 28px; text-align: center; }
 .drawer-wait p { margin: 0 0 12px; color: var(--muted); font-size: .9375rem; line-height: 1.7; }
 .drawer-wait .btn { margin-top: 2px; }
+
+/* ==========================================================================
+   v41：不好操作、不直覺的排版校正
+   ========================================================================== */
+/* 免費練習夾層（電腦、平板）：說明放在標題同一行；矮螢幕時分頁變矮一點，練習的按鈕不用往下捲就看得到 */
+@media (min-width: 48em) {
+  #practiceDrawer .drawer-head > div:first-child { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 16px; }
+  #practiceDrawer .drawer-head p { margin: 0; }
+}
+@media (min-width: 40em) and (max-height: 51.24em) {
+  #practiceDrawer .drawer-head { padding-top: 16px; padding-bottom: 12px; }
+  #practiceDrawer .play-tab { min-height: 54px; padding-top: 7px; padding-bottom: 7px; }
+}
+/* 免費練習夾層（手機）：標題列只留標題和按鈕；分頁改成一行（副標收起來，讀屏照樣念），一排看得到更多分頁；
+   錯題本今天有要複習的題目時，分頁上有一個小點 */
+@media (max-width: 39.99em), (max-height: 31.24em) {
+  #practiceDrawer .play-tab { min-width: 0; min-height: 46px; padding: 9px 15px; }
+  #practiceDrawer .play-tab b { font-size: 1rem; white-space: nowrap; }
+  #practiceDrawer .play-tab span { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  #practiceDrawer #tabBook.has-due b::after { content: ''; display: inline-block; width: 7px; height: 7px; margin-left: 5px; border-radius: 50%; background: var(--ink); vertical-align: 3px; }
+}
+/* 手機橫放（螢幕高度 500 以下）：標題列再矮一點 */
+@media (max-height: 31.24em) { #practiceDrawer .drawer-head { padding-top: 10px; padding-bottom: 8px; } }
+@media (max-width: 39.99em) {
+  #practiceDrawer .drawer-head { align-items: center; padding: 18px 16px 10px; }
+  #practiceDrawer .drawer-head h2 { font-size: 1.25rem; }
+  #practiceDrawer .drawer-head p { display: none; }
+  .panel-intro { margin-bottom: 14px; font-size: .9375rem; line-height: 1.75; }
+  /* 文法快測：「第 1 / 5 題　答對 0」放回程度按鈕同一行 */
+  .gr-status { margin-left: auto; width: auto; }
+}
+
+/* 克漏字：文章和題目上下排（手機、平板直放）時，題目區上面有作答進度，並直接顯示這一格所在的句子 */
+.cz-dots-in, .cz-ctx { display: none; }
+@media (max-width: 61.24em) {
+  #czDots { display: none; }
+  .cz-dots-in { display: flex; }
+  .cz-ctx { display: block; margin: 0; padding: 12px 16px; background: var(--paper); border-left: 3px solid var(--accent); border-radius: 0 var(--r) var(--r) 0; font-family: var(--en); font-size: 1.0625rem; line-height: 1.85; }
+  .cz-ctx-b { display: inline-block; padding: 0 4px; border-bottom: 2px solid var(--accent); font-weight: 700; line-height: 1.5; }
+}
+
+/* 錯題本：「今天要複習／開始複習」放最上面；手機上 4 個數字排成一排 */
+.bk-review .rv-bar { margin-bottom: 14px; }
+.bk-stat .bk-s-short { display: none; }
+@media (max-width: 39.99em) {
+  .bk-stat .bk-s-full { display: none; }
+  .bk-stat .bk-s-short { display: inline; }
+  .bk-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+  .bk-stat { padding: 9px 4px 8px; }
+  .bk-stat b { font-size: 1.3125rem; }
+  .bk-stat span { font-size: .75rem; line-height: 1.35; }
+}
+
+/* 「只看還不熟的」「先遮住答案」：點的範圍加大 */
+.fc-filter { min-height: 44px; }
+
+/* 作文體檢：「一鍵填入範例文章／清空」移到輸入框上面，一打開就看得到 */
+.tool-input .tool-actions { margin: 0 0 12px; }
+.tool-input .tool-actions .btn { min-height: 44px; padding: .45em 1.1em; font-size: .9375rem; }
+
+/* 右下角浮動按鈕：捲動停下來時下面剛好是按鈕或連結，就先收起來（程式判斷，見 initHeader） */
+.fab-line.is-visible.is-covering, .fab-top.is-visible.is-covering { opacity: 0; transform: translateY(8px); pointer-events: none; visibility: hidden; transition-delay: 0s, 0s, 0s, .35s; }
+
+/* 翻開來看的頁數橫線：看起來一樣，點的範圍加大 */
+.inside-dots button { width: 32px; height: 44px; }
+.inside-dots button::before { top: 21px; }
+@media (max-width: 22.49em) { .inside-dots button { width: 24px; } }
+
+/* 價格與團購：電腦上兩張卡片撐滿寬度，右邊不再空一塊 */
+@media (min-width: 61.25em) { #plans .plans-grid, #plans .plan-bulk { max-width: none; } }
+
+/* 首頁（平板直放）：年級清單排兩欄、考試倒數和清單一樣寬，右邊不再空一大塊 */
+@media (min-width: 40em) and (max-width: 59.99em) {
+  .stage-grid { grid-template-columns: 1fr 1fr; max-width: none; }
+  .stage-grid .stage:nth-child(odd) { border-right: 1px solid var(--rule); }
+  .stage-grid .stage:nth-child(odd):nth-last-child(-n+2), .stage-grid .stage:last-child { border-bottom: 0; }
+  .hero-copy .exam-cd { max-width: none; }
+}
+
+/* 單字卡：「還不熟／我會了」那一排在畫面比較矮時（手機有網址列、筆電矮螢幕）黏在夾層最下面，每一張都不用往下捲 */
+.fc-controls { position: sticky; bottom: 0; z-index: 4; margin-top: 6px; padding: 10px 0; padding-bottom: calc(10px + env(safe-area-inset-bottom, 0px)); background: #fff; box-shadow: 0 -10px 14px -12px rgba(22, 22, 22, .22); }
+/* 手機：文法主題、單字單元排成一排左右滑，題目和卡片往上移 */
+@media (max-width: 39.99em) {
+  .gr-topics, .fc-units { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-right: -20px; padding-right: 20px; padding-bottom: 2px; }
+  .gr-topics::-webkit-scrollbar, .fc-units::-webkit-scrollbar { display: none; }
+  .gr-topics .chip, .fc-units .chip { flex: none; }
+  .fc-top { row-gap: 8px; }
+}
+
+/* 翻開來看（電腦、螢幕比較矮）：書跟著螢幕高度縮小，整本書和翻頁按鈕一個畫面看得到 */
+@media (min-width: 60em) and (max-height: 42em) {
+  .inside-stage { height: max(400px, calc(100vh - var(--header-h) - 56px)); height: max(400px, calc(100svh - var(--header-h) - 56px)); }
+}
