@@ -2900,3 +2900,59 @@ html:not(.is-presale) [data-sale="pre"], .is-presale [data-sale="on"] { display:
 @media (min-width: 60em) and (max-height: 42em) {
   .inside-stage { height: max(400px, calc(100vh - var(--header-h) - 56px)); height: max(400px, calc(100svh - var(--header-h) - 56px)); }
 }
+
+/* ==========================================================================
+   v42：免費練習再優化——程度一次選好、接著上次練、全對打勾、鍵盤作答、列印學習單
+   ========================================================================== */
+/* 全對過的單元、文章、科目：按鈕上打勾（文法主題 v22 就有） */
+.fc-units .chip.is-done::after, .cz-sets .chip.is-done::after, #sjSubj button.is-done::after { content: '✓'; font-size: .8125rem; margin-left: 4px; opacity: .8; }
+/* 文法快測的出處：電腦放在程度按鈕旁邊；手機換到下一行，作答進度留在程度那一排 */
+@media (max-width: 39.99em) {
+  .gr-src { order: 3; width: 100%; margin-top: -4px; }
+  /* 國小、國中、高中三顆按鈕＋作答進度擠得進同一行（360 寬以上） */
+  #panelGrammar .lv-row { column-gap: 12px; }
+  #grLevel button { padding: 0 11px; }
+  .gr-status { column-gap: 8px; font-size: .875rem; }
+}
+/* 列印學習單按鈕 */
+.play-tools { display: flex; justify-content: center; margin: 24px 0 0; }
+.play-print { min-height: 44px; gap: 8px; font-size: .9375rem; }
+.play-print svg { width: 18px; height: 18px; flex: none; }
+@media (max-width: 39.99em) { .play-tools .btn { width: 100%; } }
+/* 鍵盤提示：只在有滑鼠、寬螢幕的電腦上顯示 */
+.play-keys { display: none; margin: 14px 0 0; font-size: .8125rem; color: var(--muted); letter-spacing: .02em; }
+@media (hover: hover) and (pointer: fine) and (min-width: 61.25em) { .play-keys { display: block; } }
+.ls-stage .play-keys { text-align: center; }
+
+/* 列印學習單：克漏字、文法快測、會考加練、中譯英（第 1 頁題目，下一頁解答與解析） */
+@media print {
+  .pq .ps-head { margin-bottom: 3mm; }
+  .pq, .pq * { letter-spacing: 0; }
+  .pq .pw-h, .pq .ps-brand { letter-spacing: .06em !important; }
+  .pq-passage { margin: 0 0 2.5mm; font-family: "Times New Roman", Georgia, serif; font-size: 12pt; line-height: 2.1; }
+  .pq-no { margin: 0 .6mm 0 1mm; font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", sans-serif; font-size: 8.5pt; font-weight: 700; }
+  .pq-line { display: inline-block; width: 20mm; height: 1em; border-bottom: .6pt solid #000; vertical-align: -.15em; margin-right: .8mm; }
+  .pq-vocab { margin: 0 0 3mm; padding: 1.6mm 2.4mm; border: .5pt solid #999; font-size: 8.6pt; line-height: 1.5; color: #222; }
+  .pq-vocab b { margin-right: 2mm; }
+  .pq-blanks { list-style: none; margin: 0 0 1mm; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 1.6mm 8mm; }
+  .pq-blanks li { display: flex; align-items: baseline; gap: 2mm; font-size: 10pt; break-inside: avoid; }
+  .pq-blanks .pq-opts { margin: 0; }
+  .pq-n { font-weight: 700; font-size: 9.5pt; }
+  .pq-list { margin: 0; padding-left: 6mm; }
+  .pq-list > li { margin: 0 0 3.2mm; break-inside: avoid; font-size: 10pt; }
+  .pq-stem { margin: 0; font-size: 10.5pt; line-height: 1.6; }
+  .pq-stem .pq-line { width: 24mm; }
+  .pq-tag { display: inline-block; margin-right: 2mm; padding: 0 1.4mm; border: .5pt solid #000; border-radius: 1mm; font-size: 7.6pt; vertical-align: 1pt; }
+  .pq-opts { display: flex; flex-wrap: wrap; gap: .6mm 6mm; margin: .8mm 0 0; font-size: 10pt; line-height: 1.5; }
+  .pq-rules { margin: 0 0 3.5mm; padding: 2mm 3mm; border: .6pt solid #000; font-size: 9pt; line-height: 1.55; break-inside: avoid; }
+  .pq-rules b { display: block; margin-bottom: .6mm; font-size: 9.5pt; }
+  .pq-rules ul { margin: 0; padding-left: 4.5mm; }
+  .pq-zh { margin: 0 0 1mm; font-size: 10.5pt; line-height: 1.55; }
+  .pq-write { display: block; height: 7.5mm; border-bottom: .6pt solid #000; }
+  .pq-turn { margin: 3mm 0 0; font-size: 8pt; color: #444; }
+  .pq-key { break-before: page; }
+  .pq-key ol { list-style: none; margin: 0; padding: 0; font-size: 9.5pt; line-height: 1.55; }
+  .pq-key li { margin: 0 0 2.2mm; break-inside: avoid; }
+  .pq-key b { font-weight: 700; }
+  .pq-key small { display: block; font-size: 8.6pt; color: #333; }
+}

@@ -1537,7 +1537,50 @@
     if (to === null) return;
     try { db.scrollTo({ top: Math.max(0, to), behavior: RM ? 'auto' : 'smooth' }); } catch (e) { db.scrollTop = Math.max(0, to); }
   }
-  // 國小／國中／高中切換按鈕；回傳一個「從外部改選取狀態」的函式
+  /* v42：程度、練到哪裡、全對過的，都記在這台裝置（不用登入、不會上傳）
+     ▸ 我的程度（cs-level）：在任何一個練習選了國小／國中／高中，其他練習也跟著換。
+       還沒選過時先用國中（和今日一題一樣）；某個練習沒有那個程度時，用最接近的程度，但不改掉你選的。
+     ▸ 練到哪裡（cs-play-pos）：每個練習記住上次的單元／文章／主題／科目和練習方式，下次打開接著練。
+     ▸ 全對過（cs-done）：克漏字文章、會考加練科目全對過，按鈕上打勾（文法主題記在 cs-grammar-done）。 */
+  var myLevel = (function () {
+    var KEY = 'cs-level';
+    function get() { var v = store.get(KEY, ''); return LEVEL_ORDER.indexOf(v) >= 0 ? v : ''; }
+    function set(k) { if (LEVEL_ORDER.indexOf(k) >= 0 && k !== get()) store.set(KEY, k); }
+    function pick(levels, def) {
+      if (!levels || !levels.length) return def;
+      var k = get() || 'jh';
+      if (levels.indexOf(k) >= 0) return k;
+      var i = LEVEL_ORDER.indexOf(k), best = levels[0], bd = 9;
+      levels.forEach(function (x) { var d = Math.abs(LEVEL_ORDER.indexOf(x) - i); if (d < bd) { bd = d; best = x; } });
+      return best;
+    }
+    // v42 以前在今日一題選過國小或高中的人：當成已經選好的程度（國中本來就是預設）
+    if (!get()) { var d0 = store.get('cs-daily', null); if (d0 && (d0.lv === 'el' || d0.lv === 'sh')) set(d0.lv); }
+    return { get: get, set: set, pick: pick };
+  })();
+  var playPos = (function () {
+    var KEY = 'cs-play-pos';
+    function all() { var p = store.get(KEY, {}); return p && typeof p === 'object' && !Array.isArray(p) ? p : {}; }
+    function get(tab, sub, def) { var t = all()[tab], v = t && typeof t === 'object' ? t[sub] : undefined; return v === undefined || v === null ? def : v; }
+    function set(tab, sub, v) { var p = all(); if (!p[tab] || typeof p[tab] !== 'object' || Array.isArray(p[tab])) p[tab] = {}; p[tab][sub] = v; store.set(KEY, p); }
+    // 第幾個（單元、文章、主題）：超出範圍就回到第一個
+    function idx(tab, sub, n) { var v = +get(tab, sub, 0); return v >= 0 && v < n && v === Math.floor(v) ? v : 0; }
+    return { get: get, set: set, idx: idx };
+  })();
+  var doneMark = (function () {
+    var KEY = 'cs-done';
+    function all() { var d = store.get(KEY, {}); return d && typeof d === 'object' && !Array.isArray(d) ? d : {}; }
+    return { has: function (k) { return !!all()[k]; }, add: function (k) { var d = all(); if (!d[k]) { d[k] = 1; store.set(KEY, d); } } };
+  })();
+  // 按鈕上的「全對過」打勾（讀屏唸「已經全對過」）
+  function markDone(btn, on) {
+    if (!btn) return;
+    btn.classList.toggle('is-done', !!on);
+    var sr = $('.sr-done', btn);
+    if (on && !sr) { sr = document.createElement('span'); sr.className = 'sr-only sr-done'; sr.textContent = '（已經全對過）'; btn.appendChild(sr); }
+    else if (!on && sr) sr.parentNode.removeChild(sr);
+  }
+  // 國小／國中／高中切換按鈕；回傳一個「從外部改選取狀態」的函式。按了就記成「我的程度」，其他練習也跟著換
   function levelSeg(box, levels, cur, onPick) {
     function mark(k) { $$('[data-lv]', box).forEach(function (x) { x.setAttribute('aria-pressed', String(x.getAttribute('data-lv') === k)); }); }
     if (!box) return function () {};
@@ -1547,14 +1590,19 @@
       var b = e.target.closest('[data-lv]');
       if (!b || b.getAttribute('aria-pressed') === 'true') return;
       mark(b.getAttribute('data-lv'));
+      myLevel.set(b.getAttribute('data-lv'));
       onPick(b.getAttribute('data-lv'));
     });
     return mark;
   }
+  // 換題之後，鍵盤焦點放到第一個選項（不會掉回頁面最上面；也可以直接按數字鍵作答）
+  function focusFirst(box, sel) { var f = box && $(sel || '[data-pick]', box); if (f && !f.disabled) f.focus({ preventScroll: true }); }
+  // 電腦上的鍵盤提示（手機、平板不顯示；讀屏不唸）
+  function keysHTML(n) { return '<p class="play-keys" aria-hidden="true">鍵盤也可以：按 ' + (n > 2 ? '1～' + n + '（或 A～' + LETTERS[n - 1] + '）' : '1 或 2') + ' 選答案，Enter 下一題</p>'; }
 
   /* ---------- 15. 免費練習：分頁 ---------- */
   var playTabs = { select: function () {}, go: function () {}, mark: function () { return 0; }, isLast: function () { return true; }, on: function () {}, onLevel: function () {}, level: function () {} };
-  var drawerApi = { open: function () {}, close: function () {} };
+  var drawerApi = { open: function () {}, close: function () {}, syncHash: function () {} };
   function initPlayTabs() {
     var list = $('.play-tabs');
     if (!list) return;
@@ -1591,10 +1639,11 @@
       });
       cur = id;
       if (shown && id !== 'tabDaily') store.set('cs-last-tab', id);
+      if (shown) drawerApi.syncHash(id);
       showTab(shown, instant);
       var db = $('#drawerBody');
       if (db) db.scrollTop = 0;
-      if (hooks[id]) hooks[id]();
+      (hooks[id] || []).forEach(function (f) { safe('切換練習', f); });
     }
     // 切分頁的共用入口：需要題目的分頁，題目還沒下載好時先切過去顯示「題目載入中…」，到了再接著顯示內容
     // （錯題本、幫我選書不用等題目）。後來又切到別的分頁，就不再接著做先前那一次。
@@ -1616,7 +1665,7 @@
       mark: function () { return ++seq; },
       isLast: function (n) { return n === seq; },
       current: function () { return cur; },
-      on: function (id, fn) { hooks[id] = fn; },
+      on: function (id, fn) { (hooks[id] = hooks[id] || []).push(fn); },   // 切到這個分頁時要做的事（可以登記好幾個）
       // 各練習登記「切換程度」的方法；從選書小幫手、頁尾連結打開時可以直接跳到指定程度
       // 第二個參數可以再指定單元／文章／文法主題（今日一題的「練這個單元」用）
       onLevel: function (id, fn) { levelHooks[id] = fn; },
@@ -1641,6 +1690,23 @@
       var a = e.target.closest ? e.target.closest('[data-play-tab]') : null;
       if (a) go(a.getAttribute('data-play-tab'), false, a.getAttribute('data-play-level'));
     });
+    // v42 電腦上作答更快：鍵盤焦點在題目區裡時，按 1～4 或 A～D 選答案。
+    // 只在題目區有焦點時才有作用（打字、讀屏的快速鍵、頁面其他地方都不受影響）
+    var ZONE = '.cz-q, .vq, .ls-stage, .rv-card';
+    var OPTS = '[data-pick], [data-vq-pick], [data-dq-pick], [data-rv-pick], .ls-choice';
+    document.addEventListener('keydown', function (e) {
+      if (e.ctrlKey || e.metaKey || e.altKey || e.shiftKey || e.isComposing || e.keyCode === 229) return;
+      var t = e.target;
+      if (!t || !t.closest || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName) || t.isContentEditable) return;
+      var zone = t.closest(ZONE);
+      if (!zone || !zone.closest('#practiceDrawer')) return;
+      var k = e.key || '', n = /^[1-4]$/.test(k) ? +k - 1 : /^[a-dA-D]$/.test(k) ? k.toUpperCase().charCodeAt(0) - 65 : -1;
+      if (n < 0) return;
+      var opts = $$(OPTS, zone).filter(function (b) { return !b.disabled && !b.hidden && b.getClientRects().length; });
+      if (!opts.length || !opts[n]) return;
+      e.preventDefault();
+      opts[n].click();
+    });
     fillCtas($('#practiceDrawer'));
     bindLinks($('#practiceDrawer'));
   }
@@ -1654,7 +1720,7 @@
     if (!known || typeof known !== 'object') known = {};
     var levels = LEVEL_ORDER.filter(function (k) { return all.some(function (u) { return (u.level || 'el') === k; }); });
     var units = [];
-    var st = { lv: levels[0], u: 0, onlyNew: false, order: [], pos: 0, flipped: false };
+    var st = { lv: myLevel.pick(levels, levels[0]), u: 0, onlyNew: false, order: [], pos: 0, flipped: false };
     var el = {
       units: $('#fcUnits'), only: $('#fcOnlyNew'), idx: $('#fcIdx'), word: $('#fcWord'), syl: $('#fcSyl'),
       pos: $('#fcPos'), zh: $('#fcZh'), pe: $('#fcPe'), pz: $('#fcPz'), use: $('#fcUse'), tag: $('#fcKnownTag'),
@@ -1668,13 +1734,21 @@
     function setLevel(k) {
       st.lv = k;
       units = all.filter(function (u) { return (u.level || 'el') === k; });
-      st.u = 0;
+      st.u = playPos.idx('cards', k, units.length);   // 上次練到的單元
       el.units.innerHTML = units.map(function (u, i) {
-        return '<button class="chip" type="button" data-u="' + i + '" aria-pressed="' + (i === 0) + '">' + esc(u.title) + '</button>';
+        return '<button class="chip" type="button" data-u="' + i + '" aria-pressed="' + (i === st.u) + '">' + esc(u.title) + '</button>';
       }).join('');
+      unitMarks();
       var c = (PLAY.cardCta || {})[k];
       if (c && el.cta) setCta(el.cta, c.book, ctaHTML(c.text));
       rebuild();
+    }
+    // 單元裡的字都標「我會了」：單元按鈕打勾
+    function unitMarks() {
+      $$('[data-u]', el.units).forEach(function (b) {
+        var u = units[+b.getAttribute('data-u')];
+        markDone(b, !!u && u.words.every(isKnown));
+      });
     }
     var markLevel = levelSeg(el.level, levels, st.lv, setLevel);
     playTabs.onLevel('tabCards', function (k, sub) {
@@ -1750,6 +1824,7 @@
       if (!w) return;
       if (isK) known[w[0]] = 1; else delete known[w[0]];
       store.set('cs-vocab-known', known);
+      unitMarks();
       var ws = words(), all = ws.filter(isKnown).length === ws.length;
       if (isK && all) toast('這個單元 ' + ws.length + ' 個字都會了！');
       if (st.onlyNew && isK) { var i = st.order[st.pos]; rebuild(); if (st.order.length) { st.pos = st.order.indexOf(st.order.filter(function (k) { return k > i; })[0]); if (st.pos < 0) st.pos = 0; render(); } }
@@ -1760,6 +1835,7 @@
       var b = e.target.closest('[data-u]');
       if (!b) return;
       st.u = +b.getAttribute('data-u');
+      playPos.set('cards', st.lv, st.u);
       $$('[data-u]', el.units).forEach(function (c) { c.setAttribute('aria-pressed', String(c === b)); });
       rebuild();
     });
@@ -1788,14 +1864,16 @@
     $('#fcReset').addEventListener('click', function () {
       words().forEach(function (w) { delete known[w[0]]; });
       store.set('cs-vocab-known', known);
+      unitMarks();
       rebuild();
       toast('已清除「' + unit().title + '」的紀錄。');
     });
     if (el.print) el.print.addEventListener('click', function () { printSheet(worksheetHTML(unit())); });
-    quizSync = vocabQuiz({
+    var quiz = vocabQuiz({
       unit: unit, units: function () { return units; }, pool: function () { return all.filter(function (u) { return (u.level || 'el') === st.lv; }); },
       nextUnit: function () { var b = $('[data-u="' + ((st.u + 1) % units.length) + '"]', el.units); if (b) b.click(); }
     });
+    quizSync = quiz.sync;
     el.list.addEventListener('click', function (e) {
       var b = e.target.closest('[data-i]');
       if (!b) return;
@@ -1804,14 +1882,20 @@
       else { st.pos = st.order.indexOf(i); render(); }
     });
     setLevel(st.lv);
+    quiz.restore();   // 上次用選擇題或聽音拼字練，就接著用
+    // 切到單字卡時跟著「我的程度」（測驗做到一半就先不換，免得進度不見）
+    playTabs.on('tabCards', function () {
+      var k = myLevel.pick(levels, st.lv);
+      if (k !== st.lv && !quiz.busy()) { markLevel(k); setLevel(k); }
+    });
   }
 
   /* ---------- 16-1. 單字測驗：選擇題（看英文選中文）、聽音拼字（聽發音＋看中文拼出來）---------- */
   function vocabQuiz(api) {
     var box = $('#vqBox'), modeBox = $('#fcMode'), panel = box ? box.closest('.play-panel') : null;
-    if (!box || !modeBox || !panel) return function () {};
+    if (!box || !modeBox || !panel) return { sync: function () {}, busy: function () { return false; }, restore: function () {} };
     var layout = $('.fc-layout', panel), only = $('#fcOnlyNew'), onlyLbl = only ? only.closest('label') : null;
-    var q = { mode: 'flip', list: [], i: 0, score: 0, wrong: [], ans: null, opts: [], hint: false, uid: '' };
+    var q = { mode: 'flip', list: [], i: 0, score: 0, wrong: [], ans: null, opts: [], hint: false, uid: '', ended: false };
     if (!TTS.ok) { var sp = $('[data-mode="spell"]', modeBox); if (sp) sp.textContent = '拼字'; }
     function norm(v) { return String(v || '').toLowerCase().replace(/[’‘`]/g, "'").replace(/\s+/g, ' ').trim(); }
     function reEsc(v) { return String(v).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
@@ -1825,6 +1909,7 @@
     }
     function setMode(m) {
       q.mode = m;
+      playPos.set('cards', 'mode', m);   // 下次打開單字卡用同一種練法
       $$('[data-mode]', modeBox).forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-mode') === m)); });
       var quiz = m !== 'flip';
       if (layout) layout.hidden = quiz;
@@ -1836,7 +1921,7 @@
       var u = api.unit();
       q.uid = u ? u.id : '';
       q.list = shuffle((only && only.length ? only : (u ? u.words : [])).slice());
-      q.i = 0; q.score = 0; q.wrong = []; q.ans = null; q.hint = false;
+      q.i = 0; q.score = 0; q.wrong = []; q.ans = null; q.hint = false; q.ended = false;
       render(true);
     }
     function distract(w) {
@@ -1874,6 +1959,7 @@
         html += '<div class="vq-card"><p class="vq-k">這個字是什麼意思？</p><p class="vq-word" lang="en">' + esc(w[0]) + '</p>' + sayBtn(w[0], '聽發音') + '</div>' +
           '<div class="cz-opts vq-opts">' + opts + '</div>';
         if (q.ans) html += '<div class="cz-fb ' + (q.ans.ok ? 'ok' : 'ng') + '"><b>' + (q.ans.ok ? '答對了！' : '正解是 ' + esc(w[3])) + '</b>' + extra(w) + '</div>' + nav();
+        html += keysHTML(q.opts.length);
       } else {
         var ph = blankPhrase(w);
         html += '<div class="vq-card"><p class="vq-k">' + (TTS.ok ? '聽發音，拼出這個字' : '看中文，拼出這個字') + '</p>' +
@@ -1896,7 +1982,7 @@
         // 電腦上直接把游標放進輸入框；手機不自動跳出鍵盤，免得擋住題目
         var fine = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
         if (inp && (!fresh || fine)) inp.focus({ preventScroll: true });
-        if (fresh && TTS.ok && !box.hidden) setTimeout(function () { TTS.say(w[0]); }, 250);
+        if (fresh && TTS.ok && !box.hidden && box.getClientRects().length) setTimeout(function () { TTS.say(w[0]); }, 250);
       }
     }
     function answer(ok, extraAns) {
@@ -1910,6 +1996,7 @@
     }
     function finish() {
       var n = q.list.length, s = q.score, units = api.units();
+      q.ended = true;
       var msg = s === n ? '全對！這個單元的字都記住了。' : s >= n - 2 ? '很接近了，把錯的幾個再練一次。' : '先用翻卡多看幾次，再回來測一次。';
       box.innerHTML = '<div class="vq-end"><p class="pe-score"><b>' + s + '</b><span>/ ' + n + '</span></p><p class="pe-msg">' + msg + '</p>' +
         (q.wrong.length ? '<p class="pe-sub">要再記的字：' + q.wrong.map(function (w) { return '<b lang="en">' + esc(w[0]) + '</b> ' + esc(w[3]); }).join('、') + '</p><p class="pe-sub">答錯的字已經收進「錯題本」。</p>' : '') +
@@ -1932,7 +2019,7 @@
       if (pk && !q.ans) { var k = +pk.getAttribute('data-vq-pick'); answer(q.opts[k][0] === q.list[q.i][0], { k: k }); return; }
       if (t.closest('[data-vq-hint]')) { q.hint = true; render(); return; }
       if (t.closest('[data-vq-next]')) {
-        if (q.i + 1 < q.list.length) { q.i++; q.ans = null; q.hint = false; render(true); drawerReveal(box, 'start'); }
+        if (q.i + 1 < q.list.length) { q.i++; q.ans = null; q.hint = false; render(true); drawerReveal(box, 'start'); if (q.mode === 'choice') focusFirst(box, '[data-vq-pick]'); }
         else finish();
         return;
       }
@@ -1947,8 +2034,14 @@
       if (!norm(v)) { if (inp) { inp.focus(); inp.classList.remove('is-shake'); void inp.offsetWidth; inp.classList.add('is-shake'); } return; }
       answer(norm(v) === norm(q.list[q.i][0]), { v: v });
     });
-    // 換單元、換程度時：測驗模式下重新出題
-    return function () { var u = api.unit(); if (q.mode !== 'flip' && u && u.id !== q.uid) start(); };
+    return {
+      // 換單元、換程度時：測驗模式下重新出題
+      sync: function () { var u = api.unit(); if (q.mode !== 'flip' && u && u.id !== q.uid) start(); },
+      // 測驗做到一半（已經答了題目、還沒看成績）
+      busy: function () { return q.mode !== 'flip' && !q.ended && (q.i > 0 || !!q.ans); },
+      // 接著上次的練法（選擇題、聽音拼字）
+      restore: function () { var m = playPos.get('cards', 'mode', 'flip'); if ((m === 'choice' || m === 'spell') && $('[data-mode="' + m + '"]', modeBox)) setMode(m); }
+    };
   }
 
   /* 單字學習單：單字表＋看中文寫英文小測驗（答案倒過來印在最下面） */
@@ -1979,6 +2072,68 @@
     '</div>';
   }
 
+  /* v42 列印學習單：克漏字、文法快測、會考加練、中譯英。第 1 頁是題目，解答與解析印在下一頁；
+     出處照實寫（取自《書名》或琢學堂免費加練），附網站 QR 碼。 */
+  function sheetHead(brand, title, src) {
+    var site = SITE_URL.replace(/^https?:\/\//, '').replace(/\/+$/, ''), qr = qrSVG();
+    return '<header class="ps-head"><div class="ps-hl"><p class="ps-brand">琢學堂 CraftStudy・' + esc(brand) + '</p><h1>' + esc(title) + '</h1>' +
+      '<p class="ps-site">' + (src ? esc(src) + '　｜　' : '') + '更多免費練習：' + esc(site) + '</p></div>' +
+      (qr ? '<figure class="ps-qrbox">' + qr + '<figcaption>掃描玩更多練習</figcaption></figure>' : '') + '</header>';
+  }
+  function sheetName(n) { return '<p class="pw-name">姓名<i></i>日期<i></i>得分<i class="s"></i>／ ' + n + '</p>'; }
+  function sheetBlank(v) { return esc(v || '').replace(/_{3,}/g, '<span class="pq-line"></span>'); }
+  function sheetOpts(opts, en) {
+    return '<p class="pq-opts">' + opts.map(function (o, k) { return '<span>(' + LETTERS[k] + ') <span' + (en ? ' lang="en"' : '') + '>' + esc(o) + '</span></span>'; }).join('') + '</p>';
+  }
+  function sheetKeyItem(label, q, opts, ans, why, en) {
+    return '<li><b>' + label + '(' + LETTERS[ans] + ') <span' + (en ? ' lang="en"' : '') + '>' + esc(opts[ans]) + '</span></b>' + (why ? '<small>' + esc(why) + '</small>' : '') + '</li>';
+  }
+  function sheetKey(title, note, items) {
+    return '<section class="pq-key"><h2 class="pw-h">' + esc(title) + (note ? '<small>' + esc(note) + '</small>' : '') + '</h2><ol>' + items.join('') + '</ol></section>';
+  }
+  function clozeSheet(s) {
+    var bonus = s.bonus || [], label = s.bonusLabel || '挑戰題';
+    var text = esc(s.passage).replace(/\{(\d+)\}/g, function (_, k) { return '<b class="pq-no">(' + k + ')</b><span class="pq-line"></span>'; });
+    var main = s.questions.map(function (q, i) { return '<li><span class="pq-n">(' + (i + 1) + ')</span>' + sheetOpts(q.options, true) + '</li>'; }).join('');
+    var extra = bonus.map(function (q) { return '<li><p class="pq-stem" lang="en">' + sheetBlank(q.stem) + '</p>' + sheetOpts(q.options, true) + '</li>'; }).join('');
+    var key = s.questions.map(function (q, i) { return sheetKeyItem('(' + (i + 1) + ') ', q, q.options, q.answer, q.why, true); })
+      .concat(bonus.map(function (q, i) { return sheetKeyItem(esc(label) + ' ' + (i + 1) + '　', q, q.options, q.answer, q.why, true); }));
+    return '<div class="ps-page pq">' + sheetHead('免費學習單', lvLabel(s.level || 'el') + '克漏字｜' + s.title, srcLine(s.src)) + sheetName(s.questions.length + bonus.length) +
+      '<h2 class="pw-h">一、短文填空' + (s.en ? '<small lang="en">' + esc(s.en) + '</small>' : '') + '</h2>' +
+      '<p class="pq-passage" lang="en">' + text + '</p>' +
+      (s.vocab ? '<p class="pq-vocab"><b>單字小幫手</b>' + esc(s.vocab) + '</p>' : '') +
+      '<ol class="pq-blanks">' + main + '</ol>' +
+      (extra ? '<h2 class="pw-h">二、' + esc(label) + '<small>不在短文裡，選出最適合的答案</small></h2><ol class="pq-list">' + extra + '</ol>' : '') +
+      '<p class="pq-turn">解答與解析在下一頁。</p>' + sheetKey('解答與解析', '', key) + '</div>';
+  }
+  function grammarSheet(g, t) {
+    var qs = t.qs.map(function (q) { return '<li><p class="pq-stem" lang="en">' + sheetBlank(q.stem) + '</p>' + sheetOpts(q.options, true) + '</li>'; }).join('');
+    var key = t.qs.map(function (q, i) { return sheetKeyItem((i + 1) + '. ', q, q.options, q.answer, q.why, true); });
+    return '<div class="ps-page pq">' + sheetHead('免費學習單', lvLabel(g.level) + '文法｜' + t.title, srcLine(g.src)) + sheetName(t.qs.length) +
+      ((t.rules || []).length ? '<div class="pq-rules"><b>文法小抄</b><ul>' + t.rules.map(function (r) { return '<li>' + esc(r) + '</li>'; }).join('') + '</ul></div>' : '') +
+      '<h2 class="pw-h">選出最適合的答案</h2><ol class="pq-list">' + qs + '</ol>' +
+      '<p class="pq-turn">解答與解析在下一頁。</p>' + sheetKey('解答與解析', '', key) + '</div>';
+  }
+  function subjectSheet(x) {
+    var qs = x.items.map(function (q) {
+      return '<li><p class="pq-stem">' + (q.topic ? '<span class="pq-tag">' + esc(String(q.topic).replace(/^.*・/, '')) + '</span>' : '') + esc(q.q) + '</p>' + sheetOpts(q.o, false) + '</li>';
+    }).join('');
+    var key = x.items.map(function (q, i) { return sheetKeyItem((i + 1) + '. ', q, q.o, q.a, q.why, false); });
+    return '<div class="ps-page pq">' + sheetHead('免費學習單', '會考加練｜' + x.name, '琢學堂免費加練') + sheetName(x.items.length) +
+      '<ol class="pq-list">' + qs + '</ol><p class="pq-turn">解答與解析在下一頁。</p>' + sheetKey('解答與解析', '', key) + '</div>';
+  }
+  function translateSheet(lv, list) {
+    var qs = list.map(function (t) { return '<li><p class="pq-zh">' + esc(t.zh) + '</p><i class="pq-write"></i><i class="pq-write"></i></li>'; }).join('');
+    var key = list.map(function (t, i) {
+      return '<li><b>' + (i + 1) + '. <span lang="en">' + esc(t.a1) + '</span></b>' +
+        (t.a2 ? '<small>進階寫法：<span lang="en">' + esc(t.a2) + '</span></small>' : '') + (t.note ? '<small>重點：' + esc(t.note) + '</small>' : '') + '</li>';
+    });
+    return '<div class="ps-page pq">' + sheetHead('免費學習單', '中譯英練習｜' + lvLabel(lv), '琢學堂免費加練') + sheetName(list.length) +
+      '<h2 class="pw-h">看中文，寫出英文</h2><ol class="pq-list pq-tr">' + qs + '</ol>' +
+      '<p class="pq-turn">參考答案在下一頁。同一個意思可以有很多種寫法，參考答案只是其中兩種。</p>' +
+      sheetKey('參考答案', '粗體是穩健寫法，熟了再挑戰進階寫法', key) + '</div>';
+  }
+
   /* ---------- 17. 聽音辨字 ---------- */
   function initListen() {
     var groups = (PLAY.listen || []).filter(function (g) { return g && g.pairs && g.pairs.filter(function (p) { return p && p.length >= 4; }).length >= 2; });
@@ -1986,7 +2141,8 @@
     if (!stage || !groups.length) { var tb = $('#tabListen'); if (tb) tb.hidden = true; return; }
     var levels = LEVEL_ORDER.filter(function (k) { return groups.some(function (g) { return (g.level || 'el') === k; }); });
     var pairs = [], ROUNDS = 8;
-    var st = { lv: levels[0], mode: TTS.ok ? 'audio' : 'meaning', deck: [], i: 0, score: 0, done: false, started: false };
+    var m0 = playPos.get('listen', 'mode', 'audio');   // 上次用的出題方式
+    var st = { lv: myLevel.pick(levels, levels[0]), mode: TTS.ok && m0 !== 'meaning' ? 'audio' : 'meaning', deck: [], i: 0, score: 0, done: false, started: false };
     var el = { mode: $('#lsMode'), round: $('#lsRound'), score: $('#lsScore'), play: $('#lsPlay'), playText: $('#lsPlayText'),
       meaning: $('#lsMeaning'), ask: $('#lsAsk'), choices: $('#lsChoices'), fb: $('#lsFeedback'), next: $('#lsNext'), tip: $('#lsTip'), end: $('#lsEnd'),
       level: $('#lsLevel'), src: $('#lsSrc'), cta: $('#lsCta') };
@@ -2035,6 +2191,8 @@
       el.next.hidden = true;
       if (audio && autoplay) setTimeout(function () { playQ(); }, 180);
     }
+    // 這一輪還沒開始答（或已經看完成績）：可以直接換程度
+    function fresh() { return st.done || !st.deck.some(function (c) { return c.pick !== null; }); }
     function playQ() {
       var c = q();
       if (TTS.say(word(c, c.t))) { el.playText.textContent = '再聽一次'; st.started = true; }
@@ -2086,7 +2244,7 @@
     el.play.addEventListener('click', playQ);
     el.choices.addEventListener('click', function (e) { var b = e.target.closest('[data-k]'); if (b) answer(+b.getAttribute('data-k')); });
     el.fb.addEventListener('click', function (e) { var b = e.target.closest('[data-say]'); if (b) TTS.say(b.getAttribute('data-say')); });
-    el.next.addEventListener('click', function () { if (st.i + 1 < st.deck.length) { st.i++; show(true); } else finish(); });
+    el.next.addEventListener('click', function () { if (st.i + 1 < st.deck.length) { st.i++; show(true); focusFirst(el.choices, '.ls-choice'); } else finish(); });
     el.end.addEventListener('click', function (e) {
       if (e.target.closest('[data-ls-wrong]')) start(st.wrong);
       else if (e.target.closest('[data-ls-again]')) start();
@@ -2094,6 +2252,7 @@
     });
     function setMode(m) {
       st.mode = m;
+      playPos.set('listen', 'mode', m);
       $$('[data-mode]', el.mode).forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-mode') === m)); });
       el.tip.hidden = m !== 'audio' && TTS.ok;
       start();
@@ -2101,6 +2260,11 @@
     el.mode.addEventListener('click', function (e) { var b = e.target.closest('[data-mode]'); if (b && b.getAttribute('data-mode') !== st.mode) setMode(b.getAttribute('data-mode')); });
     setLevel(st.lv, true);
     setMode(st.mode);
+    markLevel(st.lv);
+    playTabs.on('tabListen', function () {
+      var k = myLevel.pick(levels, st.lv);
+      if (k !== st.lv && fresh()) { markLevel(k); setLevel(k); }
+    });
   }
 
   /* ---------- 18. 克漏字挑戰 ---------- */
@@ -2108,9 +2272,9 @@
     var all = (PLAY.cloze || []).filter(function (s) { return s && s.questions && s.questions.length; });
     var box = $('#czQ');
     if (!box || !all.length) { var tb = $('#tabCloze'); if (tb) tb.hidden = true; return; }
-    var el = { level: $('#czLevel'), sets: $('#czSets'), dots: $('#czDots'), passage: $('#czPassage'), end: $('#czEnd'), grid: $('.cz-grid'), cta: $('#czCta') };
+    var el = { level: $('#czLevel'), sets: $('#czSets'), dots: $('#czDots'), passage: $('#czPassage'), end: $('#czEnd'), grid: $('.cz-grid'), cta: $('#czCta'), print: $('#czPrint') };
     var levels = LEVEL_ORDER.filter(function (k) { return all.some(function (s) { return (s.level || 'el') === k; }); });
-    var st = { lv: levels[0], list: [], si: 0, qs: [], i: 0, goNext: null };
+    var st = { lv: myLevel.pick(levels, levels[0]), list: [], si: 0, qs: [], i: 0, goNext: null };
     function inLevel(k) { return all.filter(function (s) { return (s.level || 'el') === k; }); }
     function sentenceOf(s, n) {
       var t = String(s.passage || ''), at = t.indexOf('{' + n + '}');
@@ -2129,23 +2293,26 @@
       practice.log(c.pick === c.q.answer, { t: 'cz', k: 'c:' + s.id + ':' + (c.bonus ? 'b' : '') + c.n, tag: '克漏字・' + s.title + (c.bonus ? '・挑戰題' : ''),
         q: c.bonus ? (c.q.stem || '') : sentenceOf(s, c.n), o: c.q.options, a: c.q.answer, why: c.q.why || '' });
     }
+    // si 沒指定：回到這個程度上次練的那一篇
     function setLevel(k, si) {
       st.lv = k;
       st.list = inLevel(k);
-      st.si = si || 0;
+      st.si = typeof si === 'number' && si >= 0 && si < st.list.length ? si : playPos.idx('cloze', k, st.list.length);
       el.sets.hidden = st.list.length < 2;
       el.sets.innerHTML = st.list.map(function (s, i) {
         return '<button class="chip" type="button" data-set="' + i + '" aria-pressed="' + (i === st.si) + '">' + esc(s.title) + '</button>';
       }).join('');
+      $$('[data-set]', el.sets).forEach(function (b) { markDone(b, doneMark.has('cz:' + st.list[+b.getAttribute('data-set')].id)); });
       build();
     }
-    var markLevel = levelSeg(el.level, levels, st.lv, function (k) { setLevel(k, 0); });
+    var markLevel = levelSeg(el.level, levels, st.lv, function (k) { setLevel(k); });
     playTabs.onLevel('tabCloze', function (k, sub) {
       if (!k || levels.indexOf(k) < 0) return;
-      var si = 0;
+      var si = -1;
       inLevel(k).forEach(function (s, i) { if (s.id === sub) si = i; });
-      if (k !== st.lv) { markLevel(k); setLevel(k, si); }
-      else if (sub && si !== st.si) setLevel(k, si);
+      if (si >= 0) playPos.set('cloze', k, si);
+      if (k !== st.lv) { markLevel(k); setLevel(k, si >= 0 ? si : undefined); }
+      else if (si >= 0 && si !== st.si) setLevel(k, si);
     });
     function set() { return st.list[st.si]; }
     function build() {
@@ -2204,7 +2371,7 @@
         : '';
       box.innerHTML = '<ol class="cz-dots cz-dots-in" aria-label="作答進度">' + el.dots.innerHTML + '</ol>' + head + (c.bonus ? '' : ctxHTML(s, c.n, c)) +
         '<div class="cz-opts">' + opts + '</div>' + fb + nav +
-        '<p class="cz-count mono">已作答 ' + answered + ' / ' + st.qs.length + '</p>';
+        '<p class="cz-count mono">已作答 ' + answered + ' / ' + st.qs.length + '</p>' + keysHTML(q.options.length);
     }
     function nextOpen() {
       for (var k = 1; k <= st.qs.length; k++) { var j = (st.i + k) % st.qs.length; if (st.qs[j].pick === null) return j; }
@@ -2227,15 +2394,21 @@
     function narrow() { return !mq('(min-width: 61.25em)', window.innerWidth >= 980); }
     function finish() {
       var n = st.qs.length, s = st.qs.filter(function (x) { return x.pick === x.q.answer; }).length;
+      // 全對：文章按鈕打勾，下次打開直接換下一篇；有錯就停在這一篇，方便回來看解析
+      if (s === n) {
+        doneMark.add('cz:' + set().id);
+        markDone($('[data-set="' + st.si + '"]', el.sets), true);
+        if (st.si + 1 < st.list.length) playPos.set('cloze', st.lv, st.si + 1);
+      }
       var msg = s === n ? '全對！這個程度你已經很穩了。' : s >= n - 2 ? '很接近滿分，看一下錯的那幾題的解析。' : '錯的題目都有解析，弄懂一次就不容易再錯。';
       // 下一步：同程度還有別篇就換下一篇，沒有就換下一個程度
       var other = '';
       st.goNext = null;
-      if (st.si + 1 < st.list.length) { other = '換下一篇'; st.goNext = function () { setLevel(st.lv, st.si + 1); }; }
+      if (st.si + 1 < st.list.length) { other = '換下一篇'; st.goNext = function () { playPos.set('cloze', st.lv, st.si + 1); setLevel(st.lv, st.si + 1); }; }
       else if (levels.length > 1) {
         var nk = levels[(levels.indexOf(st.lv) + 1) % levels.length];
         other = '換' + lvLabel(nk) + '程度';
-        st.goNext = function () { markLevel(nk); setLevel(nk, 0); };
+        st.goNext = function () { markLevel(nk); myLevel.set(nk); setLevel(nk); };
       }
       el.grid.hidden = true;
       el.end.innerHTML = '<p class="pe-score"><b>' + s + '</b><span>/ ' + n + '</span></p><p class="pe-msg">' + msg + '</p>' +
@@ -2249,6 +2422,7 @@
       var b = e.target.closest('[data-set]');
       if (!b || b.getAttribute('aria-pressed') === 'true') return;
       st.si = +b.getAttribute('data-set');
+      playPos.set('cloze', st.lv, st.si);
       $$('[data-set]', el.sets).forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
       build();
     });
@@ -2280,7 +2454,13 @@
       else if (e.target.closest('[data-cz-again]')) build();
       else if (e.target.closest('[data-cz-other]') && st.goNext) st.goNext();
     });
-    setLevel(st.lv, 0);
+    setLevel(st.lv);
+    // 切到克漏字時跟著「我的程度」（這一篇做到一半就先不換）
+    playTabs.on('tabCloze', function () {
+      var k = myLevel.pick(levels, st.lv);
+      if (k !== st.lv && (!st.qs.some(function (x) { return x.pick !== null; }) || !el.end.hidden)) { markLevel(k); setLevel(k); }
+    });
+    if (el.print) el.print.addEventListener('click', function () { printSheet(clozeSheet(set())); });
   }
 
   /* ---------- 18-2. 文法快測 ---------- */
@@ -2292,8 +2472,8 @@
     var done = store.get('cs-grammar-done', {});
     if (!done || typeof done !== 'object') done = {};
     var el = { level: $('#grLevel'), topics: $('#grTopics'), rule: $('#grRule'), ruleList: $('#grRuleList'), grid: $('#grGrid'),
-      end: $('#grEnd'), round: $('#grRound'), score: $('#grScore'), cta: $('#grCta') };
-    var st = { lv: levels[0], g: null, ti: 0, t: null, qs: [], i: 0, wrong: [] };
+      end: $('#grEnd'), round: $('#grRound'), score: $('#grScore'), cta: $('#grCta'), src: $('#grSrc'), print: $('#grPrint') };
+    var st = { lv: myLevel.pick(levels, levels[0]), g: null, ti: 0, t: null, qs: [], i: 0, wrong: [] };
     // 電腦上文法小抄預設打開；手機先收起來，點一下再看
     var wide = window.matchMedia ? window.matchMedia('(min-width: 51.25em)') : { matches: true };
     if (el.rule) el.rule.open = !!wide.matches;
@@ -2304,12 +2484,13 @@
         return '<button class="chip' + (done[t.id] ? ' is-done' : '') + '" type="button" data-t="' + i + '" aria-pressed="' + (i === 0) + '">' + esc(t.title) + '<span class="sr-only">' + (done[t.id] ? '（已經全對過）' : '') + '</span></button>';
       }).join('');
       if (st.g.cta && el.cta) setCta(el.cta, st.g.cta.book, ctaHTML(st.g.cta.text));
-      setTopic(0);
+      if (el.src) el.src.textContent = srcLine(st.g.src);   // 文法題都是琢學堂另外寫的加練
+      setTopic(playPos.idx('grammar', k, st.g.topics.length));   // 上次練的主題
     }
     var markLevel = levelSeg(el.level, levels, st.lv, setLevel);
     playTabs.onLevel('tabGrammar', function (k, sub) {
       if (k && k !== st.lv && levels.indexOf(k) >= 0) { markLevel(k); setLevel(k); }
-      if (sub && st.g) st.g.topics.forEach(function (t, i) { if (t.id === sub && i !== st.ti) setTopic(i); });
+      if (sub && st.g) st.g.topics.forEach(function (t, i) { if (t.id === sub && i !== st.ti) { setTopic(i); playPos.set('grammar', st.lv, i); } });
     });
     function setTopic(i, only) {
       st.ti = i;
@@ -2340,7 +2521,7 @@
         nav = '<div class="cz-nav"><button class="btn btn-solid" type="button" data-next>' + (st.i + 1 < st.qs.length ? '下一題' : '看成績') + '</button></div>';
       }
       box.innerHTML = '<p class="cz-qh"><em>' + esc(st.t.title) + '</em>選出最適合的答案</p>' +
-        '<p class="cz-stem" lang="en">' + stemHTML(q.stem) + '</p><div class="cz-opts">' + opts + '</div>' + fb + nav;
+        '<p class="cz-stem" lang="en">' + stemHTML(q.stem) + '</p><div class="cz-opts">' + opts + '</div>' + fb + nav + keysHTML(q.options.length);
     }
     function finish() {
       var n = st.qs.length, s = right(), full = n === st.t.qs.length;
@@ -2350,6 +2531,8 @@
         var chip = $('[data-t="' + st.ti + '"]', el.topics);
         if (chip) { chip.classList.add('is-done'); var sr = $('.sr-only', chip); if (sr) sr.textContent = '（已經全對過）'; }
       }
+      // 整組全對：下次打開直接到下一個主題；有錯就停在這個主題
+      if (s === n && full && st.ti + 1 < st.g.topics.length) playPos.set('grammar', st.lv, st.ti + 1);
       st.wrong = st.qs.filter(function (x) { return x.pick !== x.q.answer; }).map(function (x) { return x.q; });
       var topics = st.g.topics, nt = topics[(st.ti + 1) % topics.length];
       var msg = s === n ? (full ? '全對！這個文法你已經很熟了。' : '答錯的題目都弄懂了！') : s >= n - 1 ? '只差一點，看一下錯的那題的解析。' : '先看一次文法小抄，再做一次會更穩。';
@@ -2367,7 +2550,7 @@
     }
     el.topics.addEventListener('click', function (e) {
       var b = e.target.closest('[data-t]');
-      if (b) setTopic(+b.getAttribute('data-t'));
+      if (b) { setTopic(+b.getAttribute('data-t')); playPos.set('grammar', st.lv, st.ti); }
     });
     box.addEventListener('click', function (e) {
       var p = e.target.closest('[data-pick]');
@@ -2383,16 +2566,22 @@
         return;
       }
       if (e.target.closest('[data-next]')) {
-        if (st.i + 1 < st.qs.length) { st.i++; render(); drawerReveal(box); }
+        if (st.i + 1 < st.qs.length) { st.i++; render(); drawerReveal(box); focusFirst(box); }
         else finish();
       }
     });
     el.end.addEventListener('click', function (e) {
       if (e.target.closest('[data-gr-wrong]')) setTopic(st.ti, st.wrong.slice());
       else if (e.target.closest('[data-gr-again]')) setTopic(st.ti);
-      else if (e.target.closest('[data-gr-next]')) setTopic((st.ti + 1) % st.g.topics.length);
+      else if (e.target.closest('[data-gr-next]')) { setTopic((st.ti + 1) % st.g.topics.length); playPos.set('grammar', st.lv, st.ti); }
     });
     setLevel(st.lv);
+    // 切到文法快測時跟著「我的程度」（這一組做到一半就先不換）
+    playTabs.on('tabGrammar', function () {
+      var k = myLevel.pick(levels, st.lv);
+      if (k !== st.lv && (!st.qs.some(function (x) { return x.pick !== null; }) || !el.end.hidden)) { markLevel(k); setLevel(k); }
+    });
+    if (el.print) el.print.addEventListener('click', function () { printSheet(grammarSheet(st.g, st.t)); });
   }
 
   /* ---------- 18-2. 錯題本 ---------- */
@@ -2681,7 +2870,7 @@
       if (!s || typeof s !== 'object') s = {};
       var t = dayStr(dayNo());
       if (s.d !== t || !s.a || typeof s.a !== 'object') { s.d = t; s.a = {}; }
-      if (levels.indexOf(s.lv) < 0) s.lv = levels.indexOf('jh') >= 0 ? 'jh' : levels[0];
+      s.lv = myLevel.pick(levels, levels.indexOf(s.lv) >= 0 ? s.lv : levels[0]);   // 跟著「我的程度」（還沒選過是國中）
       return s;
     }
     var st = load(), it = null, qz = null;
@@ -2761,7 +2950,8 @@
       }
       dailyApi.sync();
     }
-    var markLevel = levelSeg($('#dqLevel'), levels, st.lv, function (k) { st.lv = k; store.set(KEY, st); render(); });
+    // 換程度時重新讀一次今天的紀錄（夾層開著過了午夜，也不會把前一天的狀態存回去）
+    var markLevel = levelSeg($('#dqLevel'), levels, st.lv, function (k) { st = load(); st.lv = k; store.set(KEY, st); render(); });
     function answer(k) {
       if (picked() !== null) return;
       st.a[st.lv] = { k: it.key, p: k };
@@ -2848,6 +3038,8 @@
       main.hidden = m !== 'check';
       if (tr) tr.hidden = m !== 'translate';
       if (m === 'translate') document.dispatchEvent(new CustomEvent('cs-translate-shown'));
+      playPos.set('ck', 'mode', m);   // 下次打開「寫作翻譯」接著用同一個功能
+      drawerApi.syncHash();           // 網址跟著換（#checker／#phrases／#translate）
     }
     seg.addEventListener('click', function (e) { var b = e.target.closest('[data-ck]'); if (b) setMode(b.getAttribute('data-ck')); });
     if (filter) filter.addEventListener('click', function (e) {
@@ -2863,7 +3055,10 @@
       var s = e.target.closest('[data-say]');
       if (s) TTS.say(s.getAttribute('data-say'), 0.9);
     });
-    playTabs.onLevel('tabChecker', function (k) { setMode(k === 'phrases' || k === 'translate' ? k : 'check'); });
+    // 從連結指定功能（#checker、#phrases、#translate）；沒指定就維持上次用的功能
+    playTabs.onLevel('tabChecker', function (k) { if (k === 'phrases' || k === 'translate' || k === 'check') setMode(k); });
+    var m0 = playPos.get('ck', 'mode', 'check');
+    if (m0 === 'phrases' || m0 === 'translate') setMode(m0);
   }
 
   /* ---------- 18-5. 中譯英練習（v40）：看中文寫英文，檢查關鍵，附穩健寫法和進階寫法 ---------- */
@@ -2872,8 +3067,8 @@
     var wrap = $('#trMain'), card = $('#trCard');
     if (!wrap || !card || !data.length) { var mb = $('[data-ck="translate"]'); if (mb) mb.hidden = true; return; }
     var levels = LEVEL_ORDER.filter(function (k) { return data.some(function (t) { return t.level === k; }); });
-    var el = { level: $('#trLevel'), round: $('#trRound'), score: $('#trScore'), end: $('#trEnd'), cta: $('#trCta'), soon: $('#trSoon') };
-    var st = { lv: levels.indexOf('sh') >= 0 ? 'sh' : levels[0], list: [], i: 0, text: {}, res: {} };
+    var el = { level: $('#trLevel'), round: $('#trRound'), score: $('#trScore'), end: $('#trEnd'), cta: $('#trCta'), soon: $('#trSoon'), print: $('#trPrint') };
+    var st = { lv: myLevel.pick(levels, levels[0]), list: [], i: 0, text: {}, res: {} };
     function norm(v) { return String(v || '').toLowerCase().replace(/[‘’ʼ]/g, "'").replace(/\s+/g, ' ').trim(); }
     function hit(text, src) { try { return new RegExp(src, 'i').test(text); } catch (e) { return false; } }
     function entry(t) { return { t: 'tr', k: 't:' + t.id, tag: '中譯英・' + lvLabel(t.level), q: t.zh, a: t.a1, x: t.a2 || '', why: t.note || '', say: t.a1 }; }
@@ -2935,7 +3130,7 @@
       if (fresh) {
         if (!quiet) drawerReveal(card, 'start'); // 第一次顯示（剛下載好題目）時不捲動，模式切換鈕留在畫面上
         var fine = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-        if (inp && !r && fine && !wrap.hidden) inp.focus({ preventScroll: true });
+        if (inp && !r && fine && !wrap.hidden && !quiet) inp.focus({ preventScroll: true });
       }
     }
     function check() {
@@ -2988,13 +3183,22 @@
       if (e.target.closest('[data-tr-again]')) { setLevel(st.lv, (el.end._again || []).slice()); return; }
       if (e.target.closest('[data-tr-restart]')) { setLevel(st.lv); return; }
       var o = e.target.closest('[data-tr-other]');
-      if (o) { var k = o.getAttribute('data-tr-other'); markLevel(k); setLevel(k); }
+      if (o) { var k = o.getAttribute('data-tr-other'); markLevel(k); myLevel.set(k); setLevel(k); }
     });
+    // 跟著「我的程度」：還沒開始寫（或已經看完結果）才換，寫到一半的不會不見
+    function follow() {
+      var k = myLevel.pick(levels, st.lv);
+      var started = Object.keys(st.res).length || st.list.some(function (t) { return String(st.text[t.id] || '').trim(); });
+      if (k !== st.lv && (!started || !el.end.hidden)) { markLevel(k); setLevel(k, null, true); }
+    }
     // 切到「中譯英」時，電腦上把游標放進輸入框
     document.addEventListener('cs-translate-shown', function () {
+      follow();
       var inp = $('#trInput', card), fine = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
       if (inp && fine && !inp.readOnly) setTimeout(function () { inp.focus({ preventScroll: true }); }, 60);
     });
+    playTabs.on('tabChecker', follow);
+    if (el.print) el.print.addEventListener('click', function () { printSheet(translateSheet(st.lv, data.filter(function (t) { return t.level === st.lv; }))); });
     setLevel(st.lv, null, true);
   }
 
@@ -3003,12 +3207,14 @@
     var subs = (PLAY.subjects || []).filter(function (x) { return x && x.items && x.items.length; });
     var box = $('#sjQ');
     if (!box || !subs.length) { var tb = $('#tabSubj'); if (tb) tb.hidden = true; return; }
-    var el = { seg: $('#sjSubj'), round: $('#sjRound'), score: $('#sjScore'), end: $('#sjEnd'), soon: $('#sjSoon') };
-    var st = { s: subs[0], qs: [], i: 0 };
+    var el = { seg: $('#sjSubj'), round: $('#sjRound'), score: $('#sjScore'), end: $('#sjEnd'), soon: $('#sjSoon'), print: $('#sjPrint') };
+    var last = playPos.get('subj', 'id', subs[0].id);   // 上次練的科目
+    var st = { s: subs.filter(function (x) { return x.id === last; })[0] || subs[0], qs: [], i: 0 };
     // 算式裡運算符號前後的空白改成不換行空白，(x + 1)(x − 6) 這種式子不會被拆成兩行
     function nb(v) { return String(v || '').replace(/ ([+\u2212\u00d7\u00f7=:<>]) /g, '\u00a0$1\u00a0'); }
     subs.forEach(function (x) { x.items.forEach(function (q) { if (q._nb) return; q._nb = 1; q.q = nb(q.q); q.o = q.o.map(nb); q.why = nb(q.why); }); });
-    el.seg.innerHTML = subs.map(function (x, k) { return '<button type="button" data-sj="' + esc(x.id) + '" aria-pressed="' + (k === 0) + '">' + esc(x.name) + '</button>'; }).join('');
+    el.seg.innerHTML = subs.map(function (x) { return '<button type="button" data-sj="' + esc(x.id) + '" aria-pressed="' + (x === st.s) + '">' + esc(x.name) + '</button>'; }).join('');
+    $$('[data-sj]', el.seg).forEach(function (b) { markDone(b, doneMark.has('sj:' + b.getAttribute('data-sj'))); });
     function right() { return st.qs.filter(function (x) { return x.pick !== null && x.pick === x.q.a; }).length; }
     function setSoon() {
       var books = (st.s.books || []).map(findItem).filter(function (p) { return p && p.show !== false && isSoon(p); });
@@ -3018,6 +3224,7 @@
     function setSubj(id, only) {
       var x = subs.filter(function (y) { return y.id === id; })[0] || subs[0];
       st.s = x;
+      playPos.set('subj', 'id', x.id);
       $$('[data-sj]', el.seg).forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-sj') === x.id)); });
       st.qs = (only && only.length ? only : x.items).map(function (q) { return { q: q, pick: null }; });
       st.i = 0;
@@ -3041,12 +3248,18 @@
         nav = '<div class="cz-nav"><button class="btn btn-solid" type="button" data-next>' + (st.i + 1 < st.qs.length ? '下一題' : '看成績') + '</button></div>';
       }
       box.innerHTML = '<p class="cz-qh"><em>' + esc(st.s.name + '・' + (q.topic || '').replace(/^.*・/, '')) + '</em><span class="sj-src">琢學堂免費加練</span></p>' +
-        '<p class="cz-stem sj-stem">' + esc(q.q) + '</p><div class="cz-opts">' + opts + '</div>' + fb + nav;
+        '<p class="cz-stem sj-stem">' + esc(q.q) + '</p><div class="cz-opts">' + opts + '</div>' + fb + nav + keysHTML(q.o.length);
     }
     function finish() {
       var n = st.qs.length, s = right(), full = n === st.s.items.length;
       var wrong = st.qs.filter(function (x) { return x.pick !== x.q.a; }).map(function (x) { return x.q; });
       var k = subs.indexOf(st.s), nx = subs[(k + 1) % subs.length];
+      // 整科全對：科目按鈕打勾，下次打開直接到下一科
+      if (s === n && full) {
+        doneMark.add('sj:' + st.s.id);
+        markDone($('[data-sj="' + st.s.id + '"]', el.seg), true);
+        if (k + 1 < subs.length) playPos.set('subj', 'id', nx.id);
+      }
       box.hidden = true;
       el.round.textContent = ''; el.score.textContent = '';
       el.end.innerHTML = '<p class="pe-score"><b>' + s + '</b><span>/ ' + n + '</span></p><p class="pe-msg">' +
@@ -3083,6 +3296,7 @@
       else { var nx = e.target.closest('[data-sj-next]'); if (nx) setSubj(nx.getAttribute('data-sj-next')); }
     });
     playTabs.onLevel('tabSubj', function (k) { if (k && subs.some(function (x) { return x.id === k; }) && k !== st.s.id) setSubj(k); });
+    if (el.print) el.print.addEventListener('click', function () { printSheet(subjectSheet(st.s)); });
     setSubj(st.s.id);
   }
 
@@ -3096,7 +3310,7 @@
       'el-mid|vocab': ['CS-EL-EN-V01', '先用 8 個自然發音規則學會「看字就會唸」，再用 10 個生活主題背 120 個字。中年級從這本開始最輕鬆。', '', 'tabCards:el'],
       'el-high|vocab': ['CS-EL-EN-V01', '高年級要把國小該會的 120 個字補齊，順便把發音規則和易混淆字整理清楚，升國中前打好底。', '單字穩了之後，可以接著練《國小克漏字 50 篇》。', 'tabCards:el'],
       'el-mid|read': ['CS-EL-EN-W01', '50 篇動物、美食、自然主題的知識短文，三選一的題型，每單元先看文法小抄再作答，中年級也做得來。', '如果單字量還不夠，可以先從《國小必背單字總整理》開始。', 'tabCloze:el'],
-      'el-high|read': ['CS-EL-EN-W01', '用 50 篇短文練 be 動詞、時態、介系詞這些國小必考文法，書末每一題都有白話詳解，可以自己訂正。', '', 'tabCloze:el'],
+      'el-high|read': ['CS-EL-EN-W01', '用 50 篇短文練 be 動詞、時態、介系詞這些國小必考文法，書末每一題都有白話詳解，可以自己訂正。', '', 'tabGrammar:el'],
       'el-mid|write': ['CS-EL-EN-V01', '國小階段還不需要專門練作文，先把單字和發音打穩，之後寫句子才寫得出來。琢學堂的寫作講義從國中開始。', '', 'tabCards:el'],
       'el-high|write': ['CS-EL-EN-W01', '國小先多讀短文、熟悉句型，寫作會更順。琢學堂的寫作講義從國中開始，升國中再接著用。', '', 'tabCloze:el'],
       'jh|vocab': ['CS-JH-EN-W01', '國中單字題本還在準備中。這本克漏字每一篇都附核心字彙和搭配用法，可以邊練題邊背單字。', '《750 題國中核心單字測驗題本》籌備中，出版後會公告。', 'tabCards:jh'],
@@ -3139,6 +3353,8 @@
         if (!b) return;
         pick[g.getAttribute('data-q')] = b.getAttribute('data-v');
         $$('[data-v]', g).forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+        // 選了年級，其他練習也換成那個程度
+        if (g.getAttribute('data-q') === 'grade') myLevel.set(/^el/.test(pick.grade) ? 'el' : pick.grade);
         render();
       });
     });
@@ -3901,7 +4117,7 @@
       flushLater();
       loadPlay(); // 題目檔還沒下載就馬上開始下載
       var lv = from && from.getAttribute ? from.getAttribute('data-play-level') : '';
-      var HLV = { '#phrases': 'phrases', '#translate': 'translate' };
+      var HLV = { '#phrases': 'phrases', '#translate': 'translate', '#checker': 'check' };
       if (!lv && HLV[location.hash]) lv = HLV[location.hash];
       var mn = $('#mobileNav'), mt = $('#menuToggle');
       if (mn && !mn.hidden && mt) mt.click();
@@ -3927,7 +4143,7 @@
       var tab = document.getElementById(tabId);
       if (!tab || tab.hidden) tabId = 'tabCards';
       playTabs.go(tabId, false, lv, instant);
-      setHash(lv === 'phrases' ? '#phrases' : lv === 'translate' ? '#translate' : (SLUG[tabId] || '#play-cards'));
+      setHash(hashFor(tabId, lv));
       setTimeout(function () { var t = $('.play-tab[aria-selected="true"]', dr); if (t) t.focus({ preventScroll: true }); }, RM ? 0 : 320);
     }
     function close() {
@@ -3938,7 +4154,23 @@
       closeTimer = setTimeout(function () { dr.hidden = true; }, RM ? 0 : 420);
       if (opener && opener.focus && document.contains(opener)) { try { opener.focus({ preventScroll: true }); } catch (e) { /* ignore */ } }
     }
-    drawerApi = { open: open, close: close };
+    // 網址跟著現在看的練習：重新整理或分享連結，都會回到同一個地方
+    function hashFor(tabId, lv) {
+      if (tabId === 'tabChecker') {
+        var m = lv === 'phrases' || lv === 'translate' || lv === 'check' ? lv : '';
+        if (!m) { var b = $('#ckMode [aria-pressed="true"]'); m = b ? b.getAttribute('data-ck') : 'check'; }
+        return m === 'phrases' ? '#phrases' : m === 'translate' ? '#translate' : '#checker';
+      }
+      return SLUG[tabId] || '#play-cards';
+    }
+    drawerApi = {
+      open: open, close: close,
+      syncHash: function (tabId) {
+        if (!isOpen()) return;
+        var t = tabId || (($('.play-tab[aria-selected="true"]', dr) || {}).id || '');
+        if (t) setHash(hashFor(t));
+      }
+    };
 
     document.addEventListener('click', function (e) {
       var b = e.target.closest ? e.target.closest('[data-open-drawer]') : null;

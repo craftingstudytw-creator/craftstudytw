@@ -338,6 +338,86 @@ var PLAY_DATA = {
   // ── 文法快測 ──────────────────────────────────────────────────────────
   // 每個主題：rules 是文法小抄（一行一點），qs 是 5 題四選一（answer 0 = A … 3 = D）
   grammar: [
+    // v42 國小文法：琢學堂免費加練（不是講義內容），三選一
+    { level: 'el', cta: { book: 'CS-EL-EN-W01', text: '想在短文裡練這些文法：《國小英文知識素養特訓｜克漏字 50 篇全真題本》50 篇動物、美食、自然主題的短文，練 be 動詞、時態、介系詞這些國小必考文法，每一題都有白話詳解。' }, topics: [
+      { id: 'el-be', title: 'be 動詞', rules: [
+        'I 用 am；you 和複數（we、they、two cats）用 are；he、she、it 和單數名詞用 is',
+        "縮寫：I am → I'm，he is → he's，they are → they're",
+        "否定句在 be 動詞後面加 not：She is not (isn't) tired.",
+        '問句把 be 動詞放到最前面：Are you a student? — Yes, I am.'
+      ], qs: [
+        { stem: 'My sister ______ ten years old.', options: ['am', 'is', 'are'], answer: 1, why: '主詞 My sister（我姐姐）是單數的「她」，be 動詞用 is。' },
+        { stem: 'Tom and I ______ good friends.', options: ['am', 'is', 'are'], answer: 2, why: 'Tom and I 是兩個人（等於 we），複數要用 are。不要被最後的 I 騙了選 am。' },
+        { stem: '______ your parents at home now?', options: ['Are', 'Is', 'Am'], answer: 0, why: '主詞 your parents（你的爸媽）是複數，問句把 Are 放在最前面。' },
+        { stem: "I ______ hungry. Let's eat lunch.", options: ['am', 'is', 'are'], answer: 0, why: '主詞是 I，be 動詞固定用 am。' },
+        { stem: "The cat ______ under the table. It isn't on the bed.", options: ['am', 'are', 'is'], answer: 2, why: "The cat（那隻貓）是單數，be 動詞用 is；後面的 It isn't 也是單數。" }
+      ] },
+      { id: 'el-pl', title: '名詞複數', rules: [
+        '一般名詞加 -s：book → books，apple → apples',
+        '字尾是 s、x、sh、ch 加 -es：bus → buses，box → boxes，watch → watches',
+        '子音 ＋ y 結尾：去 y 加 -ies（baby → babies）；母音 ＋ y 結尾直接加 -s（boy → boys）',
+        '不規則：man → men，child → children，foot → feet，tooth → teeth；sheep、fish 單數和複數一樣',
+        '前面有 two 以上的數字，或 many、some 的時候，名詞要用複數'
+      ], qs: [
+        { stem: 'I have two ______ in my bag.', options: ['box', 'boxs', 'boxes'], answer: 2, why: 'box 字尾是 x，複數要加 -es，變成 boxes。' },
+        { stem: 'Look at the ______! They are so cute.', options: ['baby', 'babys', 'babies'], answer: 2, why: 'baby 是「子音 b ＋ y」結尾，去 y 加 -ies，變成 babies。後面的 They are 也提醒你是複數。' },
+        { stem: 'There are four ______ in the park.', options: ['boys', 'boies', 'boyes'], answer: 0, why: 'boy 是「母音 o ＋ y」結尾，直接加 -s，變成 boys。' },
+        { stem: 'Many ______ are playing in the yard.', options: ['child', 'childs', 'children'], answer: 2, why: 'child（小孩）是不規則變化，複數是 children，不能加 s。' },
+        { stem: 'We saw ten ______ on the farm.', options: ['sheep', 'sheeps', 'sheepes'], answer: 0, why: 'sheep（綿羊）單數和複數長得一樣，十隻也是 sheep，不用加 s。' }
+      ] },
+      { id: 'el-pron', title: '代名詞與所有格', rules: [
+        '放在動詞前面當主詞：I、you、he、she、it、we、they',
+        '放在動詞或介系詞（with、for、to）後面：me、you、him、her、it、us、them',
+        '後面接名詞的「…的」：my、your、his、her、its、our、their',
+        "後面不接名詞的「…的東西」：mine、yours、his、hers、ours、theirs（It's mine.）",
+        "its 是「牠的／它的」；it's 是 it is 的縮寫"
+      ], qs: [
+        { stem: 'This is Amy. ______ is my classmate.', options: ['She', 'Her', 'Hers'], answer: 0, why: '空格在句子最前面當主詞，Amy 是女生，用 She。' },
+        { stem: 'Ben is my friend. I often play with ______.', options: ['he', 'his', 'him'], answer: 2, why: 'with 是介系詞，後面要用 him。' },
+        { stem: 'We love ______ teacher. She is very kind.', options: ['our', 'we', 'us'], answer: 0, why: '空格後面接名詞 teacher，要用「我們的」our。' },
+        { stem: "Is this your pencil? — No, it isn't ______. It's Tom's.", options: ['my', 'mine', 'me'], answer: 1, why: '空格後面沒有名詞，要用 mine（我的東西）；my 後面一定要接名詞。' },
+        { stem: 'The cat is playing with ______ toy.', options: ["it's", 'it', 'its'], answer: 2, why: "「牠的」玩具用 its；it's 是 it is 的縮寫，放在這裡意思不對。" }
+      ] },
+      { id: 'el-3s', title: '第三人稱單數', rules: [
+        '主詞是 he、she、it 或一個人、一樣東西時，現在式的動詞要加 -s：He likes dogs.',
+        '字尾是 s、x、sh、ch、o 加 -es（go → goes，watch → watches）；子音 ＋ y 去 y 加 -ies（study → studies）',
+        'have 要變成 has',
+        "否定句和問句用 does，後面的動詞變回原形：She doesn't like milk. Does he play basketball?",
+        '常和 every day、usually、often、always 一起出現'
+      ], qs: [
+        { stem: 'My father ______ to work by bus every day.', options: ['go', 'goes', 'going'], answer: 1, why: 'My father（爸爸）是第三人稱單數，又是每天的習慣，go 要加 -es 變成 goes。' },
+        { stem: 'Lucy ______ a big brown dog.', options: ['has', 'have', 'haves'], answer: 0, why: '主詞 Lucy 是第三人稱單數，have 要變成 has。' },
+        { stem: '______ your brother like ice cream?', options: ['Do', 'Is', 'Does'], answer: 2, why: '主詞 your brother 是第三人稱單數，一般動詞 like 的問句用 Does 開頭。' },
+        { stem: "Kevin doesn't ______ milk.", options: ['drink', 'drinks', 'drinking'], answer: 0, why: "doesn't 後面的動詞要用原形 drink，不用再加 s。" },
+        { stem: 'My sister ______ English every night.', options: ['study', 'studys', 'studies'], answer: 2, why: 'study 是「子音 d ＋ y」結尾，第三人稱單數去 y 加 -ies，變成 studies。' }
+      ] },
+      { id: 'el-ing', title: '現在進行式', rules: [
+        '「現在正在做」：am／is／are ＋ 動詞-ing（I am reading. She is singing.）',
+        '一般動詞直接加 -ing：read → reading，play → playing',
+        '字尾是不發音的 e：去 e 加 -ing（write → writing，dance → dancing）',
+        '短母音 ＋ 一個子音結尾：重複字尾再加 -ing（run → running，swim → swimming，sit → sitting）',
+        '常和 now、Look!、Listen! 一起出現'
+      ], qs: [
+        { stem: 'Look! The children ______ in the pool.', options: ['swim', 'is swimming', 'are swimming'], answer: 2, why: 'Look! 表示「現在正在發生」；The children 是複數，用 are ＋ swimming。' },
+        { stem: 'Be quiet! The baby ______.', options: ['sleeps', 'is sleeping', 'are sleeping'], answer: 1, why: '嬰兒「現在正在睡覺」用現在進行式；The baby 是單數，be 動詞用 is。' },
+        { stem: 'I am ______ a letter to my grandma now.', options: ['write', 'writing', 'writeing'], answer: 1, why: 'write 字尾的 e 不發音，要去 e 再加 -ing，變成 writing。' },
+        { stem: "What ______ you doing? — I'm drawing a picture.", options: ['is', 'do', 'are'], answer: 2, why: '主詞是 you，現在進行式的問句用 are：What are you doing?' },
+        { stem: 'The boys are ______ on the playground.', options: ['running', 'runing', 'run'], answer: 0, why: 'run 是「短母音 u ＋ 子音 n」結尾，要重複 n 再加 -ing，變成 running。' }
+      ] },
+      { id: 'el-there', title: 'There is／There are', rules: [
+        '「某個地方有…」：There is ＋ 一個（單數）或不可數的東西；There are ＋ 兩個以上（複數）',
+        'milk、water、juice、rice 這些不可數名詞當單數，用 There is',
+        "否定句：There isn't any milk. There aren't any cookies.",
+        "問句：Is there a park near here? — Yes, there is. Are there any eggs? — No, there aren't.",
+        '「有」不要說成 There have 或 There has'
+      ], qs: [
+        { stem: 'There ______ a cat on the sofa.', options: ['is', 'are', 'have'], answer: 0, why: 'a cat（一隻貓）是單數，用 There is；「有」不能用 have。' },
+        { stem: 'There ______ many books in the library.', options: ['is', 'are', 'has'], answer: 1, why: 'many books（很多書）是複數，用 There are。' },
+        { stem: 'There ______ some milk in the glass.', options: ['is', 'are', 'have'], answer: 0, why: 'milk（牛奶）是不可數名詞，當單數，用 There is。' },
+        { stem: '______ there any eggs in the kitchen?', options: ['Is', 'Are', 'Do'], answer: 1, why: 'any eggs 是複數，問句用 Are there…？' },
+        { stem: "There ______ any students in the classroom now. They're all on the playground.", options: ["isn't", "aren't", "don't"], answer: 1, why: "students（學生們）是複數，否定句用 There aren't。" }
+      ] }
+    ] },
     { level: 'jh', cta: { book: 'CS-JH-EN-W01', text: '想在文章裡練這些文法：《國中英文時事素養克漏字 50 篇全真題本》50 篇時事短文，考時態、子句、花費動詞這些會考常見文法，每一題都有詳解。' }, topics: [
       { id: 'jh-pp', title: '現在完成式', rules: [
         '從過去持續到現在，或過去發生、影響到現在：have／has ＋ p.p.',

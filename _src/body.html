@@ -305,6 +305,10 @@
                 <button class="faq-q" type="button" aria-expanded="false"><span class="q">中譯英練習會幫我批改、打分數嗎？</span><span class="ic" aria-hidden="true"></span></button>
                 <div class="faq-a"><div><p>不打分數。它會檢查你有沒有寫到這句的關鍵字詞和句型（例如 not only…but also、時態），再附上「穩健寫法」和「進階寫法」兩種參考答案。同一個意思可以有很多種寫法，所以最後由你自己對照，選「寫對了」或「還要再練」；選「還要再練」的句子會收進錯題本。句子是琢學堂另外寫的加練，不是講義內容。<a href="#translate">打開中譯英練習</a></p></div></div>
               </div>
+              <div id="q-print-free" class="faq-item">
+                <button class="faq-q" type="button" aria-expanded="false"><span class="q">免費練習可以印出來寫嗎？</span><span class="ic" aria-hidden="true"></span></button>
+                <div class="faq-a"><div><p>可以。單字卡、克漏字、文法快測、會考加練、中譯英和錯題本都有「列印」按鈕，會排成 A4 學習單，題目在前、解答和解析印在最後，也可以存成 PDF。出處照實標示：取自講義的寫「取自《書名》」，另外編寫的寫「琢學堂免費加練」。<a href="#play-grammar">打開文法快測</a></p></div></div>
+              </div>
               <div id="q-no-sound" class="faq-item">
                 <button class="faq-q" type="button" aria-expanded="false"><span class="q">免費練習按了發音卻沒有聲音？</span><span class="ic" aria-hidden="true"></span></button>
                 <div class="faq-a"><div><p>發音用的是手機或電腦內建的英文語音，不需要下載任何東西。iPhone 請先關掉側邊的靜音開關並調高音量；電腦請確認瀏覽器沒有被設成靜音。少數瀏覽器不支援語音，這時可以改用「看中文選字」模式練習。單字卡標記「我會了」的紀錄只存在你自己的瀏覽器裡，不會上傳。</p></div></div>
@@ -624,7 +628,7 @@
         <button class="play-tab" type="button" role="tab" id="tabCards" aria-controls="panelCards" aria-selected="true"><b>單字卡</b><span>國小到高中</span></button>
         <button class="play-tab" type="button" role="tab" id="tabListen" aria-controls="panelListen" aria-selected="false" tabindex="-1"><b>聽音辨字</b><span>國小・國中</span></button>
         <button class="play-tab" type="button" role="tab" id="tabCloze" aria-controls="panelCloze" aria-selected="false" tabindex="-1"><b>克漏字挑戰</b><span>國小到高中</span></button>
-        <button class="play-tab" type="button" role="tab" id="tabGrammar" aria-controls="panelGrammar" aria-selected="false" tabindex="-1"><b>文法快測</b><span>國中・高中</span></button>
+        <button class="play-tab" type="button" role="tab" id="tabGrammar" aria-controls="panelGrammar" aria-selected="false" tabindex="-1"><b>文法快測</b><span>國小到高中</span></button>
         <button class="play-tab" type="button" role="tab" id="tabChecker" aria-controls="panelChecker" aria-selected="false" tabindex="-1"><b>寫作翻譯</b><span>作文・中譯英</span></button>
         <button class="play-tab" type="button" role="tab" id="tabSubj" aria-controls="panelSubj" aria-selected="false" tabindex="-1"><b>會考加練</b><span>數學・自然・地理</span></button>
         <button class="play-tab" type="button" role="tab" id="tabBook" aria-controls="panelBook" aria-selected="false" tabindex="-1"><b>錯題本</b><span>答錯自動收集</span></button>
@@ -771,6 +775,7 @@
               <div class="ls-choices" id="lsChoices"></div>
               <div class="ls-feedback" id="lsFeedback" aria-live="polite"></div>
               <div class="ls-actions"><button class="btn btn-solid" type="button" id="lsNext" hidden>下一題</button></div>
+              <p class="play-keys" aria-hidden="true">鍵盤也可以：按 1 或 2 選答案，Enter 下一題</p>
               <p class="ls-tip" id="lsTip">沒有聲音的話，手機請先關掉靜音，或改用「看中文選字」。</p>
             </div>
             <div class="play-end" id="lsEnd" hidden></div>
@@ -796,6 +801,7 @@
               <div class="cz-q" id="czQ" aria-live="polite"></div>
             </div>
             <div class="play-end" id="czEnd" hidden></div>
+            <div class="play-tools"><button class="btn btn-ghost play-print" type="button" id="czPrint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 9V4h10v5"/><rect x="4" y="9" width="16" height="7" rx="1.5"/><path d="M7 14h10v6H7z"/></svg>列印這篇（附解答，可存 PDF）</button></div>
             <div class="tool-cta play-cta" id="czCta" data-cta="CS-EL-EN-W01">
               <div data-cta-book></div>
               <p id="czCtaText" data-cta-text></p>
@@ -810,6 +816,7 @@
           <div class="play-panel" role="tabpanel" id="panelGrammar" aria-labelledby="tabGrammar" hidden>
             <div class="lv-row">
               <div class="seg" id="grLevel" role="group" aria-label="選擇程度"></div>
+              <p class="lv-src gr-src" id="grSrc">琢學堂免費加練</p>
               <p class="ls-status gr-status"><span class="mono" id="grRound"></span><span id="grScore"></span></p>
             </div>
             <div class="gr-topics" id="grTopics" role="group" aria-label="選擇文法主題"></div>
@@ -818,6 +825,7 @@
               <div class="cz-q gr-q" id="grQ" aria-live="polite"></div>
             </div>
             <div class="play-end" id="grEnd" hidden></div>
+            <div class="play-tools"><button class="btn btn-ghost play-print" type="button" id="grPrint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 9V4h10v5"/><rect x="4" y="9" width="16" height="7" rx="1.5"/><path d="M7 14h10v6H7z"/></svg>列印這個主題（附解答，可存 PDF）</button></div>
             <div class="tool-cta play-cta" id="grCta" data-cta="CS-JH-EN-W01">
               <div data-cta-book></div>
               <p data-cta-text></p>
@@ -864,6 +872,7 @@
           </div>
           <div class="cz-q sj-q" id="sjQ" aria-live="polite"></div>
           <div class="play-end" id="sjEnd" hidden></div>
+          <div class="play-tools"><button class="btn btn-ghost play-print" type="button" id="sjPrint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 9V4h10v5"/><rect x="4" y="9" width="16" height="7" rx="1.5"/><path d="M7 14h10v6H7z"/></svg>列印這一科（附解答，可存 PDF）</button></div>
           <div class="soon-cta" id="sjSoon" hidden><p data-soon-text></p><a class="btn btn-ghost" href="#" data-channel="line" data-alt="來信預約上架通知" data-alt-subject="預約上架通知" target="_blank" rel="noopener noreferrer">加入官方 LINE，上架通知我</a></div>
         </div>
 
@@ -884,6 +893,7 @@
             </div>
             <div class="tr-card" id="trCard"></div>
             <div class="play-end" id="trEnd" hidden></div>
+            <div class="play-tools"><button class="btn btn-ghost play-print" type="button" id="trPrint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 9V4h10v5"/><rect x="4" y="9" width="16" height="7" rx="1.5"/><path d="M7 14h10v6H7z"/></svg>列印這組句子（附參考答案，可存 PDF）</button></div>
             <div class="tool-cta play-cta" id="trCta" data-cta="CS-MS-EN-T01" hidden>
               <div data-cta-book></div>
               <p data-cta-text></p>
