@@ -197,7 +197,8 @@ var PLAY_DATA = {
   },
 
   // ── 克漏字挑戰 ────────────────────────────────────────────────────────
-  // answer 填 0 = A、1 = B、2 = C、3 = D；有 src 的取自講義，其餘是免費加練
+  // answer 填 0 = A、1 = B、2 = C、3 = D；有 src 的取自講義（照講義原樣），其餘是免費加練
+  // 免費加練的文章：正解位置要平均分配，不要集中在同一個字母（測試會檢查）
   cloze: [
     {
       id: 'el',
@@ -218,7 +219,7 @@ var PLAY_DATA = {
       bonusLabel: '小小博士挑戰',
       bonus: [
         { stem: 'Look! ______ five cute little rabbits playing in the grass.', options: ['It is', 'There are', 'There is'], answer: 1, why: '後面的數量是 five（五隻，複數），表示「有…」要用 There are。' },
-        { stem: 'In the forest, I see ______ big owl sitting in the tall tree.', options: ['a', 'an', 'two'], answer: 0, why: '空格後面緊接的是 big（子音 /b/ 開頭），不是直接接 owl，所以選 a。' },
+        { stem: 'In the forest, I see ______ big owl sitting in the tall tree.', options: ['a', 'an', 'two'], answer: 0, why: '空格後面緊接的是 big（子音 /b/ 開頭），不是直接接 owl，所以選 a。' }
       ],
     },
     {
@@ -231,15 +232,37 @@ var PLAY_DATA = {
       passage: 'Amy and her dad go to the night market {1} Friday nights. There {2} many food stands, and the air smells great. Amy loves stinky tofu, but her dad {3} like it at all. He says it smells too strong! {4} favorite snack is sweet potato balls.',
       vocab: 'night market 夜市｜food stand 小吃攤｜stinky tofu 臭豆腐｜strong（味道）很重｜sweet potato balls 地瓜球',
       questions: [
-        { options: ['in', 'on', 'at'], answer: 1, why: '星期幾、星期幾的晚上前面用 on：on Friday nights。' },
-        { options: ['is', 'are', 'am'], answer: 1, why: '後面的 many food stands（很多攤位）是複數，要用 There are。' },
-        { options: ["don't", "doesn't", "isn't"], answer: 1, why: '主詞 her dad 是第三人稱單數，like 是一般動詞，否定要用 doesn\'t。' },
-        { options: ['He', 'His', 'Him'], answer: 1, why: '名詞 favorite snack 前面要用所有格 His（他的）。' },
+        { options: ['on', 'in', 'at'], answer: 0, why: '星期幾、星期幾的晚上前面用 on：on Friday nights。' },
+        { options: ['is', 'am', 'are'], answer: 2, why: '後面的 many food stands（很多攤位）是複數，要用 There are。' },
+        { options: ["don't", "doesn't", "isn't"], answer: 1, why: "主詞 her dad 是第三人稱單數，like 是一般動詞，否定要用 doesn't。" },
+        { options: ['He', 'Him', 'His'], answer: 2, why: '名詞 favorite snack 前面要用所有格 His（他的）。' },
       ],
       bonusLabel: '小小博士挑戰',
       bonus: [
-        { stem: 'My mom ______ a cup of bubble tea every morning.', options: ['drink', 'drinks', 'drinking'], answer: 1, why: 'every morning（每天早上）是習慣，用現在式；主詞 My mom 是第三人稱單數，動詞加 s → drinks。' },
-        { stem: 'Look! The children ______ in the park now.', options: ['play', 'are playing', 'plays'], answer: 1, why: 'Look! 和 now 表示「正在」，用現在進行式 are playing。' },
+        { stem: 'My mom ______ a cup of bubble tea every morning.', options: ['drinks', 'drink', 'drinking'], answer: 0, why: 'every morning（每天早上）是習慣，用現在式；主詞 My mom 是第三人稱單數，動詞加 s → drinks。' },
+        { stem: 'Look! The children ______ in the park now.', options: ['play', 'plays', 'are playing'], answer: 2, why: 'Look! 和 now 表示「正在」，用現在進行式 are playing。' }
+      ],
+      cta: '想練更多：《國小英文知識素養特訓｜克漏字 50 篇全真題本》全書 50 篇、220 題，每一題都有詳解。',
+    },
+    {
+      id: 'el3',
+      level: 'el',
+      book: 'CS-EL-EN-W01',
+      tag: '免費加練',
+      title: '運動會',
+      en: 'Sports Day',
+      passage: 'Today is Sports Day at our school. Everyone {1} very excited. My class is in the relay race, and I am the last runner. When the race starts, my classmates run {2} fast as they can. Then it is my turn. I take the baton and run to the finish line. We win first place! My teacher {3} us a big smile, and all of us shout, "Hooray!" I will never forget {4} wonderful day.',
+      vocab: 'Sports Day 運動會｜relay race 大隊接力｜baton 接力棒｜finish line 終點線｜first place 第一名',
+      questions: [
+        { options: ['is', 'are', 'am'], answer: 0, why: 'everyone（每個人）雖然指很多人，文法上當單數，be 動詞用 is。' },
+        { options: ['so', 'than', 'as'], answer: 2, why: 'as ＋ 副詞 ＋ as one can 是「盡可能地…」：run as fast as they can（盡全力快跑）。' },
+        { options: ['give', 'gives', 'giving'], answer: 1, why: '主詞 My teacher 是第三人稱單數，現在式的動詞要加 s → gives。' },
+        { options: ['this', 'these', 'those'], answer: 0, why: 'day 是單數，用 this（這個）；these、those 後面要接複數名詞。' },
+      ],
+      bonusLabel: '小小博士挑戰',
+      bonus: [
+        { stem: 'My brother can ______ very fast. He is the best runner in his class.', options: ['runs', 'running', 'run'], answer: 2, why: 'can 後面接原形動詞 → can run。' },
+        { stem: 'We ______ the relay race last year, too.', options: ['win', 'won', 'wins'], answer: 1, why: 'last year（去年）是過去，用過去式；win 是不規則動詞，過去式是 won。' }
       ],
       cta: '想練更多：《國小英文知識素養特訓｜克漏字 50 篇全真題本》全書 50 篇、220 題，每一題都有詳解。',
     },
@@ -262,7 +285,7 @@ var PLAY_DATA = {
       bonusLabel: 'A++ 魔王挑戰',
       bonus: [
         { stem: 'My brother wants to know if the new AI robot ______ on sale next month. If it ______, he will save money to buy one.', options: ['is ; will be', 'will be ; is', 'will be ; will be', 'was ; is'], answer: 1, why: '第一格的 if 接在 know 後面，是「是否」，配 next month 用未來式 will be；第二格的 if 是「如果」，條件子句用現在式 is 代替未來。' },
-        { stem: 'Before the police caught the scammer last night, he ______ more than twenty people online.', options: ['cheats', 'cheated', 'has cheated', 'had cheated'], answer: 3, why: '「騙了二十多人」發生在「被抓」之前，是過去的過去，用過去完成式 had cheated。' },
+        { stem: 'Before the police caught the scammer last night, he ______ more than twenty people online.', options: ['cheats', 'cheated', 'has cheated', 'had cheated'], answer: 3, why: '「騙了二十多人」發生在「被抓」之前，是過去的過去，用過去完成式 had cheated。' }
       ],
     },
     {
@@ -275,15 +298,37 @@ var PLAY_DATA = {
       passage: 'In many cities, stores no longer give out free plastic bags. At first, a lot of people {1} the new rule because they had to pay for every bag. But after a few months, more and more people started {2} their own bags and cups. Some coffee shops even give a discount to customers {3} bring their own cups. Small changes like these may not seem important, {4} they can make a big difference to our planet.',
       vocab: 'give out 發放｜rule 規定｜discount 折扣｜customer 顧客｜make a difference 帶來改變｜planet 星球',
       questions: [
-        { options: ['complained about', 'agreed with', 'looked for', 'paid for'], answer: 0, why: '後面說「因為每個袋子都要付錢」，可見大家一開始是在抱怨（complained about）這個規定。' },
-        { options: ['bring', 'brought', 'bringing', 'to bringing'], answer: 2, why: 'start 後面接 V-ing 或 to V 都可以；選項裡只有 bringing 正確（to bringing 是錯的）。' },
-        { options: ['who', 'which', 'whose', 'what'], answer: 0, why: '先行詞 customers 是人，在子句裡當主詞，用 who（也可以用 that）。' },
-        { options: ['so', 'but', 'because', 'if'], answer: 1, why: '前後語意相反（看起來不重要 ↔ 卻能帶來很大的改變），用 but。' },
+        { options: ['agreed with', 'looked for', 'complained about', 'paid for'], answer: 2, why: '後面說「因為每個袋子都要付錢」，可見大家一開始是在抱怨（complained about）這個規定。' },
+        { options: ['bring', 'brought', 'to bringing', 'bringing'], answer: 3, why: 'start 後面接 V-ing 或 to V 都可以；選項裡只有 bringing 正確（to bringing 是錯的）。' },
+        { options: ['which', 'who', 'whose', 'what'], answer: 1, why: '先行詞 customers 是人，在子句裡當主詞，用 who（也可以用 that）。' },
+        { options: ['but', 'so', 'because', 'if'], answer: 0, why: '前後語意相反（看起來不重要 ↔ 卻能帶來很大的改變），用 but。' },
       ],
       bonusLabel: 'A++ 魔王挑戰',
       bonus: [
-        { stem: 'The more you practice, ______ you will become.', options: ['the good', 'the better', 'better', 'the best'], answer: 1, why: '「越…就越…」的句型是 The ＋ 比較級…, the ＋ 比較級…，所以用 the better。' },
-        { stem: 'I have never seen ______ beautiful sunset before.', options: ['so', 'such', 'such a', 'so a'], answer: 2, why: 'such ＋ a ＋ 形容詞 ＋ 單數名詞（such a beautiful sunset）；so 的寫法是 so beautiful a sunset。' },
+        { stem: 'The more you practice, ______ you will become.', options: ['the good', 'better', 'the best', 'the better'], answer: 3, why: '「越…就越…」的句型是 The ＋ 比較級…, the ＋ 比較級…，所以用 the better。' },
+        { stem: 'I have never seen ______ beautiful sunset before.', options: ['such a', 'so', 'such', 'so a'], answer: 0, why: 'such ＋ a ＋ 形容詞 ＋ 單數名詞（such a beautiful sunset）；so 的寫法是 so beautiful a sunset。' }
+      ],
+      cta: '想練更多：《國中英文時事素養克漏字 50 篇全真題本》全書 50 篇、220 題，每一題都有詳解。',
+    },
+    {
+      id: 'jh3',
+      level: 'jh',
+      book: 'CS-JH-EN-W01',
+      tag: '免費加練',
+      title: '流浪動物之家',
+      en: 'Helping at an Animal Shelter',
+      passage: 'Last summer, Ken volunteered at an animal shelter near his home. He {1} there every Saturday morning to clean the cages and walk the dogs. At first, some of the dogs were afraid of people {2} they had been hurt before. But Ken was patient. He talked to them softly and gave them treats. After a few weeks, a shy dog named Lucky finally {3} Ken touch its head. Ken says the experience taught him a lot. "Taking care of animals isn\'t easy," he says, "but seeing them {4} happily with other dogs makes it all worth it."',
+      vocab: 'volunteer 當志工｜animal shelter 動物收容所｜cage 籠子｜patient 有耐心的｜treat 給動物的零食｜worth it 值得',
+      questions: [
+        { options: ['goes', 'went', 'has gone', 'will go'], answer: 1, why: 'Last summer（去年夏天）是過去的事，每個星期六都去也是過去的習慣，用過去式 went。' },
+        { options: ['although', 'unless', 'because', 'so'], answer: 2, why: '狗怕人的「原因」是以前受過傷，用 because（因為）。' },
+        { options: ['let', 'allowed', 'wanted', 'asked'], answer: 0, why: '使役動詞 let ＋ 受詞 ＋ 原形動詞 → let Ken touch；allowed、wanted、asked 後面都要接 to V（allowed Ken to touch）。' },
+        { options: ['to play', 'played', 'plays', 'play'], answer: 3, why: '感官動詞 see ＋ 受詞 ＋ 原形動詞（或 V-ing）→ seeing them play（看到牠們玩）。' },
+      ],
+      bonusLabel: 'A++ 魔王挑戰',
+      bonus: [
+        { stem: 'Ken spends two hours ______ the dogs every Saturday.', options: ['walk', 'to walk', 'walking', 'walked'], answer: 2, why: '人 ＋ spend ＋ 時間 ＋ V-ing → spends two hours walking the dogs。' },
+        { stem: 'The dog ______ Ken found in the park last week now has a new home.', options: ['who', 'which', 'whose', 'what'], answer: 1, why: '先行詞 the dog 是動物，在子句裡當 found 的受詞，用 which（也可以用 that 或省略）。' }
       ],
       cta: '想練更多：《國中英文時事素養克漏字 50 篇全真題本》全書 50 篇、220 題，每一題都有詳解。',
     },
@@ -295,18 +340,18 @@ var PLAY_DATA = {
       title: '睡飽才記得住',
       en: 'Sleep and Memory',
       passage: "Many students believe that staying up late to study {1} the best way to {2} for an exam. However, scientists have found that sleep plays a key role in learning. While we are asleep, the brain {3} the information we took in during the day and stores it as long-term memory. That is why students who give up sleep often find it harder to {4} what they have studied. In other words, a good night's sleep is not a waste of time; {5}, it is part of the learning process itself.",
-      vocab: 'stay up late 熬夜｜play a key role in 在…扮演關鍵角色｜take in 吸收｜long-term memory 長期記憶｜a good night\'s sleep 一夜好眠',
+      vocab: "stay up late 熬夜｜play a key role in 在…扮演關鍵角色｜take in 吸收｜long-term memory 長期記憶｜a good night's sleep 一夜好眠",
       questions: [
-        { options: ['is', 'are', 'being', 'to be'], answer: 0, why: '動名詞片語 staying up late to study 當主詞，視為單數，動詞用 is。' },
-        { options: ['prepare', 'apply', 'compete', 'account'], answer: 0, why: 'prepare for an exam（準備考試）。apply for 申請、compete for 爭取、account for 說明；占（比例），放進去都不通。' },
-        { options: ['ignores', 'organizes', 'deletes', 'invents'], answer: 1, why: '後面說大腦把資訊「存成長期記憶」，所以要先整理（organizes）；ignore 忽略、delete 刪除、invent 發明都說不通。' },
+        { options: ['are', 'is', 'being', 'to be'], answer: 1, why: '動名詞片語 staying up late to study 當主詞，視為單數，動詞用 is。' },
+        { options: ['apply', 'compete', 'account', 'prepare'], answer: 3, why: 'prepare for an exam（準備考試）。apply for 申請、compete for 爭取、account for 說明；占（比例），放進去都不通。' },
+        { options: ['ignores', 'deletes', 'organizes', 'invents'], answer: 2, why: '後面說大腦把資訊「存成長期記憶」，所以要先整理（organizes）；ignore 忽略、delete 刪除、invent 發明都說不通。' },
         { options: ['recall', 'reject', 'remove', 'reveal'], answer: 0, why: 'recall 是「回想起」。少睡的人比較難想起讀過的內容；reject 拒絕、remove 移除、reveal 揭露都不合。' },
-        { options: ['on the contrary', 'for example', 'as a result', 'by the way'], answer: 0, why: '前面先否定「不是浪費時間」，後面提出相反的正確說法，用 on the contrary（相反地）。' },
+        { options: ['for example', 'as a result', 'on the contrary', 'by the way'], answer: 2, why: '前面先否定「不是浪費時間」，後面提出相反的正確說法，用 on the contrary（相反地）。' },
       ],
       bonusLabel: '學測挑戰',
       bonus: [
-        { stem: 'Not until I got home ______ that I had left my phone at school.', options: ['I realized', 'did I realize', 'I did realize', 'realized I'], answer: 1, why: 'Not until 放句首，主要子句要倒裝：助動詞 did ＋ 主詞 I ＋ 原形動詞 realize。' },
-        { stem: 'Had I known the answer, I ______ you.', options: ['will tell', 'would tell', 'would have told', 'had told'], answer: 2, why: 'Had I known ＝ If I had known，是與過去事實相反，主要子句用 would have ＋ p.p.，所以是 would have told。' },
+        { stem: 'Not until I got home ______ that I had left my phone at school.', options: ['I realized', 'I did realize', 'realized I', 'did I realize'], answer: 3, why: 'Not until 放句首，主要子句要倒裝：助動詞 did ＋ 主詞 I ＋ 原形動詞 realize。' },
+        { stem: 'Had I known the answer, I ______ you.', options: ['would have told', 'will tell', 'would tell', 'had told'], answer: 0, why: 'Had I known ＝ If I had known，是與過去事實相反，主要子句用 would have ＋ p.p.，所以是 would have told。' }
       ],
       cta: '學測克漏字之外，作文也可以一起顧好：《國高中英文寫作分級實戰講義》每個題目都有國中、高中、進階三個程度的範文對照。',
     },
@@ -320,25 +365,49 @@ var PLAY_DATA = {
       passage: 'Most people want to change their lives, but few succeed. One reason is that they set goals that are too {1}. Instead of trying to change everything at once, many experts suggest {2} with tiny habits, such as reading one page a day. Such small actions may seem {3}, but they add up over time. Once a habit becomes part of your daily routine, you no longer need much willpower to {4}. {5} you keep going, the results will surprise you.',
       vocab: 'set a goal 設定目標｜at once 一次｜add up 累積起來｜daily routine 日常作息｜willpower 意志力',
       questions: [
-        { options: ['ambitious', 'ordinary', 'flexible', 'accurate'], answer: 0, why: '後面說「不要想一次改變所有事」，可見問題出在目標太遠大（ambitious）；ordinary 普通的、flexible 有彈性的、accurate 精確的都不合。' },
-        { options: ['start', 'to start', 'starting', 'started'], answer: 2, why: 'suggest 後面接 V-ing（或 that 子句），不接 to V，所以用 starting。' },
-        { options: ['insignificant', 'dangerous', 'expensive', 'complicated'], answer: 0, why: '「看起來微不足道（insignificant），但會慢慢累積」，前後才形成對比。' },
-        { options: ['keep up it', 'keep it up', 'keep it off', 'keep off it'], answer: 1, why: '片語動詞 keep up（持續下去）的受詞是代名詞時要放中間：keep it up；keep it off、keep off it 意思不對。' },
-        { options: ['As long as', 'Even though', 'Unless', 'In case'], answer: 0, why: '「只要（As long as）持續下去，成果就會讓你驚喜」；Even though 雖然、Unless 除非、In case 以防，都不合語意。' },
+        { options: ['ordinary', 'flexible', 'accurate', 'ambitious'], answer: 3, why: '後面說「不要想一次改變所有事」，可見問題出在目標太遠大（ambitious）；ordinary 普通的、flexible 有彈性的、accurate 精確的都不合。' },
+        { options: ['start', 'starting', 'to start', 'started'], answer: 1, why: 'suggest 後面接 V-ing（或 that 子句），不接 to V，所以用 starting。' },
+        { options: ['dangerous', 'expensive', 'insignificant', 'complicated'], answer: 2, why: '「看起來微不足道（insignificant），但會慢慢累積」，前後才形成對比。' },
+        { options: ['keep it up', 'keep up it', 'keep it off', 'keep off it'], answer: 0, why: '片語動詞 keep up（持續下去）的受詞是代名詞時要放中間：keep it up；keep it off、keep off it 意思不對。' },
+        { options: ['Even though', 'As long as', 'Unless', 'In case'], answer: 1, why: '「只要（As long as）持續下去，成果就會讓你驚喜」；Even though 雖然、Unless 除非、In case 以防，都不合語意。' },
       ],
       bonusLabel: '學測挑戰',
       bonus: [
-        { stem: 'The teacher demanded that every student ______ the report by Friday.', options: ['hands in', 'hand in', 'handed in', 'will hand in'], answer: 1, why: 'demand（要求）後面的 that 子句用（should ＋）原形動詞，所以是 hand in。' },
-        { stem: 'It was my grandmother ______ taught me how to cook.', options: ['which', 'who', 'what', 'whom'], answer: 1, why: '這是強調句 It was … who／that …；被強調的是人，又在子句裡當主詞，用 who（也可以用 that）。' },
+        { stem: 'The teacher demanded that every student ______ the report by Friday.', options: ['hands in', 'handed in', 'hand in', 'will hand in'], answer: 2, why: 'demand（要求）後面的 that 子句用（should ＋）原形動詞，所以是 hand in。' },
+        { stem: 'It was my grandmother ______ taught me how to cook.', options: ['who', 'which', 'what', 'whom'], answer: 0, why: '這是強調句 It was … who／that …；被強調的是人，又在子句裡當主詞，用 who（也可以用 that）。' }
+      ],
+      cta: '學測克漏字之外，作文也可以一起顧好：《國高中英文寫作分級實戰講義》每個題目都有國中、高中、進階三個程度的範文對照。',
+    },
+    {
+      id: 'sh3',
+      level: 'sh',
+      book: 'CS-MS-EN-T01',
+      tag: '免費加練',
+      title: '快時尚的代價',
+      en: 'The Cost of Fast Fashion',
+      passage: 'Thanks to fast fashion, we can buy trendy clothes at surprisingly low prices. However, this convenience {1} a heavy price for the environment. Producing a single cotton T-shirt can take about 2,700 liters of water, and many cheap garments are {2} after being worn only a few times. To make matters worse, most of these clothes end up in landfills, {3} they may take decades to break down. Some brands now encourage customers to return old clothes for recycling, but critics argue that this does little to {4} the real problem: we simply buy too much. Perhaps the most effective solution is also the simplest one: buy less, choose well, and make our clothes {5}.',
+      vocab: 'trendy 時髦的｜convenience 便利｜garment 衣物｜landfill 垃圾掩埋場｜break down 分解｜critic 批評者',
+      questions: [
+        { options: ['results from', 'depends on', 'comes at', 'takes over'], answer: 2, why: '「付出很大的代價」是 come at a heavy price；result from 由…造成、depend on 依賴、take over 接管，放進去都說不通。' },
+        { options: ['given up', 'thrown away', 'put off', 'taken in'], answer: 1, why: '衣服穿沒幾次就被「丟掉」：throw away 的被動 are thrown away；give up 放棄、put off 延期、take in 吸收或收留。' },
+        { options: ['which', 'when', 'that', 'where'], answer: 3, why: '先行詞 landfills 是地點，後面的 they may take decades to break down 是完整的句子，用關係副詞 where；逗號後面不能用 that。' },
+        { options: ['address', 'ignore', 'create', 'admire'], answer: 0, why: 'address the problem 是「處理問題」；ignore 忽略、create 製造、admire 欣賞，都不合「這樣做沒什麼用」的語意。' },
+        { options: ['lasting', 'last', 'to last', 'lasted'], answer: 1, why: '使役動詞 make ＋ 受詞 ＋ 原形動詞 → make our clothes last（讓衣服穿得久）；last 在這裡是動詞「持續」。' },
+      ],
+      bonusLabel: '學測挑戰',
+      bonus: [
+        { stem: 'The number of shoppers who buy second-hand clothes ______ growing.', options: ['are', 'have', 'is', 'were'], answer: 2, why: 'The number of ＋ 複數名詞 是「…的數量」，主詞是 number，用單數 is；A number of（很多）才用複數。' },
+        { stem: 'If people ______ fewer clothes, there would be less waste.', options: ['buy', 'will buy', 'had bought', 'bought'], answer: 3, why: '主要子句是 there would be，表示和現在事實相反的假設，if 子句用過去式 bought。' }
       ],
       cta: '學測克漏字之外，作文也可以一起顧好：《國高中英文寫作分級實戰講義》每個題目都有國中、高中、進階三個程度的範文對照。',
     },
   ],
 
   // ── 文法快測 ──────────────────────────────────────────────────────────
-  // 每個主題：rules 是文法小抄（一行一點），qs 是 5 題四選一（answer 0 = A … 3 = D）
+  // 每個主題：rules 是文法小抄（一行一點），qs 是 8 題（國小三選一，國中、高中四選一；answer 0 = A … 3 = D）
+  // 正解位置要平均分配：同一個程度裡 A、B、C、D 出現的次數差不多（測試會檢查）
   grammar: [
-    // v42 國小文法：琢學堂免費加練（不是講義內容），三選一
+    // 國小：琢學堂免費加練（不是講義內容），三選一
     { level: 'el', cta: { book: 'CS-EL-EN-W01', text: '想在短文裡練這些文法：《國小英文知識素養特訓｜克漏字 50 篇全真題本》50 篇動物、美食、自然主題的短文，練 be 動詞、時態、介系詞這些國小必考文法，每一題都有白話詳解。' }, topics: [
       { id: 'el-be', title: 'be 動詞', rules: [
         'I 用 am；you 和複數（we、they、two cats）用 are；he、she、it 和單數名詞用 is',
@@ -346,24 +415,30 @@ var PLAY_DATA = {
         "否定句在 be 動詞後面加 not：She is not (isn't) tired.",
         '問句把 be 動詞放到最前面：Are you a student? — Yes, I am.'
       ], qs: [
-        { stem: 'My sister ______ ten years old.', options: ['am', 'is', 'are'], answer: 1, why: '主詞 My sister（我姐姐）是單數的「她」，be 動詞用 is。' },
-        { stem: 'Tom and I ______ good friends.', options: ['am', 'is', 'are'], answer: 2, why: 'Tom and I 是兩個人（等於 we），複數要用 are。不要被最後的 I 騙了選 am。' },
-        { stem: '______ your parents at home now?', options: ['Are', 'Is', 'Am'], answer: 0, why: '主詞 your parents（你的爸媽）是複數，問句把 Are 放在最前面。' },
-        { stem: "I ______ hungry. Let's eat lunch.", options: ['am', 'is', 'are'], answer: 0, why: '主詞是 I，be 動詞固定用 am。' },
-        { stem: "The cat ______ under the table. It isn't on the bed.", options: ['am', 'are', 'is'], answer: 2, why: "The cat（那隻貓）是單數，be 動詞用 is；後面的 It isn't 也是單數。" }
+        { stem: 'My sister ______ ten years old.', options: ['am', 'is', 'are'], answer: 1, why: '主詞 My sister（我姐姐）是一個人，等於 she，be 動詞用 is。am 只配 I，are 配 you 和複數。' },
+        { stem: 'Tom and I ______ good friends.', options: ['am', 'is', 'are'], answer: 2, why: 'Tom and I 是兩個人（等於 we），複數用 are。不要被後面的 I 騙了選 am。' },
+        { stem: '______ your parents at home now?', options: ['Are', 'Is', 'Am'], answer: 0, why: '主詞 your parents（你的爸媽）是複數，問句把 Are 放到最前面。' },
+        { stem: "I ______ hungry. Let's eat lunch.", options: ['is', 'am', 'are'], answer: 1, why: '主詞是 I，be 動詞固定用 am。' },
+        { stem: "The cat ______ under the table. It isn't on the bed.", options: ['am', 'are', 'is'], answer: 2, why: "The cat（那隻貓）是單數，be 動詞用 is；後面的 It isn't 也是單數。" },
+        { stem: '______ this your eraser? — Yes, it is.', options: ['Am', 'Are', 'Is'], answer: 2, why: '主詞 this（這個）是單數，問句用 Is 開頭；回答 Yes, it is. 也是 is。' },
+        { stem: 'My new shoes ______ white and blue.', options: ['is', 'are', 'am'], answer: 1, why: 'shoes（鞋子）是複數，be 動詞用 are；前面的 My new 不會改變單複數。' },
+        { stem: 'Ben ______ at school today. He is sick at home.', options: ["isn't", "aren't", 'am not'], answer: 0, why: "主詞 Ben 是單數，否定用 is not（isn't）；aren't 配複數，am not 只配 I。" }
       ] },
       { id: 'el-pl', title: '名詞複數', rules: [
         '一般名詞加 -s：book → books，apple → apples',
         '字尾是 s、x、sh、ch 加 -es：bus → buses，box → boxes，watch → watches',
         '子音 ＋ y 結尾：去 y 加 -ies（baby → babies）；母音 ＋ y 結尾直接加 -s（boy → boys）',
-        '不規則：man → men，child → children，foot → feet，tooth → teeth；sheep、fish 單數和複數一樣',
+        '不規則：man → men，woman → women，child → children，foot → feet，tooth → teeth；sheep、fish 單數和複數一樣',
         '前面有 two 以上的數字，或 many、some 的時候，名詞要用複數'
       ], qs: [
-        { stem: 'I have two ______ in my bag.', options: ['box', 'boxs', 'boxes'], answer: 2, why: 'box 字尾是 x，複數要加 -es，變成 boxes。' },
-        { stem: 'Look at the ______! They are so cute.', options: ['baby', 'babys', 'babies'], answer: 2, why: 'baby 是「子音 b ＋ y」結尾，去 y 加 -ies，變成 babies。後面的 They are 也提醒你是複數。' },
-        { stem: 'There are four ______ in the park.', options: ['boys', 'boies', 'boyes'], answer: 0, why: 'boy 是「母音 o ＋ y」結尾，直接加 -s，變成 boys。' },
+        { stem: 'I have two ______ in my bag.', options: ['box', 'boxs', 'boxes'], answer: 2, why: 'box 字尾是 x，複數要加 -es → boxes；boxs 是常見的錯誤拼法。' },
+        { stem: 'Look at the ______! They are so cute.', options: ['baby', 'babys', 'babies'], answer: 2, why: 'baby 是「子音 b ＋ y」結尾，去 y 加 -ies → babies；後面的 They are 也提醒你是複數。' },
+        { stem: 'There are four ______ in the park.', options: ['boys', 'boies', 'boyes'], answer: 0, why: 'boy 是「母音 o ＋ y」結尾，直接加 -s → boys，y 不用改。' },
         { stem: 'Many ______ are playing in the yard.', options: ['child', 'childs', 'children'], answer: 2, why: 'child（小孩）是不規則變化，複數是 children，不能加 s。' },
-        { stem: 'We saw ten ______ on the farm.', options: ['sheep', 'sheeps', 'sheepes'], answer: 0, why: 'sheep（綿羊）單數和複數長得一樣，十隻也是 sheep，不用加 s。' }
+        { stem: 'We saw ten ______ on the farm.', options: ['sheeps', 'sheep', 'sheepes'], answer: 1, why: 'sheep（綿羊）單數和複數一樣，十隻也是 sheep，不用加 s。' },
+        { stem: 'My grandpa has three ______.', options: ['watch', 'watches', 'watchs'], answer: 1, why: 'watch（手錶）字尾是 ch，複數要加 -es → watches。' },
+        { stem: 'Two ______ are talking at the door.', options: ['woman', 'women', 'womans'], answer: 1, why: 'woman 的複數是不規則的 women（a 改成 e），不能加 s。' },
+        { stem: 'Brush your ______ before you go to bed.', options: ['teeth', 'tooth', 'tooths'], answer: 0, why: '刷牙要刷「很多顆牙」，tooth 的複數是不規則的 teeth。' }
       ] },
       { id: 'el-pron', title: '代名詞與所有格', rules: [
         '放在動詞前面當主詞：I、you、he、she、it、we、they',
@@ -372,11 +447,14 @@ var PLAY_DATA = {
         "後面不接名詞的「…的東西」：mine、yours、his、hers、ours、theirs（It's mine.）",
         "its 是「牠的／它的」；it's 是 it is 的縮寫"
       ], qs: [
-        { stem: 'This is Amy. ______ is my classmate.', options: ['She', 'Her', 'Hers'], answer: 0, why: '空格在句子最前面當主詞，Amy 是女生，用 She。' },
-        { stem: 'Ben is my friend. I often play with ______.', options: ['he', 'his', 'him'], answer: 2, why: 'with 是介系詞，後面要用 him。' },
+        { stem: 'This is Amy. ______ is my classmate.', options: ['She', 'Her', 'Hers'], answer: 0, why: '空格在句子最前面當主詞，Amy 是女生，用 She；Her 後面要接名詞，或放在動詞後面。' },
+        { stem: 'Ben is my friend. I often play with ______.', options: ['he', 'his', 'him'], answer: 2, why: 'with 是介系詞，後面要用 him；he 是當主詞用的，his 是「他的」。' },
         { stem: 'We love ______ teacher. She is very kind.', options: ['our', 'we', 'us'], answer: 0, why: '空格後面接名詞 teacher，要用「我們的」our。' },
         { stem: "Is this your pencil? — No, it isn't ______. It's Tom's.", options: ['my', 'mine', 'me'], answer: 1, why: '空格後面沒有名詞，要用 mine（我的東西）；my 後面一定要接名詞。' },
-        { stem: 'The cat is playing with ______ toy.', options: ["it's", 'it', 'its'], answer: 2, why: "「牠的」玩具用 its；it's 是 it is 的縮寫，放在這裡意思不對。" }
+        { stem: 'The cat is playing with ______ toy.', options: ["it's", 'it', 'its'], answer: 2, why: "「牠的」玩具用 its；it's 是 it is 的縮寫，放在這裡意思不對。" },
+        { stem: 'Mr. Lin is our teacher. He teaches ______ English.', options: ['we', 'our', 'us'], answer: 2, why: '動詞 teaches 後面要用 us（我們）；we 是當主詞用的，our 後面要接名詞。' },
+        { stem: 'Lucy and Jim are my friends. ______ live near my house.', options: ['They', 'Them', 'Their'], answer: 0, why: '空格在動詞 live 前面當主詞，指 Lucy 和 Jim 兩個人，用 They。' },
+        { stem: "This bag isn't mine. It's ______. Lucy left it here.", options: ['her', 'hers', 'she'], answer: 1, why: '空格後面沒有名詞，「她的東西」用 hers；her 後面要接名詞（her bag）。' }
       ] },
       { id: 'el-3s', title: '第三人稱單數', rules: [
         '主詞是 he、she、it 或一個人、一樣東西時，現在式的動詞要加 -s：He likes dogs.',
@@ -385,11 +463,14 @@ var PLAY_DATA = {
         "否定句和問句用 does，後面的動詞變回原形：She doesn't like milk. Does he play basketball?",
         '常和 every day、usually、often、always 一起出現'
       ], qs: [
-        { stem: 'My father ______ to work by bus every day.', options: ['go', 'goes', 'going'], answer: 1, why: 'My father（爸爸）是第三人稱單數，又是每天的習慣，go 要加 -es 變成 goes。' },
-        { stem: 'Lucy ______ a big brown dog.', options: ['has', 'have', 'haves'], answer: 0, why: '主詞 Lucy 是第三人稱單數，have 要變成 has。' },
-        { stem: '______ your brother like ice cream?', options: ['Do', 'Is', 'Does'], answer: 2, why: '主詞 your brother 是第三人稱單數，一般動詞 like 的問句用 Does 開頭。' },
-        { stem: "Kevin doesn't ______ milk.", options: ['drink', 'drinks', 'drinking'], answer: 0, why: "doesn't 後面的動詞要用原形 drink，不用再加 s。" },
-        { stem: 'My sister ______ English every night.', options: ['study', 'studys', 'studies'], answer: 2, why: 'study 是「子音 d ＋ y」結尾，第三人稱單數去 y 加 -ies，變成 studies。' }
+        { stem: 'My father ______ to work by bus every day.', options: ['go', 'goes', 'going'], answer: 1, why: 'My father（爸爸）是第三人稱單數，又是每天的習慣，go 要加 -es → goes。' },
+        { stem: 'Lucy ______ a big brown dog.', options: ['has', 'have', 'haves'], answer: 0, why: '主詞 Lucy 是第三人稱單數，have 要變成 has（沒有 haves 這個字）。' },
+        { stem: '______ your brother like ice cream?', options: ['Do', 'Is', 'Does'], answer: 2, why: '主詞 your brother 是第三人稱單數，一般動詞 like 的問句用 Does 開頭；Is 後面不能直接接 like。' },
+        { stem: "Kevin doesn't ______ milk.", options: ['drinks', 'drink', 'drinking'], answer: 1, why: "doesn't 後面的動詞要用原形 drink，不用再加 s。" },
+        { stem: 'My sister ______ English every night.', options: ['study', 'studys', 'studies'], answer: 2, why: 'study 是「子音 d ＋ y」結尾，第三人稱單數去 y 加 -ies → studies。' },
+        { stem: 'Our teacher ______ the news on TV every evening.', options: ['watch', 'watches', 'watchs'], answer: 1, why: '主詞 Our teacher 是第三人稱單數，watch 字尾是 ch，要加 -es → watches。' },
+        { stem: 'My friends ______ basketball after school.', options: ['play', 'plays', 'playing'], answer: 0, why: '主詞 My friends 是複數，不是第三人稱單數，動詞用原形 play。' },
+        { stem: 'Does Amy ______ to school by bike? — Yes, she does.', options: ['goes', 'going', 'go'], answer: 2, why: '問句已經用了 Does，後面的動詞要變回原形 go。' }
       ] },
       { id: 'el-ing', title: '現在進行式', rules: [
         '「現在正在做」：am／is／are ＋ 動詞-ing（I am reading. She is singing.）',
@@ -398,65 +479,85 @@ var PLAY_DATA = {
         '短母音 ＋ 一個子音結尾：重複字尾再加 -ing（run → running，swim → swimming，sit → sitting）',
         '常和 now、Look!、Listen! 一起出現'
       ], qs: [
-        { stem: 'Look! The children ______ in the pool.', options: ['swim', 'is swimming', 'are swimming'], answer: 2, why: 'Look! 表示「現在正在發生」；The children 是複數，用 are ＋ swimming。' },
-        { stem: 'Be quiet! The baby ______.', options: ['sleeps', 'is sleeping', 'are sleeping'], answer: 1, why: '嬰兒「現在正在睡覺」用現在進行式；The baby 是單數，be 動詞用 is。' },
-        { stem: 'I am ______ a letter to my grandma now.', options: ['write', 'writing', 'writeing'], answer: 1, why: 'write 字尾的 e 不發音，要去 e 再加 -ing，變成 writing。' },
+        { stem: 'Look! The children ______ in the pool.', options: ['swim', 'is swimming', 'are swimming'], answer: 2, why: 'Look! 表示「現在正在發生」；The children 是複數，用 are swimming（swim 要重複 m 再加 -ing）。' },
+        { stem: 'Be quiet! The baby ______.', options: ['sleeps', 'is sleeping', 'are sleeping'], answer: 1, why: '嬰兒「現在正在睡覺」用現在進行式；The baby 是單數，be 動詞用 is → is sleeping。' },
+        { stem: 'I am ______ a letter to my grandma now.', options: ['writing', 'write', 'writeing'], answer: 0, why: 'am 後面接 V-ing；write 字尾的 e 不發音，要去 e 再加 -ing → writing。' },
         { stem: "What ______ you doing? — I'm drawing a picture.", options: ['is', 'do', 'are'], answer: 2, why: '主詞是 you，現在進行式的問句用 are：What are you doing?' },
-        { stem: 'The boys are ______ on the playground.', options: ['running', 'runing', 'run'], answer: 0, why: 'run 是「短母音 u ＋ 子音 n」結尾，要重複 n 再加 -ing，變成 running。' }
+        { stem: 'The boys are ______ on the playground.', options: ['running', 'runing', 'run'], answer: 0, why: 'run 是「短母音 u ＋ 子音 n」結尾，要重複 n 再加 -ing → running。' },
+        { stem: 'Listen! Mom ______ in the kitchen.', options: ['is singing', 'sings', 'are singing'], answer: 0, why: 'Listen! 表示現在正在發生；Mom 是一個人，用 is singing。' },
+        { stem: 'My dog is ______ under the tree now.', options: ['siting', 'sitting', 'sit'], answer: 1, why: 'sit 是「短母音 i ＋ 子音 t」結尾，要重複 t 再加 -ing → sitting。' },
+        { stem: 'We ______ dinner now. Can you call back later?', options: ['have', 'is having', 'are having'], answer: 2, why: 'now 表示「現在正在吃晚餐」，主詞 We 是複數，用 are having（have 去掉字尾的 e 再加 -ing）。' }
       ] },
       { id: 'el-there', title: 'There is／There are', rules: [
         '「某個地方有…」：There is ＋ 一個（單數）或不可數的東西；There are ＋ 兩個以上（複數）',
         'milk、water、juice、rice 這些不可數名詞當單數，用 There is',
+        'people（人們）本身就是複數：There are three people…',
         "否定句：There isn't any milk. There aren't any cookies.",
-        "問句：Is there a park near here? — Yes, there is. Are there any eggs? — No, there aren't.",
+        '問句：Is there a park near here? — Yes, there is. 問數量：How many ＋ 複數名詞 ＋ are there…？',
         '「有」不要說成 There have 或 There has'
       ], qs: [
         { stem: 'There ______ a cat on the sofa.', options: ['is', 'are', 'have'], answer: 0, why: 'a cat（一隻貓）是單數，用 There is；「有」不能用 have。' },
         { stem: 'There ______ many books in the library.', options: ['is', 'are', 'has'], answer: 1, why: 'many books（很多書）是複數，用 There are。' },
         { stem: 'There ______ some milk in the glass.', options: ['is', 'are', 'have'], answer: 0, why: 'milk（牛奶）是不可數名詞，當單數，用 There is。' },
         { stem: '______ there any eggs in the kitchen?', options: ['Is', 'Are', 'Do'], answer: 1, why: 'any eggs 是複數，問句用 Are there…？' },
-        { stem: "There ______ any students in the classroom now. They're all on the playground.", options: ["isn't", "aren't", "don't"], answer: 1, why: "students（學生們）是複數，否定句用 There aren't。" }
+        { stem: "There ______ any students in the classroom now. They're all on the playground.", options: ["aren't", "isn't", "don't"], answer: 0, why: "students（學生們）是複數，否定句用 There aren't。" },
+        { stem: 'Is there a park near your home? — Yes, there ______.', options: ['are', 'has', 'is'], answer: 2, why: '問句用 Is there，回答也用 is：Yes, there is.' },
+        { stem: 'There ______ three people in the picture.', options: ['is', 'am', 'are'], answer: 2, why: 'people（人們）本身就是複數，用 There are；不要以為沒有 s 就是單數。' },
+        { stem: 'How many students ______ there in your class?', options: ['is', 'are', 'do'], answer: 1, why: 'How many 後面接複數名詞（students），所以用 are there。' }
       ] }
     ] },
+    // 國中：琢學堂免費加練，四選一
     { level: 'jh', cta: { book: 'CS-JH-EN-W01', text: '想在文章裡練這些文法：《國中英文時事素養克漏字 50 篇全真題本》50 篇時事短文，考時態、子句、花費動詞這些會考常見文法，每一題都有詳解。' }, topics: [
       { id: 'jh-pp', title: '現在完成式', rules: [
         '從過去持續到現在，或過去發生、影響到現在：have／has ＋ p.p.',
         'since ＋ 時間點（since 2019）；for ＋ 一段時間（for six years）',
         'already 用在肯定句；yet 用在否定句和問句，放句尾',
+        '問「有沒有…過」：Have you ever ＋ p.p.…？',
         'have been to 去過（已經回來）；have gone to 去了（還沒回來）',
         '有明確的過去時間（yesterday、last night）要用過去式'
       ], qs: [
-        { stem: 'My family ______ in Taichung since 2019.', options: ['lives', 'lived', 'has lived', 'is living'], answer: 2, why: 'since ＋ 過去的時間點，表示從那時一直到現在，用現在完成式 has lived。' },
-        { stem: 'I have studied English ______ six years.', options: ['since', 'for', 'in', 'ago'], answer: 1, why: 'six years 是一段時間，前面用 for；since 後面接時間點。' },
-        { stem: "I haven't finished my homework ______.", options: ['already', 'yet', 'ever', 'since'], answer: 1, why: '否定句的「還沒」用 yet，放在句尾；already 用在肯定句。' },
-        { stem: "Where is Ben? — He ______ to the library. He'll be back soon.", options: ['has been', 'has gone', 'have gone', 'had been'], answer: 1, why: '人還沒回來（He\'ll be back soon），用 has gone to；has been to 是「去過、已經回來」。主詞 He 是單數，不能用 have。' },
-        { stem: 'I ______ a movie with my friends last night.', options: ['have seen', 'saw', 'see', 'have saw'], answer: 1, why: '有明確的過去時間 last night，要用過去式 saw，不能用現在完成式。' },
+        { stem: 'My family ______ in Taichung since 2019.', options: ['lives', 'lived', 'has lived', 'is living'], answer: 2, why: 'since ＋ 過去的時間點（2019）表示「從那時一直到現在」，用現在完成式 has lived；lived 只講過去，lives 只講現在。' },
+        { stem: 'I have studied English ______ six years.', options: ['since', 'for', 'in', 'ago'], answer: 1, why: 'six years 是一段時間，前面用 for；since 後面接時間點（since 2019），ago 要放在時間後面（six years ago），而且配過去式。' },
+        { stem: "I haven't finished my homework ______.", options: ['already', 'ever', 'since', 'yet'], answer: 3, why: '否定句的「還沒」用 yet，放在句尾；already（已經）用在肯定句，ever（曾經）多用在問句。' },
+        { stem: "Where is Ben? — He ______ to the library. He'll be back soon.", options: ['has gone', 'has been', 'have gone', 'had been'], answer: 0, why: "人還沒回來（He'll be back soon），用 has gone to「去了」；has been to 是「去過、已經回來」。主詞 He 是單數，不能用 have。" },
+        { stem: 'I ______ a movie with my friends last night.', options: ['have seen', 'saw', 'see', 'have saw'], answer: 1, why: 'last night 是明確的過去時間，要用過去式 saw；現在完成式不能和 last night、yesterday 一起用。' },
+        { stem: '______ you ever ______ stinky tofu?', options: ['Do ; ate', 'Did ; eaten', 'Have ; ate', 'Have ; eaten'], answer: 3, why: '問「有沒有…過」用現在完成式：Have ＋ 主詞 ＋ ever ＋ p.p.；eat 的 p.p. 是 eaten（ate 是過去式）。' },
+        { stem: 'Lisa ______ her homework, so she can watch TV now.', options: ['has finished', 'finishes', 'will finish', 'finishing'], answer: 0, why: '功課已經做完，所以「現在」可以看電視：過去做完、影響到現在，用現在完成式 has finished。' },
+        { stem: 'Mr. Wang ______ at this school for ten years. He knows every student here.', options: ['teaches', 'taught', 'has taught', 'will teach'], answer: 2, why: 'for ten years（十年了）而且現在還在這裡教（He knows every student here），用現在完成式 has taught；taught 表示已經沒在教了。' }
       ] },
       { id: 'jh-cmp', title: '比較級與最高級', rules: [
         '兩者比較：比較級 ＋ than（taller than、more useful than）',
         '三者以上：the ＋ 最高級 ＋ of／in（the tallest in the class）',
         'one of the ＋ 最高級 ＋ 複數名詞',
         '一樣：as ＋ 原級 ＋ as；沒有那麼…：not as ＋ 原級 ＋ as',
+        '不規則：good → better → best；bad → worse → worst',
         '加強比較級用 much、even、a lot，不能用 very'
       ], qs: [
-        { stem: 'This bag is ______ than that one.', options: ['cheap', 'cheaper', 'cheapest', 'more cheap'], answer: 1, why: '有 than 要用比較級；cheap 是單音節字，加 -er → cheaper。' },
-        { stem: 'Taipei 101 is one of the ______ buildings in the world.', options: ['tall', 'taller', 'tallest', 'most tall'], answer: 2, why: 'one of the ＋ 最高級 ＋ 複數名詞，所以是 tallest。' },
-        { stem: 'My brother is ______ taller than me.', options: ['very', 'much', 'more', 'most'], answer: 1, why: '加強比較級用 much（…得多），不能用 very。' },
-        { stem: 'This question is not as ______ as the last one.', options: ['difficult', 'more difficult', 'most difficult', 'difficulter'], answer: 0, why: 'as … as 中間放原級；not as difficult as 是「沒有…那麼難」。' },
-        { stem: 'Of all the students, Mia runs the ______.', options: ['fast', 'faster', 'fastest', 'most fast'], answer: 2, why: 'Of all the students（所有學生之中）是三者以上的比較，用最高級 the fastest。' },
+        { stem: 'This bag is ______ than that one.', options: ['cheap', 'cheaper', 'cheapest', 'more cheap'], answer: 1, why: '有 than 要用比較級；cheap 是單音節，加 -er → cheaper，不說 more cheap。' },
+        { stem: 'Taipei 101 is one of the ______ buildings in the world.', options: ['tall', 'taller', 'most tall', 'tallest'], answer: 3, why: 'one of the ＋ 最高級 ＋ 複數名詞（buildings），tall 的最高級是 tallest，不說 most tall。' },
+        { stem: 'My brother is ______ taller than me.', options: ['much', 'very', 'more', 'most'], answer: 0, why: '加強比較級用 much、even、a lot（…得多），不能用 very；more taller 是重複了比較級。' },
+        { stem: 'This question is not as ______ as the last one.', options: ['more difficult', 'most difficult', 'difficult', 'difficulter'], answer: 2, why: 'as … as 中間放原級；not as difficult as 是「沒有…那麼難」。' },
+        { stem: 'Of all the students, Mia runs the ______.', options: ['fast', 'faster', 'most fast', 'fastest'], answer: 3, why: 'Of all the students（所有學生之中）是三者以上的比較，用最高級 the fastest。' },
+        { stem: 'Math is ______ subject for me. I always get low scores.', options: ['the most difficult', 'difficult', 'more difficult', 'most difficult than'], answer: 0, why: '名詞 subject 前面用 the ＋ 最高級：the most difficult subject；difficult 是長的形容詞，用 most，不加 -est；more difficult 後面要有 than。' },
+        { stem: 'The weather today is ______ than yesterday.', options: ['bad', 'badder', 'worse', 'worst'], answer: 2, why: 'bad 的比較級是不規則的 worse（最高級是 worst），沒有 badder。' },
+        { stem: 'My new phone is ______ my old one. They both cost NT$ 10,000.', options: ['as expensive than', 'as expensive as', 'more expensive as', 'expensive than'], answer: 1, why: '兩支一樣貴，用 as ＋ 原級 ＋ as → as expensive as；than 只能配比較級（more expensive than）。' }
       ] },
       { id: 'jh-inf', title: '不定詞與動名詞', rules: [
         '後面接 V-ing：enjoy、finish、keep、mind、practice、avoid',
         '後面接 to V：want、decide、plan、hope、need、would like',
+        'want／ask／tell ＋ 人 ＋ to V（希望、要求、叫某人去做）',
         '介系詞後面接 V-ing：be good at singing、thank you for helping',
-        'stop to V 停下來去做；stop V-ing 停止做',
+        'stop to V 停下來去做；stop V-ing 停止做；forget／remember to V 要去做，V-ing 做過',
         '花時間：人 spend 時間 V-ing；It takes 人 時間 to V'
       ], qs: [
-        { stem: 'Lily enjoys ______ to music in her free time.', options: ['listen', 'listens', 'listening', 'to listen'], answer: 2, why: 'enjoy 後面接 V-ing。' },
-        { stem: 'We decided ______ a gift for our teacher.', options: ['buy', 'buying', 'to buy', 'bought'], answer: 2, why: 'decide 後面接 to V。' },
-        { stem: 'The teacher came in, so everyone stopped ______.', options: ['talk', 'talking', 'to talk', 'talked'], answer: 1, why: '老師進來，大家「停止說話」，用 stop V-ing；stop to talk 是「停下來去說話」，意思相反。' },
-        { stem: 'It ______ me two hours to finish the report.', options: ['spent', 'took', 'cost', 'paid'], answer: 1, why: 'It takes ＋ 人 ＋ 時間 ＋ to V，過去式是 took。' },
-        { stem: 'Thank you for ______ me with my math.', options: ['help', 'helping', 'to help', 'helped'], answer: 1, why: '介系詞 for 後面接 V-ing。' },
+        { stem: 'Lily enjoys ______ to music in her free time.', options: ['listen', 'listens', 'listening', 'to listen'], answer: 2, why: 'enjoy 後面接 V-ing → listening；enjoy 不接 to V，也不能直接接原形。' },
+        { stem: 'We decided ______ a gift for our teacher.', options: ['buy', 'buying', 'bought', 'to buy'], answer: 3, why: 'decide 後面接 to V → to buy；decide 不接 V-ing。' },
+        { stem: 'The teacher came in, so everyone stopped ______.', options: ['talk', 'talking', 'to talk', 'talked'], answer: 1, why: '老師進來，大家「停止說話」，用 stop V-ing → talking；stop to talk 是「停下來去說話」，意思剛好相反。' },
+        { stem: 'It ______ me two hours to finish the report.', options: ['took', 'spent', 'cost', 'paid'], answer: 0, why: 'It takes ＋ 人 ＋ 時間 ＋ to V，過去式是 took。spend 的主詞要是人（I spent two hours on it），cost 是花錢，pay 是付錢。' },
+        { stem: 'Thank you for ______ me with my math.', options: ['help', 'to help', 'helped', 'helping'], answer: 3, why: 'for 是介系詞，介系詞後面接 V-ing → helping。' },
+        { stem: 'My parents want me ______ a doctor in the future.', options: ['become', 'becoming', 'to become', 'became'], answer: 2, why: 'want ＋ 人 ＋ to V（希望某人去做…）→ want me to become。' },
+        { stem: "Would you mind ______ the window? It's cold.", options: ['closing', 'close', 'to close', 'closed'], answer: 0, why: 'mind 後面接 V-ing：Would you mind closing…?（可以請你關窗嗎？）' },
+        { stem: "Don't forget ______ off the lights when you leave.", options: ['turn', 'to turn', 'turning', 'turned'], answer: 1, why: 'forget to V 是「忘記要去做」（事情還沒做），forget V-ing 是「忘記做過」。離開時要關燈，是還沒做的事，用 to turn。' }
       ] },
       { id: 'jh-pass', title: '被動語態', rules: [
         '主詞是「被」做的那一方：be ＋ p.p.',
@@ -464,11 +565,14 @@ var PLAY_DATA = {
         '做這件事的人用 by 帶出，不重要時可以省略',
         'happen、appear、disappear 這類不及物動詞沒有被動'
       ], qs: [
-        { stem: 'This song ______ by a famous singer last year.', options: ['sang', 'is sung', 'was sung', 'was sang'], answer: 2, why: '歌是「被唱」，用被動；last year 是過去，be 動詞用 was，sing 的 p.p. 是 sung。' },
-        { stem: 'English ______ in many countries around the world.', options: ['speaks', 'is spoken', 'is speaking', 'spoke'], answer: 1, why: '英文是「被說」，用被動 is spoken（現在式表示一般事實）。' },
-        { stem: 'The new bridge will ______ next year.', options: ['build', 'be built', 'built', 'building'], answer: 1, why: '橋是「被蓋」，助動詞 will 後面接 be ＋ p.p. → will be built。' },
-        { stem: 'What ______ at the party last night?', options: ['was happened', 'happened', 'is happened', 'happens'], answer: 1, why: 'happen（發生）是不及物動詞，沒有被動，直接用過去式 happened。' },
-        { stem: 'These cookies ______ by my grandma. Try one!', options: ['made', 'were made', 'are making', 'make'], answer: 1, why: '餅乾是「被做」的，主詞 These cookies 是複數，用被動 were made。' },
+        { stem: 'This song ______ by a famous singer last year.', options: ['sang', 'is sung', 'was sung', 'was sang'], answer: 2, why: '歌是「被唱」的，用被動 be ＋ p.p.；last year 是過去，用 was；sing 的 p.p. 是 sung（sang 是過去式）→ was sung。' },
+        { stem: 'English ______ in many countries around the world.', options: ['speaks', 'is spoken', 'is speaking', 'spoke'], answer: 1, why: '英文是「被說」的，用被動；講一般的事實用現在式 → is spoken。' },
+        { stem: 'The new bridge will ______ next year.', options: ['build', 'built', 'building', 'be built'], answer: 3, why: '橋是「被蓋」的，will 後面接 be ＋ p.p. → will be built。' },
+        { stem: 'What ______ at the party last night?', options: ['happened', 'was happened', 'is happened', 'happens'], answer: 0, why: 'happen（發生）是不及物動詞，沒有被動，直接用過去式 happened；was happened 是常見的錯誤。' },
+        { stem: 'These cookies ______ by my grandma. Try one!', options: ['made', 'were made', 'are making', 'make'], answer: 1, why: '餅乾是「被做」的，用被動；主詞 These cookies 是複數 → were made。' },
+        { stem: 'Our classroom ______ by the students every day.', options: ['cleans', 'is cleaning', 'cleaned', 'is cleaned'], answer: 3, why: '教室是「被打掃」的，每天都會發生，用現在式的被動 is cleaned。' },
+        { stem: 'My bike ______ last night, so I walked to school today.', options: ['was stolen', 'stole', 'is stolen', 'has stolen'], answer: 0, why: '腳踏車是「被偷」的，last night 是過去 → was stolen（steal – stole – stolen）。' },
+        { stem: 'The letter ______ in English, so I can read it.', options: ['writes', 'wrote', 'is written', 'writing'], answer: 2, why: '信是「被寫成」英文的，用被動 is written；I can read it 講的是現在，所以用現在式。' }
       ] },
       { id: 'jh-rel', title: '關係代名詞', rules: [
         '先行詞是人：who（主格）、whom（受格）、whose（所有格）',
@@ -476,91 +580,119 @@ var PLAY_DATA = {
         'whose ＋ 名詞 表示「…的」：a friend whose father is a pilot',
         '前面沒有先行詞、意思是「…的事物」，用 what'
       ], qs: [
-        { stem: 'The girl ______ is talking to Mr. Lin is my cousin.', options: ['who', 'which', 'whose', 'what'], answer: 0, why: '先行詞 the girl 是人，在子句裡當主詞，用 who。' },
-        { stem: 'This is the cake ______ my mom made for my birthday.', options: ['who', 'whose', 'which', 'what'], answer: 2, why: '先行詞 the cake 是事物，用 which（也可以用 that 或省略）。' },
+        { stem: 'The girl ______ is talking to Mr. Lin is my cousin.', options: ['who', 'which', 'whose', 'what'], answer: 0, why: '先行詞 the girl 是人，在子句裡當主詞（她在跟林老師說話），用 who（也可以用 that）。' },
+        { stem: 'This is the cake ______ my mom made for my birthday.', options: ['who', 'whose', 'which', 'what'], answer: 2, why: '先行詞 the cake 是事物，用 which（也可以用 that 或省略）；what 前面不能有先行詞。' },
         { stem: 'I have a friend ______ father is a pilot.', options: ['who', 'whose', 'which', 'that'], answer: 1, why: '空格後面直接接名詞 father，意思是「他的爸爸」，用所有格 whose。' },
-        { stem: 'The man ______ we met at the station was very kind.', options: ['whom', 'which', 'whose', 'what'], answer: 0, why: '先行詞 the man 是人，在子句裡當 met 的受詞，用 whom（也可以用 who、that 或省略）。' },
+        { stem: 'The man ______ we met at the station was very kind.', options: ['which', 'whose', 'what', 'whom'], answer: 3, why: '先行詞 the man 是人，在子句裡當 met 的受詞，用 whom（也可以用 who、that 或省略）。' },
         { stem: "I don't understand ______ you said.", options: ['that', 'which', 'what', 'who'], answer: 2, why: '空格前面沒有先行詞，「你說的話」用 what（＝ the thing that）。' },
+        { stem: 'The dog ______ is sleeping under the tree is mine.', options: ['who', 'whose', 'what', 'which'], answer: 3, why: '先行詞 the dog 是動物，用 which（也可以用 that）；who 用在人身上。' },
+        { stem: 'Do you know the boy ______ bike was stolen?', options: ['whose', 'who', 'which', 'whom'], answer: 0, why: '空格後面接名詞 bike，「他的腳踏車」被偷了，用所有格 whose。' },
+        { stem: 'Is this the bag ______ you were looking for?', options: ['what', 'that', 'who', 'whose'], answer: 1, why: '先行詞 the bag 是事物，在子句裡當 look for 的受詞，用 that（也可以用 which 或省略）；前面有先行詞就不能用 what。' }
       ] },
       { id: 'jh-conj', title: '連接詞與子句', rules: [
         'although 和 but 不能一起用；because 和 so 也不能一起用',
         'if、when 表示條件或時間時，子句用現在式代替未來式',
+        'unless ＝ if…not（除非）',
+        '祈使句 ＋ or 是「否則」；祈使句 ＋ and 是「就會」',
         '間接問句用直述句的語序：Do you know where he lives?',
         'not only A but also B 當主詞時，動詞跟著 B'
       ], qs: [
-        { stem: '______ it was raining, we still went hiking.', options: ['Because', 'Although', 'So', 'Unless'], answer: 1, why: '前後語意相反（下雨卻還是去爬山），用 Although，而且後面不能再加 but。' },
-        { stem: 'If it ______ tomorrow, we will stay at home.', options: ['rains', 'will rain', 'rained', 'raining'], answer: 0, why: 'if 條件子句用現在式代替未來式，主詞 it 是單數 → rains。' },
-        { stem: 'Do you know where ______?', options: ['does he live', 'he lives', 'he live', 'lives he'], answer: 1, why: '間接問句要用直述句的語序（主詞 ＋ 動詞）：where he lives。' },
-        { stem: 'Not only Amy but also her parents ______ interested in art.', options: ['is', 'are', 'am', 'be'], answer: 1, why: 'not only A but also B 當主詞，動詞跟著 B（her parents，複數）→ are。' },
-        { stem: 'I was very tired, ______ I went to bed early.', options: ['because', 'so', 'although', 'but'], answer: 1, why: '前面是原因、後面是結果，用 so（所以）。' },
-      ] },
+        { stem: '______ it was raining, we still went hiking.', options: ['Because', 'Although', 'So', 'Unless'], answer: 1, why: '前後語意相反（下雨卻還是去爬山），用 Although（雖然），而且後面不能再加 but。' },
+        { stem: 'If it ______ tomorrow, we will stay at home.', options: ['rains', 'will rain', 'rained', 'raining'], answer: 0, why: 'if 條件子句用現在式代替未來式，主詞 it 是單數 → rains；不要寫 will rain。' },
+        { stem: 'Do you know where ______?', options: ['does he live', 'he live', 'lives he', 'he lives'], answer: 3, why: '間接問句用直述句的語序（主詞 ＋ 動詞）→ where he lives；does he live 是直接問句的語序。' },
+        { stem: 'Not only Amy but also her parents ______ interested in art.', options: ['is', 'am', 'are', 'be'], answer: 2, why: 'not only A but also B 當主詞，動詞跟著 B（her parents，複數）→ are。' },
+        { stem: 'I was very tired, ______ I went to bed early.', options: ['because', 'although', 'but', 'so'], answer: 3, why: '前面是原因、後面是結果，用 so（所以）；because 要放在原因的前面。' },
+        { stem: 'I will call you when I ______ home.', options: ['get', 'will get', 'got', 'getting'], answer: 0, why: 'when 表示時間的子句，用現在式代替未來式 → when I get home；不要寫 will get。' },
+        { stem: "You can't go out ______ you finish your homework.", options: ['because', 'so', 'unless', 'and'], answer: 2, why: 'unless ＝ if…not（除非）：除非寫完功課，否則不能出去。' },
+        { stem: 'Hurry up, ______ you will miss the bus.', options: ['and', 'or', 'but', 'so'], answer: 1, why: '祈使句 ＋ or 表示「否則」：快一點，不然會趕不上公車；祈使句 ＋ and 是「就會」。' }
+      ] }
     ] },
+    // 高中：琢學堂免費加練，四選一
     { level: 'sh', cta: { book: 'CS-MS-EN-T01', text: '想把這些句型用在學測作文裡：《國高中英文寫作分級實戰講義》16 個單元，每個題目都有國中、高中、進階三個程度的範文對照。' }, topics: [
       { id: 'sh-subj', title: '假設語氣', rules: [
         '與現在事實相反：If ＋ 過去式（be 動詞用 were），主詞 ＋ would ＋ 原形',
         '與過去事實相反：If ＋ had p.p.，主詞 ＋ would have ＋ p.p.',
         '過去的條件影響現在：If ＋ had p.p.，主詞 ＋ would ＋ 原形（now）',
         'wish ＋ 過去式（現在做不到）；wish ＋ had p.p.（過去的遺憾）',
+        "It's time ＋ 主詞 ＋ 過去式（早該…了）；Without ＋ 名詞 ＝ 要不是…",
         '省略 if 改成倒裝：Were I…、Had I known…'
       ], qs: [
-        { stem: 'If I ______ you, I would tell her the truth.', options: ['am', 'was', 'were', 'had been'], answer: 2, why: '與現在事實相反（我不是你），be 動詞一律用 were（口語偶爾會聽到 was，考試和寫作用 were）。' },
-        { stem: 'If she had studied harder, she ______ the exam.', options: ['will pass', 'would pass', 'would have passed', 'had passed'], answer: 2, why: 'If ＋ had p.p. 是與過去事實相反，主要子句用 would have ＋ p.p.。' },
-        { stem: 'I wish I ______ fly like a bird.', options: ['can', 'could', 'will', 'have'], answer: 1, why: 'wish 後面表示現在做不到的願望，用過去式 could。' },
-        { stem: 'If I had taken the medicine last night, I ______ better now.', options: ['would feel', 'would have felt', 'will feel', 'felt'], answer: 0, why: '過去的條件（last night）影響現在的結果（now），主要子句用 would ＋ 原形 → would feel。' },
-        { stem: '______ I known about the party, I would have gone.', options: ['If', 'Had', 'Have', 'Should'], answer: 1, why: 'If I had known 省略 if 之後倒裝成 Had I known。' },
+        { stem: 'If I ______ you, I would tell her the truth.', options: ['am', 'was', 'were', 'had been'], answer: 2, why: '與現在事實相反（我不是你），if 子句的 be 動詞用 were（口語偶爾會聽到 was，考試和寫作用 were）；had been 是和過去相反。' },
+        { stem: 'If she had studied harder, she ______ the exam.', options: ['will pass', 'would pass', 'had passed', 'would have passed'], answer: 3, why: 'If ＋ had p.p. 是與過去事實相反，主要子句用 would have ＋ p.p. → would have passed。' },
+        { stem: 'I wish I ______ fly like a bird.', options: ['can', 'could', 'will', 'have'], answer: 1, why: 'wish 後面表示現在做不到的願望，時態往前退一格：can → could。' },
+        { stem: 'If I had taken the medicine last night, I ______ better now.', options: ['would feel', 'would have felt', 'will feel', 'felt'], answer: 0, why: '條件是過去（last night）、結果是現在（now），是混合假設，主要子句用 would ＋ 原形 → would feel。' },
+        { stem: '______ I known about the party, I would have gone.', options: ['If', 'Had', 'Have', 'Should'], answer: 1, why: 'If I had known 省略 if，把 had 移到主詞前面 → Had I known。' },
+        { stem: 'Without your help yesterday, I ______ the project on time.', options: ["couldn't finish", "can't finish", "won't finish", "couldn't have finished"], answer: 3, why: "Without（要不是）說的是昨天的事，和過去事實相反，主要子句用 could not have ＋ p.p. → couldn't have finished。" },
+        { stem: "It's time we ______ home. It's getting dark.", options: ['went', 'go', 'will go', 'have gone'], answer: 0, why: "It's time ＋ 主詞 ＋ 過去式，表示「早就該…了」→ It's time we went home（也可以說 It's time for us to go home）。" },
+        { stem: 'I wish I ______ harder when I was in junior high.', options: ['study', 'studied', 'had studied', 'would study'], answer: 2, why: '對過去的遺憾（when I was in junior high），wish 後面用過去完成式 had studied；wish ＋ 過去式（studied）是對現在的願望。' }
       ] },
       { id: 'sh-part', title: '分詞構句', rules: [
         '兩個子句主詞相同時，可以省略連接詞和主詞，動詞改成分詞',
         '主動用 V-ing；被動用 p.p.',
         '動作比主要子句早發生：Having ＋ p.p.',
         '否定：Not 放在分詞前面（Not knowing…）',
-        'with ＋ 受詞 ＋ 分詞：with his eyes closed'
+        '主詞不同時要保留：Weather permitting（天氣允許的話）',
+        'with ＋ 受詞 ＋ 分詞：with his eyes closed；分詞也可以直接修飾名詞：the boy sitting by the window'
       ], qs: [
-        { stem: '______ down the street, I ran into an old friend.', options: ['Walk', 'Walking', 'Walked', 'To walk'], answer: 1, why: '「我」走在路上，是主動，用現在分詞 Walking。' },
-        { stem: '______ in simple English, this book is easy to read.', options: ['Writing', 'Written', 'Having written', 'To write'], answer: 1, why: '書是「被寫成」簡單的英文，被動用過去分詞 Written。' },
+        { stem: '______ down the street, I ran into an old friend.', options: ['Walk', 'Walking', 'Walked', 'To walk'], answer: 1, why: '「我」走在路上是主動，用現在分詞 Walking（＝ While I was walking）。' },
+        { stem: '______ in simple English, this book is easy to read.', options: ['Written', 'Writing', 'Having written', 'To write'], answer: 0, why: '書是「被寫成」簡單英文的，被動用過去分詞 Written（＝ Because it is written…）。' },
         { stem: "______ the movie twice, I didn't want to watch it again.", options: ['Seeing', 'Seen', 'Having seen', 'To see'], answer: 2, why: '「已經看過兩次」比「不想再看」更早發生，又是主動，用完成式分詞 Having seen。' },
-        { stem: '______ what to say, she kept silent.', options: ['Not knowing', 'Knowing not', "Don't know", 'Not known'], answer: 0, why: '分詞構句的否定把 not 放在分詞前面：Not knowing。' },
+        { stem: '______ what to say, she kept silent.', options: ['Knowing not', "Don't know", 'Not known', 'Not knowing'], answer: 3, why: '分詞構句的否定，把 not 放在分詞前面 → Not knowing。' },
         { stem: 'He sat on the sofa with his eyes ______.', options: ['close', 'closing', 'closed', 'to close'], answer: 2, why: 'with ＋ 受詞 ＋ 分詞：眼睛是「被閉上」的，用過去分詞 closed。' },
+        { stem: '______ from the top of the mountain, the city looks beautiful.', options: ['Seen', 'Seeing', 'To see', 'Having seen'], answer: 0, why: '城市是「被看」的，被動用過去分詞 Seen（＝ When it is seen…）。' },
+        { stem: 'The boy ______ by the window is my brother.', options: ['sat', 'sits', 'to sit', 'sitting'], answer: 3, why: '男孩「正坐在」窗邊，是主動，用現在分詞 sitting 修飾 the boy（＝ who is sitting）。' },
+        { stem: 'Weather ______, we will go hiking tomorrow.', options: ['permitted', 'permitting', 'permits', 'to permit'], answer: 1, why: '獨立分詞構句：主詞 weather 和後面的 we 不同，所以要留下來；天氣「允許」是主動 → Weather permitting（天氣允許的話）。' }
       ] },
       { id: 'sh-rel', title: '關係詞進階', rules: [
         '介系詞 ＋ which／whom：the chair on which he sits（介系詞後面不能接 that）',
         '關係副詞：where（地點）、when（時間）、why（原因），等於介系詞 ＋ which',
         '逗號後面的非限定用法不能用 that；which 可以指前面一整件事',
-        'whoever（任何…的人）、whatever（任何…的事物）可以直接當主詞或受詞'
+        'whoever（任何…的人）、whatever（任何…的事物）可以直接當主詞或受詞，也可以表示「不管…」'
       ], qs: [
-        { stem: 'This is the town ______ I grew up.', options: ['which', 'where', 'what', 'that'], answer: 1, why: 'grow up 是不及物動詞，子句缺的是地點副詞，用關係副詞 where（＝ in which）。' },
-        { stem: 'The chair ______ he is sitting is very old.', options: ['on which', 'on that', 'which', 'where'], answer: 0, why: 'sit on the chair，介系詞 on 移到前面要接 which；介系詞後面不能接 that。' },
-        { stem: 'He failed the test again, ______ made his parents upset.', options: ['that', 'which', 'what', 'it'], answer: 1, why: '逗號後面的非限定用法，指前面一整件事，用 which，不能用 that。' },
-        { stem: '______ breaks the rules will be punished.', options: ['Who', 'Whoever', 'Anyone', 'Whom'], answer: 1, why: '空格要當主詞又要帶出子句，「任何打破規定的人」用 Whoever（＝ Anyone who）。' },
-        { stem: "I'll never forget the day ______ I first met you.", options: ['when', 'which', 'where', 'what'], answer: 0, why: '先行詞 the day 是時間，子句不缺主詞或受詞，用關係副詞 when（＝ on which）。' },
+        { stem: 'This is the town ______ I grew up.', options: ['which', 'where', 'what', 'that'], answer: 1, why: 'grow up 是不及物動詞，子句缺的是地點，用關係副詞 where（＝ in which）；用 which 或 that 的話，句尾要加 in。' },
+        { stem: 'The chair ______ he is sitting is very old.', options: ['on which', 'on that', 'which', 'where'], answer: 0, why: 'sit on the chair，介系詞 on 移到前面要接 which → on which；介系詞後面不能接 that。' },
+        { stem: 'He failed the test again, ______ made his parents upset.', options: ['that', 'what', 'which', 'it'], answer: 2, why: '逗號後面的非限定用法，指前面一整件事（又考不及格），用 which，不能用 that。' },
+        { stem: '______ breaks the rules will be punished.', options: ['Who', 'Anyone', 'Whom', 'Whoever'], answer: 3, why: '空格要當主詞又要帶出子句，「任何打破規定的人」用 Whoever（＝ Anyone who）；Anyone 後面要再加 who。' },
+        { stem: "I'll never forget the day ______ I first met you.", options: ['which', 'where', 'when', 'what'], answer: 2, why: '先行詞 the day 是時間，子句不缺主詞或受詞，用關係副詞 when（＝ on which）。' },
+        { stem: 'Do you know the reason ______ he was late?', options: ['which', 'why', 'what', 'where'], answer: 1, why: '先行詞 the reason 表示原因，用關係副詞 why（＝ for which）。' },
+        { stem: 'My sister, ______ lives in Tainan, is a nurse.', options: ['that', 'which', 'whom', 'who'], answer: 3, why: '逗號後面的非限定用法，先行詞是人、在子句裡當主詞，用 who；非限定用法不能用 that。' },
+        { stem: "______ you do, don't give up.", options: ['Whatever', 'However', 'Whenever', 'Whoever'], answer: 0, why: '「不管你做什麼」用 Whatever（＝ No matter what），它在子句裡當 do 的受詞。' }
       ] },
       { id: 'sh-inv', title: '倒裝句', rules: [
         '否定詞放句首要倒裝：Never／Seldom／Hardly ＋ 助動詞 ＋ 主詞 ＋ 動詞',
+        'Under no circumstances、In no way 這類否定片語放句首也要倒裝',
         'Only ＋ 副詞（片語、子句）放句首，主要子句倒裝',
         'Not until … 放句首，主要子句倒裝',
         'So ＋ 形容詞 放句首：So tired was he that…',
-        'No sooner had ＋ 主詞 ＋ p.p. … than …（一…就…）'
+        'No sooner had ＋ 主詞 ＋ p.p. … than …；Hardly had ＋ 主詞 ＋ p.p. … when …（一…就…）'
       ], qs: [
-        { stem: 'Never ______ such a beautiful view.', options: ['I have seen', 'have I seen', 'I saw', 'seen I have'], answer: 1, why: '否定詞 Never 放句首要倒裝：助動詞 have ＋ 主詞 I ＋ seen。' },
-        { stem: 'Only after the meeting ______ the truth.', options: ['we learned', 'did we learn', 'we did learn', 'learned we'], answer: 1, why: 'Only ＋ 副詞片語放句首，主要子句倒裝：did ＋ 主詞 ＋ 原形動詞。' },
-        { stem: 'No sooner had I arrived home ______ it started to rain.', options: ['when', 'than', 'then', 'that'], answer: 1, why: 'No sooner … than …（一…就…）是固定搭配，用 than。' },
-        { stem: "So excited ______ that she couldn't sleep.", options: ['she was', 'was she', 'she is', 'is she'], answer: 1, why: 'So ＋ 形容詞放句首要倒裝成 was she；後面是 couldn\'t，時態用過去式。' },
-        { stem: 'Not only ______ the piano, but she also sings well.', options: ['she plays', 'does she play', 'she does play', 'plays she'], answer: 1, why: 'Not only 放句首時，前半句要倒裝：does she play；but also 後面不倒裝。' },
+        { stem: 'Never ______ such a beautiful view.', options: ['I have seen', 'have I seen', 'I saw', 'seen I have'], answer: 1, why: '否定詞 Never 放句首要倒裝：助動詞 have ＋ 主詞 I ＋ seen → Never have I seen。' },
+        { stem: 'Only after the meeting ______ the truth.', options: ['we learned', 'we did learn', 'did we learn', 'learned we'], answer: 2, why: 'Only ＋ 副詞片語放句首，主要子句倒裝：did ＋ 主詞 ＋ 原形動詞 → did we learn。' },
+        { stem: 'No sooner had I arrived home ______ it started to rain.', options: ['than', 'when', 'then', 'that'], answer: 0, why: 'No sooner … than …（一…就…）是固定搭配，用 than；Hardly、Scarcely 才配 when。' },
+        { stem: "So excited ______ that she couldn't sleep.", options: ['she was', 'she is', 'is she', 'was she'], answer: 3, why: "So ＋ 形容詞放句首要倒裝 → was she；後面是 couldn't，時態用過去式。" },
+        { stem: 'Not only ______ the piano, but she also sings well.', options: ['she plays', 'does she play', 'she does play', 'plays she'], answer: 1, why: 'Not only 放句首時，前半句要倒裝 → does she play；but also 後面不倒裝。' },
+        { stem: 'Seldom ______ late for school.', options: ['he is', 'does he', 'he does', 'is he'], answer: 3, why: 'Seldom（很少）放句首要倒裝；be 動詞直接移到主詞前面 → is he，不用 does。' },
+        { stem: 'Hardly ______ the door when the phone rang.', options: ['I had opened', 'did I open', 'had I opened', 'I opened'], answer: 2, why: 'Hardly … when …（一…就…）放句首要倒裝，前半句用過去完成式 → Hardly had I opened；和 No sooner … than … 一樣。' },
+        { stem: 'Under no circumstances ______ the door to strangers.', options: ['should you open', 'you should open', 'you open', 'open you'], answer: 0, why: 'Under no circumstances（無論如何都不）是否定的片語，放句首要倒裝 → should you open。' }
       ] },
       { id: 'sh-noun', title: '名詞子句與強調句', rules: [
         'that 子句當主詞時，常用 It 當虛主詞：It is a fact that…',
         '「是否」放句首或接在介系詞後面，只能用 whether',
         '名詞子句（間接問句）用直述句的語序：I wonder why she left.',
+        'What 帶出名詞子句（＝ the thing that），在子句裡當主詞或受詞；that 後面要接完整的句子',
         '強調句：It is／was ＋ 強調的部分 ＋ that ＋ 其餘',
-        'suggest、demand 這類「建議、要求」動詞的 that 子句用（should）＋ 原形'
+        'suggest、demand、It is important that… 的 that 子句用（should）＋ 原形'
       ], qs: [
-        { stem: '______ he will come or not is still unknown.', options: ['If', 'Whether', 'That', 'What'], answer: 1, why: '放在句首當主詞、又有 or not，只能用 Whether。' },
-        { stem: 'It is a fact ______ the earth goes around the sun.', options: ['what', 'that', 'which', 'whether'], answer: 1, why: 'It 是虛主詞，真正的主詞是 that 子句（地球繞太陽轉這件事）。' },
-        { stem: 'I wonder why ______ so upset yesterday.', options: ['was she', 'she was', 'she is', 'did she'], answer: 1, why: '名詞子句用直述句語序：why she was；yesterday 要用過去式。' },
-        { stem: 'It was in this park ______ I lost my wallet.', options: ['where', 'that', 'which', 'when'], answer: 1, why: '強調句 It was ＋ 強調的部分（in this park）＋ that ＋ 其餘；強調的部分已經有介系詞 in，不能再用 where。' },
+        { stem: '______ he will come or not is still unknown.', options: ['If', 'Whether', 'That', 'What'], answer: 1, why: '放在句首當主詞、又有 or not，只能用 Whether；if 不能放句首當主詞。' },
+        { stem: 'It is a fact ______ the earth goes around the sun.', options: ['what', 'which', 'that', 'whether'], answer: 2, why: 'It 是虛主詞，真正的主詞是 that 子句（地球繞著太陽轉這件事）；that 後面接完整的句子。' },
+        { stem: 'I wonder why ______ so upset yesterday.', options: ['she was', 'was she', 'she is', 'did she'], answer: 0, why: '名詞子句用直述句的語序 → why she was；yesterday 要用過去式。' },
+        { stem: 'It was in this park ______ I lost my wallet.', options: ['where', 'which', 'when', 'that'], answer: 3, why: '強調句 It was ＋ 強調的部分（in this park）＋ that ＋ 其餘；強調的部分已經有介系詞 in，不能再用 where。' },
         { stem: 'The doctor suggested that the patient ______ careful about what he eats.', options: ['is', 'be', 'was', 'will be'], answer: 1, why: 'suggest（建議）後面的 that 子句用（should）＋ 原形動詞，be 動詞就用 be。' },
-      ] },
-    ] },
+        { stem: '______ surprised everyone was that the shy girl won the speech contest.', options: ['That', 'Which', 'It', 'What'], answer: 3, why: '空格要帶出當主詞的子句，又要在子句裡當 surprised 的主詞（＝ The thing that），用 What。' },
+        { stem: "The problem is ______ we don't have enough money.", options: ['that', 'what', 'which', 'whether'], answer: 0, why: 'that 帶出名詞子句，說明問題是什麼；後面是完整的句子，所以用 that，不用 what。' },
+        { stem: 'It is important that every student ______ the rules.', options: ['follows', 'followed', 'follow', 'will follow'], answer: 2, why: 'It is important／necessary that… 的子句用（should ＋）原形動詞 → follow。' }
+      ] }
+    ] }
   ],
 
   // ── 升級句型（作文）──────────────────────────────────────────────────
@@ -615,7 +747,7 @@ var PLAY_DATA = {
       note: "交通方式用 by + 交通工具（by bus、by MRT），中間不加 a、the；用動詞時寫 take the bus。" },
     { id: 'tj02', level: 'jh', zh: '我哥哥比我高十公分。',
       keys: [["比…高", "taller than", "「比…高」taller than"],
-             ["十公分", "(ten|10) ?(centimeters|centimetres|cm)", "「十公分」ten centimeters，放在比較級前面"],
+             ["十公分", "(ten|10) ?(centimeters|centimetres|cm)", "「十公分」ten centimeters，放在比較級前面（ten centimeters taller），也可以放句尾寫 by ten centimeters"],
              ["哥哥", "brother", "「哥哥」older brother 或 big brother"]],
       a1: "My older brother is ten centimeters taller than I am.", a2: "My big brother is taller than me by ten centimeters.",
       note: "相差的數量放在比較級前面：ten centimeters taller than…；than 後面寫 I am 或 me 都可以。" },
@@ -633,7 +765,7 @@ var PLAY_DATA = {
     { id: 'tj05', level: 'jh', zh: '我以前很怕狗，但現在不怕了。',
       keys: [["以前", "used to|before|in the past|when i was", "「以前（現在不會了）」用 used to + 原形動詞"],
              ["害怕", "afraid of|scared of", "「怕…」be afraid of…"],
-             ["現在不…了", "not .*anymore|no longer|not any more|now i'?m not|now i am not", "「不再」not…anymore 或 no longer"]],
+             ["現在不…了", "not .*anymore|no longer|not any more|now i'?m not|now i am not|i'?m not .*now|i am not .*now", "「不再」not…anymore 或 no longer"]],
       a1: "I used to be afraid of dogs, but I'm not anymore.", a2: "In the past, I was scared of dogs, but now I'm not.",
       note: "used to + 原形動詞：以前會、現在不會了；「不再」用 not…anymore 或 no longer。" },
     { id: 'tj06', level: 'jh', zh: '我很期待今年暑假去日本旅行。',
@@ -655,7 +787,32 @@ var PLAY_DATA = {
              ["寫功課", "homework", "「寫功課」do his homework"]],
       a1: "As soon as he got home, he started doing his homework.", a2: "He began to do his homework the moment he arrived home.",
       note: "as soon as + 子句（過去的事用過去式）；get home、arrive home 的 home 是副詞，不加 to 或 at。" },
-
+    { id: 'tj09', level: 'jh', zh: '這是我第一次搭飛機。',
+      keys: [["第一次", "first time", "「第一次」the first time…，或 my first time…"],
+             ["搭飛機", "(take|taken|took|taking) (a |an |the )?(plane|airplane|flight)|\\bfl(y|ying|own|ew)\\b|on a plane|by plane", "「搭飛機」take a plane，或用 fly（飛）"],
+             ["用現在完成式", "(i'?ve|i have) (taken|flown|been on|ridden|traveled|travelled)|first time (flying|on a plane|taking)", "This is the first time 後面用現在完成式（I have taken）；或寫 my first time + V-ing"]],
+      a1: "This is the first time I have taken a plane.", a2: "This is my first time flying.",
+      note: "This is the first time + 現在完成式（I have taken…）；也可以說 This is my first time + V-ing。" },
+    { id: 'tj10', level: 'jh', zh: '你可以幫我搬那個箱子嗎？',
+      keys: [["請別人幫忙", "\\b(could|can|would|will) you\\b", "請別人幫忙用 Could you…? 或 Can you…?"],
+             ["幫我搬", "help me (carry|move|lift|with)|give me a hand", "「幫我搬」help me + 原形動詞（help me carry），或 give me a hand with…"],
+             ["那個箱子", "(that|the) box", "「那個箱子」that box"]],
+      a1: "Could you help me carry that box?", a2: "Would you give me a hand with that box?",
+      note: "help + 人 + 原形動詞（help me carry）；客氣地請別人幫忙，用 Could you…? 或 Would you…?" },
+    { id: 'tj11', level: 'jh', zh: '他昨天沒有來上學，因為他生病了。',
+      keys: [["沒有來上學", "(didn'?t|did not) (come|go) to school|absent from school|missed school|stayed (at )?home", "「沒來上學」didn't come to school，或 was absent from school"],
+             ["因為", "\\b(because|since|as)\\b", "「因為」because；用了 because 就不要再加 so"],
+             ["生病", "\\b(sick|ill)\\b", "「生病」be sick 或 be ill"],
+             ["用過去式", "\\b(didn'?t|did not)\\b|\\bwas (sick|ill|absent)\\b|\\bmissed\\b|\\bgot sick\\b", "昨天的事用過去式（didn't come、was sick）"]],
+      a1: "He didn't come to school yesterday because he was sick.", a2: "He was absent from school yesterday because he was ill.",
+      note: "昨天的事要用過去式；「因為」用 because，不要和 so 一起用。" },
+    { id: 'tj12', level: 'jh', zh: '為了保護環境，我們應該少用塑膠袋。',
+      keys: [["為了…", "\\bto protect\\b|in order to|so as to", "「為了…」用 to + 原形動詞（To protect…）"],
+             ["保護環境", "protect (the )?environment|save the (earth|planet)", "「保護環境」protect the environment"],
+             ["應該", "\\bshould\\b|ought to|had better|'d better", "「應該」should + 原形動詞"],
+             ["少用塑膠袋", "fewer plastic bags|less plastic(?! bags)|not use (so many|too many) plastic bags|use plastic bags less|reduce (the use of )?plastic bags|cut down on plastic bags", "「少用塑膠袋」use fewer plastic bags（bags 可數，用 fewer）"]],
+      a1: "To protect the environment, we should use fewer plastic bags.", a2: "We ought to cut down on plastic bags in order to protect the environment.",
+      note: "To + 原形動詞放句首表示「為了…」；plastic bags 可數，「比較少的」用 fewer。" },
     { id: 'ts01', level: 'sh', zh: '隨著科技進步，人們的生活變得越來越方便。',
       keys: [["隨著…", "with the (advance|advancement|advances|development|progress|improvement)|as technology (advances|develops|progresses|improves)", "「隨著科技進步」with the advance of technology，或 as technology advances"],
              ["越來越", "more and more|increasingly", "「越來越…」more and more 或 increasingly"],
@@ -696,7 +853,7 @@ var PLAY_DATA = {
       keys: [["和昨天的事實相反", "if i('d| had) (gone|slept)|had i (gone|slept)", "和「昨天」的事實相反：If I had + p.p.（過去完成式）"],
              ["今天不會這麼累", "(wouldn'?t|would not) (be|feel) (so|this) tired", "和「今天」的事實相反：would + 原形動詞"],
              ["早一點", "earlier", "「早一點」earlier"]],
-      a1: "If I had gone to bed earlier last night, I wouldn't be so tired today.", a2: "Had I slept earlier last night, I would not feel so tired today.",
+      a1: "If I had gone to bed earlier last night, I wouldn't be so tired today.", a2: "Had I gone to sleep earlier last night, I would not feel so tired today.",
       note: "混合假設：if 子句講昨天（過去完成式 had gone），主要子句講今天（would be），所以兩邊的時態不一樣。" },
     { id: 'ts08', level: 'sh', zh: '除非你按時交報告，否則老師不會讓你及格。',
       keys: [["除非", "unless|if you (don'?t|do not)", "「除非…否則」unless（= if…not），unless 後面不要再加 not"],
@@ -706,10 +863,10 @@ var PLAY_DATA = {
       a1: "Unless you hand in your report on time, the teacher won't let you pass.", a2: "If you don't turn in your report on time, the teacher will not let you pass.",
       note: "unless = if…not；條件子句講未來的事用現在式（hand in），不用 will。" },
     { id: 'ts09', level: 'sh', zh: '他看書看得太專心，連電話響了都沒注意到。',
-      keys: [["so…that／too…to", "so (focused|absorbed|engaged|busy|concentrated|caught up).* that|too (focused|absorbed|engaged|busy|caught up).* to", "「太…以致於…」so…that，或 too…to"],
-             ["專心於", "focus(ed)? on|absorbed in|concentrat(e|ed|ing) on|caught up in|engaged in", "「專心於…」be focused on 或 be absorbed in"],
+      keys: [["so…that／too…to", "so (focused|absorbed|engaged|busy|concentrated|caught up|into|hard|intently|deeply).* that|too (focused|absorbed|engaged|busy|caught up|into).* to", "「太…以致於…」so…that，或 too…to"],
+             ["專心於", "focus(ed)?( so (hard|much))? on|absorbed in|concentrat(e|ed|ing)( so hard| hard)? on|caught up in|engaged in", "「專心於…」be focused on 或 be absorbed in"],
              ["注意到", "notice", "「注意到」notice"],
-             ["電話響", "phone (ring|rang|ringing)", "「電話響」the phone ringing 或 the phone rang"]],
+             ["電話響", "phone (is |was |had )?(ring|rang|ringing|rung)", "「電話響」the phone ringing 或 the phone rang"]],
       a1: "He was so focused on his reading that he didn't even notice the phone ringing.", a2: "He was too absorbed in his book to notice that the phone rang.",
       note: "so + 形容詞 + that + 子句（結果）；「連…都」可以用 even 加強語氣。" },
     { id: 'ts10', level: 'sh', zh: '我們早該提前訂票的，現在都賣完了。',
@@ -721,7 +878,7 @@ var PLAY_DATA = {
     { id: 'ts11', level: 'sh', zh: '越來越多年輕人選擇在網路上購物。',
       keys: [["越來越多的", "more and more|an increasing number of|a growing number of|increasing numbers of", "「越來越多的…」more and more，或 an increasing number of + 複數名詞"],
              ["年輕人", "young people|youngsters|young adults", "「年輕人」young people"],
-             ["網路購物", "shop(ping)? online|online shopping|on the internet", "「在網路上購物」shop online（online 是副詞，前面不加 on）"]],
+             ["網路購物", "\\bonline\\b|on the internet|on the web", "「在網路上購物」shop online（online 是副詞，前面不加 on）"]],
       a1: "More and more young people choose to shop online.", a2: "An increasing number of young people are choosing to shop on the Internet.",
       note: "an increasing number of + 複數名詞，動詞用複數；shop online 的 online 當副詞，不寫 on online。" },
     { id: 'ts12', level: 'sh', zh: '學好一種語言最好的方法，就是每天使用它。',
@@ -737,73 +894,103 @@ var PLAY_DATA = {
   },
 
   // ── 會考加練（v40，數學、自然、地理，全部是琢學堂免費加練）────────────
-  // a 是正解的位置（0 = A）；books 是這一科正在編寫的講義（出版預告）
+  // 每科 15 題；a 是正解的位置（0 = A），要平均分配；books 是這一科正在編寫的講義（出版預告）
   subjects: [
     { id: 'math', name: '數學', books: ['CS-JH-MA-T02', 'CS-JH-MA-T01G'], items: [
-      { topic: '因式分解', q: '把 x² − 5x + 6 因式分解，結果是？', o: ['(x − 2)(x − 3)', '(x + 2)(x + 3)', '(x − 1)(x − 6)', '(x + 1)(x − 6)'], a: 0,
+      { topic: '因式分解', q: '把 x² − 5x + 6 因式分解，結果是？', o: ['(x + 2)(x + 3)', '(x − 2)(x − 3)', '(x − 1)(x − 6)', '(x + 1)(x − 6)'], a: 1,
         why: '找兩個數：相乘是 6、相加是 −5，就是 −2 和 −3，所以是 (x − 2)(x − 3)。(x + 1)(x − 6) 展開是 x² − 5x − 6，常數項不對。' },
-      { topic: '一元二次方程式', q: '方程式 x² = 4x 的解是？', o: ['x = 4', 'x = 0 或 x = 4', 'x = 2 或 x = −2', 'x = 2 或 x = 4'], a: 1,
+      { topic: '一元二次方程式', q: '方程式 x² = 4x 的解是？', o: ['x = 4', 'x = 2 或 x = −2', 'x = 2 或 x = 4', 'x = 0 或 x = 4'], a: 3,
         why: '移項成 x² − 4x = 0，提出 x 得 x(x − 4) = 0，所以 x = 0 或 x = 4。如果直接把兩邊除以 x，會漏掉 x = 0 這個解。' },
-      { topic: '根式', q: '√12 + √27 = ？', o: ['√39', '5√3', '6√3', '3√5'], a: 1,
+      { topic: '根式', q: '√12 + √27 = ？', o: ['√39', '3√5', '5√3', '6√3'], a: 2,
         why: '先化簡：√12 = 2√3、√27 = 3√3，同類方根相加得 5√3。注意 √a + √b 不等於 √(a + b)。' },
       { topic: '二元一次聯立方程式', q: '聯立方程式 x + y = 10、x − y = 4 的解是？', o: ['x = 7、y = 3', 'x = 3、y = 7', 'x = 6、y = 4', 'x = 8、y = 2'], a: 0,
         why: '兩式相加：2x = 14，x = 7；代回 x + y = 10，得 y = 3。可以代回 x − y = 7 − 3 = 4 驗算。' },
       { topic: '相似形', q: '兩個相似三角形的對應邊長比是 2 : 3，它們的面積比是？', o: ['2 : 3', '4 : 6', '4 : 9', '8 : 27'], a: 2,
         why: '相似圖形的面積比等於邊長比的平方：2² : 3² = 4 : 9。8 : 27 是邊長比的立方，那是相似立體的體積比。' },
-      { topic: '畢氏定理', q: '直角三角形的兩股長是 6 和 8，斜邊長是多少？', o: ['10', '12', '14', '48'], a: 0,
-        why: '畢氏定理：斜邊² = 6² + 8² = 36 + 64 = 100，所以斜邊 = 10。' },
+      { topic: '畢氏定理', q: '直角三角形的兩股長是 6 和 8，斜邊長是多少？', o: ['2√7', '10', '14', '48'], a: 1,
+        why: '畢氏定理：斜邊² = 6² + 8² = 36 + 64 = 100，所以斜邊 = 10。2√7 是誤用 8² − 6² 算出來的，14 是直接把兩股相加。' },
       { topic: '圓', q: '同一段弧所對的圓心角是 100°，這段弧所對的圓周角是幾度？', o: ['50°', '100°', '130°', '200°'], a: 0,
         why: '圓周角等於同弧所對圓心角的一半：100° ÷ 2 = 50°。' },
       { topic: '等差數列', q: '等差數列 3, 7, 11, 15, … 的第 20 項是多少？', o: ['75', '79', '80', '83'], a: 1,
         why: '首項 3、公差 4，第 n 項 = 3 + (n − 1) × 4。第 20 項 = 3 + 19 × 4 = 79。' },
-      { topic: '機率', q: '同時擲兩顆公正的骰子，點數和為 7 的機率是？', o: ['1/6', '1/12', '7/36', '1/36'], a: 0,
+      { topic: '機率', q: '同時擲兩顆公正的骰子，點數和為 7 的機率是？', o: ['1/36', '1/12', '1/6', '7/36'], a: 2,
         why: '兩顆骰子一共有 6 × 6 = 36 種結果；點數和為 7 的有 (1,6)、(2,5)、(3,4)、(4,3)、(5,2)、(6,1) 共 6 種，機率 = 6/36 = 1/6。' },
-      { topic: '二次函數', q: '二次函數 y = 2(x − 3)² + 1 的頂點坐標是？', o: ['(3, 1)', '(−3, 1)', '(3, −1)', '(2, 1)'], a: 0,
-        why: 'y = a(x − h)² + k 的頂點是 (h, k)。括號裡是 x − 3，所以 h = 3、k = 1，頂點是 (3, 1)。' }
+      { topic: '二次函數', q: '二次函數 y = 2(x − 3)² + 1 的頂點坐標是？', o: ['(−3, 1)', '(3, −1)', '(2, 1)', '(3, 1)'], a: 3,
+        why: 'y = a(x − h)² + k 的頂點是 (h, k)。括號裡是 x − 3，所以 h = 3、k = 1，頂點是 (3, 1)。' },
+      { topic: '一元一次方程式', q: '解方程式 3(x − 2) = x + 4，x = ？', o: ['−1', '3', '5', '10'], a: 2,
+        why: '展開：3x − 6 = x + 4，移項得 2x = 10，所以 x = 5。忘了乘開會得到 3，忘了除以 2 會得到 10。代回驗算：3 × (5 − 2) = 9，5 + 4 = 9。' },
+      { topic: '乘法公式', q: '(a + 3)² 展開後是？', o: ['a² + 6a + 9', 'a² + 9', 'a² + 3a + 9', 'a² + 6a + 6'], a: 0,
+        why: '(a + b)² = a² + 2ab + b²，所以 (a + 3)² = a² + 2 × 3 × a + 9 = a² + 6a + 9；a² + 9 漏掉了中間的 2ab。' },
+      { topic: '統計', q: '資料 3、5、7、7、8 的中位數和眾數分別是？', o: ['6 和 7', '7 和 7', '7 和 8', '6 和 5'], a: 1,
+        why: '五個數由小排到大，正中間（第 3 個）是 7，所以中位數是 7；出現最多次的也是 7，所以眾數是 7。平均數才是 (3 + 5 + 7 + 7 + 8) ÷ 5 = 6。' },
+      { topic: '三角形', q: '三角形的三個內角比是 1 : 2 : 3，最大的角是幾度？', o: ['30°', '45°', '60°', '90°'], a: 3,
+        why: '三角形內角和是 180°，180° ÷ (1 + 2 + 3) = 30°，最大的角是 3 × 30° = 90°，所以這是直角三角形。' },
+      { topic: '一次函數', q: '直線 y = 2x − 4 和 x 軸的交點坐標是？', o: ['(0, −4)', '(−2, 0)', '(4, 0)', '(2, 0)'], a: 3,
+        why: '和 x 軸的交點，y 坐標是 0：0 = 2x − 4，x = 2，所以是 (2, 0)。(0, −4) 是和 y 軸的交點。' }
     ] },
     { id: 'sci', name: '自然', books: ['CS-JH-BI-G01', 'CS-JH-PC-G01'], items: [
-      { topic: '生物・光合作用', q: '植物細胞進行光合作用的主要構造是？', o: ['粒線體', '葉綠體', '細胞核', '液胞'], a: 1,
+      { topic: '生物・光合作用', q: '植物細胞進行光合作用的主要構造是？', o: ['粒線體', '細胞核', '葉綠體', '液胞'], a: 2,
         why: '葉綠體裡有葉綠素，可以吸收光能，把二氧化碳和水合成葡萄糖並放出氧氣。粒線體負責的是呼吸作用。' },
       { topic: '生物・循環系統', q: '血液中負責運送氧氣的是哪一種成分？', o: ['紅血球', '白血球', '血小板', '血漿'], a: 0,
         why: '紅血球裡的血紅素可以和氧結合，把氧氣送到全身。白血球負責防禦，血小板幫助血液凝固，血漿主要運送養分和廢物。' },
       { topic: '生物・遺傳', q: '豌豆的圓形種子（R）對皺皮種子（r）為顯性。Rr 和 Rr 交配，子代中皺皮的比例是？', o: ['0', '1/4', '1/2', '3/4'], a: 1,
         why: 'Rr × Rr 的子代基因型是 RR : Rr : rr = 1 : 2 : 1，只有 rr 是皺皮，所以佔 1/4。' },
-      { topic: '生物・生態系', q: '能量在食物鏈中，從一個階層傳到下一個階層時會怎樣？', o: ['越來越多', '越來越少', '保持不變', '可以循環再利用'], a: 1,
+      { topic: '生物・生態系', q: '能量在食物鏈中，從一個階層傳到下一個階層時會怎樣？', o: ['越來越多', '保持不變', '可以循環再利用', '越來越少'], a: 3,
         why: '每一個階層的生物，都會把大部分的能量用在呼吸作用、以熱的形式散失，只有一小部分傳到下一層，所以越往上越少。能量不能循環，能循環的是物質。' },
       { topic: '生物・消化', q: '澱粉在人體中最先開始被消化的地方是？', o: ['口腔', '胃', '小腸', '大腸'], a: 0,
         why: '唾液裡的澱粉酶在口腔就開始分解澱粉。蛋白質最先在胃被消化，大部分養分則在小腸消化和吸收。' },
       { topic: '理化・密度', q: '一個物體的質量是 60 公克、體積是 20 立方公分，它的密度是多少？', o: ['0.33 g/cm³', '3 g/cm³', '40 g/cm³', '1200 g/cm³'], a: 1,
         why: '密度 = 質量 ÷ 體積 = 60 ÷ 20 = 3 g/cm³。' },
-      { topic: '理化・運動', q: '一輛汽車 2 小時行駛了 150 公里，它的平均速率是多少？', o: ['75 km/h', '150 km/h', '300 km/h', '37.5 km/h'], a: 0,
+      { topic: '理化・運動', q: '一輛汽車 2 小時行駛了 150 公里，它的平均速率是多少？', o: ['37.5 km/h', '75 km/h', '150 km/h', '300 km/h'], a: 1,
         why: '平均速率 = 總路程 ÷ 總時間 = 150 ÷ 2 = 75 km/h。' },
       { topic: '理化・酸鹼', q: '常溫下，下列哪一種水溶液的 pH 值最小？', o: ['食鹽水', '蒸餾水', '稀鹽酸', '氨水'], a: 2,
         why: 'pH 小於 7 是酸性，數字越小越酸。稀鹽酸是酸性；食鹽水和蒸餾水是中性（約 7）；氨水是鹼性（大於 7）。' },
       { topic: '理化・電路', q: '電阻 6 Ω 的電器接上 12 V 的電池，通過的電流是多少？', o: ['0.5 A', '2 A', '18 A', '72 A'], a: 1,
         why: '歐姆定律：電流 = 電壓 ÷ 電阻 = 12 ÷ 6 = 2 A。' },
-      { topic: '理化・化學反應', q: '木炭燃燒後，剩下的灰比原來的木炭輕很多，主要的原因是？', o: ['燃燒會讓物質消失', '產生的二氧化碳跑到空氣中', '質量守恆定律不適用於燃燒', '灰的密度比較小'], a: 1,
-        why: '化學反應前後總質量不變（質量守恆）。木炭和氧反應產生的二氧化碳是氣體，散到空氣中，所以剩下的灰變輕了。' }
+      { topic: '理化・化學反應', q: '木炭燃燒後，剩下的灰比原來的木炭輕很多，主要的原因是？', o: ['燃燒會讓物質消失', '質量守恆定律不適用於燃燒', '產生的二氧化碳跑到空氣中', '灰的密度比較小'], a: 2,
+        why: '化學反應前後總質量不變（質量守恆）。木炭和氧反應產生的二氧化碳是氣體，散到空氣中，所以剩下的灰變輕了。' },
+      { topic: '生物・細胞', q: '動物細胞和植物細胞都有的構造是？', o: ['細胞壁', '葉綠體', '中央大液胞', '細胞膜'], a: 3,
+        why: '細胞膜、細胞質、細胞核是動物和植物細胞都有的構造；細胞壁、葉綠體和中央大液胞是植物細胞才有的。' },
+      { topic: '生物・呼吸', q: '人吸氣的時候，橫膈膜和胸腔會怎樣？', o: ['橫膈膜下降、胸腔變大', '橫膈膜上升、胸腔變小', '橫膈膜上升、胸腔變大', '橫膈膜下降、胸腔變小'], a: 0,
+        why: '吸氣時，橫膈膜收縮下降、肋骨上舉，胸腔變大、肺內的壓力變小，空氣就流進肺裡；呼氣時剛好相反。' },
+      { topic: '理化・物質的狀態', q: '夏天把冰水倒進杯子，杯子外面出現小水珠，主要的原因是？', o: ['冰水從杯壁滲出來', '杯子裡的水蒸發到杯子外面', '空氣中的氧氣變成了水', '空氣中的水蒸氣遇冷凝結'], a: 3,
+        why: '冰水讓杯子表面變得很冰，周圍空氣中的水蒸氣遇冷凝結成小水珠；杯子裡的水不會穿過杯壁跑出來。' },
+      { topic: '理化・力與運動', q: '做等速直線運動的物體，受到的合力是？', o: ['越來越大', '越來越小', '等於零', '和運動方向相反'], a: 2,
+        why: '牛頓第一運動定律（慣性定律）：物體受到的合力為零時，靜止的維持靜止，運動中的維持等速直線運動。' },
+      { topic: '地科・天文', q: '夏至這一天，臺灣的白天時間長短是？', o: ['一年中最長', '一年中最短', '和夜晚一樣長', '和冬至一樣長'], a: 0,
+        why: '夏至時太陽直射北回歸線，北半球（包括臺灣）白天最長、夜晚最短；冬至則是白天最短。' }
     ] },
     { id: 'geo', name: '地理', books: ['CS-JH-GE-G01'], items: [
       { topic: '臺灣・季風', q: '臺灣冬季的季風主要從哪一個方向吹來？', o: ['東北', '西南', '東南', '西北'], a: 0,
         why: '臺灣冬季吹東北季風、夏季吹西南季風。東北季風讓北部和東北部（例如基隆、宜蘭）冬天比較多雨。' },
-      { topic: '臺灣・位置', q: '北回歸線（約北緯 23.5 度）通過下列哪一個縣市？', o: ['臺北市', '嘉義縣', '屏東縣', '新竹縣'], a: 1,
-        why: '北回歸線通過嘉義縣和花蓮縣，嘉義水上和花蓮瑞穗都設有北回歸線標誌。臺北、新竹在它北邊，屏東在它南邊。' },
-      { topic: '臺灣・河川', q: '臺灣的河川普遍有什麼特色？', o: ['河道長、流速慢', '河短流急，豐水期和枯水期的流量差很多', '全年流量都很穩定', '大多數向東流入太平洋'], a: 1,
+      { topic: '臺灣・位置', q: '北回歸線（約北緯 23.5 度）通過下列哪一個縣市？', o: ['臺北市', '新竹縣', '嘉義縣', '屏東縣'], a: 2,
+        why: '北回歸線經過嘉義縣，水上鄉有北回歸線標誌；東邊的花蓮縣瑞穗鄉也有一座。臺北、新竹在它的北邊，屏東在它的南邊。' },
+      { topic: '臺灣・河川', q: '臺灣的河川普遍有什麼特色？', o: ['河道長、流速慢', '全年流量都很穩定', '大多數向東流入太平洋', '河短流急，豐水期和枯水期的流量差很多'], a: 3,
         why: '臺灣島嶼窄、中央山脈高，河川又短又陡；雨量集中在夏季的梅雨和颱風，所以流量的季節變化很大。主要河川大多向西流入臺灣海峽。' },
       { topic: '世界・時區', q: '臺灣是 UTC+8，英國倫敦在冬季是 UTC+0。臺灣晚上 8 點時，倫敦是幾點？', o: ['當天上午 4 點', '當天中午 12 點', '當天下午 4 點', '隔天凌晨 4 點'], a: 1,
         why: '兩地相差 8 小時，倫敦比臺灣晚：晚上 8 點（20 點）減 8 小時，是當天中午 12 點。' },
       { topic: '地圖・等高線', q: '地形圖上等高線越密集的地方，代表那裡的坡度？', o: ['越陡', '越緩', '海拔越高', '海拔越低'], a: 0,
         why: '等高線越密，表示走一小段水平距離就上升很多高度，坡度越陡；等高線稀疏的地方坡度比較緩。' },
-      { topic: '臺灣・氣候', q: '除了颱風之外，臺灣夏季的雨主要來自哪裡？', o: ['東北季風帶來的地形雨', '梅雨鋒面和午後雷陣雨', '寒流帶來的雨', '焚風'], a: 1,
+      { topic: '臺灣・氣候', q: '除了颱風之外，臺灣夏季的雨主要來自哪裡？', o: ['東北季風帶來的地形雨', '寒流帶來的雨', '焚風', '梅雨鋒面和午後雷陣雨'], a: 3,
         why: '臺灣夏季的雨主要來自 5、6 月的梅雨鋒面、夏天午後的雷陣雨（對流雨），以及颱風。東北季風帶來的是冬季北部和東北部的雨。' },
-      { topic: '臺灣・地形', q: '臺灣西部的平原（例如嘉南平原）主要是怎麼形成的？', o: ['河川沖積', '火山噴發', '冰河侵蝕', '珊瑚礁堆積'], a: 0,
+      { topic: '臺灣・地形', q: '臺灣西部的平原（例如嘉南平原）主要是怎麼形成的？', o: ['火山噴發', '冰河侵蝕', '河川沖積', '珊瑚礁堆積'], a: 2,
         why: '西部平原是河川從山區帶下大量泥沙，堆積而成的沖積平原；嘉南平原是臺灣面積最大的平原。' },
-      { topic: '世界・氣候', q: '赤道附近終年高溫多雨，屬於哪一種氣候？', o: ['熱帶雨林氣候', '沙漠氣候', '地中海型氣候', '溫帶海洋性氣候'], a: 0,
+      { topic: '世界・氣候', q: '赤道附近終年高溫多雨，屬於哪一種氣候？', o: ['沙漠氣候', '熱帶雨林氣候', '地中海型氣候', '溫帶海洋性氣候'], a: 1,
         why: '赤道附近太陽照射強、終年高溫，空氣受熱上升形成對流雨，所以全年都多雨。' },
       { topic: '世界・氣候', q: '地中海型氣候的降雨有什麼特色？', o: ['夏雨冬乾', '夏乾冬雨', '全年多雨', '全年乾燥'], a: 1,
         why: '夏季受副熱帶高壓籠罩，乾燥炎熱；冬季受西風帶影響，溫和多雨。這種氣候適合種葡萄、橄欖等耐旱的作物。' },
       { topic: '地圖・比例尺', q: '比例尺 1 : 50,000 的地圖上，兩地相距 4 公分，實際距離是多少？', o: ['200 公尺', '2 公里', '20 公里', '200 公里'], a: 1,
-        why: '4 公分 × 50,000 = 200,000 公分 = 2,000 公尺 = 2 公里。' }
+        why: '4 公分 × 50,000 = 200,000 公分 = 2,000 公尺 = 2 公里。' },
+      { topic: '臺灣・人口', q: '臺灣人口最多的直轄市是？', o: ['臺北市', '臺中市', '高雄市', '新北市'], a: 3,
+        why: '新北市人口約 400 萬，是全臺灣人口最多的直轄市，第二多的是臺中市。' },
+      { topic: '世界・經緯度', q: '經度 0 度的本初子午線通過哪一個城市？', o: ['倫敦', '巴黎', '紐約', '東京'], a: 0,
+        why: '本初子午線通過英國倫敦的格林威治天文臺，是經度 0 度，也是東經和西經的分界。' },
+      { topic: '臺灣・產業', q: '新竹科學園區主要發展哪一類產業？', o: ['石化工業', '紡織業', '半導體與電子資訊業', '鋼鐵業'], a: 2,
+        why: '新竹科學園區 1980 年設立，是臺灣第一個科學園區，以半導體、電腦和通訊等高科技產業為主。' },
+      { topic: '世界・海洋', q: '世界上面積最大的海洋是？', o: ['太平洋', '大西洋', '印度洋', '北冰洋'], a: 0,
+        why: '太平洋是面積最大的海洋，將近占全球海洋面積的一半；臺灣的東邊就是太平洋。' },
+      { topic: '臺灣・地形', q: '臺灣最高的山是？', o: ['合歡山', '雪山', '阿里山', '玉山'], a: 3,
+        why: '玉山主峰海拔約 3,952 公尺，是臺灣最高峰；第二高的是雪山，約 3,886 公尺。' }
     ] }
   ],
 };

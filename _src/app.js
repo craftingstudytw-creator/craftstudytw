@@ -1924,11 +1924,17 @@
       q.i = 0; q.score = 0; q.wrong = []; q.ans = null; q.hint = false; q.ended = false;
       render(true);
     }
+    // 干擾選項：同一個程度裡、詞性一樣的字優先（選項上會顯示詞性，詞性不同就一眼看出答案）
     function distract(w) {
-      var seen = {}, pool = [];
+      var seen = {}, same = [], other = [];
       seen[w[3]] = 1;
-      api.pool().forEach(function (u) { u.words.forEach(function (x) { if (!seen[x[3]] && x[0] !== w[0]) { seen[x[3]] = 1; pool.push(x); } }); });
-      return shuffle(pool).slice(0, 3);
+      api.pool().forEach(function (u) { u.words.forEach(function (x) {
+        if (seen[x[3]] || x[0] === w[0]) return;
+        seen[x[3]] = 1;
+        (x[2] === w[2] ? same : other).push(x);
+      }); });
+      var pick = shuffle(same).slice(0, 3);
+      return pick.length < 3 ? pick.concat(shuffle(other).slice(0, 3 - pick.length)) : pick;
     }
     function head() {
       return '<div class="vq-head"><span class="vq-round">第 ' + (q.i + 1) + ' / ' + q.list.length + ' 題</span><span class="vq-score">答對 ' + q.score + '</span></div>';
@@ -2678,12 +2684,30 @@
       (PLAY.units || []).forEach(function (u) { (u.words || []).forEach(function (w) { var m = (w[2] ? w[2] + ' ' : '') + w[3]; if (!seen[m]) { seen[m] = 1; VOCAB.push(m); } }); });
       return VOCAB;
     }
+    // 錯題本的單字題：干擾選項優先用同一個程度、同樣詞性的字（選項上有詞性，不同詞性太好猜）
+    function vocabChoices(e) {
+      var word = String(e.q || '').toLowerCase(), pos = (String(e.a || '').match(/^\([^)]*\)/) || [''])[0], lv = '';
+      (PLAY.units || []).forEach(function (u) { (u.words || []).forEach(function (w) { if (String(w[0]).toLowerCase() === word) lv = u.level || 'el'; }); });
+      var same = [], near = [], rest = [], seen = {};
+      seen[e.a] = 1;
+      (PLAY.units || []).forEach(function (u) { (u.words || []).forEach(function (w) {
+        var m = (w[2] ? w[2] + ' ' : '') + w[3];
+        if (seen[m]) return;
+        seen[m] = 1;
+        var sameLv = (u.level || 'el') === lv, samePos = !!pos && w[2] === pos;
+        (sameLv && samePos ? same : sameLv || samePos ? near : rest).push(m);
+      }); });
+      var out = shuffle(same).slice(0, 3);
+      if (out.length < 3) out = out.concat(shuffle(near).slice(0, 3 - out.length));
+      if (out.length < 3) out = out.concat(shuffle(rest).slice(0, 3 - out.length));
+      return out;
+    }
     function prep(e) {
       // 每一題準備好選項：單字從其他單字的中文挑 3 個當干擾選項；聽音辨字是那兩個字
       var it = { e: e, pick: null, shown: false, self: null, res: null };
       if (isMcq(e) && (e.o || []).length) { it.kind = 'mcq'; it.opts = e.o.slice(); it.ans = e.a; }
       else if (e.t === 'vc') {
-        var pool = shuffle(meanings().filter(function (m) { return m !== e.a; })).slice(0, 3);
+        var pool = vocabChoices(e);
         if (pool.length === 3) { it.kind = 'mcq'; it.opts = shuffle(pool.concat([e.a])); it.ans = it.opts.indexOf(e.a); it.vocab = true; }
         else it.kind = 'self';
       } else if (e.t === 'ls' && TTS.ok && e.say && String(e.q || '').indexOf('／') > 0) {
@@ -2878,13 +2902,16 @@
     function quiz(x, lv) {
       if (x.kind !== 'vc') return { opts: x.q.options.slice(), ans: x.q.answer, en: true };
       // 單字題：同程度的其他字當選項，選項順序依日期固定
-      var r = rng(hash(st.d + x.key)), w = x.w, seen = {}, others = [];
+      // 干擾選項優先用詞性一樣的字，答案才不會從詞性猜出來
+      var r = rng(hash(st.d + x.key)), w = x.w, seen = {}, same = [], others = [];
       seen[w[3]] = 1; seen[w[0].toLowerCase()] = 1;
       units.forEach(function (u) {
         if (lvOf(u) !== lv) return;
-        u.words.forEach(function (o) { var lo = String(o[0]).toLowerCase(); if (!seen[o[3]] && !seen[lo]) { seen[o[3]] = 1; seen[lo] = 1; others.push(o); } });
+        u.words.forEach(function (o) { var lo = String(o[0]).toLowerCase(); if (!seen[o[3]] && !seen[lo]) { seen[o[3]] = 1; seen[lo] = 1; (o[2] === w[2] ? same : others).push(o); } });
       });
-      var list = mix([w].concat(mix(others, r).slice(0, 3)), r);
+      var pool = mix(same, r).slice(0, 3);
+      if (pool.length < 3) pool = pool.concat(mix(others, r).slice(0, 3 - pool.length));
+      var list = mix([w].concat(pool), r);
       return { opts: list.map(function (o) { return x.en ? (o[2] ? o[2] + ' ' : '') + o[3] : o[0]; }), ans: list.indexOf(w), en: !x.en };
     }
     function kindLabel(x) { return x.kind === 'gr' ? '文法・' + x.t.title : x.kind === 'vc' ? '單字・' + x.u.title : (x.c.bonusLabel || '克漏字挑戰題'); }
@@ -3202,7 +3229,7 @@
     setLevel(st.lv, null, true);
   }
 
-  /* ---------- 18-6. 會考加練（v40）：數學、自然、地理各 10 題 ---------- */
+  /* ---------- 18-6. 會考加練（v40）：數學、自然、地理各 15 題（v43 從 10 題補到 15 題） ---------- */
   function initSubjects() {
     var subs = (PLAY.subjects || []).filter(function (x) { return x && x.items && x.items.length; });
     var box = $('#sjQ');
