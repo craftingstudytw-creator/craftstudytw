@@ -10,6 +10,10 @@ when someone opens the free-practice drawer, so adding questions never makes
 the home page heavier. Its URL carries a version taken from its contents, so
 browsers never use an old copy.
 
+pages.js (the 3 free preview pages of every book) is written the same way
+(v46). The home page keeps only each book's page names inline (SAMPLE_TABS),
+so the catalog knows which books can be previewed before the pages arrive.
+
 Usage:  python3 build.py            (minified, for publishing)
         python3 build.py --pretty   (readable, for debugging)
 """
@@ -31,7 +35,7 @@ play = (B / 'play.js').read_text(encoding='utf-8').rstrip()
 logo = (A / 'logo_inline.png.b64').read_text().strip()
 fav = (A / 'favicon.png.b64').read_text().strip()
 
-for name, chunk in [('config', config), ('pages', pages), ('app', app)]:
+for name, chunk in [('config', config), ('app', app)]:
     if re.search(r'</script', chunk, re.I):
         sys.exit(f'{name} contains </script')
 
@@ -50,16 +54,41 @@ if 'PLAY_DATA' not in play:
 (OUT / 'play.js').write_text(play + '\n', encoding='utf-8')
 play_url = 'play.js?v=' + hashlib.sha1(play.encode('utf-8')).hexdigest()[:10]
 
-app = app.replace('__LOGO__', logo).replace('__PLAYJS__', play_url)
+# 試閱頁（v46）：整份內容另外放 pages.js，首頁只留每本書的頁名（SAMPLE_TABS）和提醒（SAMPLE_NOTICES），只有幾百字
+import json as _json
+TABS_NODE = r"""
+const fs = require('fs'), vm = require('vm'), ctx = {};
+vm.runInNewContext(fs.readFileSync(process.argv[1], 'utf8') +
+  '\n;this.__out = { tabs: Object.fromEntries(Object.entries(SAMPLE_PAGES).map(([k, v]) => [k, v.map((p, i) => String(p.tab || ("第 " + (i + 1) + " 頁")))])),' +
+  ' notices: (typeof SAMPLE_NOTICES === "object" && SAMPLE_NOTICES) || {} };', ctx);
+process.stdout.write(JSON.stringify(ctx.__out));
+"""
+r = subprocess.run(['node', '-e', TABS_NODE, str(B / 'pages.js')], capture_output=True, text=True, encoding='utf-8')
+if r.returncode != 0:
+    sys.exit('reading SAMPLE_PAGES failed:\n' + r.stderr)
+_t = _json.loads(r.stdout)
+tabs = ('var SAMPLE_TABS = ' + _json.dumps(_t['tabs'], ensure_ascii=False, separators=(',', ':')) + ';\n'
+        'var SAMPLE_NOTICES = ' + _json.dumps(_t['notices'], ensure_ascii=False, separators=(',', ':')) + ';')
+if re.search(r'</script', tabs, re.I):
+    sys.exit('page names contain </script')
+# 檔案裡的 const 改成 var：首頁已經用 var 宣告過 SAMPLE_NOTICES，再載入 pages.js 時才不會「重複宣告」而整份失效
+pages, n_const = re.subn(r'^const (SAMPLE_PAGES|SAMPLE_NOTICES)\b', r'var \1', pages, flags=re.M)
+if 'SAMPLE_PAGES' not in pages or re.search(r'^\s*(const|let)\s+SAMPLE_', pages, re.M):
+    sys.exit('pages.js must define SAMPLE_PAGES with const/var at the start of a line')
+if not PRETTY:
+    pages = run(['terser', '--compress', '--mangle', '--ecma', '2017', '--comments', 'false'], pages)
+(OUT / 'pages.js').write_text(pages + '\n', encoding='utf-8')
+pages_url = 'pages.js?v=' + hashlib.sha1(pages.encode('utf-8')).hexdigest()[:10]
+
+app = app.replace('__LOGO__', logo).replace('__PLAYJS__', play_url).replace('__PAGESJS__', pages_url)
 if not PRETTY:
     style = run(['csso', '--no-restructure'], style)
-    pages = run(['terser', '--compress', '--mangle', '--ecma', '2017', '--comments', 'false'], pages)
     app = run(['terser', '--compress', 'passes=2', '--mangle', '--ecma', '2017', '--comments', 'false'], app)
 
 html = (head.replace('/*__CONFIG__*/', config)
             .replace('/*__STYLE__*/', style)
             .replace('__FAVICON__', fav)
-        + '\n' + body.replace('/*__PAGES__*/', pages).replace('/*__APP__*/', app))
+        + '\n' + body.replace('/*__TABS__*/', tabs).replace('/*__APP__*/', app))
 
 leftover = re.findall(r'__[A-Z]+__', html)
 if leftover:

@@ -229,7 +229,7 @@
               </div>
               <div id="q-which-first" class="faq-item">
                 <button class="faq-q" type="button" aria-expanded="false"><span class="q">第一本該怎麼選？國小和國中各有哪些？</span><span class="ic" aria-hidden="true"></span></button>
-                <div class="faq-a"><div><p>國小可以先用《國小必背單字總整理》把發音和 120 個必備單字打底，再用《國小克漏字 50 篇》練閱讀和文法；國中準備會考，從《國中克漏字 50 篇》開始；想練作文，《寫作分級實戰講義》每個單元都有國中、高中、進階三個程度的範文，可以從第一級往上練。每一本都能先在書目區免費試閱 3 頁，也可以打開免費資源裡的<a href="#finder">幫我選書</a>，點兩下就有建議。拿不定主意的話，<span data-line-text="歡迎透過官方 LINE 或來信">歡迎來信 craftingstudytw@gmail.com</span>，告訴我們年級和目前程度，我們幫你推薦。</p></div></div>
+                <div class="faq-a"><div><p>國小可以先用《國小必背單字總整理》把發音和 120 個必備單字打底，再用《國小克漏字 50 篇》練閱讀和文法；國中準備會考，從《國中克漏字 50 篇》開始；想練作文，《寫作分級實戰講義》每個單元都有國中、高中、進階三個程度的範文，可以從第一級往上練。每一本都能先在<a href="#catalog">書目區</a>免費試閱 3 頁，也可以先做免費練習的<a href="#play-cloze">克漏字挑戰</a>或<a href="#play-grammar">文法快測</a>，看看自己的程度。拿不定主意的話，<span data-line-text="歡迎透過官方 LINE 或來信">歡迎來信 craftingstudytw@gmail.com</span>，告訴我們年級和目前程度，我們幫你推薦。</p></div></div>
               </div>
               <div id="q-explanations" class="faq-item">
                 <button class="faq-q" type="button" aria-expanded="false"><span class="q">有附詳解嗎？自己讀看得懂嗎？</span><span class="ic" aria-hidden="true"></span></button>
@@ -391,7 +391,6 @@
               <li><button type="button" data-open-drawer="tabChecker" data-play-level="translate" aria-haspopup="dialog" aria-controls="practiceDrawer">中譯英練習</button></li>
               <li><button type="button" data-open-drawer="tabSubj" aria-haspopup="dialog" aria-controls="practiceDrawer">會考加練</button></li>
               <li><button type="button" data-open-drawer="tabBook" aria-haspopup="dialog" aria-controls="practiceDrawer">我的錯題本</button></li>
-              <li><button type="button" data-open-drawer="tabFinder" aria-haspopup="dialog" aria-controls="practiceDrawer">選書小幫手</button></li>
               <li><a href="#cap">會考怎麼考</a></li>
             </ul>
           </div>
@@ -441,7 +440,7 @@
     </div>
   </div>
 
-  <!-- ================= 免費練習夾層（側邊抽屜：選書、單字卡、聽音辨字、克漏字、作文體檢） ================= -->
+  <!-- ================= 免費練習夾層（側邊抽屜：今日一題、會考加練、單字卡、聽音辨字、克漏字、文法、作文、錯題本） ================= -->
   <button class="side-tab" id="sideTab" type="button" data-open-drawer="auto" aria-haspopup="dialog" aria-controls="practiceDrawer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="1.5"/><path d="M8 10h8M8 14h5"/></svg><span>免費練習</span></button>
   <!-- 會考怎麼考（夾層）：首頁倒數的會考格、頁尾、常見問題的連結才打開（v34 起導覽列和手機選單不放「會考」） -->
   <div class="drawer drawer-side drawer-cap" id="cap" role="dialog" aria-modal="true" aria-labelledby="capTitle" hidden>
@@ -624,7 +623,6 @@
       </div>
       <div class="play-tabs" role="tablist" aria-label="練習項目">
         <button class="play-tab" type="button" role="tab" id="tabDaily" aria-controls="panelDaily" aria-selected="false" tabindex="-1"><b>今日一題</b><span>每天換一題</span></button>
-        <button class="play-tab" type="button" role="tab" id="tabFinder" aria-controls="panelFinder" aria-selected="false" tabindex="-1"><b>幫我選書</b><span>點兩下就知道</span></button>
         <button class="play-tab" type="button" role="tab" id="tabCards" aria-controls="panelCards" aria-selected="true"><b>單字卡</b><span>國小到高中</span></button>
         <button class="play-tab" type="button" role="tab" id="tabListen" aria-controls="panelListen" aria-selected="false" tabindex="-1"><b>聽音辨字</b><span>國小・國中</span></button>
         <button class="play-tab" type="button" role="tab" id="tabCloze" aria-controls="panelCloze" aria-selected="false" tabindex="-1"><b>克漏字挑戰</b><span>國小到高中</span></button>
@@ -651,36 +649,6 @@
               <button class="btn btn-ghost" type="button" data-preview="CS-JH-EN-W01">免費試閱 3 頁</button>
               <a class="btn btn-solid" href="#" data-buy="CS-JH-EN-W01" target="_blank" rel="noopener noreferrer">前往蝦皮購買</a>
             </div>
-          </div>
-        </div>
-
-        <!-- 幫我選書 -->
-        <div class="play-panel" role="tabpanel" id="panelFinder" aria-labelledby="tabFinder" hidden>
-          <div class="finder" id="finder">
-          <div class="finder-head">
-            <h3 id="finderTitle">不知道先讀哪一本？</h3>
-            <p>點兩下，直接告訴你從哪一本開始。</p>
-          </div>
-          <div class="finder-body">
-            <div class="finder-q" role="group" aria-labelledby="finderQ1">
-              <p class="finder-k" id="finderQ1"><span class="mono">1</span>現在幾年級？</p>
-              <div class="finder-opts" data-q="grade">
-                <button class="chip" type="button" data-v="el-mid" aria-pressed="false">國小中年級</button>
-                <button class="chip" type="button" data-v="el-high" aria-pressed="false">國小高年級</button>
-                <button class="chip" type="button" data-v="jh" aria-pressed="false">國中</button>
-                <button class="chip" type="button" data-v="sh" aria-pressed="false">高中</button>
-              </div>
-            </div>
-            <div class="finder-q" role="group" aria-labelledby="finderQ2">
-              <p class="finder-k" id="finderQ2"><span class="mono">2</span>最想加強哪一塊？</p>
-              <div class="finder-opts" data-q="goal">
-                <button class="chip" type="button" data-v="vocab" aria-pressed="false">單字與發音</button>
-                <button class="chip" type="button" data-v="read" aria-pressed="false">閱讀與文法</button>
-                <button class="chip" type="button" data-v="write" aria-pressed="false">英文寫作</button>
-              </div>
-            </div>
-          </div>
-          <div class="finder-result" id="finderResult" aria-live="polite" hidden></div>
           </div>
         </div>
 
@@ -1092,7 +1060,7 @@
   <div class="toast-wrap" id="toastWrap" aria-live="polite" aria-atomic="true"></div>
 
   <script>
-/*__PAGES__*/
+/*__TABS__*/
   </script>
   <script>
 /*__APP__*/

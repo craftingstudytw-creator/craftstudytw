@@ -16,7 +16,14 @@
   var SHOWN = ITEMS.filter(function (p) { return p.show !== false; });
   // 還沒有任何一本書可以買（都是 '即將上架'）＝上架前模式
   var PRESALE = !SHOWN.some(function (p) { return forSale(p) && (p.format === 'print' || p.format === 'pdf'); });
-  var PAGES = read(function () { return SAMPLE_PAGES; }, {});
+  // 試閱頁（v46）：每本書 3 頁的內容另外放在 pages.js，首頁出現之後才在背景下載（不拖慢首頁）；
+  // 首頁裡只留每本書的頁名（SAMPLE_TABS），書目、翻開來看一開始就知道哪幾本可以試閱
+  var PAGES = read(function () { return SAMPLE_PAGES; }, null) || {};
+  var TABS = read(function () { return SAMPLE_TABS; }, null) || {};
+  Object.keys(PAGES).forEach(function (k) {
+    if (!TABS[k] && Array.isArray(PAGES[k])) TABS[k] = PAGES[k].map(function (pg, i) { return (pg && pg.tab) || ('第 ' + (i + 1) + ' 頁'); });
+  });
+  function pageCount(sku) { var t = TABS[sku]; return Array.isArray(t) ? t.length : 0; }
   var NOTICES = read(function () { return SAMPLE_NOTICES; }, {});
   var EMAIL = (CFG.email || 'craftingstudytw@gmail.com').trim();
   var SITE_URL = (CFG.siteUrl || 'https://craftstudytw.com/').trim();
@@ -387,7 +394,7 @@
   function isSoon(p) { return /籌備|即將推出/.test(p.status || ''); }
   function notYet(p) { return !!p && /即將上架/.test(p.status || ''); }
   function forSale(p) { return !!p && !isSoon(p) && !notYet(p); }
-  function canPreview(p) { return !!(p && p.preview && p.sku && PAGES[p.sku] && PAGES[p.sku].length); }
+  function canPreview(p) { return !!(p && p.preview && p.sku && pageCount(p.sku)); }
   function buyText(p) {
     if (notYet(p)) return '上架通知我';
     if (p.buy === 'portaly') return '前往 Portaly 購買';
@@ -578,7 +585,7 @@
   }
 
   /* ---------- 9. 線上翻頁試閱 ---------- */
-  var pv = { sku: null, idx: 0, back: null };
+  var pv = { sku: null, idx: 0, back: null, waiting: false };
   function watermarkUrl() {
     var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="380" height="230">' +
       '<text x="190" y="122" text-anchor="middle" transform="rotate(-24 190 115)" font-family="serif" font-size="17" font-weight="700" letter-spacing="3" fill="rgba(22,22,22,0.08)">琢學堂 CraftStudy 線上試閱版</text></svg>';
@@ -626,8 +633,34 @@
     });
   }
   window.addEventListener('resize', function () { var m = $('#pvModal'); if (m && !m.hidden) markWide(); });
+  // 試閱頁還沒下載好（網路慢、剛打開網站就點）：先顯示「載入中…」，好了自動換成內容；失敗可以再試一次
+  function pvWait(failed) {
+    var body = $('#pvBody');
+    body.classList.remove('turn-next', 'turn-prev');
+    body.innerHTML = failed
+      ? '<div class="pv-wait" role="status"><p>試閱頁沒有載入成功，可能是網路不太穩。</p><button class="btn btn-ghost" type="button" data-pv-retry>再試一次</button></div>'
+      : '<div class="pv-wait" role="status"><p>試閱頁載入中…</p></div>';
+    $('#pvRun').textContent = '';
+    if (failed || pv.waiting) return;
+    pv.waiting = true;
+    loadPages(function (ok) {
+      pv.waiting = false;
+      if (!pv.sku) return;
+      if (ok) renderPage(0); else pvWait(true);
+    });
+  }
   function renderPage(dir) {
-    var pages = PAGES[pv.sku] || [];
+    var n = pageCount(pv.sku), pages = PAGES[pv.sku];
+    // 頁碼、上一頁／下一頁、頁籤：只要知道頁數就能先排好
+    $('#pvFolio').textContent = 'PAGE ' + pad2(pv.idx + 1) + ' / ' + pad2(n);
+    $('#pvPrev').disabled = pv.idx === 0;
+    $('#pvNext').disabled = pv.idx >= n - 1;
+    var tabs = $('#pvTabs');
+    $$('.pv-tab', tabs).forEach(function (t, i) { t.setAttribute('aria-current', String(i === pv.idx)); });
+    var on = $('.pv-tab[aria-current="true"]', tabs);
+    if (on && tabs.scrollWidth > tabs.clientWidth) tabs.scrollLeft = on.offsetLeft - (tabs.clientWidth - on.offsetWidth) / 2;
+    $('#pvStage').scrollTop = 0;
+    if (!pages) { pvWait(false); return; }
     var pg = pages[pv.idx];
     if (!pg) return;
     var body = $('#pvBody');
@@ -639,25 +672,16 @@
     setTimeout(markWide, 0);
     if (dir) body.classList.add(dir > 0 ? 'turn-next' : 'turn-prev');
     $('#pvRun').textContent = pg.run || '';
-    $('#pvFolio').textContent = 'PAGE ' + pad2(pv.idx + 1) + ' / ' + pad2(pages.length);
-    $('#pvPrev').disabled = pv.idx === 0;
-    $('#pvNext').disabled = pv.idx >= pages.length - 1;
-    var tabs = $('#pvTabs');
-    $$('.pv-tab', tabs).forEach(function (t, i) { t.setAttribute('aria-current', String(i === pv.idx)); });
-    var on = $('.pv-tab[aria-current="true"]', tabs);
-    if (on && tabs.scrollWidth > tabs.clientWidth) tabs.scrollLeft = on.offsetLeft - (tabs.clientWidth - on.offsetWidth) / 2;
-    $('#pvStage').scrollTop = 0;
   }
   function goPage(delta) {
-    var pages = PAGES[pv.sku] || [];
     var next = pv.idx + delta;
-    if (next < 0 || next >= pages.length) return;
+    if (next < 0 || next >= pageCount(pv.sku)) return;
     pv.idx = next;
     renderPage(delta);
   }
   function openPreview(sku, keepUrl) {
-    var p = findItem(sku), pages = PAGES[sku];
-    if (!p || !pages || !pages.length) {
+    var p = findItem(sku), tabNames = TABS[sku];
+    if (!p || !pageCount(sku)) {
       toast('這本書的試閱頁正在準備中，歡迎加入官方 LINE 索取完整試閱。');
       return;
     }
@@ -671,8 +695,8 @@
     var notice = $('#pvNotice');
     var note = NOTICES[sku] || (notYet(p) ? '這本講義還在製作中，試閱頁是目前的版本，正式出版時可能微調。' : '');
     if (note) { notice.textContent = note; notice.hidden = false; } else { notice.hidden = true; }
-    $('#pvTabs').innerHTML = pages.map(function (pg, i) {
-      return '<button class="pv-tab" type="button" data-idx="' + i + '"><span class="mono">' + pad2(i + 1) + '</span>' + esc(pg.tab || ('第 ' + (i + 1) + ' 頁')) + '</button>';
+    $('#pvTabs').innerHTML = tabNames.map(function (t, i) {
+      return '<button class="pv-tab" type="button" data-idx="' + i + '"><span class="mono">' + pad2(i + 1) + '</span>' + esc(t || ('第 ' + (i + 1) + ' 頁')) + '</button>';
     }).join('');
     var buy = $('#pvBuy');
     wireLink(buy, productUrl(p), (CHANNELS[p.buy || 'shopee'] || {}).label || '購買連結');
@@ -728,6 +752,9 @@
     $('#pvShare').addEventListener('click', function () {
       if (pv.sku) shareBook(pv.sku);
     });
+    $('#pvBody').addEventListener('click', function (e) {
+      if (e.target.closest && e.target.closest('[data-pv-retry]') && pv.sku) renderPage(0);
+    });
 
     var sheet = $('#pvSheet');
     ['copy', 'cut', 'contextmenu', 'dragstart'].forEach(function (ev) {
@@ -767,7 +794,7 @@
   function openFromUrl() {
     var sku = null;
     try { sku = new URLSearchParams(window.location.search).get('book'); } catch (e) { sku = null; }
-    if (sku && findItem(sku) && PAGES[sku]) openPreview(sku, true);
+    if (sku && findItem(sku) && pageCount(sku)) openPreview(sku, true);
   }
 
   /* ---------- 10. 英文作文平庸字體檢機（全部在本機運算） ---------- */
@@ -1338,6 +1365,34 @@
   // 免費練習的題目放在另一個檔案（play.js）：首頁顯示出來之後才在背景下載，打開免費練習時則馬上下載，
   // 所以題目再多，首頁也不會變慢。網址後面的版本號由 build.py 依內容產生，換題目後不會拿到舊檔。
   var PLAY = {};
+  var PAGES_SRC = '__PAGESJS__';
+  // 0 還沒下載｜1 下載中｜2 好了｜3 失敗（之後再叫一次 loadPages 會重試）
+  var pagesLoad = { st: Object.keys(PAGES).length ? 2 : 0, q: [] };
+  function pagesReady() { return pagesLoad.st === 2; }
+  function loadPages(cb) {
+    if (cb) pagesLoad.q.push(cb);
+    if (pagesLoad.st === 2) { flushPages(true); return; }
+    if (pagesLoad.st === 1) return;
+    var have = read(function () { return SAMPLE_PAGES; }, null);
+    if (have) { usePages(have); return; }
+    pagesLoad.st = 1;
+    var s = document.createElement('script');
+    s.src = PAGES_SRC;
+    s.async = true;
+    s.onload = function () { var d = read(function () { return SAMPLE_PAGES; }, null); if (d) usePages(d); else failPages(s); };
+    s.onerror = function () { failPages(s); };
+    document.head.appendChild(s);
+  }
+  // 只等、不主動下載（下載由別的地方開始；失敗時也會通知，之後要等的話再登記一次）
+  function onPages(fn) { if (pagesLoad.st === 2) safe('試閱頁', function () { fn(true); }); else pagesLoad.q.push(fn); }
+  function usePages(d) {
+    Object.keys(d).forEach(function (k) { PAGES[k] = d[k]; });
+    pagesLoad.st = 2;
+    flushPages(true);
+  }
+  function failPages(s) { pagesLoad.st = 3; if (s && s.parentNode) s.parentNode.removeChild(s); flushPages(false); }
+  function flushPages(ok) { var q = pagesLoad.q; pagesLoad.q = []; q.forEach(function (f) { safe('載入試閱頁', function () { f(ok); }); }); }
+
   var PLAY_SRC = '__PLAYJS__';
   var play = { st: 0, q: [] }; // st：0 還沒載、1 載入中、2 好了、3 失敗
   var DATA_LATER = []; // 要等題目的模組：題目到了才排進 LATER
@@ -1646,8 +1701,8 @@
       (hooks[id] || []).forEach(function (f) { safe('切換練習', f); });
     }
     // 切分頁的共用入口：需要題目的分頁，題目還沒下載好時先切過去顯示「題目載入中…」，到了再接著顯示內容
-    // （錯題本、幫我選書不用等題目）。後來又切到別的分頁，就不再接著做先前那一次。
-    var FREE = { tabBook: 1, tabFinder: 1 }, seq = 0;
+    // （錯題本不用等題目）。後來又切到別的分頁，就不再接著做先前那一次。
+    var FREE = { tabBook: 1 }, seq = 0;
     function go(id, focus, lv, instant) {
       var n = ++seq;
       select(id, focus, instant);
@@ -1666,7 +1721,7 @@
       isLast: function (n) { return n === seq; },
       current: function () { return cur; },
       on: function (id, fn) { (hooks[id] = hooks[id] || []).push(fn); },   // 切到這個分頁時要做的事（可以登記好幾個）
-      // 各練習登記「切換程度」的方法；從選書小幫手、頁尾連結打開時可以直接跳到指定程度
+      // 各練習登記「切換程度」的方法；從頁尾連結、今日一題打開時可以直接跳到指定程度
       // 第二個參數可以再指定單元／文章／文法主題（今日一題的「練這個單元」用）
       onLevel: function (id, fn) { levelHooks[id] = fn; },
       level: function (id, k, sub) { if (levelHooks[id]) { try { levelHooks[id](k || '', sub || ''); } catch (e) { /* ignore */ } } }
@@ -3407,66 +3462,6 @@
     setSubj(st.s.id, null, st.set);
   }
 
-  /* ---------- 19. 選書小幫手 ---------- */
-  function initFinder() {
-    var wrap = $('#finder'), out = $('#finderResult');
-    if (!wrap || !out) return;
-    var pick = { grade: null, goal: null };
-    // 推薦規則：[書號, 推薦理由, 補充說明（可留空）, 可先玩的練習]
-    var RULES = {
-      'el-mid|vocab': ['CS-EL-EN-V01', '先用 8 個自然發音規則學會「看字就會唸」，再用 10 個生活主題背 120 個字。中年級從這本開始最輕鬆。', '', 'tabCards:el'],
-      'el-high|vocab': ['CS-EL-EN-V01', '高年級要把國小該會的 120 個字補齊，順便把發音規則和易混淆字整理清楚，升國中前打好底。', '單字穩了之後，可以接著練《國小克漏字 50 篇》。', 'tabCards:el'],
-      'el-mid|read': ['CS-EL-EN-W01', '50 篇動物、美食、自然主題的知識短文，三選一的題型，每單元先看文法小抄再作答，中年級也做得來。', '如果單字量還不夠，可以先從《國小必背單字總整理》開始。', 'tabCloze:el'],
-      'el-high|read': ['CS-EL-EN-W01', '用 50 篇短文練 be 動詞、時態、介系詞這些國小必考文法，書末每一題都有白話詳解，可以自己訂正。', '', 'tabGrammar:el'],
-      'el-mid|write': ['CS-EL-EN-V01', '國小階段還不需要專門練作文，先把單字和發音打穩，之後寫句子才寫得出來。琢學堂的寫作講義從國中開始。', '', 'tabCards:el'],
-      'el-high|write': ['CS-EL-EN-W01', '國小先多讀短文、熟悉句型，寫作會更順。琢學堂的寫作講義從國中開始，升國中再接著用。', '', 'tabCloze:el'],
-      'jh|vocab': ['CS-JH-EN-W01', '國中單字題本還在準備中。這本克漏字每一篇都附核心字彙和搭配用法，可以邊練題邊背單字。', '《750 題國中核心單字測驗題本》籌備中，出版後會公告。', 'tabCards:jh'],
-      'jh|read': ['CS-JH-EN-W01', '50 篇 AI、氣候、運動等時事短文，考時態、子句、花費動詞這些會考常見文法。每 5 篇限時 18 分鐘練配速。', '想同時練寫作，可以買雙冊套組更划算。', 'tabGrammar:jh'],
-      'jh|write': ['CS-MS-EN-T01', '16 個常考題目，每題都有國中、高中、進階三個程度的範文。國中段考先看第一級，照著寫就有架構。', '寫完可以先用「作文體檢」檢查一次。', 'tabChecker'],
-      'sh|vocab': ['CS-MS-EN-T01', '目前沒有高中單字書。這本的高中級與進階級範文用了大量升級用字，邊讀範文邊累積最實用。', '', 'tabCards:sh'],
-      'sh|read': ['CS-JH-EN-W01', '目前沒有高中克漏字題本。如果時態、子句這些國中文法還不穩，用這本 50 篇快速補強，再銜接高中閱讀。', '高中文法可以先做免費的「文法快測」。', 'tabCloze:sh'],
-      'sh|write': ['CS-MS-EN-T01', '學測作文至少 120 字、分兩段。這本的高中級、進階級範文直接示範段落怎麼排、用字怎麼升級。', '寫完可以先用「作文體檢」檢查一次。', 'tabChecker']
-    };
-    function playLabel(t, k) {
-      var lv = k ? lvLabel(k) : '';
-      return { tabCards: '先玩' + lv + '單字卡', tabCloze: '先試' + lv + '克漏字挑戰', tabListen: '先玩' + lv + '聽音辨字', tabGrammar: '先做' + lv + '文法快測', tabChecker: '先用作文體檢' }[t] || '先試免費練習';
-    }
-    function render() {
-      if (!pick.grade || !pick.goal) { out.hidden = true; return; }
-      var r = RULES[pick.grade + '|' + pick.goal];
-      var p = r && findItem(r[0]);
-      if (!p || p.show === false) { out.hidden = true; return; }
-      var pt = String(r[3]).split(':');
-      var playLink = '<button class="btn btn-text" type="button" data-play-tab="' + pt[0] + '"' + (pt[1] ? ' data-play-level="' + pt[1] + '"' : '') + '>' + playLabel(pt[0], pt[1]) + ' →</button>';
-      out.innerHTML =
-        '<div class="fr-book">' + miniBook(p) + '</div>' +
-        '<div class="fr-copy"><span class="fr-k">建議先讀</span><h3>' + esc(p.title) + '</h3><p>' + esc(r[1]) + '</p>' +
-        (r[2] ? '<p class="fr-note">' + esc(r[2]) + '</p>' : '') +
-        '<p class="fr-price">' + priceHTML(p) + '</p></div>' +
-        '<div class="fr-actions">' +
-        (canPreview(p) ? '<button class="btn btn-ghost" type="button" data-preview="' + esc(p.sku) + '">免費試閱 3 頁</button>' : '') +
-        '<a class="btn btn-solid" href="#" data-buy="' + esc(p.sku) + '" target="_blank" rel="noopener noreferrer">' + esc(buyText(p)) + '</a>' +
-        playLink + '</div>';
-      paintLogos(out);
-      bindLinks(out);
-      var wasHidden = out.hidden;
-      out.hidden = false;
-      out.classList.remove('is-in'); void out.offsetWidth; out.classList.add('is-in');
-      if (wasHidden) setTimeout(function () { out.scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: 'nearest' }); }, 60);
-    }
-    $$('.finder-opts', wrap).forEach(function (g) {
-      g.addEventListener('click', function (e) {
-        var b = e.target.closest('[data-v]');
-        if (!b) return;
-        pick[g.getAttribute('data-q')] = b.getAttribute('data-v');
-        $$('[data-v]', g).forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
-        // 選了年級，其他練習也換成那個程度
-        if (g.getAttribute('data-q') === 'grade') myLevel.set(/^el/.test(pick.grade) ? 'el' : pick.grade);
-        render();
-      });
-    });
-  }
-
   /* ---------- 20. 團購試算 ---------- */
   function initCalc() {
     var rowsEl = $('#calcRows');
@@ -3661,7 +3656,7 @@
     // v27：可以選書。先看到那一本的封面（和書目一樣的書封），翻開是扉頁和 3 頁試閱，右邊大大寫著書名
     var sec = $('#inside'), book = $('#openBook'), stage = $('#insideStage');
     if (!sec || !book || !stage) return;
-    var BOOKS = SHOWN.filter(function (p) { return p.format === 'print' && !isSoon(p) && canPreview(p) && PAGES[p.sku].length >= 3; });
+    var BOOKS = SHOWN.filter(function (p) { return p.format === 'print' && !isSoon(p) && canPreview(p) && pageCount(p.sku) >= 3; });
     if (!BOOKS.length) { sec.hidden = true; return; }
     var SHORT = SHORT_NAME;
     var body = $('.ob-body', book), shadow = $('.ob-shadow', book), stackL = $('.ob-stack-l', book), base = $('.ob-base', book), spine = $('.ob-spine', book);
@@ -3737,21 +3732,46 @@
       while (kids.length > 1 && isHead(kids[kids.length - 1])) kids.pop().classList.add('ob-cut');
     }
     function trimAll() { $$('.obs-body', book).forEach(trim); }
-    function fill(p) {
+    // v46：試閱頁的內容等 pages.js 下載好才有。一開始停在封面看不到內頁，先放只有頁首的白紙，好了再換成內容
+    var WAIT = '試閱頁載入中…', FAIL = '試閱頁沒有載入成功，可能是網路不太穩。<br>翻頁時會自動再試一次。';
+    function waitHTML(p, k) {
+      return '<div class="ob-sheet"><div class="obs-run"><b>琢學堂｜CraftStudy</b><span>' + esc((TABS[p.sku] || [])[k] || '') + '</span></div>' +
+        '<div class="obs-body"><p class="obs-wait">' + WAIT + '</p></div><div class="obs-foot"><span>CRAFTSTUDY</span><span>' + pad2(k + 1) + '</span></div></div>';
+    }
+    function fillSheets(p) {
       var pages = PAGES[p.sku];
+      for (var k = 0; k < 3; k++) slot[String(k + 1)].innerHTML = pages ? sheetHTML(pages[k], k + 1) : waitHTML(p, k);
+    }
+    function fill(p) {
       slot.cover.innerHTML = '<div class="ob-cv">' + miniBook(p) + '</div>';
       slot['0'].innerHTML = titleHTML(p);
-      slot['1'].innerHTML = sheetHTML(pages[0], 1);
-      slot['2'].innerHTML = sheetHTML(pages[1], 2);
-      slot['3'].innerHTML = sheetHTML(pages[2], 3);
+      fillSheets(p);
       paintLogos(book);
       trimAll();
     }
+    // 下載好了：把白紙換成內容。訪客還沒捲到這一區時先不排（排版要量每一頁的高度，手機上要花幾十毫秒），
+    // 等快要看到、翻頁或換書時再排；沒成功：白紙上改寫提示，下一次下載成功再補
+    var near = !HAS_IO, later = false;
+    function realFill() { later = false; fillSheets(BOOKS[cur]); paintLogos(book); trimAll(); }
+    function pagesIn(ok) {
+      if (ok) { if (near) realFill(); else later = true; return; }
+      $$('.obs-wait', book).forEach(function (x) { x.innerHTML = FAIL; });
+      onPages(pagesIn);
+    }
+    if (!pagesReady()) onPages(pagesIn);
+    // 快要看到這一區、翻頁、換書時：內容已經下載就排上去，還沒下載就馬上開始下載
+    function needPages() {
+      near = true;
+      if (later) { realFill(); return; }
+      if (pagesReady()) return;
+      $$('.obs-wait', book).forEach(function (x) { x.textContent = WAIT; });
+      loadPages();
+    }
     function nowText() {
-      var pages = PAGES[BOOKS[cur].sku];
+      var t = TABS[BOOKS[cur].sku] || [];
       if (target === 0) return '封面';
-      if (target === 1) return '扉頁・' + (pages[0].tab || '第 1 頁');
-      return (pages[1].tab || '第 2 頁') + '・' + (pages[2].tab || '第 3 頁');
+      if (target === 1) return '扉頁・' + (t[0] || '第 1 頁');
+      return (t[1] || '第 2 頁') + '・' + (t[2] || '第 3 頁');
     }
     function texts(p) {
       el.meta.textContent = [[p.stageLabel, p.subject].filter(Boolean).join('・'), specOf(p)].filter(Boolean).join('｜');
@@ -3879,6 +3899,7 @@
     }
     function navigate(goal) {
       if (stage.classList.contains('is-swap')) return;
+      needPages();
       stopPeek();
       goal = clamp(goal, 0, L);
       if (goal !== target) { lastDir = goal > target ? 1 : -1; }
@@ -3917,6 +3938,7 @@
     }
     function pick(k) {
       if (k === cur || !BOOKS[k]) return;
+      needPages();
       cur = k;
       info();
       stopPeek();
@@ -4017,6 +4039,7 @@
         leaves.forEach(function (lf) { if (lf.hv) { lf.hv = lf.ht = 0; setLeaf(lf, lf.t); } });
         drag.lf = leaves[dir > 0 ? target : target - 1];
         drag.dir = dir;
+        needPages();
         reveal();
         try { stage.setPointerCapture(e.pointerId); } catch (err) { /* ignore */ }
         stage.classList.add('is-dragging');
@@ -4130,6 +4153,13 @@
       if (document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', refit);
     }
     tuckFab($('.inside-ctrl', sec));
+    // 捲到離這一區還有一段距離時就先下載試閱頁，翻開時內容已經在了
+    if (HAS_IO && !pagesReady()) {
+      var near = new IntersectionObserver(function (es) {
+        if (es[0].isIntersecting) { near.disconnect(); needPages(); }
+      }, { rootMargin: '0px 0px 900px 0px' });
+      near.observe(stage);
+    }
     // 第一次看到這一區：停在封面，封面微微翹一下提示可以翻開
     if (HAS_IO && !RM) {
       var io = new IntersectionObserver(function (es) {
@@ -4183,7 +4213,7 @@
   /* ---------- 26. 書封 3D 傾斜＋反光（滑鼠） ---------- */
   function initTilt() {
     if (RM || !FINE) return;
-    var SEL = '.card-cover, .fr-book, [data-cta-book], #ctaBook';
+    var SEL = '.card-cover, [data-cta-book], #ctaBook';
     document.addEventListener('pointermove', function (e) {
       var c = e.target.closest ? e.target.closest(SEL) : null;
       if (!c) return;
@@ -4210,8 +4240,8 @@
     if (!dr) return;
     var panel = $('.drawer-panel', dr), bodyEl = $('#drawerBody'), side = $('#sideTab');
     var opener = null, closeTimer = 0;
-    var HASH = { '#play': 'auto', '#practice': 'auto', '#daily': 'tabDaily', '#play-cards': 'tabCards', '#play-listen': 'tabListen', '#play-cloze': 'tabCloze', '#play-grammar': 'tabGrammar', '#mistakes': 'tabBook', '#checker': 'tabChecker', '#phrases': 'tabChecker', '#translate': 'tabChecker', '#subjects': 'tabSubj', '#finder': 'tabFinder' };
-    var SLUG = { tabDaily: '#daily', tabCards: '#play-cards', tabListen: '#play-listen', tabCloze: '#play-cloze', tabGrammar: '#play-grammar', tabChecker: '#checker', tabFinder: '#finder', tabBook: '#mistakes', tabSubj: '#subjects' };
+    var HASH = { '#play': 'auto', '#practice': 'auto', '#daily': 'tabDaily', '#play-cards': 'tabCards', '#play-listen': 'tabListen', '#play-cloze': 'tabCloze', '#play-grammar': 'tabGrammar', '#mistakes': 'tabBook', '#checker': 'tabChecker', '#phrases': 'tabChecker', '#translate': 'tabChecker', '#subjects': 'tabSubj' };
+    var SLUG = { tabDaily: '#daily', tabCards: '#play-cards', tabListen: '#play-listen', tabCloze: '#play-cloze', tabGrammar: '#play-grammar', tabChecker: '#checker', tabBook: '#mistakes', tabSubj: '#subjects' };
     function isOpen() { return !dr.hidden && dr.classList.contains('is-open'); }
     function setHash(h) { try { history.replaceState(null, '', location.pathname + location.search + (h || '')); } catch (e) { /* ignore */ } }
     // 「免費練習」入口：今天的今日一題還沒做就先開今日一題，做過了就回到上次練的那一項
@@ -4587,6 +4617,17 @@
     $$(PRESALE ? '[data-sale="on"]' : '[data-sale="pre"]').forEach(function (el) { if (el.parentNode) el.parentNode.removeChild(el); });
   }
 
+  // v46：「幫我選書」拿掉了，舊連結 #finder 改到書目（不會停在找不到的地方）
+  function initLegacyHash() {
+    function go() {
+      if (location.hash !== '#finder') return;
+      try { history.replaceState(null, '', location.pathname + location.search + '#catalog'); } catch (e) { /* ignore */ }
+      var c = $('#catalog'); if (c) c.scrollIntoView();
+    }
+    go();
+    window.addEventListener('hashchange', go);
+  }
+
   /* ---------- 啟動 ---------- */
   // 第一個畫面需要的先跑；其餘（夾層裡的練習、常見問題、結構化資料…）等瀏覽器有空再跑，手機開啟更快
   safe('上架狀態', initSaleState);
@@ -4598,6 +4639,7 @@
   safe('寄信小視窗', initMailHelper);
   safe('導覽列', initHeader);
   safe('書目', initCatalog);
+  safe('舊連結', initLegacyHash);
   safe('會考介紹', initCap);
   safe('試閱', initPreview);
   safe('團購方案', initPlans);
@@ -4605,7 +4647,6 @@
   safe('翻開一本琢學堂', initInside);
   safe('進場動畫', initReveal);
   later('免費練習分頁', initPlayTabs);
-  later('選書小幫手', initFinder);
   later('錯題本', initBook);
   // 這幾個要等題目檔（play.js）下載好才開始
   afterData('今日一題', initDaily);
@@ -4628,11 +4669,12 @@
   safe('收起來的內容（夾層）', initSideDrawers);
   safe('分享試閱連結', openFromUrl);
   scheduleLater();
-  // 首頁顯示出來之後，有空時才在背景下載題目檔，不和首頁搶網路；打開免費練習時則會馬上下載
+  // 首頁顯示出來之後，有空時才在背景下載試閱頁和題目檔，不和首頁搶網路；
+  // 點「免費試閱」、翻開來看、打開免費練習時則會馬上下載
   function prefetchPlay() {
     setTimeout(function () {
       var ric = window.requestIdleCallback || function (cb) { return setTimeout(cb, 1); };
-      ric(function () { loadPlay(); }, { timeout: 3000 });
+      ric(function () { loadPages(); loadPlay(); }, { timeout: 3000 });
     }, 400);
   }
   if (document.readyState === 'complete') prefetchPlay(); else window.addEventListener('load', prefetchPlay);
