@@ -2120,13 +2120,21 @@
       '<h2 class="pw-h">選出最適合的答案</h2><ol class="pq-list">' + qs + '</ol>' +
       '<p class="pq-turn">解答與解析在下一頁。</p>' + sheetKey('解答與解析', '', key) + '</div>';
   }
-  function subjectSheet(x) {
-    var qs = x.items.map(function (q) {
+  function subjectSheet(x, k) {
+    var n = Math.max(1, Math.ceil(x.items.length / 15)), kk = Math.min(n - 1, Math.max(0, k || 0)), items = x.items.slice(kk * 15, (kk + 1) * 15);
+    var qs = items.map(function (q) {
       return '<li><p class="pq-stem">' + (q.topic ? '<span class="pq-tag">' + esc(String(q.topic).replace(/^.*・/, '')) + '</span>' : '') + esc(q.q) + '</p>' + sheetOpts(q.o, false) + '</li>';
     }).join('');
-    var key = x.items.map(function (q, i) { return sheetKeyItem((i + 1) + '. ', q, q.o, q.a, q.why, false); });
-    return '<div class="ps-page pq">' + sheetHead('免費學習單', '會考加練｜' + x.name, '琢學堂免費加練') + sheetName(x.items.length) +
+    var key = items.map(function (q, i) { return sheetKeyItem((i + 1) + '. ', q, q.o, q.a, q.why, false); });
+    return '<div class="ps-page pq">' + sheetHead('免費學習單', '會考加練｜' + x.name + (n > 1 ? ' 第 ' + (kk + 1) + ' 回' : ''), '琢學堂免費加練') + sheetName(items.length) +
       '<ol class="pq-list">' + qs + '</ol><p class="pq-turn">解答與解析在下一頁。</p>' + sheetKey('解答與解析', '', key) + '</div>';
+  }
+  // v45：會考重點整理（大多一張 A4；歷史的年代表比較長，會印兩張）
+  function notesSheet(x) {
+    var body = (x.notes || []).map(function (n) {
+      return '<section class="pn-sec"><h2 class="pw-h">' + esc(n.h) + '</h2><dl class="pn-list">' + n.rows.map(function (r) { return '<div><dt>' + esc(r[0]) + '</dt><dd>' + esc(r[1]) + '</dd></div>'; }).join('') + '</dl></section>';
+    }).join('');
+    return '<div class="ps-page pq pn">' + sheetHead('免費重點整理', '會考重點整理｜' + x.name, '琢學堂免費加練') + body + '</div>';
   }
   function translateSheet(lv, list) {
     var qs = list.map(function (t) { return '<li><p class="pq-zh">' + esc(t.zh) + '</p><i class="pq-write"></i><i class="pq-write"></i></li>'; }).join('');
@@ -3229,19 +3237,43 @@
     setLevel(st.lv, null, true);
   }
 
-  /* ---------- 18-6. 會考加練（v40）：每科 15 題（v43 從 10 題補到 15 題）；v44 起國文、英語、數學、自然、歷史、地理、公民七科 ---------- */
+  /* ---------- 18-6. 會考加練（v40）：國文、英語、數學、自然、歷史、地理、公民七科（v44）
+     每科 30 題，畫面上每 15 題一回（v45 加第 2 回）；每科另有重點整理（v45）。都可以列印 ---------- */
   function initSubjects() {
     var subs = (PLAY.subjects || []).filter(function (x) { return x && x.items && x.items.length; });
     var box = $('#sjQ');
     if (!box || !subs.length) { var tb = $('#tabSubj'); if (tb) tb.hidden = true; return; }
-    var el = { seg: $('#sjSubj'), round: $('#sjRound'), score: $('#sjScore'), end: $('#sjEnd'), soon: $('#sjSoon'), cta: $('#sjCta'), print: $('#sjPrint') };
-    var last = playPos.get('subj', 'id', subs[0].id);   // 上次練的科目
-    var st = { s: subs.filter(function (x) { return x.id === last; })[0] || subs[0], qs: [], i: 0 };
+    var el = { seg: $('#sjSubj'), round: $('#sjRound'), score: $('#sjScore'), end: $('#sjEnd'), soon: $('#sjSoon'), cta: $('#sjCta'), print: $('#sjPrint'),
+      mode: $('#sjMode'), sets: $('#sjSets'), notes: $('#sjNotes') };
+    var SET = 15;   // 一回 15 題
+    function nSets(x) { return Math.max(1, Math.ceil(x.items.length / SET)); }
+    function setItems(x, k) { return x.items.slice(k * SET, (k + 1) * SET); }
+    // 全對紀錄：第 1 回沿用 v42 的「sj:科目」（以前全對過的照樣算），第 2 回起是「sj:科目:2」
+    function setKey(x, k) { return 'sj:' + x.id + (k ? ':' + (k + 1) : ''); }
+    function setDone(x, k) { return doneMark.has(setKey(x, k)); }
+    function subjDone(x) { for (var k = 0; k < nSets(x); k++) if (!setDone(x, k)) return false; return true; }
+    function firstOpen(x) { for (var k = 0; k < nSets(x); k++) if (!setDone(x, k)) return k; return 0; }
+    function find(id) { return subs.filter(function (y) { return y.id === id; })[0]; }
+    var s0 = find(playPos.get('subj', 'id', subs[0].id)) || subs[0];   // 上次練的科目、第幾回、練習題或重點整理
+    var k0 = +playPos.get('subj', 'set', firstOpen(s0));
+    var st = { s: s0, set: k0 >= 0 && k0 < nSets(s0) && k0 === Math.floor(k0) ? k0 : 0, mode: playPos.get('subj', 'mode', 'quiz') === 'notes' ? 'notes' : 'quiz', qs: [], i: 0, ended: false };
     // 算式裡運算符號前後的空白改成不換行空白，(x + 1)(x − 6) 這種式子不會被拆成兩行
-    function nb(v) { return String(v || '').replace(/ ([+\u2212\u00d7\u00f7=:<>]) /g, '\u00a0$1\u00a0'); }
-    subs.forEach(function (x) { x.items.forEach(function (q) { if (q._nb) return; q._nb = 1; q.q = nb(q.q); q.o = q.o.map(nb); q.why = nb(q.why); }); });
+    function nb(v) { return String(v || '').replace(/ ([+\u2212\u00d7\u00f7=:<>\u00b1\u2264\u2265]) /g, '\u00a0$1\u00a0'); }
+    // 重點整理的公式：「；< 0」這種符號後面的空白、(a + b)(a − b) 兩個括號之間，也不要換行
+    function nbf(v) { return nb(v).replace(/([<>=\u2264\u2265]) (?=[0-9(\u2212])/g, '$1\u00a0').replace(/\)\(/g, ')\u2060('); }
+    subs.forEach(function (x) {
+      x.items.forEach(function (q) { if (q._nb) return; q._nb = 1; q.q = nb(q.q); q.o = q.o.map(nb); q.why = nb(q.why); });
+      (x.notes || []).forEach(function (n) { if (n._nb) return; n._nb = 1; n.rows = n.rows.map(function (r) { return [nbf(r[0]), nbf(r[1])]; }); });
+    });
     el.seg.innerHTML = subs.map(function (x) { return '<button type="button" data-sj="' + esc(x.id) + '" aria-pressed="' + (x === st.s) + '">' + esc(x.name) + '</button>'; }).join('');
-    $$('[data-sj]', el.seg).forEach(function (b) { markDone(b, doneMark.has('sj:' + b.getAttribute('data-sj'))); });
+    function marks() { $$('[data-sj]', el.seg).forEach(function (b) { var x = find(b.getAttribute('data-sj')); markDone(b, !!x && subjDone(x)); }); }
+    marks();
+    function renderSets() {
+      var n = nSets(st.s), h = '';
+      for (var k = 0; k < n; k++) h += '<button class="chip" type="button" data-sjset="' + k + '" aria-pressed="' + (k === st.set) + '">第 ' + (k + 1) + ' 回</button>';
+      el.sets.innerHTML = h;
+      $$('[data-sjset]', el.sets).forEach(function (b) { markDone(b, setDone(st.s, +b.getAttribute('data-sjset'))); });
+    }
     function right() { return st.qs.filter(function (x) { return x.pick !== null && x.pick === x.q.a; }).length; }
     function setSoon() {
       // v44：這一科有現貨書就推薦（例如英語 → 國中克漏字），沒有就不顯示；正在編寫的講義另外列在下面
@@ -3250,16 +3282,39 @@
       el.soon.hidden = !books.length;
       if (books.length) $('[data-soon-text]', el.soon).innerHTML = '這一科的講義正在編寫：' + books.map(function (p) { return '<strong>《' + esc(p.title) + '》</strong>'; }).join('、') + '。加入官方 LINE，上架時會通知你。';
     }
-    function setSubj(id, only) {
-      var x = subs.filter(function (y) { return y.id === id; })[0] || subs[0];
+    // k：第幾回（0 起算）；沒給的話，換科目時從還沒全對的那一回開始，同一科就留在原本那一回
+    function setSubj(id, only, k) {
+      var x = find(id) || subs[0], changed = x !== st.s;
       st.s = x;
-      playPos.set('subj', 'id', x.id);
+      st.set = typeof k === 'number' ? Math.min(nSets(x) - 1, Math.max(0, k)) : (changed ? firstOpen(x) : st.set);
+      playPos.set('subj', 'id', x.id); playPos.set('subj', 'set', st.set);
       $$('[data-sj]', el.seg).forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-sj') === x.id)); });
-      st.qs = (only && only.length ? only : x.items).map(function (q) { return { q: q, pick: null }; });
-      st.i = 0;
-      box.hidden = false; el.end.hidden = true;
+      st.qs = (only && only.length ? only : setItems(x, st.set)).map(function (q) { return { q: q, pick: null }; });
+      st.i = 0; st.ended = false;
+      el.end.hidden = true;
+      renderSets();
       setSoon();
-      render();
+      show();
+    }
+    // 練習題／重點整理
+    function show() {
+      var notes = st.mode === 'notes', multi = nSets(st.s) > 1;
+      $$('[data-sjm]', el.mode).forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-sjm') === st.mode)); });
+      el.sets.hidden = notes || !multi;
+      el.notes.hidden = !notes;
+      if (notes) { box.hidden = true; el.end.hidden = true; el.round.textContent = ''; el.score.textContent = ''; renderNotes(); }
+      else if (st.ended) { box.hidden = true; el.end.hidden = false; el.round.textContent = ''; el.score.textContent = ''; }
+      else { box.hidden = false; render(); }
+      var pt = el.print && $('[data-print-text]', el.print);
+      if (pt) pt.textContent = notes ? '列印這一科的重點整理（A4，可存 PDF）' : multi ? '列印這一回（附解答，可存 PDF）' : '列印這一科（附解答，可存 PDF）';
+    }
+    function renderNotes() {
+      var ns = st.s.notes || [];
+      el.notes.innerHTML = '<p class="cz-qh"><em>' + esc(st.s.name + '・重點整理') + '</em><span class="sj-src">琢學堂免費加練</span></p>' +
+        (ns.length ? ns.map(function (n) {
+          return '<section class="sj-ns"><h3>' + esc(n.h) + '</h3><dl>' + n.rows.map(function (r) { return '<div><dt>' + esc(r[0]) + '</dt><dd>' + esc(r[1]) + '</dd></div>'; }).join('') + '</dl></section>';
+        }).join('') : '<p class="sj-nempty">這一科的重點整理還在準備中。</p>') +
+        '<p class="sj-nnext"><button class="btn btn-ghost" type="button" data-sjm-go="quiz">看完了，做' + esc(st.s.name) + '的練習題</button></p>';
     }
     function render() {
       var c = st.qs[st.i], q = c.q;
@@ -3281,27 +3336,46 @@
         '<p class="cz-stem sj-stem"' + L + '>' + esc(q.q) + '</p><div class="cz-opts">' + opts + '</div>' + fb + nav + keysHTML(q.o.length);
     }
     function finish() {
-      var n = st.qs.length, s = right(), full = n === st.s.items.length;
+      var n = st.qs.length, s = right(), all = setItems(st.s, st.set);
+      var full = n === all.length && st.qs.every(function (c, i) { return c.q === all[i]; });
       var wrong = st.qs.filter(function (x) { return x.pick !== x.q.a; }).map(function (x) { return x.q; });
+      var multi = nSets(st.s) > 1, nextSet = st.set + 1 < nSets(st.s);
       var k = subs.indexOf(st.s), nx = subs[(k + 1) % subs.length];
-      // 整科全對：科目按鈕打勾，下次打開直接到下一科
+      // 一回全對：回的按鈕打勾（每一回都全對，科目按鈕也打勾），下次打開直接到下一回或下一科
       if (s === n && full) {
-        doneMark.add('sj:' + st.s.id);
-        markDone($('[data-sj="' + st.s.id + '"]', el.seg), true);
-        if (k + 1 < subs.length) playPos.set('subj', 'id', nx.id);
+        doneMark.add(setKey(st.s, st.set));
+        renderSets(); marks();
+        if (nextSet) playPos.set('subj', 'set', st.set + 1);
+        else if (k + 1 < subs.length) { playPos.set('subj', 'id', nx.id); playPos.set('subj', 'set', firstOpen(nx)); }
       }
+      st.ended = true;
       box.hidden = true;
       el.round.textContent = ''; el.score.textContent = '';
+      var next = nextSet ? '<button class="btn ' + (wrong.length ? 'btn-ghost' : 'btn-solid') + '" type="button" data-sj-set="' + (st.set + 1) + '">下一回：第 ' + (st.set + 2) + ' 回</button>'
+        : subs.length > 1 ? '<button class="btn ' + (wrong.length ? 'btn-ghost' : 'btn-solid') + '" type="button" data-sj-next="' + esc(nx.id) + '">下一科：' + esc(nx.name) + '</button>' : '';
       el.end.innerHTML = '<p class="pe-score"><b>' + s + '</b><span>/ ' + n + '</span></p><p class="pe-msg">' +
-        (s === n ? (full ? '全對！這一科的基本觀念很穩。' : '答錯的題目都弄懂了！') : s >= n - 2 ? '很接近了，看一下錯的那幾題的解析。' : '先看解析把觀念補起來，再做一次。') + '</p>' +
+        (s === n ? (full ? (multi ? '全對！這一回的觀念很穩。' : '全對！這一科的基本觀念很穩。') : '答錯的題目都弄懂了！') : s >= n - 2 ? '很接近了，看一下錯的那幾題的解析。' : '先看解析把觀念補起來，再做一次。') + '</p>' +
         '<div class="pe-actions">' + (wrong.length ? '<button class="btn btn-solid" type="button" data-sj-wrong>只練答錯的 ' + wrong.length + ' 題</button>' : '') +
-        '<button class="btn btn-ghost" type="button" data-sj-again>' + (full ? '再做一次' : '整科重做') + '</button>' +
-        (subs.length > 1 ? '<button class="btn ' + (wrong.length ? 'btn-ghost' : 'btn-solid') + '" type="button" data-sj-next="' + esc(nx.id) + '">下一科：' + esc(nx.name) + '</button>' : '') + '</div>';
+        '<button class="btn btn-ghost" type="button" data-sj-again>' + (full ? '再做一次' : multi ? '整回重做' : '整科重做') + '</button>' + next + '</div>';
       el.end._wrong = wrong;
       el.end.hidden = false;
       drawerReveal(el.end, 'start');
     }
     el.seg.addEventListener('click', function (e) { var b = e.target.closest('[data-sj]'); if (b && b.getAttribute('aria-pressed') !== 'true') setSubj(b.getAttribute('data-sj')); });
+    el.sets.addEventListener('click', function (e) { var b = e.target.closest('[data-sjset]'); if (b && b.getAttribute('aria-pressed') !== 'true') setSubj(st.s.id, null, +b.getAttribute('data-sjset')); });
+    function setMode(m) {
+      if (m === st.mode) return;
+      st.mode = m; playPos.set('subj', 'mode', m);
+      show();
+      if (m === 'quiz' && !st.ended) { var f = $('[data-pick]', box); if (f) f.focus({ preventScroll: true }); drawerReveal(box); }
+    }
+    el.mode.addEventListener('click', function (e) { var b = e.target.closest('[data-sjm]'); if (b) setMode(b.getAttribute('data-sjm')); });
+    // 重點整理最下面「看完了，做練習題」：這一回已經做完的話，直接開始還沒全對的那一回
+    el.notes.addEventListener('click', function (e) {
+      if (!e.target.closest('[data-sjm-go]')) return;
+      if (st.ended) { st.mode = 'quiz'; playPos.set('subj', 'mode', 'quiz'); setSubj(st.s.id, null, firstOpen(st.s)); var f = $('[data-pick]', box); if (f) f.focus({ preventScroll: true }); drawerReveal(box); }
+      else setMode('quiz');
+    });
     box.addEventListener('click', function (e) {
       var p = e.target.closest('[data-pick]');
       if (p) {
@@ -3321,13 +3395,16 @@
       }
     });
     el.end.addEventListener('click', function (e) {
-      if (e.target.closest('[data-sj-wrong]')) setSubj(st.s.id, (el.end._wrong || []).slice());
-      else if (e.target.closest('[data-sj-again]')) setSubj(st.s.id);
-      else { var nx = e.target.closest('[data-sj-next]'); if (nx) setSubj(nx.getAttribute('data-sj-next')); }
+      if (e.target.closest('[data-sj-wrong]')) setSubj(st.s.id, (el.end._wrong || []).slice(), st.set);
+      else if (e.target.closest('[data-sj-again]')) setSubj(st.s.id, null, st.set);
+      else {
+        var ns = e.target.closest('[data-sj-set]'); if (ns) { setSubj(st.s.id, null, +ns.getAttribute('data-sj-set')); return; }
+        var nx = e.target.closest('[data-sj-next]'); if (nx) setSubj(nx.getAttribute('data-sj-next'));
+      }
     });
-    playTabs.onLevel('tabSubj', function (k) { if (k && subs.some(function (x) { return x.id === k; }) && k !== st.s.id) setSubj(k); });
-    if (el.print) el.print.addEventListener('click', function () { printSheet(subjectSheet(st.s)); });
-    setSubj(st.s.id);
+    playTabs.onLevel('tabSubj', function (k) { if (k && find(k) && k !== st.s.id) setSubj(k); });
+    if (el.print) el.print.addEventListener('click', function () { printSheet(st.mode === 'notes' ? notesSheet(st.s) : subjectSheet(st.s, st.set)); });
+    setSubj(st.s.id, null, st.set);
   }
 
   /* ---------- 19. 選書小幫手 ---------- */

@@ -2964,3 +2964,36 @@ html:not(.is-presale) [data-sale="pre"], .is-presale [data-sale="on"] { display:
   #sjSubj button { flex: 1 1 0; min-width: 0; padding: 0 2px; letter-spacing: .02em; white-space: nowrap; }
   #sjSubj button.is-done::after { margin-left: 1px; }
 }
+
+/* v45 會考加練：每科兩回＋重點整理 */
+.sj-sub { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin: -6px 0 18px; }
+.sj-sub .cz-sets { margin: 0; }
+.sj-sub .cz-sets[hidden], .sj-notes[hidden] { display: none; }
+.sj-sub .ls-status { margin-left: auto; }
+.sj-sub .ls-status:empty { display: none; }
+.sj-notes .cz-qh { margin-bottom: 16px; }
+.sj-ns { margin: 0 0 24px; }
+.sj-ns h3 { margin: 0 0 4px; padding-bottom: 8px; border-bottom: 1px solid var(--rule-strong); font-size: 1.0625rem; letter-spacing: .04em; }
+.sj-ns dl { margin: 0; }
+.sj-ns dl > div { display: grid; grid-template-columns: 9.5em 1fr; gap: 14px; padding: 10px 0; border-bottom: 1px solid var(--rule); }
+.sj-ns dt { font-weight: 700; line-height: 1.75; }
+.sj-ns dd { margin: 0; line-height: 1.75; }
+.sj-nnext { margin: 4px 0 0; }
+.sj-official { margin: 16px 0 0; font-size: .875rem; line-height: 1.7; color: var(--muted); text-align: center; }
+.sj-official a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 39.99em) {
+  .sj-sub { gap: 8px 10px; margin: -4px 0 14px; }
+  .sj-sub .seg button { min-height: 40px; padding: 0 11px; font-size: .9063rem; }
+  .sj-sub .cz-sets .chip { min-height: 40px; padding: 0 11px; font-size: .875rem; }
+  .sj-sub .ls-status { width: 100%; margin-left: 0; }
+  .sj-ns dl > div { grid-template-columns: 1fr; gap: 2px; padding: 9px 0; }
+  .sj-official { text-align: left; }
+}
+@media print {
+  .pn .pn-sec { margin: 0 0 3mm; break-inside: avoid; }
+  .pn .pw-h { margin: 3mm 0 1.2mm; padding-bottom: .8mm; border-bottom: .6pt solid #000; }
+  .pn-list { margin: 0; }
+  .pn-list > div { display: grid; grid-template-columns: 30mm 1fr; gap: 3mm; padding: 1mm 0; border-bottom: .4pt solid #bbb; font-size: 9.5pt; line-height: 1.5; break-inside: avoid; }
+  .pn-list dt { font-weight: 700; }
+  .pn-list dd { margin: 0; }
+}

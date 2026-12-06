@@ -865,14 +865,20 @@
 
         <!-- v40 會考加練：每科 15 題（全部是琢學堂免費加練，不是講義內容）；v44 起國文、英語、數學、自然、歷史、地理、公民七科 -->
         <div class="play-panel" role="tabpanel" id="panelSubj" aria-labelledby="tabSubj" hidden>
-          <p class="panel-intro">每科 15 題，答完看解析，答錯的收進錯題本。題目是琢學堂另外寫的加練，不是講義內容。</p>
+          <p class="panel-intro">每科 30 題分兩回，答完看解析，答錯的收進錯題本；每科還有重點整理，都可以印出來。題目和重點整理是琢學堂另外寫的加練，不是講義內容。</p>
           <div class="lv-row">
             <div class="seg" id="sjSubj" role="group" aria-label="選擇科目"></div>
+          </div>
+          <div class="sj-sub">
+            <div class="seg" id="sjMode" role="group" aria-label="練習題或重點整理"><button type="button" data-sjm="quiz" aria-pressed="true">練習題</button><button type="button" data-sjm="notes" aria-pressed="false">重點整理</button></div>
+            <div class="cz-sets sj-sets" id="sjSets" role="group" aria-label="選擇第幾回" hidden></div>
             <p class="ls-status"><span class="mono" id="sjRound"></span><span id="sjScore"></span></p>
           </div>
           <div class="cz-q sj-q" id="sjQ" aria-live="polite"></div>
           <div class="play-end" id="sjEnd" hidden></div>
-          <div class="play-tools"><button class="btn btn-ghost play-print" type="button" id="sjPrint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 9V4h10v5"/><rect x="4" y="9" width="16" height="7" rx="1.5"/><path d="M7 14h10v6H7z"/></svg>列印這一科（附解答，可存 PDF）</button></div>
+          <div class="sj-notes" id="sjNotes" hidden></div>
+          <div class="play-tools"><button class="btn btn-ghost play-print" type="button" id="sjPrint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 9V4h10v5"/><rect x="4" y="9" width="16" height="7" rx="1.5"/><path d="M7 14h10v6H7z"/></svg><span data-print-text>列印這一回（附解答，可存 PDF）</span></button></div>
+          <p class="sj-official">想寫整份考卷：<a href="https://cap.rcpet.edu.tw/" target="_blank" rel="noopener noreferrer">國中教育會考網站</a>上方選單的「歷屆試題」，可以免費下載歷年的會考試題。</p>
           <div class="tool-cta play-cta" id="sjCta" data-cta="CS-JH-EN-W01" hidden>
             <div data-cta-book></div>
             <p data-cta-text></p>
