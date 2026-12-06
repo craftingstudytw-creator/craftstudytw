@@ -36,6 +36,19 @@ const SITE_CONFIG = {
   // ⑥ 上架前的預估時間：書都還是 '即將上架' 時，首頁、書目、價格、常見問題會寫「預估 12 月下旬上架」。
   //    時間改了就改這裡（例如 '1 月上旬'）；寫 '' 就只寫「即將上架」。書在蝦皮上架後（status 改 '現貨'）不會顯示。
   launchEta: '12 月下旬',
+
+  // ⑦ 優惠活動（v47：1 月正式開幕，全面 8 折）
+  //    期間內，網站上所有標價（紙本、電子檔、套組、團購試算、團購登記表）自動打折，原價劃線；結束後自動恢復原價。
+  //    rate：0.8 = 8 折（不辦了就改成 1）。start／end：'西元年-月-日'，用台灣日期，頭尾兩天都算。
+  //    開始前 60 天內，首頁和「價格與團購」會先預告 teaser 這句話。
+  //    ⚠ 蝦皮、Portaly、賣貨便的價格要在各自的後台設定同樣的折扣，網站只負責顯示。
+  promo: {
+    name: '開幕優惠',
+    rate: 0.8,
+    start: '2027-01-01',
+    end: '2027-01-31',
+    teaser: '1 月正式開幕・全面 8 折',
+  },
 };
 
 
@@ -68,6 +81,8 @@ const SITE_CONFIG = {
      price         售價；還沒定價寫 null
      buy           按鈕導向：'shopee' 蝦皮｜'portaly' Portaly｜'line' 預約通知
      buyUrl        這本書的蝦皮商品頁連結（選填；留空就用上面設定的賣場首頁）
+     ebookPrice    這本書另外賣的 PDF 電子檔價格（選填，v47）：填了卡片上會多一行「電子檔 NT$…」和「買電子檔」按鈕（Portaly）
+     ebookUrl      電子檔在 Portaly 的商品頁連結（選填；留空就用 Portaly 電子檔館首頁）
      preview       true = 開放「免費試閱」（試閱內容在檔案下方 SAMPLE_PAGES）
      cover         書封模擬圖：en 英文副標、lines 書封上的書名、band 書腰文字、motif 底紋
      （系列才有）volumes  每一冊一行：[冊號, 主題, 關鍵字, 適用年級, 分類, 這一冊講什麼]；冊數、冊號範圍會自動算
@@ -86,6 +101,7 @@ const PRODUCTS = [
     facts: [['適用', '國小學生'], ['內容', '自然發音 8 規則・10 主題 120 字'], ['附錄', '15 組易混淆字・40 個高頻小字'], ['規格', 'A4 黑白膠裝・約 15 頁']],
     priceOriginal: null, price: null,
     buy: 'shopee', buyUrl: '',
+    ebookPrice: 99, ebookUrl: '',   // v47：使用者「電子檔要賣便宜一點」；12/4 盤點建議電子檔 99～129，取低的
     preview: true,
     cover: { en: 'Elementary English Vocabulary', lines: ['國小必背', '單字總整理'], band: '自然發音・120 個必備單字', motif: 'lines' },
   },
@@ -129,6 +145,7 @@ const PRODUCTS = [
     facts: [['適用', '國中段考～高中學測'], ['內容', '4 種題型・16 個單元'], ['特色', '每題都有三個程度的範文'], ['規格', 'A4 黑白膠裝・約 70 頁']],
     priceOriginal: 399, price: 359,
     buy: 'shopee', buyUrl: '',
+    ebookPrice: 149, ebookUrl: '',  // v47：使用者「電子檔要賣便宜一點」；12/4 盤點建議 PDF 149～199，取低的
     preview: true,
     cover: { en: 'Graded English Writing', lines: ['國高中英文', '寫作分級實戰講義'], band: '16 單元・三級範文對照', motif: 'lines' },
   },

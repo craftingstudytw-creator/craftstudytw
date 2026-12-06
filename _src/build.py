@@ -193,7 +193,7 @@ for p in share:
 (B / '_check' / 'share.json').write_text(json.dumps(made, ensure_ascii=False, indent=1), encoding='utf-8')
 
 # extract scripts for syntax checking
-scripts = re.findall(r'<script>\n(.*?)\n  </script>', html, re.S)
+scripts = re.findall(r'<script>\n(.*?)\n[ \t]*</script>', html, re.S)   # v47：首頁標題旁也有一段（縮排不同）
 chk = B / '_check'
 chk.mkdir(exist_ok=True)
 for i, s in enumerate(scripts):

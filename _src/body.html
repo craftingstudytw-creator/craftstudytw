@@ -51,6 +51,30 @@
       <div class="container hero-grid">
         <div class="hero-copy">
           <p class="hero-pill"><span>國小・國中・高中｜108 課綱各版本適用</span></p>
+          <p class="hero-promo" id="heroPromo" hidden><span class="hp-text" id="heroPromoText"></span><a href="#plans">看價格</a></p>
+          <script>
+/* v47：開幕優惠這一行要在畫面第一次出現前就決定好，不然下面的標題會被往下推。
+   這裡依台灣日期算出「預告／活動中／沒有活動」並填好字；app.js 直接用這裡的結果（window.CS_PROMO）。 */
+(function () {
+  try {
+    var c = (typeof SITE_CONFIG === 'object' && SITE_CONFIG && SITE_CONFIG.promo) || {}, W = '日一二三四五六';
+    function day(v) { var m = /^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(String(v || '').trim()); return m ? Date.UTC(+m[1], +m[2] - 1, +m[3]) : NaN; }
+    function md(ms) { var d = new Date(ms); return (d.getUTCMonth() + 1) + '/' + d.getUTCDate() + '（' + W.charAt(d.getUTCDay()) + '）'; }
+    var n = new Date(Date.now() + 8 * 36e5), today = Date.UTC(n.getUTCFullYear(), n.getUTCMonth(), n.getUTCDate());
+    var rate = Number(c.rate), s = day(c.start), e = day(c.end), ok = rate > 0 && rate < 1 && !isNaN(s) && !isNaN(e) && e >= s, k = Math.round(rate * 100);
+    var P = window.CS_PROMO = {
+      state: !ok ? 'off' : today < s ? (s - today <= 60 * 864e5 ? 'pre' : 'off') : today <= e ? 'on' : 'off',
+      rate: rate, start: s, end: e, name: String(c.name || '優惠活動'), teaser: String(c.teaser || ''), zhe: (k % 10 ? k : k / 10) + ' 折'
+    };
+    P.hero = P.state === 'on' ? P.name + '・全面 ' + P.zhe + '，到 ' + md(e) : (P.teaser || P.name + '・全面 ' + P.zhe);
+    if (P.state !== 'off') {
+      document.documentElement.classList.add('is-promo-' + P.state);
+      document.getElementById('heroPromoText').textContent = P.hero;
+      document.getElementById('heroPromo').hidden = false;
+    }
+  } catch (err) { /* 算不出來就交給 app.js */ }
+})();
+          </script>
           <h1 id="heroTitle"><span class="line"><span>自己讀，</span></span><span class="line"><span>也<em class="hl">讀得懂</em>的講義。</span></span></h1>
           <p class="hero-lede">琢學堂的講義從題目、詳解到排版都是自己寫的。A4 黑白印刷，詳解一步一步寫清楚。<span data-sale="on">現在有國小單字、國小與國中克漏字，以及國高中英文寫作，每一本都能先免費試閱 3 頁。</span><span data-sale="pre">第一批國小單字、國小與國中克漏字，以及國高中英文寫作正在製作，<span data-eta data-eta-tail="在蝦皮上架">即將在蝦皮上架</span>；現在每一本都能先免費試閱 3 頁。</span></p>
           <p class="hero-lede-m">原創講義，詳解一步一步寫清楚。<span data-sale="pre"><br><span data-eta>即將上架</span>，現在可以先免費試閱 3 頁。</span></p>
@@ -168,6 +192,7 @@
           <h2 id="plansTitle">價格與團購</h2>
           <p class="section-desc">可以單買、買套組，或揪同學一起買。付款都在蝦皮或 7-11 賣貨便，可以超商取貨付款。</p>
         </header>
+        <p class="plans-promo reveal" id="plansPromo" hidden></p>
 
         <div class="plans-grid">
           <article class="plan reveal">
@@ -181,6 +206,7 @@
               <li><span class="pr-k">下單</span><i class="pr-dots" aria-hidden="true"></i><span class="pr-v">蝦皮官方賣場</span></li>
               <li><span class="pr-k">付款</span><i class="pr-dots" aria-hidden="true"></i><span class="pr-v">可以超商取貨付款</span></li>
               <li><span class="pr-k">包裝</span><i class="pr-dots" aria-hidden="true"></i><span class="pr-v">氣泡紙＋護角</span></li>
+              <li id="planEbookRow" hidden><span class="pr-k">電子檔</span><i class="pr-dots" aria-hidden="true"></i><span class="pr-v"></span></li>
             </ul>
             <div class="plan-actions">
               <a class="btn btn-ghost btn-block" href="#" data-channel="shopee" data-presale="加 LINE 上架通知" data-presale-subject="上架通知" target="_blank" rel="noopener noreferrer">去蝦皮賣場</a>
@@ -266,7 +292,7 @@
               </div>
               <div id="q-print-or-pdf" data-needs="pdf" class="faq-item">
                 <button class="faq-q" type="button" aria-expanded="false"><span class="q">實體書與 PDF 電子檔該怎麼選？</span><span class="ic" aria-hidden="true"></span></button>
-                <div class="faq-a"><div><p>會考主力的題本與講義推薦 A4 實體膠裝本，方便直接手寫、反覆翻閱；大學專業筆記與考前急救包提供 PDF 電子檔，付款後自動發檔，適合匯入 iPad 做筆記。每本書提供哪一種版本，都標示在書目卡片上。</p></div></div>
+                <div class="faq-a"><div><p>會考主力的題本與講義推薦 A4 實體膠裝本，方便直接手寫、反覆翻閱；大學專業筆記與考前急救包提供 PDF 電子檔，付款後自動發檔，適合匯入 iPad 做筆記。有些書紙本、電子檔都有，電子檔比較便宜；每本書提供哪一種版本、價格多少，都標示在書目卡片上。</p></div></div>
               </div>
               <div id="q-upcoming" class="faq-item">
                 <button class="faq-q" type="button" aria-expanded="false"><span class="q">未來還會推出哪些書？</span><span class="ic" aria-hidden="true"></span></button>
@@ -278,9 +304,13 @@
                 <button class="faq-q" type="button" aria-expanded="false"><span class="q">什麼時候可以買？</span><span class="ic" aria-hidden="true"></span></button>
                 <div class="faq-a"><div><p>第一批講義<span data-eta data-eta-tail="在">即將在</span><a href="#" data-channel="shopee" target="_blank" rel="noopener noreferrer">蝦皮官方賣場</a>上架，實體書可以超商取貨付款；《國中英文文法專題》的上架時間另外公布。現在每一本都能先點書封免費試閱 3 頁，也可以先做免費練習；<span data-line-text="加入官方 LINE">來信告訴我們想要哪一本</span>，上架時會第一時間通知你。</p></div></div>
               </div>
+                            <div id="q-promo" data-needs="promo" class="faq-item">
+                <button class="faq-q" type="button" aria-expanded="false"><span class="q" id="promoFaqQ">開幕優惠怎麼算？</span><span class="ic" aria-hidden="true"></span></button>
+                <div class="faq-a"><div><p id="promoFaqA">1 月正式開幕，開幕期間紙本、電子檔、套組全面 8 折。</p></div></div>
+              </div>
               <div id="q-how-to-buy" class="faq-item">
                 <button class="faq-q" type="button" aria-expanded="false"><span class="q">要怎麼購買？需要註冊會員嗎？</span><span class="ic" aria-hidden="true"></span></button>
-                <div class="faq-a"><div><p>不需要註冊。<span data-sale="pre">講義還在製作中，<span data-eta data-eta-tail="在">即將在</span><a href="#" data-channel="shopee" target="_blank" rel="noopener noreferrer">蝦皮官方賣場</a>上架；現在可以先點書目卡片上的「<span data-line-text="加 LINE 上架通知">來信預約上架通知</span>」，上架時會通知你</span><span data-sale="on">請點書目卡片上的「前往蝦皮購買」，在<a href="#" data-channel="shopee" target="_blank" rel="noopener noreferrer">蝦皮官方賣場</a>下單</span><span data-needs="pdf">；PDF 電子檔請點「前往 Portaly 購買」</span>。本網站不設會員、不蒐集個人資料，付款都在蝦皮<span data-needs="pdf">與 Portaly </span>等第三方平台完成。</p></div></div>
+                <div class="faq-a"><div><p>不需要註冊。<span data-sale="pre">講義還在製作中，<span data-eta data-eta-tail="在">即將在</span><a href="#" data-channel="shopee" target="_blank" rel="noopener noreferrer">蝦皮官方賣場</a>上架；現在可以先點書目卡片上的「<span data-line-text="加 LINE 上架通知">來信預約上架通知</span>」，上架時會通知你</span><span data-sale="on">請點書目卡片上的「前往蝦皮購買」或「買紙本」，在<a href="#" data-channel="shopee" target="_blank" rel="noopener noreferrer">蝦皮官方賣場</a>下單</span><span data-needs="pdf">；PDF 電子檔請點「買電子檔」或「前往 Portaly 購買」，在 Portaly 付款後會自動寄出</span>。本網站不設會員、不蒐集個人資料，付款都在蝦皮<span data-needs="pdf">與 Portaly </span>等第三方平台完成。</p></div></div>
               </div>
               <div id="q-cod" class="faq-item">
                 <button class="faq-q" type="button" aria-expanded="false"><span class="q">購買實體書支援貨到付款嗎？</span><span class="ic" aria-hidden="true"></span></button>
@@ -310,7 +340,7 @@
             <div class="faq-group" data-tab="團購與授權"><p class="faq-cat">團購與授權</p>
               <div id="q-group-buy" class="faq-item">
                 <button class="faq-q" type="button" aria-expanded="false"><span class="q">家長或家教老師想團購，怎麼算優惠？</span><span class="ic" aria-hidden="true"></span></button>
-                <div class="faq-a"><div><p>不同書目可以混搭累計本數：揪滿 5 本免運，滿 10 本全單 9 折，主揪另贈 1 本樣書。《國中英文文法專題》是否列入團購本數，上架時公布。團購透過 7-11 賣貨便專屬連結下單，一樣支援取貨付款。用<a href="#calc">團購試算</a>可以先算好本數和金額，再一鍵複製清單，直接貼到班級群組。</p></div></div>
+                <div class="faq-a"><div><p>不同書目可以混搭累計本數：揪滿 5 本免運，滿 10 本全單 9 折，主揪另贈 1 本樣書。《國中英文文法專題》是否列入團購本數，上架時公布。團購透過 7-11 賣貨便專屬連結下單，一樣支援取貨付款。用<a href="#calc">團購試算</a>可以先算好本數和金額，再一鍵複製清單，直接貼到班級群組。<span data-needs="promo" id="promoGroupNote"></span></p></div></div>
               </div>
               <div id="q-receipt" class="faq-item">
                 <button class="faq-q" type="button" aria-expanded="false"><span class="q">學校或補習班需要報帳單據怎麼辦？</span><span class="ic" aria-hidden="true"></span></button>
