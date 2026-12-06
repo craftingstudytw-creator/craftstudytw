@@ -2956,3 +2956,11 @@ html:not(.is-presale) [data-sale="pre"], .is-presale [data-sale="on"] { display:
   .pq-key b { font-weight: 700; }
   .pq-key small { display: block; font-size: 8.6pt; color: #333; }
 }
+
+/* v44 會考加練七科：手機上七個科目平均分成一整排，全部看得到、不用左右滑；作答進度移到下一行 */
+@media (max-width: 39.99em) {
+  #panelSubj .lv-row { row-gap: 8px; }
+  #sjSubj { display: flex; width: 100%; }
+  #sjSubj button { flex: 1 1 0; min-width: 0; padding: 0 2px; letter-spacing: .02em; white-space: nowrap; }
+  #sjSubj button.is-done::after { margin-left: 1px; }
+}

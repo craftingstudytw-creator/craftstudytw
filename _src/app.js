@@ -3229,12 +3229,12 @@
     setLevel(st.lv, null, true);
   }
 
-  /* ---------- 18-6. 會考加練（v40）：數學、自然、地理各 15 題（v43 從 10 題補到 15 題） ---------- */
+  /* ---------- 18-6. 會考加練（v40）：每科 15 題（v43 從 10 題補到 15 題）；v44 起國文、英語、數學、自然、歷史、地理、公民七科 ---------- */
   function initSubjects() {
     var subs = (PLAY.subjects || []).filter(function (x) { return x && x.items && x.items.length; });
     var box = $('#sjQ');
     if (!box || !subs.length) { var tb = $('#tabSubj'); if (tb) tb.hidden = true; return; }
-    var el = { seg: $('#sjSubj'), round: $('#sjRound'), score: $('#sjScore'), end: $('#sjEnd'), soon: $('#sjSoon'), print: $('#sjPrint') };
+    var el = { seg: $('#sjSubj'), round: $('#sjRound'), score: $('#sjScore'), end: $('#sjEnd'), soon: $('#sjSoon'), cta: $('#sjCta'), print: $('#sjPrint') };
     var last = playPos.get('subj', 'id', subs[0].id);   // 上次練的科目
     var st = { s: subs.filter(function (x) { return x.id === last; })[0] || subs[0], qs: [], i: 0 };
     // 算式裡運算符號前後的空白改成不換行空白，(x + 1)(x − 6) 這種式子不會被拆成兩行
@@ -3244,6 +3244,8 @@
     $$('[data-sj]', el.seg).forEach(function (b) { markDone(b, doneMark.has('sj:' + b.getAttribute('data-sj'))); });
     function right() { return st.qs.filter(function (x) { return x.pick !== null && x.pick === x.q.a; }).length; }
     function setSoon() {
+      // v44：這一科有現貨書就推薦（例如英語 → 國中克漏字），沒有就不顯示；正在編寫的講義另外列在下面
+      if (el.cta) { if (st.s.cta && st.s.cta.book) setCta(el.cta, st.s.cta.book, ctaHTML(st.s.cta.text)); else el.cta.hidden = true; }
       var books = (st.s.books || []).map(findItem).filter(function (p) { return p && p.show !== false && isSoon(p); });
       el.soon.hidden = !books.length;
       if (books.length) $('[data-soon-text]', el.soon).innerHTML = '這一科的講義正在編寫：' + books.map(function (p) { return '<strong>《' + esc(p.title) + '》</strong>'; }).join('、') + '。加入官方 LINE，上架時會通知你。';
@@ -3261,12 +3263,13 @@
     }
     function render() {
       var c = st.qs[st.i], q = c.q;
+      var L = st.s.lang ? ' lang="' + esc(st.s.lang) + '"' : '';   // 英語科：題目和選項讓讀屏用英文念
       el.round.textContent = '第 ' + (st.i + 1) + ' / ' + st.qs.length + ' 題';
       el.score.textContent = '答對 ' + right();
       var opts = q.o.map(function (o, k) {
         var cls = '';
         if (c.pick !== null) { if (k === q.a) cls = ' is-right'; else if (k === c.pick) cls = ' is-wrong'; }
-        return '<button class="cz-opt sj-opt' + cls + '" type="button" data-pick="' + k + '"' + (c.pick !== null ? ' disabled' : '') + '><span class="mono">(' + LETTERS[k] + ')</span><span>' + esc(o) + '</span></button>';
+        return '<button class="cz-opt sj-opt' + cls + '" type="button" data-pick="' + k + '"' + (c.pick !== null ? ' disabled' : '') + '><span class="mono">(' + LETTERS[k] + ')</span><span' + L + '>' + esc(o) + '</span></button>';
       }).join('');
       var fb = '', nav = '';
       if (c.pick !== null) {
@@ -3275,7 +3278,7 @@
         nav = '<div class="cz-nav"><button class="btn btn-solid" type="button" data-next>' + (st.i + 1 < st.qs.length ? '下一題' : '看成績') + '</button></div>';
       }
       box.innerHTML = '<p class="cz-qh"><em>' + esc(st.s.name + '・' + (q.topic || '').replace(/^.*・/, '')) + '</em><span class="sj-src">琢學堂免費加練</span></p>' +
-        '<p class="cz-stem sj-stem">' + esc(q.q) + '</p><div class="cz-opts">' + opts + '</div>' + fb + nav + keysHTML(q.o.length);
+        '<p class="cz-stem sj-stem"' + L + '>' + esc(q.q) + '</p><div class="cz-opts">' + opts + '</div>' + fb + nav + keysHTML(q.o.length);
     }
     function finish() {
       var n = st.qs.length, s = right(), full = n === st.s.items.length;
