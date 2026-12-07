@@ -614,10 +614,10 @@
       <div class="drawer-head">
         <div>
           <h2 id="drawerTitle">免費練習</h2>
-          <p>國小到高中都有，打開就能練、不用登入。<span class="dh-more">關掉就回到剛剛看的地方。</span></p>
+          <p>國小到高中都有，不用登入就能練。</p>
         </div>
         <div class="drawer-tools">
-          <button class="tts-slow" type="button" id="ttsSlow" aria-pressed="false" aria-label="慢速發音" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9.5a3.5 3.5 0 0 1 0 5"/></svg>慢速<span class="tts-x">發音</span></button>
+          <button class="tts-slow" type="button" id="ttsSlow" aria-pressed="false" aria-label="慢速發音" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9.5a3.5 3.5 0 0 1 0 5"/></svg>慢速<span class="tts-x">發音</span><i class="tts-sw" aria-hidden="true"></i></button>
           <button class="icon-btn drawer-close" type="button" data-drawer-close aria-label="關閉免費練習"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
         </div>
       </div>
@@ -637,7 +637,7 @@
         <!-- 今日一題：每天 00:00（台灣時間）換一題，每個程度各一題；答錯的自動收進錯題本 -->
         <div class="play-panel" role="tabpanel" id="panelDaily" aria-labelledby="tabDaily" hidden>
           <div class="lv-row dq-row">
-            <div class="seg" id="dqLevel" role="group" aria-label="選擇程度"></div>
+            <div class="set"><span class="set-k" aria-hidden="true">程度</span><div class="seg" id="dqLevel" role="group" aria-label="選擇程度"></div></div>
             <p class="ls-status dq-status"><span id="dqDate"></span></p>
           </div>
           <div class="cz-q dq-q" id="dqBox" aria-live="polite"></div>
@@ -655,12 +655,12 @@
           <!-- 單字卡 -->
           <div class="play-panel" role="tabpanel" id="panelCards" aria-labelledby="tabCards">
             <div class="lv-row">
-              <div class="seg" id="fcLevel" role="group" aria-label="選擇程度"></div>
-              <div class="seg seg-mode" id="fcMode" role="group" aria-label="練習方式">
+              <div class="set"><span class="set-k" aria-hidden="true">程度</span><div class="seg" id="fcLevel" role="group" aria-label="選擇程度"></div></div>
+              <div class="set"><span class="set-k" aria-hidden="true">方式</span><div class="seg seg-mode" id="fcMode" role="group" aria-label="練習方式">
                 <button type="button" data-mode="flip" aria-pressed="true">翻卡</button>
                 <button type="button" data-mode="choice" aria-pressed="false">選擇題</button>
                 <button type="button" data-mode="spell" aria-pressed="false">聽音拼字</button>
-              </div>
+              </div></div>
               <p class="lv-src" id="fcSrc"></p>
             </div>
             <div class="fc-top">
@@ -724,17 +724,15 @@
           <!-- 聽音辨字 -->
           <div class="play-panel" role="tabpanel" id="panelListen" aria-labelledby="tabListen" hidden>
             <div class="lv-row">
-              <div class="seg" id="lsLevel" role="group" aria-label="選擇程度"></div>
-              <p class="lv-src" id="lsSrc"></p>
-            </div>
-            <div class="ls-top">
-              <div class="seg" id="lsMode" role="group" aria-label="出題方式">
+              <div class="set"><span class="set-k" aria-hidden="true">程度</span><div class="seg" id="lsLevel" role="group" aria-label="選擇程度"></div></div>
+              <div class="set"><span class="set-k" aria-hidden="true">題型</span><div class="seg" id="lsMode" role="group" aria-label="出題方式">
                 <button type="button" data-mode="audio" aria-pressed="true">聽發音選字</button>
                 <button type="button" data-mode="meaning" aria-pressed="false">看中文選字</button>
-              </div>
-              <p class="ls-status"><span class="mono" id="lsRound"></span><span id="lsScore"></span></p>
+              </div></div>
+              <p class="lv-src" id="lsSrc"></p>
             </div>
             <div class="ls-stage" id="lsStage">
+              <p class="ls-status q-bar"><span class="mono" id="lsRound"></span><span id="lsScore"></span></p>
               <div class="ls-prompt">
                 <button class="ls-play" type="button" id="lsPlay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg><span id="lsPlayText">播放題目</span></button>
                 <p class="ls-meaning" id="lsMeaning" hidden></p>
@@ -760,7 +758,7 @@
           <!-- 克漏字挑戰 -->
           <div class="play-panel" role="tabpanel" id="panelCloze" aria-labelledby="tabCloze" hidden>
             <div class="cz-top">
-              <div class="seg" id="czLevel" role="group" aria-label="選擇程度"></div>
+              <div class="set"><span class="set-k" aria-hidden="true">程度</span><div class="seg" id="czLevel" role="group" aria-label="選擇程度"></div></div>
               <ol class="cz-dots" id="czDots" aria-label="作答進度"></ol>
             </div>
             <div class="cz-sets" id="czSets" role="group" aria-label="選擇文章" hidden></div>
@@ -783,14 +781,16 @@
           <!-- 文法快測 -->
           <div class="play-panel" role="tabpanel" id="panelGrammar" aria-labelledby="tabGrammar" hidden>
             <div class="lv-row">
-              <div class="seg" id="grLevel" role="group" aria-label="選擇程度"></div>
+              <div class="set"><span class="set-k" aria-hidden="true">程度</span><div class="seg" id="grLevel" role="group" aria-label="選擇程度"></div></div>
               <p class="lv-src gr-src" id="grSrc">琢學堂免費加練</p>
-              <p class="ls-status gr-status"><span class="mono" id="grRound"></span><span id="grScore"></span></p>
             </div>
             <div class="gr-topics" id="grTopics" role="group" aria-label="選擇文法主題"></div>
             <div class="gr-grid" id="grGrid">
               <details class="gr-rule" id="grRule"><summary>文法小抄<span>先看重點再作答</span></summary><ul id="grRuleList"></ul></details>
-              <div class="cz-q gr-q" id="grQ" aria-live="polite"></div>
+              <div class="gr-main">
+                <p class="ls-status gr-status q-bar"><span class="mono" id="grRound"></span><span id="grScore"></span></p>
+                <div class="cz-q gr-q" id="grQ" aria-live="polite"></div>
+              </div>
             </div>
             <div class="play-end" id="grEnd" hidden></div>
             <div class="play-tools"><button class="btn btn-ghost play-print" type="button" id="grPrint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 9V4h10v5"/><rect x="4" y="9" width="16" height="7" rx="1.5"/><path d="M7 14h10v6H7z"/></svg>列印這個主題（附解答，可存 PDF）</button></div>
@@ -833,15 +833,15 @@
 
         <!-- v40 會考加練：每科 15 題（全部是琢學堂免費加練，不是講義內容）；v44 起國文、英語、數學、自然、歷史、地理、公民七科 -->
         <div class="play-panel" role="tabpanel" id="panelSubj" aria-labelledby="tabSubj" hidden>
-          <p class="panel-intro">每科 30 題分兩回，答完看解析，答錯的收進錯題本；每科還有重點整理，都可以印出來。題目和重點整理是琢學堂另外寫的加練，不是講義內容。</p>
+          <p class="panel-intro">每科 30 題分兩回，附解析和重點整理，都可以印出來。全部是琢學堂另外寫的加練，不是講義內容。</p>
           <div class="lv-row">
-            <div class="seg" id="sjSubj" role="group" aria-label="選擇科目"></div>
+            <div class="set"><span class="set-k" aria-hidden="true">科目</span><div class="seg" id="sjSubj" role="group" aria-label="選擇科目"></div></div>
           </div>
           <div class="sj-sub">
-            <div class="seg" id="sjMode" role="group" aria-label="練習題或重點整理"><button type="button" data-sjm="quiz" aria-pressed="true">練習題</button><button type="button" data-sjm="notes" aria-pressed="false">重點整理</button></div>
+            <div class="set"><span class="set-k" aria-hidden="true">內容</span><div class="seg" id="sjMode" role="group" aria-label="練習題或重點整理"><button type="button" data-sjm="quiz" aria-pressed="true">練習題</button><button type="button" data-sjm="notes" aria-pressed="false">重點整理</button></div></div>
             <div class="cz-sets sj-sets" id="sjSets" role="group" aria-label="選擇第幾回" hidden></div>
-            <p class="ls-status"><span class="mono" id="sjRound"></span><span id="sjScore"></span></p>
           </div>
+          <p class="ls-status q-bar"><span class="mono" id="sjRound"></span><span id="sjScore"></span></p>
           <div class="cz-q sj-q" id="sjQ" aria-live="polite"></div>
           <div class="play-end" id="sjEnd" hidden></div>
           <div class="sj-notes" id="sjNotes" hidden></div>
@@ -860,19 +860,19 @@
 
         <div class="play-panel" role="tabpanel" id="panelChecker" aria-labelledby="tabChecker" hidden>
           <div class="lv-row">
-            <div class="seg" id="ckMode" role="group" aria-label="切換功能">
+            <div class="set"><span class="set-k" aria-hidden="true">功能</span><div class="seg" id="ckMode" role="group" aria-label="切換功能">
               <button type="button" data-ck="check" aria-pressed="true">作文體檢</button>
               <button type="button" data-ck="phrases" aria-pressed="false">升級句型</button>
               <button type="button" data-ck="translate" aria-pressed="false">中譯英</button>
-            </div>
+            </div></div>
           </div>
           <!-- v40 中譯英練習：看中文寫英文，檢查有沒有寫到關鍵，附穩健寫法和進階寫法（全部是琢學堂免費加練） -->
           <div class="tr" id="trMain" hidden>
-            <p class="panel-intro">看中文寫英文，按「對照答案」會列出這句的關鍵寫法和兩種參考答案。只提醒、不打分數，寫對了沒由你自己判斷。</p>
+            <p class="panel-intro">看中文寫英文，按「對照答案」看關鍵寫法和兩種參考答案；不打分數，對不對自己判斷。</p>
             <div class="lv-row">
-              <div class="seg" id="trLevel" role="group" aria-label="選擇程度"></div>
-              <p class="ls-status"><span class="mono" id="trRound"></span><span id="trScore"></span></p>
+              <div class="set"><span class="set-k" aria-hidden="true">程度</span><div class="seg" id="trLevel" role="group" aria-label="選擇程度"></div></div>
             </div>
+            <p class="ls-status q-bar"><span class="mono" id="trRound"></span><span id="trScore"></span></p>
             <div class="tr-card" id="trCard"></div>
             <div class="play-end" id="trEnd" hidden></div>
             <div class="play-tools"><button class="btn btn-ghost play-print" type="button" id="trPrint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 9V4h10v5"/><rect x="4" y="9" width="16" height="7" rx="1.5"/><path d="M7 14h10v6H7z"/></svg>列印這組句子（附參考答案，可存 PDF）</button></div>

@@ -2219,6 +2219,7 @@
       var ab = $('[data-mode="audio"]', el.mode);
       if (ab) ab.hidden = true;
       el.tip.textContent = '這個瀏覽器不支援語音，先用「看中文選字」練習。';
+      el.tip.classList.add('is-warn');
     }
     function setLevel(k, quiet) {
       st.lv = k;
@@ -2258,6 +2259,7 @@
       }).join('');
       el.fb.innerHTML = '';
       el.next.hidden = true;
+      stage.classList.remove('is-answered');   // 還沒作答：「播放題目」是要按的那一個（黑底）
       if (audio && autoplay) setTimeout(function () { playQ(); }, 180);
     }
     // 這一輪還沒開始答（或已經看完成績）：可以直接換程度
@@ -2289,6 +2291,7 @@
       el.fb.innerHTML = '<p class="ls-verdict ' + (right ? 'ok' : 'ng') + '">' + (right ? '答對了！' : '這題是 <b lang="en">' + esc(word(c, c.t)) + '</b>') + '</p>' +
         '<ul class="ls-pair">' + both + '</ul><p class="ls-why">' + esc(c.p[4] || '') + '</p>';
       el.next.hidden = false;
+      stage.classList.add('is-answered');      // 答完了：「下一題」才是要按的，播放鈕改成白底黑框
       el.next.textContent = st.i + 1 < st.deck.length ? '下一題' : '看成績';
       el.next.focus({ preventScroll: true });
     }

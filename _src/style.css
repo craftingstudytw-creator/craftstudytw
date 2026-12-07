@@ -2967,3 +2967,92 @@ html:not(.is-presale) [data-sale="pre"], .is-presale [data-sale="on"] { display:
   .pn-list dt { font-weight: 700; }
   .pn-list dd { margin: 0; }
 }
+
+/* ==========================================================================
+   v48：免費練習「說不上來的不直覺」——整理視覺層次，八個練習同一套規則
+   1. 黑底只留給「現在要按的那一個」（播放題目、我會了、下一題、看成績…）；
+      選中的程度、方式、單元改成白底黑框，題目標籤改淺灰，練習下面的買書按鈕改白底黑框
+   2. 每個設定前面有小標（程度、方式、題型、科目、內容、功能），出處自己一行放在設定下面
+   3. 作答進度（第 1 / 8 題、答對 0）一律放在題目正上方
+   4. 分頁只留名稱一行（副標收起來，讀屏照樣念），沒選的字是灰的；電腦、平板八個分頁一排放得下
+   5. 慢速發音有開關，看得出開或關；按鈕都至少 44px 高
+   ========================================================================== */
+/* 4. 分頁 */
+#practiceDrawer .play-tab {
+  flex: 1 0 auto; min-width: 0; min-height: 52px; padding: 0 16px;
+  display: flex; align-items: center; justify-content: center; border-right: 0 !important;
+}
+#practiceDrawer .play-tab b { font-size: 1rem; color: var(--muted); white-space: nowrap; transition: color .2s; }
+#practiceDrawer .play-tab:hover b, #practiceDrawer .play-tab[aria-selected="true"] b { color: var(--ink); }
+#practiceDrawer .play-tab span { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+#practiceDrawer #tabBook.has-due b::after { content: ''; display: inline-block; width: 7px; height: 7px; margin-left: 5px; border-radius: 50%; background: var(--ink); vertical-align: 3px; }
+@media (max-width: 63.99em) { #practiceDrawer .play-tab { padding: 0 12px; } }
+@media (max-height: 51.24em) { #practiceDrawer .play-tab { min-height: 48px; padding-top: 0; padding-bottom: 0; } }
+@media (max-width: 39.99em), (max-height: 31.24em) { #practiceDrawer .play-tab { min-height: 46px; padding: 0 15px; } }
+
+/* 標題列 */
+@media (min-width: 48em) { #practiceDrawer .drawer-head { align-items: center; padding-top: 20px; padding-bottom: 16px; } }
+
+/* 5. 慢速發音：右邊的小開關，關是灰色、開是黑色往右 */
+.tts-slow { min-height: 44px; gap: 8px; padding: 0 12px 0 14px; }
+.tts-slow:hover { border-color: var(--ink); }
+.tts-slow[aria-pressed="true"] { background: #fff; border-color: var(--ink); color: var(--ink); }
+.tts-sw { position: relative; flex: none; width: 30px; height: 18px; border-radius: 999px; background: #8D8D89; transition: background .2s; }
+.tts-sw::after { content: ''; position: absolute; top: 2px; left: 2px; width: 14px; height: 14px; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgba(22, 22, 22, .3); transition: transform .2s var(--ease); }
+.tts-slow[aria-pressed="true"] .tts-sw { background: var(--ink); }
+.tts-slow[aria-pressed="true"] .tts-sw::after { transform: translateX(12px); }
+@media (max-width: 39.99em) { .tts-slow { padding: 0 10px 0 11px; gap: 6px; } }
+@media (prefers-reduced-motion: reduce) { .tts-sw, .tts-sw::after { transition: none; } }
+
+/* 1. 分段按鈕：灰色軌道，選中的是白底黑框（不再是黑底） */
+#practiceDrawer .seg { gap: 2px; padding: 2px; background: var(--tint); border: 0; border-radius: calc(var(--r) + 2px); overflow: visible; }
+#practiceDrawer .seg button { min-height: 44px; border: 0; border-radius: var(--r); background: transparent; color: var(--muted); }
+#practiceDrawer .seg button:not([aria-pressed="true"]):hover { background: #E4E4E1; color: var(--ink); }
+#practiceDrawer .seg button[aria-pressed="true"] { background: #fff; color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink), 0 1px 3px rgba(22, 22, 22, .14); }
+/* 單元、主題、文章、第幾回、錯題篩選：選中的也是白底黑框 */
+#practiceDrawer .chip[aria-pressed="true"] { background: #fff; border-color: var(--ink); color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+#practiceDrawer .chip:not([aria-pressed="true"]):hover { border-color: var(--ink); color: var(--ink); }
+#practiceDrawer .cz-sets .chip, #practiceDrawer .gr-topics .chip, #practiceDrawer .fc-units .chip, #practiceDrawer .bk-filter .chip { min-height: 44px; }
+/* 題目上的分類標籤：淺灰底（只是說明，不能按） */
+#practiceDrawer .cz-qh em, #practiceDrawer .tr-src span { background: var(--accent-soft); color: var(--ink); box-shadow: inset 0 0 0 1px var(--accent-line); }
+/* 單字卡的「發音」是輔助按鈕：白底黑框 */
+#practiceDrawer .fc-say { min-height: 44px; background: #fff; color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+#practiceDrawer .fc-say:hover { background: var(--accent-soft); }
+/* 練習下面的書：兩個都是白底框線按鈕，不跟練習搶 */
+#practiceDrawer .tool-cta .btn-solid, #practiceDrawer .tool-cta .btn-solid:hover { background: #fff; border-color: var(--ink); color: var(--ink); }
+#practiceDrawer .tool-cta .btn-solid:hover { background: var(--accent-soft); }
+#practiceDrawer .tool-cta .btn-ghost { border-color: var(--rule-strong); }
+#practiceDrawer .tool-cta .btn-ghost:hover { border-color: var(--ink); }
+
+/* 2. 設定列：每個設定前面有小標；出處自己一行 */
+#practiceDrawer .set { display: inline-flex; align-items: center; gap: 10px; min-width: 0; max-width: 100%; }
+#practiceDrawer .set-k { flex: none; font-size: .8125rem; letter-spacing: .1em; color: var(--muted); }
+#practiceDrawer .lv-row { column-gap: 28px; }
+#practiceDrawer .lv-row .lv-src { flex-basis: 100%; order: 9; margin: -2px 0 0; width: auto; font-size: .8125rem; }
+#practiceDrawer .sj-sub { margin-top: -4px; }
+
+/* 3. 作答進度：題目正上方，左邊第幾題、右邊答對幾題 */
+/* 和題目的距離放在字上：看重點整理、看成績的時候進度是空的，這一列就不佔位置 */
+#practiceDrawer .q-bar { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; width: auto; margin: 0; padding: 0 2px; font-size: .9375rem; }
+#practiceDrawer .q-bar > span:not(:empty) { margin-bottom: 12px; }
+#practiceDrawer .q-bar span:last-child { font-weight: 600; }
+#practiceDrawer .ls-stage .q-bar > span:not(:empty) { margin-bottom: 18px; }
+.gr-main { min-width: 0; }
+@media (min-width: 56.25em) { .gr-rule[hidden] + .gr-main { grid-column: 1 / -1; } }
+
+/* 聽音辨字：答完之後「下一題」才是要按的，播放鈕改成白底黑框（再聽一次還是可以按） */
+#practiceDrawer .ls-stage.is-answered .ls-play { background: #fff; color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+#practiceDrawer .ls-stage.is-answered .ls-play:hover { background: var(--accent-soft); }
+/* 聽音辨字：「手機請關掉靜音」只在手機、平板顯示；瀏覽器不支援語音的提醒照樣顯示 */
+@media (hover: hover) and (pointer: fine) { #lsTip:not(.is-warn) { display: none; } }
+
+@media (max-width: 39.99em) {
+  #practiceDrawer .lv-row { margin-bottom: 12px; }
+  #practiceDrawer .q-bar > span:not(:empty) { margin-bottom: 8px; }
+  #practiceDrawer .ls-stage .q-bar > span:not(:empty) { margin-bottom: 14px; }
+  /* 會考加練：七個科目、練習題／重點整理和第幾回都要一排放得下，手機上不放小標（按鈕上的字已經看得懂） */
+  #panelSubj .lv-row .set { width: 100%; }
+  #panelSubj .set-k { display: none; }
+  #practiceDrawer #sjSubj { gap: 0; }
+  #practiceDrawer .bk-filter .chip { min-height: 44px; }
+}
