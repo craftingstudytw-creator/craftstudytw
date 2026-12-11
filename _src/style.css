@@ -3056,3 +3056,72 @@ html:not(.is-presale) [data-sale="pre"], .is-presale [data-sale="on"] { display:
   #practiceDrawer #sjSubj { gap: 0; }
   #practiceDrawer .bk-filter .chip { min-height: 44px; }
 }
+
+/* ==========================================================================
+   v49：家長、學生一看就懂、會想買（書還沒上架：預估時間寫清楚）
+   1. 首頁：一句話下面有兩個按鈕（上架前：加 LINE 上架通知；上架後：看全部講義）＋免費試閱，年級清單上面有小標
+   2. 首頁下面一排「買之前想知道的四件事」（原本在頁尾），每一項都能點進去
+   3. 書目標題下一句話；書卡上一直看得到「內容」那一行（幾篇、幾題、幾個單元）
+   ========================================================================== */
+/* 1. 首頁按鈕 */
+.hero-cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; animation: fadeUp 1s var(--ease) .34s both; }
+.hero-cta .btn { min-height: 48px; padding: .6em 1.3em; font-size: .96875rem; }
+.stage-cap { margin: 28px 0 0; font-size: .8125rem; letter-spacing: .1em; color: var(--muted); animation: fadeUp 1s var(--ease) .4s both; }
+.stage-cap + .stage-grid { margin-top: 10px; }
+@media (max-width: 39.99em) {
+  .hero-cta { margin-top: 18px; }
+  .hero-cta .btn { flex: 1 1 0; min-width: 0; padding-left: .8em; padding-right: .8em; }
+  .stage-cap { margin-top: 22px; }
+}
+/* 小手機：字距、左右留白收一點，兩個按鈕還是一行字；再窄（340 以下）就上下排 */
+@media (max-width: 23.99em) { .hero-cta .btn { padding-left: .55em; padding-right: .55em; font-size: .9375rem; letter-spacing: .02em; } }
+@media (max-width: 21.24em) { .hero-cta { flex-direction: column; } .hero-cta .btn { flex: none; width: 100%; } }
+@media (prefers-reduced-motion: reduce) { .hero-cta, .stage-cap { animation: none; } }
+
+/* 2. 四件事 */
+.promise-band { padding: 28px 0 0; }
+.promise { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); background: #fff; border: 1px solid var(--rule); border-radius: var(--r-lg); box-shadow: var(--shadow-sm); overflow: hidden; }
+.promise li { min-width: 0; border-top: 1px solid var(--rule); }
+.promise li:nth-child(-n+2) { border-top: 0; }
+.promise li:nth-child(even) { border-left: 1px solid var(--rule); }
+.pm { display: flex; align-items: center; gap: 12px; width: 100%; height: 100%; min-height: 64px; padding: 14px 16px; text-align: left; text-decoration: none; color: inherit; background: none; border: 0; font: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: background-color .25s var(--ease); }
+.pm:hover { background: var(--paper); }
+.pm svg { flex: none; width: 36px; height: 36px; padding: 7px; border: 1px solid var(--rule-strong); border-radius: 10px; background: #fff; color: var(--ink); }
+.pm-t { flex: 1; min-width: 0; }
+.pm-t b { display: block; font-size: .9375rem; line-height: 1.45; color: var(--ink); }
+.pm-t > span { display: block; margin-top: 2px; font-size: .8125rem; line-height: 1.5; color: var(--muted); }
+.promise .nw { white-space: nowrap; }
+.pm-ar { flex: none; color: var(--muted); transition: transform .25s var(--ease), color .25s var(--ease); }
+.pm:hover .pm-ar { color: var(--ink); transform: translateX(3px); }
+@media (min-width: 60em) {
+  .promise-band { padding-top: 36px; }
+  .promise { grid-template-columns: repeat(4, 1fr); }
+  .promise li { border-top: 0; }
+  .promise li + li { border-left: 1px solid var(--rule); }
+  .pm { padding: 18px 20px; }
+}
+@media (max-width: 39.99em) {
+  .promise-band { padding-top: 20px; }
+  .pm { gap: 10px; padding: 12px 12px; }
+  .pm svg { width: 32px; height: 32px; padding: 6px; border-radius: 9px; }
+  .pm-t b { font-size: .875rem; }
+  .pm-t > span { font-size: .75rem; }
+  .pm-ar { display: none; }
+}
+
+/* 四件事下面接書目：書目上面的留白縮短一點 */
+.promise-band + #catalog { padding-top: 64px; }
+@media (max-width: 39.99em) { .promise-band + #catalog { padding-top: 40px; } }
+
+/* 3. 書目：標題下一句話；書卡「內容」那一行 */
+.catalog-lede { margin: -6px 0 20px; font-size: .9375rem; line-height: 1.8; color: var(--charcoal); }
+@media (max-width: 39.99em) { .catalog-lede { margin: -6px 0 16px; font-size: .875rem; } }
+.card-sum { margin: 6px 0 0; font-size: .875rem; line-height: 1.6; color: var(--muted); }
+@media (min-width: 40em) { .card-sum { font-size: .9375rem; } }
+/* 書卡是格線排版：「內容」放第 3 列，價格往下移一列，後面跟著順延 */
+.card .card-sum { grid-column: 2; grid-row: 3; }
+.card .price-row { grid-row: 4; }
+.card .card-cover { grid-row: 1 / span 4; }
+.card .card-more { grid-row: 5; }
+.card .card-detail { grid-row: 6; }
+.card .card-actions { grid-row: 7; }

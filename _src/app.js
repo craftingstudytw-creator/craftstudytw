@@ -232,7 +232,7 @@
         // 書都還沒上架：蝦皮按鈕先改成「上架通知」寄信登記，不把人帶到空的賣場
         // 有官方 LINE 就請訪客加 LINE（上架時用 LINE 通知），沒有才寄信
         wireLink(a, lineReady() ? channelUrl('line') : mailto(a.getAttribute('data-presale-subject') || '上架通知', '你好，講義上架時請通知我，謝謝！'), '');
-        a.textContent = a.getAttribute('data-presale');
+        a.textContent = lineReady() ? a.getAttribute('data-presale') : '來信預約上架通知';
         return;
       }
       if (name === 'line' && !lineReady()) {
@@ -396,7 +396,7 @@
   function forSale(p) { return !!p && !isSoon(p) && !notYet(p); }
   function canPreview(p) { return !!(p && p.preview && p.sku && pageCount(p.sku)); }
   function buyText(p) {
-    if (notYet(p)) return '上架通知我';
+    if (notYet(p)) return lineReady() ? '加 LINE 上架通知' : '來信預約上架通知';
     if (p.buy === 'portaly') return '前往 Portaly 購買';
     if (p.buy === 'line') {
       if (!lineReady()) return p.format === 'merch' ? '來信搶先通知' : '來信預約通知';
@@ -445,6 +445,11 @@
       return '<div><dt>' + esc(row[0]) + '</dt><dd>' + esc(row[1]) + '</dd></div>';
     }).join('') + '</dl>';
   }
+  // v49：書卡上一直顯示的那一行＝規格表裡的「內容」（沒有的話不顯示）
+  function cardSum(p) {
+    var row = (Array.isArray(p.facts) ? p.facts : []).filter(function (r) { return r && r[0] === '內容'; })[0];
+    return row ? String(row[1] || '') : '';
+  }
   function cardHTML(p, i) {
     var preview = canPreview(p), soon = isSoon(p);
     var badge = '<span class="card-badge ' + badgeClass(p.status) + '">' + esc(p.status || formatLabel(p)) + '</span>';
@@ -460,6 +465,7 @@
       '<div class="card-body">' +
         '<div class="card-meta"><span class="stage-tag">' + esc([p.stageLabel, p.subject].filter(Boolean).join('・')) + '</span><span class="mono">' + esc(p.sku || p.code || '') + '</span></div>' +
         '<h3 class="card-title">' + esc(p.title) + '</h3>' +
+        (cardSum(p) ? '<p class="card-sum">' + esc(cardSum(p)) + '</p>' : '') +
         // 手機版：內容說明和規格先收起來，點「看內容與規格」才打開（電腦版一直顯示）
         '<button class="card-more" type="button" aria-expanded="false" aria-controls="cd-' + i + '"><span>看內容與規格</span>' +
           '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>' +
@@ -701,7 +707,7 @@
     var buy = $('#pvBuy');
     wireLink(buy, productUrl(p), (CHANNELS[p.buy || 'shopee'] || {}).label || '購買連結');
     if (!lineReady()) $('#pvLine').setAttribute('href', mailto('索取完整試閱｜' + p.title));
-    var bt = $('#pvBuyText'); if (bt) bt.textContent = notYet(p) ? '上架時通知我' : (/預購/.test(p.status || '') ? '立即前往預購' : '立即前往購買');
+    var bt = $('#pvBuyText'); if (bt) bt.textContent = notYet(p) ? (lineReady() ? '加 LINE 上架通知' : '來信預約上架通知') : (/預購/.test(p.status || '') ? '立即前往預購' : '立即前往購買');
     renderPage(0);
     var modal = $('#pvModal');
     modal.hidden = false;
@@ -4615,8 +4621,13 @@
 
   /* ---------- 上架狀態 ---------- */
   // 書都還是 '即將上架'：整站用「即將上架」的說法（頂部按鈕、手機選單、首頁、常見問題）。head 已先加上 is-presale，這裡把用不到的那一版文字移除（搜尋與結構化資料才不會讀到兩種說法）
+  function launchEta() { return String((CFG && CFG.launchEta) || '').trim(); }
   function initSaleState() {
     document.documentElement.classList.toggle('is-presale', PRESALE);
+    var eta = launchEta();
+    if (PRESALE && eta) $$('[data-eta]').forEach(function (el) {
+      el.textContent = '預估 ' + eta + (el.hasAttribute('data-eta-tail') ? el.getAttribute('data-eta-tail') : '上架');
+    });
     $$(PRESALE ? '[data-sale="on"]' : '[data-sale="pre"]').forEach(function (el) { if (el.parentNode) el.parentNode.removeChild(el); });
   }
 

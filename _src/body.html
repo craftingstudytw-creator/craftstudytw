@@ -23,7 +23,7 @@
         <a href="#about">關於琢學堂</a>
         <a href="#faq" data-spy="faq">常見問題</a>
       </nav>
-      <a class="btn btn-solid header-cta" href="#" data-channel="shopee" data-presale="上架通知" data-presale-subject="上架通知" target="_blank" rel="noopener noreferrer">蝦皮賣場</a>
+      <a class="btn btn-solid header-cta" href="#" data-channel="shopee" data-presale="LINE 上架通知" data-presale-subject="上架通知" target="_blank" rel="noopener noreferrer">蝦皮賣場</a>
       <a class="btn btn-light header-ch" href="#" data-channel="myship" data-sale="on" target="_blank" rel="noopener noreferrer" aria-label="7-11 賣貨便">賣貨便</a>
       <a class="btn btn-light header-ch" href="#" data-channel="portaly" target="_blank" rel="noopener noreferrer" aria-label="電子檔（Portaly）">電子檔</a>
       <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="mobileNav" aria-label="開啟選單"><span></span><span></span></button>
@@ -36,10 +36,10 @@
         <a class="m-link" href="#about">關於琢學堂<span aria-hidden="true">→</span></a>
         <a class="m-link" href="#faq">常見問題<span aria-hidden="true">→</span></a>
         <div class="m-actions">
-          <a class="btn btn-solid" href="#" data-channel="shopee" data-presale="上架通知我" data-presale-subject="上架通知" target="_blank" rel="noopener noreferrer">前往蝦皮賣場</a>
+          <a class="btn btn-solid" href="#" data-channel="shopee" data-presale="加 LINE 上架通知" data-presale-subject="上架通知" target="_blank" rel="noopener noreferrer">前往蝦皮賣場</a>
           <a class="btn btn-light" href="#" data-channel="myship" data-sale="on" target="_blank" rel="noopener noreferrer">7-11 賣貨便</a>
           <a class="btn btn-light" href="#" data-channel="portaly" target="_blank" rel="noopener noreferrer"><span>電子檔<span class="m-sub">（Portaly）</span></span></a>
-          <a class="btn btn-ghost" href="#" data-channel="line" target="_blank" rel="noopener noreferrer">加入官方 LINE</a>
+          <a class="btn btn-ghost" href="#" data-channel="line" data-sale="on" target="_blank" rel="noopener noreferrer">加入官方 LINE</a>
         </div>
       </div>
     </nav>
@@ -52,8 +52,14 @@
         <div class="hero-copy">
           <p class="hero-pill"><span>國小・國中・高中｜108 課綱各版本適用</span></p>
           <h1 id="heroTitle"><span class="line"><span>自己讀，</span></span><span class="line"><span>也<em class="hl">讀得懂</em>的講義。</span></span></h1>
-          <p class="hero-lede">琢學堂的講義從題目、詳解到排版都是自己寫的。A4 黑白印刷，詳解一步一步寫清楚。<span data-sale="on">現在有國小單字、國小與國中克漏字，以及國高中英文寫作，每一本都能先免費試閱 3 頁。</span><span data-sale="pre">第一批國小單字、國小與國中克漏字，以及國高中英文寫作正在製作，即將在蝦皮上架；現在每一本都能先免費試閱 3 頁。</span></p>
-          <p class="hero-lede-m">原創講義，詳解一步一步寫清楚。<span data-sale="pre"><br>即將上架，現在可以先免費試閱 3 頁。</span></p>
+          <p class="hero-lede">琢學堂的講義從題目、詳解到排版都是自己寫的。A4 黑白印刷，詳解一步一步寫清楚。<span data-sale="on">現在有國小單字、國小與國中克漏字，以及國高中英文寫作，每一本都能先免費試閱 3 頁。</span><span data-sale="pre">第一批國小單字、國小與國中克漏字，以及國高中英文寫作正在製作，<span data-eta data-eta-tail="在蝦皮上架">即將在蝦皮上架</span>；現在每一本都能先免費試閱 3 頁。</span></p>
+          <p class="hero-lede-m">原創講義，詳解一步一步寫清楚。<span data-sale="pre"><br><span data-eta>即將上架</span>，現在可以先免費試閱 3 頁。</span></p>
+          <div class="hero-cta">
+            <a class="btn btn-solid" href="#" data-channel="line" data-alt="來信預約上架通知" data-alt-subject="預約上架通知" data-sale="pre" target="_blank" rel="noopener noreferrer">加 LINE 上架通知</a>
+            <a class="btn btn-solid" href="#catalog" data-sale="on">看全部講義</a>
+            <a class="btn btn-ghost" href="#inside">免費試閱 3 頁</a>
+          </div>
+          <p class="stage-cap" aria-hidden="true">選年級，看適合的講義</p>
           <div class="stage-grid" aria-label="依年級找講義">
             <a class="stage" href="#catalog" data-goto-cat="EL" data-count-cat="EL"><span class="stage-k">國小</span><span class="stage-ar" aria-hidden="true">→</span></a>
             <a class="stage" href="#catalog" data-goto-cat="JH" data-count-cat="JH"><span class="stage-k">國中</span><span class="stage-ar" aria-hidden="true">→</span></a>
@@ -63,6 +69,7 @@
             <a class="stage" href="#catalog" data-goto-cat="CERT" data-count-cat="CERT" data-keep><span class="stage-k">其他檢定</span><span class="stage-soon">準備中</span><span class="stage-ar" aria-hidden="true">→</span></a>
           </div>
           <div class="exam-cd" id="examCd" role="group" aria-label="考試倒數"></div>
+          <script>try{(function(e){if(!e)return;var a=document.querySelectorAll("#hero [data-eta]");for(var i=0;i<a.length;i++)a[i].textContent="預估 "+e+(a[i].hasAttribute("data-eta-tail")?a[i].getAttribute("data-eta-tail"):"上架")})(String(SITE_CONFIG.launchEta||"").trim())}catch(x){}</script>
         </div>
 
         <div class="hero-visual">
@@ -77,6 +84,18 @@
 
     </section>
 
+    <!-- v49：買之前想知道的四件事（原本在頁尾，移到首頁下面；每一項都能點進去看細節） -->
+    <section class="promise-band" aria-label="琢學堂的講義">
+      <div class="container">
+        <ul class="promise">
+          <li><a class="pm" href="#about"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg><span class="pm-t"><b>原創編寫</b><span>依 108 課綱，<span class="nw">各版本都能用</span></span></span><span class="pm-ar" aria-hidden="true">→</span></a></li>
+          <li><a class="pm" href="#inside"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"/></svg><span class="pm-t"><b>免費試閱 3 頁</b><span>每一本都能<span class="nw">先看再決定</span></span></span><span class="pm-ar" aria-hidden="true">→</span></a></li>
+          <li><button class="pm" type="button" data-open-drawer="auto" aria-haspopup="dialog" aria-controls="practiceDrawer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="1.5"/><path d="M8 10h8M8 14h5"/></svg><span class="pm-t"><b>免費練習</b><span>不用登入，<span class="nw">國小到高中都能練</span></span></span><span class="pm-ar" aria-hidden="true">→</span></button></li>
+          <li><a class="pm" href="#q-cod"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l1.5-5h15L21 9"/><path d="M4 9v11h16V9"/><path d="M3 9h18"/><path d="M9 20v-6h6v6"/></svg><span class="pm-t"><b>超商取貨付款</b><span><span data-sale="pre">上架後在</span>蝦皮、<span class="nw">7-11 賣貨便下單</span></span></span><span class="pm-ar" aria-hidden="true">→</span></a></li>
+        </ul>
+      </div>
+    </section>
+
     <!-- ================= 區塊 3｜全系列書目與線上試閱館 ================= -->
     <section class="section" id="catalog" aria-labelledby="catalogTitle">
       <div class="container">
@@ -84,6 +103,7 @@
           <h2 id="catalogTitle">全部教材</h2>
           <p class="section-desc">主力講義都能先免費翻 3 頁，看過字的大小、題目多寡和詳解怎麼寫，再決定要不要買。實體書在蝦皮買<span data-needs="pdf">，電子檔在 Portaly 買</span>，都不用註冊。</p>
         </header>
+        <p class="catalog-lede"><span data-sale="pre">第一批講義<span data-eta>即將上架</span>，</span>點書封可以先免費試閱 3 頁<span data-sale="on">，再決定要不要買</span>。</p>
 
         <div class="filter-bar" id="filterBar" role="group" aria-label="依分類篩選書目"></div>
         <div class="catalog-wrap" id="catalogGrid"></div>
@@ -157,12 +177,13 @@
               <p class="plan-price"><span class="pre-tag" data-sale="pre">預計售價</span><span class="pp-main"><span class="pp-cur">NT$</span><span class="pp-num" id="planSingleFrom">349</span><span class="pp-unit">起</span></span></p>
             </div>
             <ul class="plan-rows">
-              <li><span class="pr-k">下單</span><i class="pr-dots" aria-hidden="true"></i><span class="pr-v"><span data-sale="pre">上架後・</span>蝦皮官方賣場</span></li>
+              <li data-sale="pre"><span class="pr-k">上架</span><i class="pr-dots" aria-hidden="true"></i><span class="pr-v" data-eta data-eta-tail="">即將上架</span></li>
+              <li><span class="pr-k">下單</span><i class="pr-dots" aria-hidden="true"></i><span class="pr-v">蝦皮官方賣場</span></li>
               <li><span class="pr-k">付款</span><i class="pr-dots" aria-hidden="true"></i><span class="pr-v">可以超商取貨付款</span></li>
               <li><span class="pr-k">包裝</span><i class="pr-dots" aria-hidden="true"></i><span class="pr-v">氣泡紙＋護角</span></li>
             </ul>
             <div class="plan-actions">
-              <a class="btn btn-ghost btn-block" href="#" data-channel="shopee" data-presale="上架通知我" data-presale-subject="上架通知" target="_blank" rel="noopener noreferrer">去蝦皮賣場</a>
+              <a class="btn btn-ghost btn-block" href="#" data-channel="shopee" data-presale="加 LINE 上架通知" data-presale-subject="上架通知" target="_blank" rel="noopener noreferrer">去蝦皮賣場</a>
               <a class="btn btn-text" href="#catalog">看每一本的價格和內容</a>
             </div>
           </article>
@@ -249,9 +270,13 @@
               </div>
             </div>
             <div class="faq-group" data-tab="購買與售後"><p class="faq-cat">購買與售後</p>
+              <div id="q-when" class="faq-item" data-sale="pre">
+                <button class="faq-q" type="button" aria-expanded="false"><span class="q">什麼時候可以買？</span><span class="ic" aria-hidden="true"></span></button>
+                <div class="faq-a"><div><p>第一批講義<span data-eta data-eta-tail="在">即將在</span><a href="#" data-channel="shopee" target="_blank" rel="noopener noreferrer">蝦皮官方賣場</a>上架，實體書可以超商取貨付款。現在每一本都能先點書封免費試閱 3 頁，也可以先做免費練習；<span data-line-text="加入官方 LINE">來信告訴我們想要哪一本</span>，上架時會第一時間通知你。</p></div></div>
+              </div>
               <div id="q-how-to-buy" class="faq-item">
                 <button class="faq-q" type="button" aria-expanded="false"><span class="q">要怎麼購買？需要註冊會員嗎？</span><span class="ic" aria-hidden="true"></span></button>
-                <div class="faq-a"><div><p>不需要註冊。<span data-sale="pre">講義還在製作中，上架後會在<a href="#" data-channel="shopee" target="_blank" rel="noopener noreferrer">蝦皮官方賣場</a>販售；現在可以先點書目卡片上的「上架通知我」<span data-line-text="加入官方 LINE ">寄信</span>登記，上架時會通知你</span><span data-sale="on">請點書目卡片上的「前往蝦皮購買」，在<a href="#" data-channel="shopee" target="_blank" rel="noopener noreferrer">蝦皮官方賣場</a>下單</span><span data-needs="pdf">；PDF 電子檔請點「前往 Portaly 購買」</span>。本網站不設會員、不蒐集個人資料，付款都在蝦皮<span data-needs="pdf">與 Portaly </span>等第三方平台完成。</p></div></div>
+                <div class="faq-a"><div><p>不需要註冊。<span data-sale="pre">講義還在製作中，<span data-eta data-eta-tail="在">即將在</span><a href="#" data-channel="shopee" target="_blank" rel="noopener noreferrer">蝦皮官方賣場</a>上架；現在可以先點書目卡片上的「<span data-line-text="加 LINE 上架通知">來信預約上架通知</span>」，上架時會通知你</span><span data-sale="on">請點書目卡片上的「前往蝦皮購買」，在<a href="#" data-channel="shopee" target="_blank" rel="noopener noreferrer">蝦皮官方賣場</a>下單</span><span data-needs="pdf">；PDF 電子檔請點「前往 Portaly 購買」</span>。本網站不設會員、不蒐集個人資料，付款都在蝦皮<span data-needs="pdf">與 Portaly </span>等第三方平台完成。</p></div></div>
               </div>
               <div id="q-cod" class="faq-item">
                 <button class="faq-q" type="button" aria-expanded="false"><span class="q">購買實體書支援貨到付款嗎？</span><span class="ic" aria-hidden="true"></span></button>
@@ -332,12 +357,6 @@
   <!-- ================= 頁尾 ================= -->
   <footer class="site-footer">
     <div class="container">
-      <ul class="f-promise" aria-label="購買保障">
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg><div><b>原創編寫</b><span>依 108 課綱，各版本都能用</span></div></li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"/></svg><div><b>免費試閱 3 頁</b><span>每一本都能先看再決定</span></div></li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l1.5-5h15L21 9"/><path d="M4 9v11h16V9"/><path d="M3 9h18"/><path d="M9 20v-6h6v6"/></svg><div><b>超商取貨付款</b><span>蝦皮、7-11 賣貨便下單</span></div></li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M16 4.6a3.2 3.2 0 0 1 0 6.3"/><path d="M18 14.3c1.8.8 3 2.6 3 4.7"/></svg><div><b>班級團購優惠</b><span>5 本免運・10 本 9 折</span></div></li>
-      </ul>
       <div class="f-main">
         <div class="f-brand">
           <span class="logo" data-logo></span>
