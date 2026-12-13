@@ -3125,3 +3125,125 @@ html:not(.is-presale) [data-sale="pre"], .is-presale [data-sale="on"] { display:
 .card .card-more { grid-row: 5; }
 .card .card-detail { grid-row: 6; }
 .card .card-actions { grid-row: 7; }
+
+/* ==========================================================================
+   v50：國中英文文法專題（系列卡、冊別一覽夾層、每一冊的試閱頁）
+   ========================================================================== */
+/* 系列的書封：後面疊兩本書的邊，看得出是一整套 */
+.mini-book.is-series {
+  box-shadow: 8px -8px 0 -1px #fff, 8px -8px 0 0 #C9C9C5, 16px -16px 0 -1px #fff, 16px -16px 0 0 #D8D8D4,
+    -1px 0 0 #E8E8E4, 14px 18px 30px -16px rgba(22, 22, 22, .42), 2px 3px 6px rgba(22, 22, 22, .07);
+}
+.card.is-series .card-cover { padding-top: 6px; }
+
+/* 系列卡：收錄的文法（只是文字清單；每一冊的試閱在冊別一覽） */
+.sv-box { min-width: 0; }
+.sv-cap { margin: 0 0 8px; font-size: .8125rem; color: var(--muted); letter-spacing: .06em; }
+.sv-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(10.5em, 1fr)); gap: 4px 16px; }
+.sv-list li { display: grid; grid-template-columns: 2.6em 1fr; align-items: baseline; font-size: .875rem; line-height: 1.6; color: var(--charcoal); }
+.sv-code { font-family: var(--mono); font-size: .75rem; color: var(--muted); letter-spacing: .02em; }
+/* 手機、平板：清單收在「看內容與規格」裡，打開才看得到 */
+.card.is-series .sv-box { grid-column: 1 / -1; grid-row: 7; display: none; padding: 4px 0 14px; }
+.card.is-series.is-open .sv-box { display: block; animation: fadeIn .3s ease; }
+.card.is-series .card-actions { grid-row: 8; }
+@media (max-width: 39.99em) {
+  .sv-list { grid-template-columns: 1fr 1fr; gap: 2px 12px; }
+  .sv-list li { font-size: .8125rem; grid-template-columns: 2.5em 1fr; }
+  .card.is-series .card-cover { padding-top: 4px; }
+  /* 手機上兩個按鈕各佔一整排，字才不會擠成兩行 */
+  .card.is-series .card-actions.two { grid-template-columns: 1fr; gap: 8px; }
+}
+/* 書目排兩欄時（720 以上）：系列卡佔一整排 */
+@media (min-width: 45em) { .catalog-grid > .card.is-series { grid-column: 1 / -1; } }
+/* 860 以上：右邊第三欄一直列出收錄的文法（不用點開） */
+@media (min-width: 53.75em) {
+  /* 右欄比左邊高的時候，多出來的高度留在最下面（左邊的書名、價格、按鈕照樣靠上排好） */
+  .card.is-series { grid-template-columns: 104px minmax(0, 1fr) minmax(0, 1.35fr); grid-template-rows: repeat(7, auto) 1fr; }
+  .card.is-series .sv-box { display: block; grid-column: 3; grid-row: 1 / span 8; align-self: stretch; margin-left: 4px; padding: 2px 0 0 24px; border-left: 1px solid var(--rule); animation: none; }
+  .card.is-series .card-more, .card.is-series .card-detail, .card.is-series .card-actions { grid-column: 1 / 3; }
+  .card.is-series .card-actions { grid-row: 7; }
+  .sv-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 12px; }
+  .sv-list li { grid-template-columns: 2.4em 1fr; }
+}
+@media (min-width: 53.75em) and (max-width: 63.99em) {
+  .card.is-series { grid-template-columns: 104px minmax(0, 1fr) minmax(0, 1fr); }
+  .card.is-series .card-actions.two { grid-template-columns: 1fr; }
+  .sv-list li { font-size: .8125rem; }
+}
+@media (min-width: 67.5em) { .sv-list { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+/* 冊別一覽夾層 */
+.drawer-series .drawer-panel { width: min(780px, 100%); }
+.drawer-series .side-body { padding-top: 18px; }
+.gs-top { display: grid; gap: 14px; padding: 16px; border: 1px solid var(--rule); border-radius: var(--r-lg); background: var(--paper); }
+.gs-tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; }
+.gs-tag { font-size: .8125rem; line-height: 1.4; padding: 3px 10px; border: 1px solid var(--rule-strong); border-radius: 999px; background: #fff; color: var(--charcoal); letter-spacing: .04em; }
+.gs-tag.is-status { border-color: var(--ink); color: var(--ink); font-weight: 600; }
+.gs-price { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 10px; margin: 8px 0 0; }
+.gs-price .price-now { font-size: 1.5rem; }
+.gs-spec { margin: 2px 0 0; font-size: .875rem; color: var(--muted); line-height: 1.6; }
+.gs-acts { display: grid; grid-template-columns: 1fr; gap: 10px; }
+.gs-acts .btn { min-height: 48px; padding-left: .6em; padding-right: .6em; }
+@media (min-width: 48em) {
+  .gs-top { grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 18px; padding: 18px 20px; }
+  .gs-acts { grid-template-columns: auto; min-width: 13.5em; }
+}
+.gs-flow { margin: 18px 0 0; }
+.gs-cap { margin: 0 0 8px; font-size: .8125rem; color: var(--muted); letter-spacing: .06em; }
+.gs-flow ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 0; font-size: .875rem; line-height: 1.6; color: var(--charcoal); }
+.gs-flow li { white-space: nowrap; }
+.gs-flow li + li::before { content: '→'; content: '→' / ''; margin: 0 .5em; color: var(--rule-strong); }
+.gs-tools { display: grid; gap: 10px; margin: 22px 0 0; padding-top: 18px; border-top: 1px solid var(--rule); }
+.gs-search { position: relative; display: block; }
+.gs-search svg { position: absolute; left: 14px; top: 50%; width: 18px; height: 18px; transform: translateY(-50%); color: var(--muted); pointer-events: none; }
+.gs-search input { width: 100%; min-height: 48px; padding: 0 14px 0 42px; border: 1px solid var(--rule-strong); border-radius: var(--r); background: #fff; font: inherit; font-size: 1rem; color: var(--ink); }
+.gs-search input:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.gs-cats { display: flex; flex-wrap: wrap; gap: 6px; padding: 4px; border-radius: 999px; background: var(--tint); width: max-content; max-width: 100%; }
+.gs-cat { min-height: 44px; padding: 0 16px; border: 1px solid transparent; border-radius: 999px; background: none; font: inherit; font-size: .9375rem; letter-spacing: .04em; color: var(--muted); cursor: pointer; }
+.gs-cat:hover { color: var(--ink); }
+.gs-cat[aria-pressed="true"] { background: #fff; border-color: var(--ink); color: var(--ink); font-weight: 600; }
+@media (max-width: 39.99em) {
+  .gs-cats { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); width: auto; gap: 2px; }
+  .gs-cat { padding: 0 2px; font-size: .8125rem; letter-spacing: 0; }
+}
+.gs-count { min-height: 1.5em; margin: 10px 0 0; font-size: .8125rem; color: var(--muted); }
+.gs-list { list-style: none; margin: 4px 0 0; padding: 0; border-top: 1px solid var(--rule); }
+.gs-list[hidden] { display: none; }
+.gv { display: flex; align-items: center; gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--rule); }
+.gv[hidden] { display: none; }
+.gv-main { flex: 1; min-width: 0; }
+.gv-top { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; margin: 0; font-size: .75rem; color: var(--muted); letter-spacing: .04em; }
+.gv-code { font-family: var(--mono); font-size: .8125rem; font-weight: 600; color: var(--ink); }
+.gv-cat::before { content: '・'; content: '・' / ''; margin-right: 2px; color: var(--rule-strong); }
+.gv-grade { margin-left: auto; }
+.gv-t { margin: 3px 0 0; font-family: var(--serif); font-weight: 700; font-size: 1.0625rem; line-height: 1.5; letter-spacing: .03em; }
+.gv-k { margin: 1px 0 0; font-family: var(--en); font-size: .9375rem; line-height: 1.55; color: var(--charcoal); }
+.gv-u { margin: 3px 0 0; font-size: .8125rem; line-height: 1.65; color: var(--muted); }
+.gv-pv { flex: none; min-height: 44px; padding: 0 14px; border: 1px solid var(--rule-strong); border-radius: var(--r); background: #fff; font: inherit; font-size: .875rem; color: var(--ink); cursor: pointer; white-space: nowrap; }
+.gv-pv:hover { border-color: var(--ink); }
+@media (max-width: 39.99em) {
+  .gv { align-items: flex-start; gap: 10px; }
+  .gv-grade { margin-left: 0; }
+  .gv-pv { margin-top: 20px; padding: 0 10px; font-size: .8125rem; }
+}
+.gs-empty { margin: 12px 0 0; padding: 22px 18px; text-align: center; border: 1px dashed var(--rule-strong); border-radius: var(--r-lg); }
+.gs-empty[hidden] { display: none; }
+.gs-et { margin: 0; font-weight: 700; color: var(--ink); }
+.gs-empty p { margin: 6px 0 0; font-size: .9375rem; line-height: 1.75; color: var(--charcoal); }
+.gs-empty .btn { margin-top: 14px; }
+.gs-note { margin: 18px 0 0; font-size: .8125rem; line-height: 1.8; color: var(--muted); }
+
+/* 每一冊的試閱頁：表格不必左右捲、公式框、六點說明、選項 */
+.sp-table.fit { min-width: 0; }
+.sp-formula { display: flex; gap: 12px; align-items: baseline; margin: 0 0 10px; padding: 9px 12px; background: var(--tint); border-left: 3px solid var(--ink); font-size: .9375rem; line-height: 1.7; }
+.sp-formula b { flex: none; font-size: .8125rem; letter-spacing: .06em; }
+.sp-formula span { font-family: var(--en); }
+.sp-points { margin: 0 0 14px; }
+.sp-points p { margin: 0; padding: 5px 0; border-bottom: 1px dashed var(--rule); font-size: .875rem; line-height: 1.75; }
+.sp-q .qb .en { font-family: var(--en); }
+.sp-opts { display: block; margin-top: 2px; color: var(--charcoal); }
+.sp-kw { font-size: .8125rem; color: var(--muted); }
+/* 手機寬度（640 以下）用滑鼠時，滑過書卡不要把縮小的書封放回原來大小（v49 以前就有，順手修） */
+@media (max-width: 39.99em) and (hover: hover) { .card:hover .mini-book { transform: scale(.387); } }
+/* 試閱視窗裡的書名、副標：換行時兩行差不多長，不會只剩一個字在第二行（翻開來看的 3D 書不套用，維持原樣） */
+#pvBody .sp-kicker, #pvBody .sp-book, #pvBody .sp-sub { text-wrap: balance; }

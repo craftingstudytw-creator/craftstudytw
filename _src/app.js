@@ -13,6 +13,28 @@
   var ITEMS = ITEMS_OK ? RAW_ITEMS.filter(function (p) { return p && typeof p === 'object' && p.title; }) : [];
   // 舊的分類「檢定與大學」(EXUN) 已拆成「大學」(UNI) 和「語言檢定」(EXAM)；設定裡還寫 EXUN 的自動歸類
   ITEMS.forEach(function (p) { if (p.category === 'EXUN') p.category = /大學/.test(p.stageLabel || '') ? 'UNI' : 'EXAM'; });
+  // v50 系列（國中英文文法專題）：設定裡只有一筆＋volumes（每冊一行）。每一冊在這裡展開成看不到的商品（show: false），
+  // 冊別一覽、試閱、上架通知、勘誤表單都用得到；書目、書牆、團購這些照舊只看設定裡的那一筆
+  var SERIES = ITEMS.filter(function (s) {
+    if (s.format !== 'series' || !s.sku || !Array.isArray(s.volumes)) return false;
+    s.volumes = s.volumes.filter(function (v) { return Array.isArray(v) && v[0] && v[1]; });
+    return s.volumes.length > 0;
+  });
+  var VOL_OF = {};   // 'CS-JH-EN-G03' → 這一冊所屬的系列
+  SERIES.forEach(function (s) {
+    var pre = s.sku.slice(0, s.sku.lastIndexOf('-') + 1), spec = (s.facts || []).filter(function (r) { return r && r[0] === '規格'; });
+    s.volumes.forEach(function (v) {
+      var vp = {
+        show: false, sku: pre + v[0], title: s.title + ' ' + v[0] + '　' + v[1], vol: v, series: s,
+        category: s.category, stageLabel: s.stageLabel, subject: s.subject, format: 'volume', status: s.status,
+        points: v[5] || '', facts: [['適用', '國中' + (v[3] || '')]].concat(spec),
+        price: s.price, priceOriginal: null, priceRange: s.priceRange, buy: s.buy, buyUrl: s.buyUrl, preview: s.preview,
+        cover: { en: 'Grammar Focus ' + v[0], lines: [v[1], v[2] || ''], band: s.title + '｜' + v[0], motif: 'lines' }
+      };
+      ITEMS.push(vp);
+      VOL_OF[vp.sku] = s;
+    });
+  });
   var SHOWN = ITEMS.filter(function (p) { return p.show !== false; });
   // 還沒有任何一本書可以買（都是 '即將上架'）＝上架前模式
   var PRESALE = !SHOWN.some(function (p) { return forSale(p) && (p.format === 'print' || p.format === 'pdf'); });
@@ -63,6 +85,14 @@
   }
   function isUrl(u) { return typeof u === 'string' && /^https?:\/\/\S+$/i.test(u.trim()); }
   function hasPrice(p) { return p && typeof p.price === 'number' && p.price > 0; }
+  // v50 系列：冊數、冊號範圍（G01–G24）、整套的書號（CS-JH-EN-G01–G24）、還沒定價時的預計價格範圍
+  function isSeries(p) { return SERIES.indexOf(p) >= 0; }
+  function volRange(s) { var v = s.volumes, a = v[0][0], b = v[v.length - 1][0]; return a === b ? a : a + '–' + b; }
+  function codeOf(p) { return isSeries(p) ? p.sku.slice(0, p.sku.lastIndexOf('-') + 1) + volRange(p) : (p.sku || p.code || ''); }
+  function rangeOf(p) {
+    var r = p && p.priceRange;
+    return Array.isArray(r) && r.length === 2 && r[0] > 0 && r[1] >= r[0] ? r : null;
+  }
   function keyOf(p) { return p.sku || p.code || p.title; }
   function findItem(key) {
     for (var i = 0; i < ITEMS.length; i++) { if (keyOf(ITEMS[i]) === key) return ITEMS[i]; }
@@ -412,7 +442,10 @@
     var lines = (c.lines && c.lines.length ? c.lines : [p.title]).map(esc).join('<br>');
     var segs = (p.sku || '').split('-');
     var stage = segs.length >= 3 ? segs[1] + ' · ' + segs[2] : '';
-    return '<div class="mini-book motif-' + esc(c.motif || 'lines') + '" aria-hidden="true">' +
+    var series = isSeries(p);
+    // 系列：書腰沒寫就自動寫「G01–G24・一冊一個文法點」，書號寫整套的範圍；後面疊兩本書的邊（看得出是一套）
+    if (series && !c.band) c = Object.assign({}, c, { band: volRange(p) + '・一冊一個文法點' });
+    return '<div class="mini-book motif-' + esc(c.motif || 'lines') + (series ? ' is-series' : '') + '" aria-hidden="true">' +
       '<div class="mb-motif"></div><div class="mb-frame"></div>' +
       '<div class="mb-inner">' +
         '<div class="mb-top"><span>CRAFTSTUDY</span><span>' + esc(stage) + '</span></div>' +
@@ -421,14 +454,20 @@
         '<div class="mb-title">' + lines + '</div>' +
       '</div>' +
       '<div class="mb-band' + (isSoon(p) ? ' is-soon' : '') + '">' + esc(c.band || p.status || '') + '</div>' +
-      '<div class="mb-sku"><span>NO. ' + esc(p.sku || '') + '</span></div>' +
+      '<div class="mb-sku"><span>NO. ' + esc(codeOf(p)) + '</span></div>' +
     '</div>';
   }
   function priceHTML(p) {
+    // 系列、系列裡的一冊：價格是「每冊」；還沒定價但有預計範圍（priceRange）時寫「預計每冊 NT$ 50～100」
+    var per = isSeries(p) || !!VOL_OF[p.sku], r = !hasPrice(p) && rangeOf(p);
+    if (r) {
+      return '<span class="price-pre">' + (notYet(p) ? '預計' : '') + '每冊</span><span class="price-now"><small>NT$</small> ' + r[0] + '～' + r[1] + '</span>';
+    }
     if (notYet(p)) {
       if (!hasPrice(p)) return '<span class="price-tbd">上架時公布價格</span>';
-      return '<span class="price-pre">預計售價</span><span class="price-now"><small>NT$</small> ' + Number(p.price).toLocaleString('en-US') + '</span>';
+      return '<span class="price-pre">' + (per ? '預計每冊' : '預計售價') + '</span><span class="price-now"><small>NT$</small> ' + Number(p.price).toLocaleString('en-US') + '</span>';
     }
+    if (per && hasPrice(p)) return '<span class="price-pre">每冊</span><span class="price-now"><small>NT$</small> ' + Number(p.price).toLocaleString('en-US') + '</span>';
     if (!hasPrice(p)) {
       if (!isSoon(p) && p.buy === 'shopee') return '<span class="price-tbd">價格請見蝦皮賣場</span>';
       return '<span class="price-tbd">' + (p.format === 'merch' ? '推出後公布價格' : '出版後公布價格') + '</span>';
@@ -438,8 +477,14 @@
       '<span class="price-now"><small>NT$</small> ' + Number(p.price).toLocaleString('en-US') + '</span>' +
       '';
   }
-  function factsHTML(p) {
+  // 規格表；系列的「內容」前面自動加冊數（新增一冊時不用改字）
+  function factRows(p) {
     var f = Array.isArray(p.facts) ? p.facts : (p.spec ? [['規格', p.spec]] : []);
+    if (!isSeries(p)) return f;
+    return f.map(function (r) { return r && r[0] === '內容' ? [r[0], p.volumes.length + ' 冊・' + r[1]] : r; });
+  }
+  function factsHTML(p) {
+    var f = factRows(p);
     if (!f.length) return '';
     return '<dl class="facts">' + f.map(function (row) {
       return '<div><dt>' + esc(row[0]) + '</dt><dd>' + esc(row[1]) + '</dd></div>';
@@ -447,32 +492,40 @@
   }
   // v49：書卡上一直顯示的那一行＝規格表裡的「內容」（沒有的話不顯示）
   function cardSum(p) {
-    var row = (Array.isArray(p.facts) ? p.facts : []).filter(function (r) { return r && r[0] === '內容'; })[0];
+    var row = factRows(p).filter(function (r) { return r && r[0] === '內容'; })[0];
     return row ? String(row[1] || '') : '';
   }
+  // v50：系列卡（國中英文文法專題）列出每一冊的主題（只是文字，不加按鈕：每一冊的試閱在冊別一覽裡，鍵盤也按得到）
+  function seriesListHTML(p) {
+    return '<div class="sv-box"><p class="sv-cap">收錄的文法</p><ul class="sv-list">' + p.volumes.map(function (v) {
+      return '<li><span class="sv-code">' + esc(v[0]) + '</span><span class="sv-t">' + esc(v[1]) + '</span></li>';
+    }).join('') + '</ul></div>';
+  }
   function cardHTML(p, i) {
-    var preview = canPreview(p), soon = isSoon(p);
+    var preview = canPreview(p), soon = isSoon(p), series = isSeries(p);
     var badge = '<span class="card-badge ' + badgeClass(p.status) + '">' + esc(p.status || formatLabel(p)) + '</span>';
     var coverInner = badge + miniBook(p) + (preview ? '<span class="cover-hint" aria-hidden="true">試閱 3 頁 →</span>' : '');
     var cover = preview
       ? '<button class="card-cover" type="button" data-preview="' + esc(p.sku) + '">' + coverInner + '<span class="sr-only">免費試閱《' + esc(p.title) + '》</span></button>'
       : '<div class="card-cover">' + coverInner + '</div>';
-    var actions = '<div class="card-actions">' +
+    var actions = '<div class="card-actions' + (series ? ' two' : '') + '">' +
       '<a class="btn ' + (soon ? 'btn-ghost' : 'btn-solid') + '" href="#" data-buy="' + esc(keyOf(p)) + '" target="_blank" rel="noopener noreferrer">' + esc(buyText(p)) + ICON_ARROW + '</a>' +
+      (series ? '<a class="btn btn-ghost" href="#grammar">看全部冊別</a>' : '') +
     '</div>';
-    return '<article class="card" style="animation-delay:' + Math.min(i, 8) * 70 + 'ms">' +
+    return '<article class="card' + (series ? ' is-series' : '') + '" style="animation-delay:' + Math.min(i, 8) * 70 + 'ms">' +
       cover +
       '<div class="card-body">' +
-        '<div class="card-meta"><span class="stage-tag">' + esc([p.stageLabel, p.subject].filter(Boolean).join('・')) + '</span><span class="mono">' + esc(p.sku || p.code || '') + '</span></div>' +
+        '<div class="card-meta"><span class="stage-tag">' + esc([p.stageLabel, p.subject].filter(Boolean).join('・')) + '</span><span class="mono">' + esc(codeOf(p)) + '</span></div>' +
         '<h3 class="card-title">' + esc(p.title) + '</h3>' +
         (cardSum(p) ? '<p class="card-sum">' + esc(cardSum(p)) + '</p>' : '') +
+        (series ? seriesListHTML(p) : '') +
         // 手機版：內容說明和規格先收起來，點「看內容與規格」才打開（電腦版一直顯示）
         '<button class="card-more" type="button" aria-expanded="false" aria-controls="cd-' + i + '"><span>看內容與規格</span>' +
           '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>' +
         '<div class="card-detail" id="cd-' + i + '">' +
           '<p class="card-points">' + esc(p.points || '') + '</p>' +
           factsHTML(p) +
-          (preview ? '<button class="card-share" type="button" data-share="' + esc(p.sku) + '">' + ICON_SHARE + '分享這本書</button>' : '') +
+          (preview ? '<button class="card-share" type="button" data-share="' + esc(p.sku) + '">' + ICON_SHARE + (series ? '分享這個系列' : '分享這本書') + '</button>' : '') +
         '</div>' +
         '<div class="card-foot">' +
           '<div class="price-row">' + priceHTML(p) + '</div>' +
@@ -649,10 +702,13 @@
     $('#pvRun').textContent = '';
     if (failed || pv.waiting) return;
     pv.waiting = true;
-    loadPages(function (ok) {
+    var want = pv.sku;
+    loadPagesFor(want, function (ok) {
       pv.waiting = false;
       if (!pv.sku) return;
-      if (ok) renderPage(0); else pvWait(true);
+      if (PAGES[pv.sku]) { renderPage(0); return; }
+      if (pv.sku !== want) { pvWait(false); return; }   // 等的時候換了另一本（試閱頁在另一個檔案）：改等那一本
+      pvWait(true);
     });
   }
   function renderPage(dir) {
@@ -673,6 +729,8 @@
     body.classList.remove('turn-next', 'turn-prev');
     void body.offsetWidth;
     body.innerHTML = pg.html || '';
+    // v50：第 2、3 頁沒有書名（h4），小標題（h5）改成 h4，讀屏的標題層級才不會從視窗標題（h3）跳到 h5；看起來一樣（樣式掛在 class 上）
+    if (!body.querySelector('h4')) $$('h5', body).forEach(function (h) { var n = document.createElement('h4'); n.className = h.className; n.innerHTML = h.innerHTML; h.parentNode.replaceChild(n, h); });
     paintLogos(body);
     // 手機上放不下的寬表格可以左右捲：讓鍵盤也停得到、捲得動（等視窗排好版再量）
     setTimeout(markWide, 0);
@@ -694,7 +752,7 @@
     pv.sku = sku;
     pv.idx = 0;
     pv.back = document.activeElement;
-    $('#pvSku').textContent = p.sku;
+    $('#pvSku').textContent = codeOf(p);
     var specRow = (p.facts || []).filter(function (r) { return r[0] === '規格'; })[0];
     $('#pvMeta').textContent = [p.stageLabel, specRow ? specRow[1] : p.spec].filter(Boolean).join('｜');
     $('#pvTitle').textContent = p.title;
@@ -1250,6 +1308,13 @@
       '<div class="er-grid">' +
         '<label class="er-f er-book"><span>書名</span><select id="erBook">' +
           books.map(function (p) { return '<option value="' + esc(p.sku) + '">' + esc(p.title) + '</option>'; }).join('') +
+          // v50：系列每一冊分開列（寄出的主旨會寫到冊別）
+          SERIES.filter(function (s) { return s.show !== false && !isSoon(s); }).map(function (s) {
+            var pre = s.sku.slice(0, s.sku.lastIndexOf('-') + 1);
+            return '<optgroup label="' + esc(s.title) + '">' + s.volumes.map(function (v) {
+              return '<option value="' + esc(pre + v[0]) + '">' + esc(v[0] + '　' + v[1]) + '</option>';
+            }).join('') + '</optgroup>';
+          }).join('') +
           '<option value="">其他／不確定</option></select></label>' +
         '<label class="er-f"><span>頁碼</span><input id="erPage" type="text" inputmode="numeric" maxlength="8" autocomplete="off" placeholder="例如 12"></label>' +
         '<label class="er-f"><span>題號（選填）</span><input id="erNo" type="text" maxlength="20" autocomplete="off" placeholder="例如 第 3 題"></label>' +
@@ -1398,6 +1463,34 @@
   }
   function failPages(s) { pagesLoad.st = 3; if (s && s.parentNode) s.parentNode.removeChild(s); flushPages(false); }
   function flushPages(ok) { var q = pagesLoad.q; pagesLoad.q = []; q.forEach(function (f) { safe('載入試閱頁', function () { f(ok); }); }); }
+  // v50：國中英文文法專題每一冊的試閱頁另外放 gpages.js，只有打開文法專題的試閱或冊別一覽時才下載（不在背景先抓）
+  var GPAGES_SRC = '__GPAGESJS__';
+  var gLoad = { st: 0, q: [] };
+  function isGSku(sku) { return !!sku && (!!VOL_OF[sku] || SERIES.some(function (s) { return s.sku === sku; })); }
+  function loadGPages(cb) {
+    if (cb) gLoad.q.push(cb);
+    if (gLoad.st === 2) { flushG(true); return; }
+    if (gLoad.st === 1) return;
+    var have = read(function () { return SAMPLE_PAGES_G; }, null);
+    if (have) { useG(have); return; }
+    gLoad.st = 1;
+    var s = document.createElement('script');
+    s.src = GPAGES_SRC;
+    s.async = true;
+    s.onload = function () { var d = read(function () { return SAMPLE_PAGES_G; }, null); if (d) useG(d); else failG(s); };
+    s.onerror = function () { failG(s); };
+    document.head.appendChild(s);
+  }
+  function useG(d) {
+    Object.keys(d).forEach(function (k) { PAGES[k] = d[k]; });
+    var n = read(function () { return SAMPLE_NOTICES_G; }, null) || {};
+    Object.keys(n).forEach(function (k) { if (!NOTICES[k]) NOTICES[k] = n[k]; });
+    gLoad.st = 2;
+    flushG(true);
+  }
+  function failG(s) { gLoad.st = 3; if (s && s.parentNode) s.parentNode.removeChild(s); flushG(false); }
+  function flushG(ok) { var q = gLoad.q; gLoad.q = []; q.forEach(function (f) { safe('載入文法專題試閱頁', function () { f(ok); }); }); }
+  function loadPagesFor(sku, cb) { if (isGSku(sku)) loadGPages(cb); else loadPages(cb); }
 
   var PLAY_SRC = '__PLAYJS__';
   var play = { st: 0, q: [] }; // st：0 還沒載、1 載入中、2 好了、3 失敗
@@ -3590,7 +3683,7 @@
   function initWall() {
     var wall = $('#heroWall'), box = $('#heroWallCols'), btn = $('#wallPause');
     if (!wall || !box) return;
-    var ready = SHOWN.filter(function (p) { return !isSoon(p) && canPreview(p) && p.format === 'print'; });
+    var ready = SHOWN.filter(function (p) { return !isSoon(p) && canPreview(p) && (p.format === 'print' || isSeries(p)); });
     var soon = SHOWN.filter(function (p) { return isSoon(p) && p.format !== 'bundle' && p.format !== 'merch'; });
     var all = ready.concat(soon);
     if (!all.length) { wall.hidden = true; return; }
@@ -4353,12 +4446,98 @@
 
   /* ---------- 收起來的內容（夾層）：關於琢學堂、會考怎麼考、團購試算 ---------- */
   // 主畫面不放這三塊；點對應的連結（#about、#cap、#calc，舊連結 #standards 也可以）才從側邊（手機從下方）打開
+  /* ---------- v50 國中英文文法專題｜冊別一覽（夾層 #grammar） ----------
+     第一次打開時才排內容：價格、上架通知、每一冊都有的單元、找文法（搜尋）、分類、每一冊一列（試閱 3 頁） */
+  var GCATS = ['時態', '動詞用法', '句型', '詞類'];
+  // 家長常用的簡稱：搜尋時換成冊名裡的字
+  var GALIAS = { '關代': '關係代名詞', '現在式': '現在簡單式', '過去式': '過去簡單式', '被動式': '被動語態', '進行': '進行式' };
+  function gNorm(s) { return String(s || '').toLowerCase().replace(/[\s・、，,／/＋+…．.\-–—_()（）?？!！'’"「」《》:：;；]/g, ''); }
+  var seriesDone = false;
+  function renderSeries() {
+    var box = $('#seriesBody'), s = SERIES[0];
+    if (seriesDone || !box) return;
+    seriesDone = true;
+    if (!s) { box.innerHTML = '<p class="gs-note">冊別一覽暫時讀取不到，請稍後再試。</p>'; return; }
+    var pre = s.sku.slice(0, s.sku.lastIndexOf('-') + 1);
+    var spec = (factRows(s).filter(function (r) { return r[0] === '規格'; })[0] || [])[1] || '';
+    var fit = (factRows(s).filter(function (r) { return r[0] === '適用'; })[0] || [])[1] || '';
+    var cats = GCATS.filter(function (c) { return s.volumes.some(function (v) { return v[4] === c; }); });
+    var FLOW = ['學前診斷', '核心句型', '用法詳解', '辨析與轉換', '基礎演練', '進階演練', '克漏字・閱讀', '逐題詳解'];
+    box.innerHTML =
+      '<div class="gs-top">' +
+        '<div class="gs-info">' +
+          '<p class="gs-tags"><span class="gs-tag is-status">' + esc(s.status || '') + '</span>' + (fit ? '<span class="gs-tag">' + esc(fit.split('・')[0]) + '</span>' : '') + '</p>' +
+          '<p class="gs-price">' + priceHTML(s) + '</p>' +
+          (spec ? '<p class="gs-spec">' + esc(spec) + '</p>' : '') +
+        '</div>' +
+        '<div class="gs-acts">' +
+          '<a class="btn btn-solid" href="#" data-buy="' + esc(s.sku) + '" target="_blank" rel="noopener noreferrer">' + esc(buyText(s)) + ICON_ARROW + '</a>' +
+          (canPreview(s) ? '<button class="btn btn-ghost" type="button" data-preview="' + esc(s.sku) + '">免費試閱 3 頁</button>' : '') +
+        '</div>' +
+      '</div>' +
+      '<div class="gs-flow"><p class="gs-cap">每一冊都有</p><ol>' + FLOW.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ol></div>' +
+      '<div class="gs-tools">' +
+        '<label class="gs-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>' +
+          '<span class="sr-only">找文法</span><input type="search" id="gsSearch" placeholder="找文法：例如 完成式、被動、比較級" autocomplete="off" enterkeyhint="search" /></label>' +
+        '<div class="gs-cats" role="group" aria-label="依類別篩選">' +
+          ['全部'].concat(cats).map(function (c, i) { return '<button class="gs-cat" type="button" data-gcat="' + (i ? esc(c) : '') + '" aria-pressed="' + (i === 0) + '">' + esc(c) + '</button>'; }).join('') +
+        '</div>' +
+      '</div>' +
+      '<p class="gs-count" id="gsCount" role="status"></p>' +
+      '<ul class="gs-list" id="gsList">' + s.volumes.map(function (v) {
+        var sku = pre + v[0], pv = canPreview(findItem(sku));
+        return '<li class="gv" data-gcat="' + esc(v[4] || '') + '" data-q="' + esc(gNorm(v.join(' '))) + '">' +
+          '<div class="gv-main">' +
+            '<p class="gv-top"><span class="gv-code">' + esc(v[0]) + '</span>' + (v[4] ? '<span class="gv-cat">' + esc(v[4]) + '</span>' : '') + (v[3] ? '<span class="gv-grade">' + esc(v[3]) + '</span>' : '') + '</p>' +
+            '<h3 class="gv-t">' + esc(v[1]) + '</h3>' +
+            (v[2] ? '<p class="gv-k" lang="en">' + esc(v[2]) + '</p>' : '') +
+            (v[5] && gNorm(v[5]) !== gNorm(v[2]) ? '<p class="gv-u">' + esc(v[5]) + '</p>' : '') +   // 和關鍵字一樣（例如 G01）就不重複
+          '</div>' +
+          (pv ? '<button class="gv-pv" type="button" data-preview="' + esc(sku) + '" aria-label="試閱 3 頁：' + esc(v[0] + ' ' + v[1]) + '">試閱 3 頁</button>' : '') +
+        '</li>';
+      }).join('') + '</ul>' +
+      '<div class="gs-empty" id="gsEmpty" hidden><p class="gs-et">還沒有這個文法的冊別</p>' +
+        '<p>想要哪一個文法，' + (lineReady() ? '加官方 LINE 告訴我們' : '來信告訴我們') + '，我們會排進之後的冊別。</p>' +
+        '<a class="btn btn-ghost" href="#" data-channel="line" data-alt="來信告訴我們" data-alt-subject="文法專題想要的文法" target="_blank" rel="noopener noreferrer">加官方 LINE 告訴我們</a></div>' +
+      '<p class="gs-note">書上不寫出版社和課次，依 108 課綱編寫，各版本都能用；看學校這次段考範圍有哪些文法，挑對應的冊就好。</p>';
+    bindLinks(box);
+    var input = $('#gsSearch', box), list = $('#gsList', box), rows = $$('.gv', list), count = $('#gsCount', box), empty = $('#gsEmpty', box);
+    var cat = '';
+    function apply() {
+      var q = gNorm(input.value);
+      Object.keys(GALIAS).forEach(function (k) { if (q === gNorm(k)) q = gNorm(GALIAS[k]); });
+      var n = 0;
+      rows.forEach(function (li) {
+        var on = (!cat || li.getAttribute('data-gcat') === cat) && (!q || li.getAttribute('data-q').indexOf(q) >= 0);
+        li.hidden = !on;
+        if (on) n++;
+      });
+      empty.hidden = n > 0;
+      list.hidden = n === 0;
+      // 有篩選或搜尋時才說「顯示幾冊」（讀屏也會念）；全部都顯示時不寫
+      count.textContent = (cat || q) ? (n ? '顯示 ' + n + ' 冊' + (cat ? '（' + cat + '）' : '') : '') : '';
+    }
+    input.addEventListener('input', apply);
+    input.addEventListener('keydown', function (e) { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); input.blur(); } });
+    $('.gs-cats', box).addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('[data-gcat]') : null;
+      if (!b) return;
+      cat = b.getAttribute('data-gcat');
+      $$('.gs-cat', box).forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+      apply();
+    });
+    apply();
+  }
+
   function initSideDrawers() {
     var SIDES = [
       { el: $('#aboutDrawer'), hashes: ['#about', '#standards'] },
       { el: $('#cap'), hashes: ['#cap'] },
-      { el: $('#calc'), hashes: ['#calc'] }
+      { el: $('#calc'), hashes: ['#calc'] },
+      // v50：打開冊別一覽時才排內容，並先下載文法專題的試閱頁（點「試閱 3 頁」就不用等）
+      { el: SERIES.length ? $('#grammar') : null, hashes: ['#grammar'], prep: function () { renderSeries(); loadGPages(); } }
     ].filter(function (d) { return d.el && d.el.classList.contains('drawer'); });
+    if (!SERIES.length) $$('a[href="#grammar"]').forEach(function (a) { (a.parentElement && a.parentElement.tagName === 'LI' ? a.parentElement : a).hidden = true; });
     if (!SIDES.length) return;
     var cur = null, opener = null;
     function find(h) { return SIDES.filter(function (d) { return d.hashes.indexOf(h) >= 0; })[0] || null; }
@@ -4375,6 +4554,7 @@
       var mn = $('#mobileNav'), mt = $('#menuToggle');
       if (mn && !mn.hidden && mt) mt.click();
       if (cur === d) return;
+      if (d.prep) safe('夾層內容', d.prep);
       if (cur) hide(cur, true); else { opener = from || document.activeElement; lockScroll(true); }
       cur = d;
       clearTimeout(d.t);

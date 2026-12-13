@@ -7,11 +7,12 @@ page, so it always matches the site) next to the title, level, contents and
 
 Usage (from the repo root, after build.py):
     python3 _src/og_share.py      # draws b/*/og.png
+    python3 _src/og_share.py CS-JH-EN-G   # only that book (v50)
     python3 _src/build.py --out . # rebuild so the share pages point at the new images
 
 Needs Playwright with Chrome (/usr/bin/google-chrome) and the Noto CJK fonts.
 """
-import asyncio, functools, http.server, io, json, pathlib, socketserver, threading
+import asyncio, functools, http.server, io, json, pathlib, socketserver, sys, threading
 
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 from playwright.async_api import async_playwright
@@ -180,14 +181,19 @@ async def grab_covers(port, skus):
 
 
 def main():
-    need = sorted({s for it in SHARE for s in (it['includes'] if it['format'] == 'bundle' else [it['sku']])})
+    # 只畫指定的書：python3 _src/og_share.py CS-JH-EN-G（不指定就全部重畫）
+    only = {a.upper() for a in sys.argv[1:]}
+    share = [it for it in SHARE if not only or it['sku'].upper() in only]
+    if only and not share:
+        raise SystemExit('no share page for ' + ', '.join(sorted(only)))
+    need = sorted({s for it in share for s in (it['includes'] if it['format'] == 'bundle' else [it['sku']])})
     handler = functools.partial(Quiet, directory=str(ROOT))
     with socketserver.TCPServer(('127.0.0.1', 0), handler) as srv:
         port = srv.server_address[1]
         threading.Thread(target=srv.serve_forever, daemon=True).start()
         covers = asyncio.run(grab_covers(port, need))
         srv.shutdown()
-    for it in SHARE:
+    for it in share:
         out = ROOT / 'b' / it['slug'] / 'og.png'
         out.parent.mkdir(parents=True, exist_ok=True)
         draw_card(it, covers).save(out, optimize=True)

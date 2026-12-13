@@ -14,6 +14,12 @@ pages.js (the 3 free preview pages of every book) is written the same way
 (v46). The home page keeps only each book's page names inline (SAMPLE_TABS),
 so the catalog knows which books can be previewed before the pages arrive.
 
+gpages.js (v50) holds the preview pages of every volume of the grammar series
+(國中英文文法專題). It is generated from the handouts (tools/site_pages.py) and
+is only downloaded when someone opens a grammar preview or the volume list, so
+it never adds to what every visitor downloads. Its page names and notices are
+merged into the inline SAMPLE_TABS / SAMPLE_NOTICES like pages.js.
+
 Usage:  python3 build.py            (minified, for publishing)
         python3 build.py --pretty   (readable, for debugging)
 """
@@ -30,6 +36,8 @@ body = (B / 'body.html').read_text(encoding='utf-8')
 config = (B / 'config.js').read_text(encoding='utf-8').rstrip()
 style = (B / 'style.css').read_text(encoding='utf-8').rstrip()
 pages = (B / 'pages.js').read_text(encoding='utf-8').rstrip()
+GP = B / 'gpages.js'
+gpages = GP.read_text(encoding='utf-8').rstrip() if GP.exists() else ''
 app = (B / 'app.js').read_text(encoding='utf-8').rstrip()
 play = (B / 'play.js').read_text(encoding='utf-8').rstrip()
 logo = (A / 'logo_inline.png.b64').read_text().strip()
@@ -58,12 +66,14 @@ play_url = 'play.js?v=' + hashlib.sha1(play.encode('utf-8')).hexdigest()[:10]
 import json as _json
 TABS_NODE = r"""
 const fs = require('fs'), vm = require('vm'), ctx = {};
-vm.runInNewContext(fs.readFileSync(process.argv[1], 'utf8') +
-  '\n;this.__out = { tabs: Object.fromEntries(Object.entries(SAMPLE_PAGES).map(([k, v]) => [k, v.map((p, i) => String(p.tab || ("第 " + (i + 1) + " 頁")))])),' +
-  ' notices: (typeof SAMPLE_NOTICES === "object" && SAMPLE_NOTICES) || {} };', ctx);
+const g = process.argv[2] && fs.existsSync(process.argv[2]) ? fs.readFileSync(process.argv[2], 'utf8') : '';
+vm.runInNewContext(fs.readFileSync(process.argv[1], 'utf8') + '\n' + g +
+  '\n;const __all = Object.assign({}, SAMPLE_PAGES, (typeof SAMPLE_PAGES_G === "object" && SAMPLE_PAGES_G) || {});' +
+  '\n;this.__out = { tabs: Object.fromEntries(Object.entries(__all).map(([k, v]) => [k, v.map((p, i) => String(p.tab || ("第 " + (i + 1) + " 頁")))])),' +
+  ' notices: Object.assign({}, (typeof SAMPLE_NOTICES === "object" && SAMPLE_NOTICES) || {}, (typeof SAMPLE_NOTICES_G === "object" && SAMPLE_NOTICES_G) || {}) };', ctx);
 process.stdout.write(JSON.stringify(ctx.__out));
 """
-r = subprocess.run(['node', '-e', TABS_NODE, str(B / 'pages.js')], capture_output=True, text=True, encoding='utf-8')
+r = subprocess.run(['node', '-e', TABS_NODE, str(B / 'pages.js'), str(GP)], capture_output=True, text=True, encoding='utf-8')
 if r.returncode != 0:
     sys.exit('reading SAMPLE_PAGES failed:\n' + r.stderr)
 _t = _json.loads(r.stdout)
@@ -80,7 +90,18 @@ if not PRETTY:
 (OUT / 'pages.js').write_text(pages + '\n', encoding='utf-8')
 pages_url = 'pages.js?v=' + hashlib.sha1(pages.encode('utf-8')).hexdigest()[:10]
 
-app = app.replace('__LOGO__', logo).replace('__PLAYJS__', play_url).replace('__PAGESJS__', pages_url)
+# 文法專題的試閱頁（v50）：另外一個檔案，打開文法專題的試閱或冊別一覽時才下載
+gpages_url = ''
+if gpages:
+    gpages = re.sub(r'^const (SAMPLE_PAGES_G|SAMPLE_NOTICES_G)\b', r'var \1', gpages, flags=re.M)
+    if 'SAMPLE_PAGES_G' not in gpages or re.search(r'^\s*(const|let)\s+SAMPLE_', gpages, re.M):
+        sys.exit('gpages.js must define SAMPLE_PAGES_G with const/var at the start of a line')
+    if not PRETTY:
+        gpages = run(['terser', '--compress', '--mangle', '--ecma', '2017', '--comments', 'false'], gpages)
+    (OUT / 'gpages.js').write_text(gpages + '\n', encoding='utf-8')
+    gpages_url = 'gpages.js?v=' + hashlib.sha1(gpages.encode('utf-8')).hexdigest()[:10]
+
+app = app.replace('__LOGO__', logo).replace('__PLAYJS__', play_url).replace('__PAGESJS__', pages_url).replace('__GPAGESJS__', gpages_url)
 if not PRETTY:
     style = run(['csso', '--no-restructure'], style)
     app = run(['terser', '--compress', 'passes=2', '--mangle', '--ecma', '2017', '--comments', 'false'], app)
@@ -105,11 +126,13 @@ if "shopeeUrl:" not in lines[48] or "lineUrl:" not in lines[49]:
 import hashlib, html as _h, json
 NODE = r"""
 const fs = require('fs'), vm = require('vm'), ctx = {};
-vm.runInNewContext(fs.readFileSync(process.argv[1], 'utf8') + '\n' + fs.readFileSync(process.argv[2], 'utf8') +
-  '\n;this.__out = { site: SITE_CONFIG.siteUrl, items: PRODUCTS, pages: Object.fromEntries(Object.entries(SAMPLE_PAGES).map(([k, v]) => [k, v.length])) };', ctx);
+const g = process.argv[3] && fs.existsSync(process.argv[3]) ? fs.readFileSync(process.argv[3], 'utf8') : '';
+vm.runInNewContext(fs.readFileSync(process.argv[1], 'utf8') + '\n' + fs.readFileSync(process.argv[2], 'utf8') + '\n' + g +
+  '\n;const __all = Object.assign({}, SAMPLE_PAGES, (typeof SAMPLE_PAGES_G === "object" && SAMPLE_PAGES_G) || {});' +
+  '\n;this.__out = { site: SITE_CONFIG.siteUrl, items: PRODUCTS, pages: Object.fromEntries(Object.entries(__all).map(([k, v]) => [k, v.length])) };', ctx);
 process.stdout.write(JSON.stringify(ctx.__out));
 """
-r = subprocess.run(['node', '-e', NODE, str(B / 'config.js'), str(B / 'pages.js')], capture_output=True, text=True, encoding='utf-8')
+r = subprocess.run(['node', '-e', NODE, str(B / 'config.js'), str(B / 'pages.js'), str(GP)], capture_output=True, text=True, encoding='utf-8')
 if r.returncode != 0:
     sys.exit('reading PRODUCTS for share pages failed:\n' + r.stderr)
 data = json.loads(r.stdout)
@@ -161,8 +184,11 @@ for p in share:
     (d / 'index.html').write_text(SHARE_PAGE.format(
         title=_h.escape(title), desc=_h.escape(p.get('points') or ''), url=f'{site}/b/{slug}/', img=og,
         alt=_h.escape(f'《{p["title"]}》書封'), sku=sku, name=_h.escape(p['title'])), encoding='utf-8')
+    facts = p.get('facts') or []
+    if p.get('format') == 'series' and p.get('volumes'):
+        facts = [[k, f"{len(p['volumes'])} 冊・{v}" if k == '內容' else v] for k, v in facts]
     made.append({'sku': sku, 'slug': slug, 'title': p['title'], 'stage': p.get('stageLabel') or '', 'subject': p.get('subject') or '',
-                 'facts': p.get('facts') or [], 'includes': p.get('includes') or [], 'format': p.get('format'), 'pages': n})
+                 'facts': facts, 'includes': p.get('includes') or [], 'format': p.get('format'), 'pages': n})
 (B / '_check').mkdir(exist_ok=True)
 (B / '_check' / 'share.json').write_text(json.dumps(made, ensure_ascii=False, indent=1), encoding='utf-8')
 

@@ -994,7 +994,7 @@ var PLAY_DATA = {
         ['啟封詞', '長輩：鈞啟、安啟；師長：道啟；平輩：大啟、台啟；晚輩：啟、收。信封上不能寫「敬啟」。']
       ] }
     ] },
-    { id: 'eng', name: '英語', lang: 'en', books: ['CS-JH-EN-G01'], cta: { book: 'CS-JH-EN-W01', text: '會考英語的閱讀題想多練：《國中英文時事素養克漏字 50 篇全真題本》有 50 篇時事短文、共 220 題，每一題都有詳解。' }, items: [
+    { id: 'eng', name: '英語', lang: 'en', books: ['CS-JH-EN-R01'], cta: { book: 'CS-JH-EN-W01', text: '會考英語的閱讀題想多練：《國中英文時事素養克漏字 50 篇全真題本》有 50 篇時事短文、共 220 題，每一題都有詳解。' }, items: [
       { topic: '字彙', q: 'It\'s raining hard outside. Don\'t forget to take your ______.', o: ['sunglasses', 'umbrella', 'swimsuit', 'fan'], a: 1,
         why: 'umbrella（雨傘）：外面在下大雨，要記得帶傘。sunglasses 是太陽眼鏡、swimsuit 是泳衣、fan 是扇子，都不合。' },
       { topic: '字彙', q: 'My little brother is afraid of the dark, so he always sleeps with the light ______.', o: ['off', 'up', 'down', 'on'], a: 3,

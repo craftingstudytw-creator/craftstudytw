@@ -55,7 +55,7 @@ const SITE_CONFIG = {
      category      分類：'EL' 國小｜'JH' 國中｜'MS' 國高中｜'SH' 高中｜'UNI' 大學｜'EXAM' 語言檢定
      stageLabel    卡片上的分類文字
      subject       科目
-     format        'print' 實體書｜'pdf' 電子檔｜'bundle' 套組｜'merch' 選物
+     format        'print' 實體書｜'pdf' 電子檔｜'bundle' 套組｜'merch' 選物｜'series' 系列（一筆代表很多冊，見下方「國中英文文法專題」）
      status        書的狀態（卡片左上角的小字）：
                      '即將上架' 書還在製作、蝦皮還沒上架：留在書目、可以試閱，價格顯示「預計售價」，按鈕變成「上架通知我」（加官方 LINE；沒設定 LINE 時改成寄信）
                      '現貨'     已經在蝦皮上架：按鈕是「前往蝦皮購買」（上架時把 '即將上架' 改成 '現貨' 就好）
@@ -70,6 +70,8 @@ const SITE_CONFIG = {
      buyUrl        這本書的蝦皮商品頁連結（選填；留空就用上面設定的賣場首頁）
      preview       true = 開放「免費試閱」（試閱內容在檔案下方 SAMPLE_PAGES）
      cover         書封模擬圖：en 英文副標、lines 書封上的書名、band 書腰文字、motif 底紋
+     （系列才有）volumes  每一冊一行：[冊號, 主題, 關鍵字, 適用年級, 分類, 這一冊講什麼]；冊數、冊號範圍會自動算
+     （系列才有）priceRange  還沒定價時的預計價格範圍 [最低, 最高]，顯示「預計每冊 NT$ 50～100」；定價後改填 price（每冊）
    ───────────────────────────────────────────────────────────────────── */
 
 const PRODUCTS = [
@@ -129,6 +131,51 @@ const PRODUCTS = [
     buy: 'shopee', buyUrl: '',
     preview: true,
     cover: { en: 'Graded English Writing', lines: ['國高中英文', '寫作分級實戰講義'], band: '16 單元・三級範文對照', motif: 'lines' },
+  },
+
+  // ── 國中英文文法專題（一冊一個文法點；書目上是一張系列卡，「看全部冊別」打開冊別一覽）──
+  //    新的一冊：在 volumes 最後加一行，冊數和「G01–G24」這些字會自動跟著變；每一冊的試閱頁在 gpages.js（請 Claude 產生）。
+  //    分類只能寫 '時態'、'動詞用法'、'句型'、'詞類'（冊別一覽的篩選按鈕）。
+  {
+    show: true,
+    sku: 'CS-JH-EN-G',   // 系列代號；每一冊的書號是 CS-JH-EN-G01、G02……（印在書封上）
+    title: '國中英文文法專題',
+    category: 'JH', stageLabel: '國中段考', subject: '英文文法',
+    format: 'series', status: '即將上架',
+    points: '一冊只講一個文法點：段考考哪個文法，就挑那一冊。每冊從學前診斷、核心句型、用法詳解和易錯辨析開始，再練選擇、改錯、句型轉換、中譯英、克漏字和閱讀題組，書末附逐題詳解和錯題紀錄表。',
+    facts: [['適用', '國中七～九年級・段考複習'], ['內容', '一冊一個文法點'], ['題型', '選擇・改錯・句型轉換・中譯英・克漏字・閱讀'], ['規格', 'A4 黑白・每冊內頁 36 頁・附詳解']],
+    priceOriginal: null, price: null,
+    priceRange: [50, 100],   // 還沒定價：顯示「預計每冊 NT$ 50～100」（12/13 使用者：「一本五十到一百」）；定價後填 price（每冊）
+    buy: 'shopee', buyUrl: '',
+    preview: true,
+    cover: { en: 'Grammar Focus', lines: ['國中英文', '文法專題'], band: '', motif: 'lines' },   // band 留空：自動寫「G01–G24・一冊一個文法點」
+    volumes: [
+      // 冊號, 主題, 關鍵字（書封第二行）, 適用年級, 分類, 這一冊講什麼（單元三）
+      ['G01', '花費動詞', 'take・spend・cost・pay', '七～九年級', '動詞用法', 'take、spend、cost、pay'],
+      ['G02', '過去簡單式', 'was・were・V-ed', '七～九年級', '時態', 'be 動詞、一般動詞、否定句、疑問句'],
+      ['G03', '現在完成式', 'have・has＋p.p.', '八～九年級', '時態', '經驗、完成、持續、been to 與 gone to'],
+      ['G04', '被動語態', 'be＋p.p.', '八～九年級', '動詞用法', '使用時機、現在與過去、未來與完成、by 與被動片語'],
+      ['G05', '未來式', 'will・be going to', '七～九年級', '時態', 'will、be going to、兩者的區別、其他表達未來的方式'],
+      ['G06', '比較級與最高級', 'as…as・-er・-est', '七～九年級', '詞類', '原級比較、比較級、最高級、比較的常用句型'],
+      ['G07', '關係代名詞', 'who・which・that・whose', '八～九年級', '句型', '主格、受格、所有格、that 的用法與限制'],
+      ['G08', '間接問句', 'wh-＋S＋V', '八～九年級', '句型', 'Wh- 間接問句的語序、be 動詞與助動詞、do／does／did 的處理、if／whether'],
+      ['G09', '使役與感官動詞', 'make・let・have＋O＋V', '八～九年級', '動詞用法', 'make／let／have、get 與 help、感官動詞、被動與其他常見用法'],
+      ['G10', '不定詞與動名詞', 'to V・V-ing', '八～九年級', '動詞用法', '不定詞的用法、動名詞的用法、動詞後面接什麼、意思不同的動詞'],
+      ['G11', '連接詞', 'and・but・so・because', '七～九年級', '句型', '對等連接詞、原因與讓步、時間與條件、相關連接詞'],
+      ['G12', 'too…to 與 so…that', 'enough to・such…that', '八～九年級', '句型', 'too…to、so…that、enough to、such…that 與 so that'],
+      ['G13', '進行式', 'be＋V-ing', '七～九年級', '時態', '現在進行式、現在進行式與現在簡單式、過去進行式、when 與 while'],
+      ['G14', '授與動詞', 'give・send・buy・make', '七～九年級', '動詞用法', '兩種句型、用 to 的動詞、用 for 的動詞、代名詞與常見片語'],
+      ['G15', '連綴動詞', 'look・sound・feel', '七～九年級', '動詞用法', '感官連綴動詞、變化與狀態、look like 與 feel like、形容詞還是副詞'],
+      ['G16', '附加問句', 'isn’t it?・don’t you?', '八～九年級', '句型', 'be 動詞與助動詞、一般動詞、特殊的附加問句、回答與語調'],
+      ['G17', '代名詞', 'it・one・mine・myself', '七～九年級', '詞類', '人稱代名詞、反身代名詞、one 與 the other、不定代名詞'],
+      ['G18', '可數與不可數名詞', 'many・much・a piece of', '七～九年級', '詞類', '名詞複數的變化、可數與不可數名詞、單位詞、數量詞'],
+      ['G19', '介系詞', 'at・on・in・by', '七～九年級', '詞類', '時間介系詞、地點與位置、方向與交通、常見的介系詞搭配'],
+      ['G20', '分詞形容詞', 'boring・bored・broken', '八～九年級', '詞類', '-ing 與 -ed、情緒形容詞與介系詞、分詞放在名詞前面、分詞放在名詞後面'],
+      ['G21', '助動詞', 'can・must・should', '七～九年級', '動詞用法', 'can、could 與 be able to、may 與 might、must 與 have to、should、had better 與 would like'],
+      ['G22', 'Wh- 問句', 'who・what・where・how', '七～九年級', '句型', 'What、Who、Whose、Which，Where、When、Why，How 與 How＋形容詞，疑問詞當主詞'],
+      ['G23', '冠詞', 'a・an・the', '七～九年級', '詞類', 'a 與 an、the 的用法、不加冠詞的情況、容易搞混的冠詞用法'],
+      ['G24', '現在簡單式與頻率副詞', 'always・usually・never', '七～九年級', '時態', '現在簡單式的用法、第三人稱單數、否定句與疑問句、頻率副詞的意思與位置'],
+    ],
   },
 
   // ── 套組（不顯示在書目，用在「價格與團購」的套組方案）──────────
@@ -208,7 +255,7 @@ const PRODUCTS = [
   },
   {
     show: true,
-    sku: 'CS-JH-EN-G01', title: '國中會考英文終極滿分大禮包',
+    sku: 'CS-JH-EN-R01', title: '國中會考英文終極滿分大禮包',   // 12/4 盤點寫 EN-G01；12/13 起 G01–G24 是文法專題的書號，改成 R01（Review）避免重號
     category: 'JH', stageLabel: '國中會考', subject: '英文',
     format: 'pdf', status: '籌備中', spec: 'PDF 電子檔',
     points: '會考英文總複習，正在編寫中。',
