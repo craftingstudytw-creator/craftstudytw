@@ -31,5 +31,5 @@ python3 _src/build.py --pretty --out /tmp/site   # 產生好讀的版本（除�
 `build.py` 會檢查蝦皮與 LINE 連結是否還在第 49、50 行。
 
 ## 國中英文文法專題（系列）
-- 設定區裡是一筆 `format: 'series'`，每一冊寫在 `volumes`（冊號、主題、關鍵字、適用年級、分類、這一冊講什麼）。冊數和「G01–G24」會自動算。
+- 設定區裡是一筆 `format: 'series'`，每一冊寫在 `volumes`（冊號、主題、關鍵字、適用年級、分類、這一冊講什麼）。冊數和「G01–G28」會自動算。
 - 新增一冊：`volumes` 加一行 → 講義資料夾跑 `python3 tools/site_pages.py`（重新產生 `gpages.js`）→ `python3 _src/build.py --out .` → `python3 _src/og_share.py CS-JH-EN-G`（冊數變了，分享圖要重畫）→ 再跑一次 build.py。

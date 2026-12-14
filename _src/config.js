@@ -134,7 +134,7 @@ const PRODUCTS = [
   },
 
   // ── 國中英文文法專題（一冊一個文法點；書目上是一張系列卡，「看全部冊別」打開冊別一覽）──
-  //    新的一冊：在 volumes 最後加一行，冊數和「G01–G24」這些字會自動跟著變；每一冊的試閱頁在 gpages.js（請 Claude 產生）。
+  //    新的一冊：在 volumes 最後加一行，冊數和「G01–G28」這些字會自動跟著變；每一冊的試閱頁在 gpages.js（請 Claude 產生）。
   //    分類只能寫 '時態'、'動詞用法'、'句型'、'詞類'（冊別一覽的篩選按鈕）。
   {
     show: true,
@@ -148,7 +148,7 @@ const PRODUCTS = [
     priceRange: [50, 100],   // 還沒定價：顯示「預計每冊 NT$ 50～100」（12/13 使用者：「一本五十到一百」）；定價後填 price（每冊）
     buy: 'shopee', buyUrl: '',
     preview: true,
-    cover: { en: 'Grammar Focus', lines: ['國中英文', '文法專題'], band: '', motif: 'lines' },   // band 留空：自動寫「G01–G24・一冊一個文法點」
+    cover: { en: 'Grammar Focus', lines: ['國中英文', '文法專題'], band: '', motif: 'lines' },   // band 留空：自動寫「G01–G28・一冊一個文法點」
     volumes: [
       // 冊號, 主題, 關鍵字（書封第二行）, 適用年級, 分類, 這一冊講什麼（單元三）
       ['G01', '花費動詞', 'take・spend・cost・pay', '七～九年級', '動詞用法', 'take、spend、cost、pay'],
@@ -175,6 +175,10 @@ const PRODUCTS = [
       ['G22', 'Wh- 問句', 'who・what・where・how', '七～九年級', '句型', 'What、Who、Whose、Which，Where、When、Why，How 與 How＋形容詞，疑問詞當主詞'],
       ['G23', '冠詞', 'a・an・the', '七～九年級', '詞類', 'a 與 an、the 的用法、不加冠詞的情況、容易搞混的冠詞用法'],
       ['G24', '現在簡單式與頻率副詞', 'always・usually・never', '七～九年級', '時態', '現在簡單式的用法、第三人稱單數、否定句與疑問句、頻率副詞的意思與位置'],
+      ['G25', '感嘆句', 'What a…!・How…!', '七～九年級', '句型', 'What＋a／an＋單數名詞、What＋複數與不可數名詞、How＋形容詞與副詞、感嘆句的改寫與常用說法'],
+      ['G26', '條件句 if', 'if・unless・will', '八～九年級', '句型', 'if 條件句的時態、if 子句的位置與逗號、unless 的用法、條件的 if 與「是否」的 if'],
+      ['G27', 'There is／are 句型', 'is・are・was・were', '七～九年級', '句型', 'There is 與 There are、否定句與疑問句、How many／How much 與 There be、過去式與未來式'],
+      ['G28', '祈使句與 Let’s', 'Be・Don’t・Let’s', '七～九年級', '句型', '肯定祈使句、否定祈使句與 No＋V-ing、Let’s 的用法、祈使句＋and／or 與附加問句'],
     ],
   },
 

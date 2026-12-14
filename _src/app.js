@@ -85,7 +85,7 @@
   }
   function isUrl(u) { return typeof u === 'string' && /^https?:\/\/\S+$/i.test(u.trim()); }
   function hasPrice(p) { return p && typeof p.price === 'number' && p.price > 0; }
-  // v50 系列：冊數、冊號範圍（G01–G24）、整套的書號（CS-JH-EN-G01–G24）、還沒定價時的預計價格範圍
+  // v50 系列：冊數、冊號範圍（G01–G28）、整套的書號（CS-JH-EN-G01–G28）、還沒定價時的預計價格範圍
   function isSeries(p) { return SERIES.indexOf(p) >= 0; }
   function volRange(s) { var v = s.volumes, a = v[0][0], b = v[v.length - 1][0]; return a === b ? a : a + '–' + b; }
   function codeOf(p) { return isSeries(p) ? p.sku.slice(0, p.sku.lastIndexOf('-') + 1) + volRange(p) : (p.sku || p.code || ''); }
@@ -443,7 +443,7 @@
     var segs = (p.sku || '').split('-');
     var stage = segs.length >= 3 ? segs[1] + ' · ' + segs[2] : '';
     var series = isSeries(p);
-    // 系列：書腰沒寫就自動寫「G01–G24・一冊一個文法點」，書號寫整套的範圍；後面疊兩本書的邊（看得出是一套）
+    // 系列：書腰沒寫就自動寫「G01–G28・一冊一個文法點」，書號寫整套的範圍；後面疊兩本書的邊（看得出是一套）
     if (series && !c.band) c = Object.assign({}, c, { band: volRange(p) + '・一冊一個文法點' });
     return '<div class="mini-book motif-' + esc(c.motif || 'lines') + (series ? ' is-series' : '') + '" aria-hidden="true">' +
       '<div class="mb-motif"></div><div class="mb-frame"></div>' +
@@ -4450,7 +4450,7 @@
      第一次打開時才排內容：價格、上架通知、每一冊都有的單元、找文法（搜尋）、分類、每一冊一列（試閱 3 頁） */
   var GCATS = ['時態', '動詞用法', '句型', '詞類'];
   // 家長常用的簡稱：搜尋時換成冊名裡的字
-  var GALIAS = { '關代': '關係代名詞', '現在式': '現在簡單式', '過去式': '過去簡單式', '被動式': '被動語態', '進行': '進行式' };
+  var GALIAS = { '關代': '關係代名詞', '現在式': '現在簡單式', '過去式': '過去簡單式', '被動式': '被動語態', '進行': '進行式', '命令句': '祈使句', '假設句': '條件句' };   // v51：命令句＝祈使句（G28）、假設句→條件句（G26）
   function gNorm(s) { return String(s || '').toLowerCase().replace(/[\s・、，,／/＋+…．.\-–—_()（）?？!！'’"「」《》:：;；]/g, ''); }
   var seriesDone = false;
   function renderSeries() {
