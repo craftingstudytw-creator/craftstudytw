@@ -1801,7 +1801,7 @@
     }
     // 切分頁的共用入口：需要題目的分頁，題目還沒下載好時先切過去顯示「題目載入中…」，到了再接著顯示內容
     // （錯題本不用等題目）。後來又切到別的分頁，就不再接著做先前那一次。
-    var FREE = { tabBook: 1 }, seq = 0;
+    var FREE = { tabBook: 1, tabExams: 1 }, seq = 0;   // 錯題本、考古題（v52，只有官方連結）不用等題目檔
     function go(id, focus, lv, instant) {
       var n = ++seq;
       select(id, focus, instant);
@@ -4342,8 +4342,8 @@
     if (!dr) return;
     var panel = $('.drawer-panel', dr), bodyEl = $('#drawerBody'), side = $('#sideTab');
     var opener = null, closeTimer = 0;
-    var HASH = { '#play': 'auto', '#practice': 'auto', '#daily': 'tabDaily', '#play-cards': 'tabCards', '#play-listen': 'tabListen', '#play-cloze': 'tabCloze', '#play-grammar': 'tabGrammar', '#mistakes': 'tabBook', '#checker': 'tabChecker', '#phrases': 'tabChecker', '#translate': 'tabChecker', '#subjects': 'tabSubj' };
-    var SLUG = { tabDaily: '#daily', tabCards: '#play-cards', tabListen: '#play-listen', tabCloze: '#play-cloze', tabGrammar: '#play-grammar', tabChecker: '#checker', tabBook: '#mistakes', tabSubj: '#subjects' };
+    var HASH = { '#play': 'auto', '#practice': 'auto', '#daily': 'tabDaily', '#play-cards': 'tabCards', '#play-listen': 'tabListen', '#play-cloze': 'tabCloze', '#play-grammar': 'tabGrammar', '#mistakes': 'tabBook', '#checker': 'tabChecker', '#phrases': 'tabChecker', '#translate': 'tabChecker', '#subjects': 'tabSubj', '#past-exams': 'tabExams' };
+    var SLUG = { tabDaily: '#daily', tabCards: '#play-cards', tabListen: '#play-listen', tabCloze: '#play-cloze', tabGrammar: '#play-grammar', tabChecker: '#checker', tabBook: '#mistakes', tabSubj: '#subjects', tabExams: '#past-exams' };
     function isOpen() { return !dr.hidden && dr.classList.contains('is-open'); }
     function setHash(h) { try { history.replaceState(null, '', location.pathname + location.search + (h || '')); } catch (e) { /* ignore */ } }
     // 「免費練習」入口：今天的今日一題還沒做就先開今日一題，做過了就回到上次練的那一項

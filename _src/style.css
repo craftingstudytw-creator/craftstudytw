@@ -3247,3 +3247,29 @@ html:not(.is-presale) [data-sale="pre"], .is-presale [data-sale="on"] { display:
 @media (max-width: 39.99em) and (hover: hover) { .card:hover .mini-book { transform: scale(.387); } }
 /* 試閱視窗裡的書名、副標：換行時兩行差不多長，不會只剩一個字在第二行（翻開來看的 3D 書不套用，維持原樣） */
 #pvBody .sp-kicker, #pvBody .sp-book, #pvBody .sp-sub { text-wrap: balance; }
+
+/* ==========================================================================
+   v52 免費資源「考古題」分頁：官方網站的歷屆試題、參考試卷、例題連結
+   一列一個連結（整列都能點、另開官方網站），依國中／高中／高職／英語檢定分組；
+   每組下面一行連到琢學堂的練習（同一個夾層裡換分頁）
+   ========================================================================== */
+.ex-wrap { display: grid; gap: 28px; max-width: 48rem; }
+.ex-h { margin: 0 0 8px; font-family: var(--serif); font-size: 1.125rem; font-weight: 700; letter-spacing: .06em; }
+.ex-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
+.ex-list li { border-bottom: 1px solid var(--rule); }
+.ex-a { display: flex; align-items: center; gap: 14px; min-height: 44px; padding: 14px 4px; color: inherit; text-decoration: none; }
+.ex-a:hover { background: var(--paper); }
+.ex-a:hover .ex-t { text-decoration: underline; text-underline-offset: 3px; }
+.ex-main { flex: 1; min-width: 0; }
+.ex-top { display: block; font-size: .75rem; line-height: 1.6; color: var(--muted); letter-spacing: .04em; }
+.ex-t { display: block; margin-top: 3px; font-family: var(--serif); font-weight: 700; font-size: 1.0625rem; line-height: 1.5; letter-spacing: .03em; }
+.ex-u { display: block; margin-top: 3px; font-size: .8125rem; line-height: 1.65; color: var(--muted); }
+.ex-how { display: block; margin-top: 2px; font-size: .8125rem; line-height: 1.65; color: var(--charcoal); }
+.ex-ic { flex: none; width: 18px; height: 18px; color: var(--muted); }
+.ex-a:hover .ex-ic { color: var(--ink); }
+.ex-more { margin: 12px 0 0; font-size: .875rem; line-height: 1.75; color: var(--muted); }
+.ex-more a, .cap-note a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.ex-more a { color: var(--ink); }
+.ex-note { margin: 28px 0 32px; max-width: 48rem; font-size: .8125rem; line-height: 1.7; color: var(--muted); }
+/* 分頁變成 9 個（多了考古題）：768～859 寬左右內距收一點，一排還是放得下 */
+@media (min-width: 48em) and (max-width: 53.74em) and (min-height: 31.25em) { #practiceDrawer .play-tab { padding: 0 9px; } }

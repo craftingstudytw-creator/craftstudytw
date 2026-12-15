@@ -338,6 +338,10 @@
                 <button class="faq-q" type="button" aria-expanded="false"><span class="q">免費練習可以印出來寫嗎？</span><span class="ic" aria-hidden="true"></span></button>
                 <div class="faq-a"><div><p>可以。單字卡、克漏字、文法快測、會考加練、中譯英和錯題本都有「列印」按鈕，會排成 A4 學習單，題目在前、解答和解析印在最後，也可以存成 PDF。出處照實標示：取自講義的寫「取自《書名》」，另外編寫的寫「琢學堂免費加練」。<a href="#play-grammar">打開文法快測</a></p></div></div>
               </div>
+              <div id="q-past-exams" class="faq-item">
+                <button class="faq-q" type="button" aria-expanded="false"><span class="q">有考古題可以練嗎？</span><span class="ic" aria-hidden="true"></span></button>
+                <div class="faq-a"><div><p>有。免費資源的「考古題」分頁整理了官方網站的連結：國中教育會考、學測、分科測驗、高中英語聽力測驗、統測的歷屆試題，還有全民英檢的練習學習單和小學英檢的例題，都能免費下載或線上看，附答案。琢學堂沒有轉存試題，點了會打開官方網站。<a href="#past-exams">打開考古題</a></p></div></div>
+              </div>
               <div id="q-no-sound" class="faq-item">
                 <button class="faq-q" type="button" aria-expanded="false"><span class="q">免費練習按了發音卻沒有聲音？</span><span class="ic" aria-hidden="true"></span></button>
                 <div class="faq-a"><div><p>發音用的是手機或電腦內建的英文語音，不需要下載任何東西。iPhone 請先關掉側邊的靜音開關並調高音量；電腦請確認瀏覽器沒有被設成靜音。少數瀏覽器不支援語音，這時可以改用「看中文選字」模式練習。單字卡標記「我會了」的紀錄只存在你自己的瀏覽器裡，不會上傳。</p></div></div>
@@ -414,6 +418,7 @@
               <li><button type="button" data-open-drawer="tabChecker" data-play-level="phrases" aria-haspopup="dialog" aria-controls="practiceDrawer">作文升級句型</button></li>
               <li><button type="button" data-open-drawer="tabChecker" data-play-level="translate" aria-haspopup="dialog" aria-controls="practiceDrawer">中譯英練習</button></li>
               <li><button type="button" data-open-drawer="tabSubj" aria-haspopup="dialog" aria-controls="practiceDrawer">會考加練</button></li>
+              <li><button type="button" data-open-drawer="tabExams" aria-haspopup="dialog" aria-controls="practiceDrawer">考古題連結</button></li>
               <li><button type="button" data-open-drawer="tabBook" aria-haspopup="dialog" aria-controls="practiceDrawer">我的錯題本</button></li>
               <li><a href="#cap">會考怎麼考</a></li>
             </ul>
@@ -502,6 +507,7 @@
               </div>
             </div>
             <p class="cap-note">時間照 115 年考程、題數是官方公布的範圍；116 年以簡章為準。</p>
+            <p class="cap-note">歷屆試題可以在<a href="https://cap.rcpet.edu.tw/" target="_blank" rel="noopener noreferrer">國中教育會考網站</a>上方選單的「歷屆試題」免費下載。</p>
           </article>
           <article class="cap-card cap-score" aria-labelledby="capScoreTitle">
             <h3 id="capScoreTitle">成績怎麼算</h3>
@@ -670,6 +676,7 @@
         <button class="play-tab" type="button" role="tab" id="tabGrammar" aria-controls="panelGrammar" aria-selected="false" tabindex="-1"><b>文法快測</b><span>國小到高中</span></button>
         <button class="play-tab" type="button" role="tab" id="tabChecker" aria-controls="panelChecker" aria-selected="false" tabindex="-1"><b>寫作翻譯</b><span>作文・中譯英</span></button>
         <button class="play-tab" type="button" role="tab" id="tabSubj" aria-controls="panelSubj" aria-selected="false" tabindex="-1"><b>會考加練</b><span>國英數自社</span></button>
+        <button class="play-tab" type="button" role="tab" id="tabExams" aria-controls="panelExams" aria-selected="false" tabindex="-1"><b>考古題</b><span>官方試題連結</span></button>
         <button class="play-tab" type="button" role="tab" id="tabBook" aria-controls="panelBook" aria-selected="false" tabindex="-1"><b>錯題本</b><span>答錯自動收集</span></button>
       </div>
       <div class="drawer-body" id="drawerBody">
@@ -887,7 +894,7 @@
           <div class="play-end" id="sjEnd" hidden></div>
           <div class="sj-notes" id="sjNotes" hidden></div>
           <div class="play-tools"><button class="btn btn-ghost play-print" type="button" id="sjPrint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 9V4h10v5"/><rect x="4" y="9" width="16" height="7" rx="1.5"/><path d="M7 14h10v6H7z"/></svg><span data-print-text>列印這一回（附解答，可存 PDF）</span></button></div>
-          <p class="sj-official">想寫整份考卷：<a href="https://cap.rcpet.edu.tw/" target="_blank" rel="noopener noreferrer">國中教育會考網站</a>上方選單的「歷屆試題」，可以免費下載歷年的會考試題。</p>
+          <p class="sj-official">想寫整份考卷：<a href="https://cap.rcpet.edu.tw/" target="_blank" rel="noopener noreferrer">國中教育會考網站</a>上方選單的「歷屆試題」，可以免費下載歷年的會考試題。學測、統測、英檢的考古題在「<a href="#past-exams">考古題</a>」分頁。</p>
           <div class="tool-cta play-cta" id="sjCta" data-cta="CS-JH-EN-W01" hidden>
             <div data-cta-book></div>
             <p data-cta-text></p>
@@ -897,6 +904,44 @@
             </div>
           </div>
           <div class="soon-cta" id="sjSoon" hidden><p data-soon-text></p><a class="btn btn-ghost" href="#" data-channel="line" data-alt="來信預約上架通知" data-alt-subject="預約上架通知" target="_blank" rel="noopener noreferrer">加入官方 LINE，上架通知我</a></div>
+        </div>
+
+        <!-- v52 考古題：官方網站的歷屆試題、參考試卷、例題連結（只放官方網站；琢學堂不轉存試題） -->
+        <div class="play-panel" role="tabpanel" id="panelExams" aria-labelledby="tabExams" hidden>
+          <p class="panel-intro">官方公布的歷屆試題、參考試卷、例題和練習題，都能免費下載或線上看，附答案。點了會另開官方網站，琢學堂沒有轉存試題。</p>
+          <div class="ex-wrap">
+            <section class="ex-g" aria-labelledby="exJh">
+              <h3 class="ex-h" id="exJh">國中</h3>
+              <ul class="ex-list">
+              <li><a class="ex-a" href="https://cap.rcpet.edu.tw/" target="_blank" rel="noopener noreferrer"><span class="ex-main"><span class="ex-top">國中教育會考網站（臺師大心測中心）</span><span class="ex-t">國中教育會考　歷屆試題</span><span class="ex-u">國文、英語（閱讀、聽力）、數學、社會、自然和寫作測驗，每一年的試題和答案；寫作測驗有範卷說明。</span><span class="ex-how">進網站後點上方選單的「歷屆試題」。</span></span><svg class="ex-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 5h5v5"/><path d="M19 5l-8 8"/><path d="M17 14v4.5A1.5 1.5 0 0 1 15.5 20h-10A1.5 1.5 0 0 1 4 18.5v-10A1.5 1.5 0 0 1 5.5 7H10"/></svg><span class="sr-only">（另開新視窗）</span></a></li>
+              </ul>
+              <p class="ex-more">寫完考古題，弱的科目到 <a href="#subjects">會考加練</a> 再練一回；英文用 <a href="#play-cloze">克漏字挑戰</a>、<a href="#play-grammar">文法快測</a> 補觀念。</p>
+            </section>
+            <section class="ex-g" aria-labelledby="exSh">
+              <h3 class="ex-h" id="exSh">高中</h3>
+              <ul class="ex-list">
+              <li><a class="ex-a" href="https://www.ceec.edu.tw/xmfile?xsmsid=0J052424829869345634" target="_blank" rel="noopener noreferrer"><span class="ex-main"><span class="ex-top">大考中心・83 學年度起</span><span class="ex-t">學科能力測驗（學測）　歷屆試題</span><span class="ex-u">國綜、國寫、英文、數學 A／B、社會、自然：試題、答題卷、選擇題答案、非選擇題評分原則。</span></span><svg class="ex-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 5h5v5"/><path d="M19 5l-8 8"/><path d="M17 14v4.5A1.5 1.5 0 0 1 15.5 20h-10A1.5 1.5 0 0 1 4 18.5v-10A1.5 1.5 0 0 1 5.5 7H10"/></svg><span class="sr-only">（另開新視窗）</span></a></li>
+              <li><a class="ex-a" href="https://www.ceec.edu.tw/xmfile?xsmsid=0J052427633128416650" target="_blank" rel="noopener noreferrer"><span class="ex-main"><span class="ex-top">大考中心・含 110 學年度以前的指考</span><span class="ex-t">分科測驗　歷屆試題</span><span class="ex-u">數學甲、數學乙、物理、化學、生物、歷史、地理、公民與社會：試題、答題卷、選擇題答案、非選擇題評分原則。</span></span><svg class="ex-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 5h5v5"/><path d="M19 5l-8 8"/><path d="M17 14v4.5A1.5 1.5 0 0 1 15.5 20h-10A1.5 1.5 0 0 1 4 18.5v-10A1.5 1.5 0 0 1 5.5 7H10"/></svg><span class="sr-only">（另開新視窗）</span></a></li>
+              <li><a class="ex-a" href="https://www.ceec.edu.tw/xmdoc?xsmsid=0J018576253614017417" target="_blank" rel="noopener noreferrer"><span class="ex-main"><span class="ex-top">大考中心</span><span class="ex-t">高中英語聽力測驗　試題示例與參考試卷</span><span class="ex-u">英聽不公布正式考題，大考中心另外公布試題示例和參考試卷，可以拿來模擬練習。</span></span><svg class="ex-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 5h5v5"/><path d="M19 5l-8 8"/><path d="M17 14v4.5A1.5 1.5 0 0 1 15.5 20h-10A1.5 1.5 0 0 1 4 18.5v-10A1.5 1.5 0 0 1 5.5 7H10"/></svg><span class="sr-only">（另開新視窗）</span></a></li>
+              </ul>
+              <p class="ex-more">英文作文和翻譯：<a href="#translate" data-play-level="translate">中譯英練習</a>、<a href="#checker" data-play-level="check">作文體檢</a>。</p>
+            </section>
+            <section class="ex-g" aria-labelledby="exVh">
+              <h3 class="ex-h" id="exVh">高職（技術型高中）</h3>
+              <ul class="ex-list">
+              <li><a class="ex-a" href="https://www.tcte.edu.tw/index.php?mod=TVETest/down_exam4y" target="_blank" rel="noopener noreferrer"><span class="ex-main"><span class="ex-top">技專校院入學測驗中心・90 學年度起</span><span class="ex-t">四技二專統一入學測驗（統測）　歷屆試題</span><span class="ex-u">共同科目（國文、英文、數學）和各群類專業科目的試題和答案。</span><span class="ex-how">每一年的試題在表格的「試題答案及組距」。</span></span><svg class="ex-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 5h5v5"/><path d="M19 5l-8 8"/><path d="M17 14v4.5A1.5 1.5 0 0 1 15.5 20h-10A1.5 1.5 0 0 1 4 18.5v-10A1.5 1.5 0 0 1 5.5 7H10"/></svg><span class="sr-only">（另開新視窗）</span></a></li>
+              </ul>
+            </section>
+            <section class="ex-g" aria-labelledby="exEn">
+              <h3 class="ex-h" id="exEn">英語檢定</h3>
+              <ul class="ex-list">
+              <li><a class="ex-a" href="https://www.lttc.ntu.edu.tw/english_worksheets/" target="_blank" rel="noopener noreferrer"><span class="ex-main"><span class="ex-top">語言訓練測驗中心（全民英檢主辦單位）</span><span class="ex-t">全民英檢　官方練習學習單</span><span class="ex-u">初級、中級各 12 個主題的學習單和參考答案，還有解題影片。</span></span><svg class="ex-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 5h5v5"/><path d="M19 5l-8 8"/><path d="M17 14v4.5A1.5 1.5 0 0 1 15.5 20h-10A1.5 1.5 0 0 1 4 18.5v-10A1.5 1.5 0 0 1 5.5 7H10"/></svg><span class="sr-only">（另開新視窗）</span></a></li>
+              <li><a class="ex-a" href="https://www.geptkids.org.tw/Home/examContent" target="_blank" rel="noopener noreferrer"><span class="ex-main"><span class="ex-top">小學英檢網（語言訓練測驗中心）</span><span class="ex-t">小學英檢　測驗方式與例題</span><span class="ex-u">聽力（附錄音）、閱讀、寫作、口說的例題，每一題都能看答案。</span></span><svg class="ex-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 5h5v5"/><path d="M19 5l-8 8"/><path d="M17 14v4.5A1.5 1.5 0 0 1 15.5 20h-10A1.5 1.5 0 0 1 4 18.5v-10A1.5 1.5 0 0 1 5.5 7H10"/></svg><span class="sr-only">（另開新視窗）</span></a></li>
+              </ul>
+              <p class="ex-more">單字和聽力：<a href="#play-cards">單字卡</a>、<a href="#play-listen">聽音辨字</a>。</p>
+            </section>
+          </div>
+          <p class="ex-note">連結都是各考試單位的官方網站；對方改版時網址可能會變，找不到就到該單位的首頁找「歷屆試題」。</p>
         </div>
 
         <div class="play-panel" role="tabpanel" id="panelChecker" aria-labelledby="tabChecker" hidden>
