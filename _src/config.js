@@ -51,7 +51,6 @@ const SITE_CONFIG = {
   },
 };
 
-
 /* ─────────────────────────────────────────────────────────────────────
    商品目錄 PRODUCTS：一個 { … } 就是一本書，由上到下依序顯示。
 
@@ -98,8 +97,8 @@ const PRODUCTS = [
     category: 'EL', stageLabel: '國小', subject: '英文單字',
     format: 'print', status: '即將上架',
     points: '先學自然發音 8 個規則，再用 10 個生活主題背 120 個必備單字。每個字都有發音切分、常用短語和用法提醒。',
-    facts: [['適用', '國小學生'], ['內容', '自然發音 8 規則・10 主題 120 字'], ['附錄', '15 組易混淆字・40 個高頻小字'], ['規格', 'A4 黑白膠裝・約 15 頁']],
-    priceOriginal: null, price: null,
+    facts: [['適用', '國小學生'], ['內容', '自然發音 8 規則・10 主題 120 字'], ['附錄', '15 組易混淆字・40 個高頻小字'], ['規格', 'A4 黑白騎馬釘・16 頁']],
+    priceOriginal: null, price: 129,   // v53：12/18 使用者「售價給你訂」：16 頁的薄本，紙本 129、電子檔 99
     buy: 'shopee', buyUrl: '',
     ebookPrice: 99, ebookUrl: '',   // v47：使用者「電子檔要賣便宜一點」；12/4 盤點建議電子檔 99～129，取低的
     preview: true,
@@ -113,7 +112,7 @@ const PRODUCTS = [
     format: 'print', status: '即將上架',
     points: '動物、美食、校園、自然、太空五個主題，50 篇知識短文共 220 題。每單元先看文法小抄再作答，書末有每一題的白話詳解。',
     facts: [['適用', '國小中高年級'], ['內容', '50 篇知識短文・共 220 題'], ['題型', '三選一・小小博士挑戰題'], ['規格', 'A4 黑白膠裝・48 頁・附詳解']],
-    priceOriginal: null, price: null,
+    priceOriginal: null, price: 299,   // v53：48 頁，比國中版（40 頁 349）便宜一點
     buy: 'shopee', buyUrl: '',
     preview: true,
     cover: { en: 'Elementary English Cloze', lines: ['國小英文知識素養', '克漏字 50 篇全真題本'], band: '50 篇・220 題・白話詳解', motif: 'dots' },
@@ -150,6 +149,146 @@ const PRODUCTS = [
     cover: { en: 'Graded English Writing', lines: ['國高中英文', '寫作分級實戰講義'], band: '16 單元・三級範文對照', motif: 'lines' },
   },
 
+  // ── v53：12/18 使用者「現在跟先前有做好的都要放官網 售價給你訂」──────────
+  //    紙本＋電子檔：12/12 統一排版完成的 6 本（電子檔 ebookPrice 在 Portaly）；純電子檔（format 'pdf'）：12/18 交付的 4 本。
+  //    上架前（即將上架）卡片寫「紙本 預計 NT$…／電子檔 預計 NT$…」；上架那天 status 改 '現貨'，填 buyUrl（蝦皮）、ebookUrl（Portaly 商品頁）。
+  {
+    show: true,
+    sku: 'CS-EL-EN-W02',   // 12/12 暫編（原檔寫 W01，和國小克漏字撞號）
+    title: '國小中年級美語閱讀學習單',
+    category: 'EL', stageLabel: '國小', subject: '英文閱讀',
+    format: 'print', status: '即將上架',
+    points: '10 篇生活主題短文，每個單元依序是閱讀、核心單字、實用片語、文法重點和綜合練習。書末附 100 個核心單字總表、文法速查表和綜合測驗。',
+    facts: [['適用', '國小三、四年級'], ['內容', '10 個單元・100 個核心單字'], ['附錄', '單字總表・文法速查・綜合測驗'], ['規格', 'A4 黑白膠裝・55 頁・附解答']],
+    priceOriginal: null, price: 299,
+    buy: 'shopee', buyUrl: '',
+    ebookPrice: 149, ebookUrl: '',
+    preview: true,
+    cover: { en: 'Elementary English Reading', lines: ['國小中年級', '美語閱讀學習單'], band: '10 單元・閱讀＋單字＋文法', motif: 'dots' },
+  },
+  {
+    show: true,
+    sku: 'CS-EL-EN-W03',   // 12/12 暫編（原檔沒有書號）
+    title: '國小英文中翻英 300 句特訓本',
+    category: 'EL', stageLabel: '國小', subject: '英文寫作',
+    format: 'print', status: '即將上架',
+    points: '從 Be 動詞到連接詞，12 個句型單元各 20 句，加上 2 回總複習。每個單元先填關鍵字熟悉句型，再整句翻譯，書末附參考解答。',
+    facts: [['適用', '國小中高年級'], ['內容', '12 個句型單元＋2 回總複習・300 句'], ['規格', 'A4 黑白膠裝・38 頁・附參考解答']],
+    priceOriginal: null, price: 249,
+    buy: 'shopee', buyUrl: '',
+    ebookPrice: 129, ebookUrl: '',
+    preview: true,
+    cover: { en: 'Elementary Translation Drills', lines: ['國小英文', '中翻英 300 句特訓本'], band: '12 個句型・300 句', motif: 'lines' },
+  },
+  {
+    show: true,
+    sku: 'CS-EL-CS-G01',
+    title: '小學生也能學的資工',
+    category: 'EL', stageLabel: '國小課外', subject: '資訊',
+    format: 'pdf', status: '即將上架', spec: 'PDF 電子檔・全彩',
+    points: '用寫功課、點數卡、排隊和掛鎖盒子這些生活例子，認識電腦硬體、二進位、資料結構、演算法、網路、資訊安全和 AI。每個單元都有動動腦小任務，不用會寫程式。',
+    facts: [['適用', '國小中高年級・親子共讀'], ['內容', '6 個主題＋綜合挑戰'], ['規格', 'PDF 電子檔・全彩・26 頁']],
+    priceOriginal: null, price: 149,
+    buy: 'portaly', buyUrl: '',
+    preview: true,
+    cover: { en: 'Computer Science for Kids', lines: ['小學生也能學的', '資工'], band: '全彩・不插電運算思維', motif: 'dots' },
+  },
+  {
+    show: true,
+    sku: 'CS-JH-EN-W02',   // 舊草稿寫 750 題；實際 900 選擇＋90 填空＋90 A++＝1,080 題
+    title: '國中會考核心單字 1,080 題測驗題本',
+    category: 'JH', stageLabel: '國中會考', subject: '英文單字',
+    format: 'print', status: '即將上架',
+    points: '18 個生活主題，每回 50 題單字選擇、5 題文意字彙填空和 5 題 A++ 挑戰題。每回附解答與詳解，書末整理易混淆字、一字多義和不可數名詞。',
+    facts: [['適用', '國中七～九年級・會考'], ['內容', '18 回主題測驗・共 1,080 題'], ['題型', '單字選擇・文意字彙填空・A++ 挑戰'], ['規格', 'A4 黑白膠裝・115 頁・附詳解']],
+    priceOriginal: null, price: 399,
+    buy: 'shopee', buyUrl: '',
+    ebookPrice: 199, ebookUrl: '',
+    preview: true,
+    cover: { en: 'CAP Vocabulary 1,080', lines: ['國中會考核心單字', '1,080 題測驗題本'], band: '18 回主題測驗・附詳解', motif: 'lines' },
+  },
+  {
+    show: true,
+    sku: 'CS-SH-EN-V01',
+    title: '高中學測英文主題式語塊精編',
+    category: 'SH', stageLabel: '高中學測', subject: '英文字彙',
+    format: 'print', status: '即將上架',
+    points: '12 個學測常見主題，整理同義語塊、字源、字辨和作文句構，每個主題都有作文金句翻譯練習。書末附平庸字升級、萬用句型和中式英文診斷。',
+    facts: [['適用', '高中一～三年級・學測'], ['內容', '12 個主題・168 組同義語塊'], ['附錄', '平庸字升級・萬用句型・中式英文診斷'], ['規格', 'A4 黑白膠裝・85 頁・附解答']],
+    priceOriginal: null, price: 399,
+    buy: 'shopee', buyUrl: '',
+    ebookPrice: 199, ebookUrl: '',
+    preview: true,
+    cover: { en: 'Thematic Collocations', lines: ['高中學測英文', '主題式語塊精編'], band: '12 主題・語塊＋字源＋字辨', motif: 'grid' },
+  },
+  {
+    show: true,
+    sku: 'CS-UN-CS-G01',
+    title: '系統程式專題｜SIC/XE 架構與組譯器核心',
+    category: 'UNI', stageLabel: '大學專業', subject: '資工',
+    format: 'pdf', status: '即將上架', spec: 'PDF 電子檔',
+    points: 'SIC 與 SIC/XE 架構、指令格式、兩階段組譯、PC／Base 位移量手算、重定位與 M 紀錄、常值與目的程式。從觀念題、單行組譯一路練到完整程式組譯，附逐題詳解。',
+    facts: [['適用', '大學資工「系統程式」・期中期末'], ['內容', '8 個單元・SIC/XE・組譯器'], ['規格', 'PDF 電子檔・A4・43 頁']],
+    priceOriginal: null, price: 199,
+    buy: 'portaly', buyUrl: '',
+    preview: true,
+    cover: { en: 'System Programming', lines: ['系統程式專題', 'SIC/XE 與組譯器'], band: '大學專題・電子檔', motif: 'dots' },
+  },
+  {
+    show: true,
+    sku: 'CS-UN-MA-G01',
+    title: '線性代數專題｜矩陣、子空間、特徵值與分解核心',
+    category: 'UNI', stageLabel: '大學專業', subject: '數學',
+    format: 'pdf', status: '即將上架', spec: 'PDF 電子檔',
+    points: '可逆的等價條件、行列式、四大基本子空間與通解、LU、QR 與最小平方、對角化、譜分解、正定判別與 SVD。每個主題都有完整手算範例，附計算、觀念、證明與綜合題組的逐題推導。',
+    facts: [['適用', '大學理工「線性代數」・期中期末'], ['內容', '8 個單元・LU／QR／SVD'], ['規格', 'PDF 電子檔・A4・30 頁']],
+    priceOriginal: null, price: 199,
+    buy: 'portaly', buyUrl: '',
+    preview: true,
+    cover: { en: 'Linear Algebra', lines: ['線性代數專題', '矩陣・子空間・特徵值'], band: '大學專題・電子檔', motif: 'grid' },
+  },
+  {
+    show: true,
+    sku: 'CS-JP-T01',
+    title: '旅遊日語實戰專題',
+    category: 'EXAM', stageLabel: '實用日語', subject: '旅遊會話',
+    format: 'pdf', status: '即將上架', spec: 'PDF 電子檔',
+    points: '機場交通、餐廳、飯店、購物退稅、景點和緊急求助六個情境的萬用句型，漢字都標讀音、例句附羅馬拼音。另有易誤會說法辨析、招牌標示和 2026 年 11 月起的退稅新制說明。',
+    facts: [['適用', '日語零基礎～N5／N4・日本自由行'], ['內容', '6 個旅遊情境・8 個單元'], ['規格', 'PDF 電子檔・A4・39 頁']],
+    priceOriginal: null, price: 149,
+    buy: 'portaly', buyUrl: '',
+    preview: true,
+    cover: { en: 'Travel Japanese', lines: ['旅遊日語', '實戰專題'], band: '自由行六大情境', motif: 'lines' },
+  },
+  {
+    show: true,
+    sku: 'CS-EX-MA-G01',
+    title: 'AMC 8 美國數學競賽全攻略',
+    category: 'CERT', stageLabel: '數學競賽', subject: 'AMC 8',
+    format: 'print', status: '即將上架',
+    points: '從賽制、時間分配到數論、代數、幾何、計數與機率，8 個模組整理 AMC 8 常考觀念與公式，附 60 個英文數學術語和壓軸題解題示範。',
+    facts: [['適用', 'AMC 8 參賽學生（國小高年級～國中）'], ['內容', '8 個模組・60 個英文術語'], ['規格', 'A4 黑白膠裝・37 頁']],
+    priceOriginal: null, price: 299,
+    buy: 'shopee', buyUrl: '',
+    ebookPrice: 149, ebookUrl: '',
+    preview: true,
+    cover: { en: 'AMC 8 Math Competition', lines: ['AMC 8', '美國數學競賽全攻略'], band: '數論・代數・幾何・機率', motif: 'grid' },
+  },
+  {
+    show: true,
+    sku: 'CS-EX-FN-G01',
+    title: '金融市場常識與職業道德',
+    category: 'CERT', stageLabel: '金融證照', subject: '共同科目',
+    format: 'print', status: '即將上架',
+    points: '整理金融市場常識與職業道德兩科的重點、必考數字和容易選錯的題型，附 30 題模擬測驗與詳解。銀行、證券、期貨、保險、信託共同科目。',
+    facts: [['適用', '準備「金融市場常識與職業道德」測驗的考生'], ['內容', '8 個模組・30 題模擬測驗'], ['規格', 'A4 黑白膠裝・25 頁・附詳解']],
+    priceOriginal: null, price: 299,   // 原檔封底印 NT$ 580（12/12 拿掉）；25 頁，定 299
+    buy: 'shopee', buyUrl: '',
+    ebookPrice: 199, ebookUrl: '',
+    preview: true,
+    cover: { en: 'Financial Markets & Ethics', lines: ['金融市場常識', '與職業道德'], band: '兩科重點・30 題模擬測驗', motif: 'dots' },
+  },
+
   // ── 國中英文文法專題（一冊一個文法點；書目上是一張系列卡，「看全部冊別」打開冊別一覽）──
   //    新的一冊：在 volumes 最後加一行，冊數和「G01–G28」這些字會自動跟著變；每一冊的試閱頁在 gpages.js（請 Claude 產生）。
   //    分類只能寫 '時態'、'動詞用法'、'句型'、'詞類'（冊別一覽的篩選按鈕）。
@@ -161,8 +300,7 @@ const PRODUCTS = [
     format: 'series', status: '即將上架',
     points: '一冊只講一個文法點：段考考哪個文法，就挑那一冊。每冊從學前診斷、核心句型、用法詳解和易錯辨析開始，再練選擇、改錯、句型轉換、中譯英、克漏字和閱讀題組，書末附逐題詳解和錯題紀錄表。',
     facts: [['適用', '國中七～九年級・段考複習'], ['內容', '一冊一個文法點'], ['題型', '選擇・改錯・句型轉換・中譯英・克漏字・閱讀'], ['規格', 'A4 黑白・每冊內頁 36 頁・附詳解']],
-    priceOriginal: null, price: null,
-    priceRange: [50, 100],   // 還沒定價：顯示「預計每冊 NT$ 50～100」（12/13 使用者：「一本五十到一百」）；定價後填 price（每冊）
+    priceOriginal: null, price: 89,   // 每冊；v53：12/13 使用者「一本五十到一百」，12/18「售價給你訂」→ 89（36 頁騎馬釘，扣掉印製和平台手續費還有利潤）
     buy: 'shopee', buyUrl: '',
     preview: true,
     cover: { en: 'Grammar Focus', lines: ['國中英文', '文法專題'], band: '', motif: 'lines' },   // band 留空：自動寫「G01–G28・一冊一個文法點」
@@ -218,16 +356,6 @@ const PRODUCTS = [
   //    依「電子書」筆記本 12/4 的素材盤點整理，順序＝預計上架先後。
   //    上架那天：status 改成 '現貨'，buy 改成通路（'shopee'／'portaly'／'myship'），填 buyUrl 和 price；
   //    有 3 頁試閱的話，preview 改 true 並在 pages.js 加試閱頁。
-  {
-    show: true,
-    sku: 'CS-UN-CS-G01', title: '系統程式終極聖經（期中／期末全書）',
-    category: 'UNI', stageLabel: '大學專業', subject: '資工',
-    format: 'pdf', status: '籌備中', spec: 'PDF 電子檔',   // 預計 Portaly
-    points: 'SIC 與 SIC/XE 架構、nixbpe 位移手算、Two-Pass Assembler 和 Object Program，期中期末前複習用。',
-    facts: [['適用', '大學資工必修'], ['內容', 'SIC/XE・組譯器・Loader'], ['規格', 'PDF 電子檔']],
-    priceOriginal: null, price: 250, buy: 'line', buyUrl: '', preview: false,
-    cover: { en: 'System Programming', lines: ['系統程式', '終極聖經'], band: '期中／期末全書', motif: 'dots' },
-  },
   {
     show: true,
     sku: 'CS-SH-EN-G01', title: '學測英文終極秒殺聖經',
@@ -321,13 +449,4 @@ const PRODUCTS = [
   },
 
   // ── 暫時不顯示（之後要放上網站，把 show 改成 true）──────────────
-  {
-    show: false,   // 12/4 盤點：只有 Word 需求草稿，可能併入克漏字 50 篇合訂本
-    sku: 'CS-JH-EN-W02', title: '750 題國中核心單字測驗題本',
-    category: 'JH', stageLabel: '國中會考', subject: '英文單字',
-    format: 'print', status: '籌備中', spec: 'A4 實體本',
-    points: '以題代背，用 750 題把國中核心單字練熟。',
-    priceOriginal: null, price: null, buy: 'line', buyUrl: '', preview: false,
-    cover: { en: 'Core Vocabulary 750', lines: ['750 題國中', '核心單字測驗題本'], band: '籌備中', motif: 'lines' },
-  },
 ];

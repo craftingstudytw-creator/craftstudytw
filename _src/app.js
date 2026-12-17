@@ -496,7 +496,8 @@
     }
     if (notYet(p)) {
       if (!hasPrice(p)) return '<span class="price-tbd">上架時公布價格</span>';
-      return '<span class="price-pre">' + (per ? '預計每冊' : '預計售價') + '</span>' + priceNow(p.price);
+      // v53：上架前遇到優惠期間，預計售價也照折扣顯示（原價劃線），和首頁的優惠說明一致
+      return '<span class="price-pre">' + (per ? '預計每冊' : '預計售價') + '</span>' + (promoOn() ? promoPair(p.price) : priceNow(p.price));
     }
     if (per && hasPrice(p)) return '<span class="price-pre">每冊</span>' + (promoOn() ? promoPair(p.price) : priceNow(p.price));
     if (!hasPrice(p)) {
@@ -510,7 +511,13 @@
   function priceHTML(p) {
     var eb = hasEbook(p);
     // 「全面」打折：在賣的書都標（沒標價、要看蝦皮的那本也標，訪客才知道也有折扣）
-    var tag = promoOn() && forSale(p) ? '<span class="promo-line"><span class="promo-tag">' + esc(promoTagText()) + '</span></span>' : '';
+    var tag = promoOn() && (forSale(p) || (notYet(p) && hasPrice(p))) ? '<span class="promo-line"><span class="promo-tag">' + esc(promoTagText()) + '</span></span>' : '';
+    // v53：上架前也寫出電子檔的預計售價（紙本、電子檔各一行；按鈕仍只有一顆「上架通知」）
+    if (!eb && notYet(p) && hasPrice(p) && typeof p.ebookPrice === 'number' && p.ebookPrice > 0) {
+      var pr = function (n) { return promoOn() ? promoPair(n) : priceNow(n); };
+      return tag + '<span class="pl"><span class="pl-k">紙本</span><span class="price-pre">預計</span>' + pr(p.price) + '</span>' +
+        '<span class="pl pl-eb"><span class="pl-k">電子檔</span><span class="price-pre">預計</span>' + pr(p.ebookPrice) + '</span>';
+    }
     if (!eb) return tag + printPriceHTML(p);
     // 有電子檔：紙本、電子檔各一行，電子檔比較便宜一眼看得出來
     return tag + '<span class="pl"><span class="pl-k">紙本</span>' + printPriceHTML(p) + '</span>' +
@@ -1230,11 +1237,14 @@
     if (from && minP) { from.textContent = num(promoPrice(minP)); oldBefore(from, minP); }
     $$('[data-price-from]').forEach(function (el) { if (minP) el.textContent = (PRESALE ? '預計 ' : '') + money(promoPrice(minP)) + ' 起'; });
     // 單本方案：有電子檔的話多一行「電子檔 NT$… 起・Portaly」
-    var ebs = SHOWN.filter(hasEbook), ebRow = $('#planEbookRow');
+    // v53：上架前也算進去（紙本書的電子檔＋只出電子檔的書），前面加「預計」
+    var ebPrices = SHOWN.filter(function (p) { return !isSoon(p) && typeof p.ebookPrice === 'number' && p.ebookPrice > 0 && (hasEbook(p) || notYet(p)); }).map(function (p) { return p.ebookPrice; })
+      .concat(SHOWN.filter(function (p) { return p.format === 'pdf' && hasPrice(p) && !isSoon(p); }).map(function (p) { return p.price; }));
+    var ebRow = $('#planEbookRow');
     if (ebRow) {
-      if (ebs.length) {
-        var minE = Math.min.apply(null, ebs.map(function (p) { return p.ebookPrice; }));
-        $('.pr-v', ebRow).textContent = money(promoPrice(minE)) + ' 起・Portaly';
+      if (ebPrices.length) {
+        var minE = Math.min.apply(null, ebPrices);
+        $('.pr-v', ebRow).textContent = (PRESALE ? '預計 ' : '') + money(promoPrice(minE)) + ' 起・Portaly';
         ebRow.hidden = false;
       } else ebRow.parentNode.removeChild(ebRow);
     }
@@ -3769,7 +3779,7 @@
   function initWall() {
     var wall = $('#heroWall'), box = $('#heroWallCols'), btn = $('#wallPause');
     if (!wall || !box) return;
-    var ready = SHOWN.filter(function (p) { return !isSoon(p) && canPreview(p) && (p.format === 'print' || isSeries(p)); });
+    var ready = SHOWN.filter(function (p) { return !isSoon(p) && canPreview(p) && (p.format === 'print' || p.format === 'pdf' || isSeries(p)); });   // v53：電子檔也放
     var soon = SHOWN.filter(function (p) { return isSoon(p) && p.format !== 'bundle' && p.format !== 'merch'; });
     var all = ready.concat(soon);
     if (!all.length) { wall.hidden = true; return; }

@@ -421,54 +421,6 @@ const SAMPLE_PAGES = {
     },
   ],
 
-  'CS-UN-CS-G01': [
-    {
-      tab: 'SIC/XE 相容機制',
-      run: 'Chapter 1 · SIC 與 SIC/XE 向下相容',
-      html: `
-        <h5 class="sp-h">為什麼舊版 SIC 機器碼可以直接放進 SIC/XE 執行？</h5>
-        <pre class="sp-mono">[SIC 24-bit]      | Opcode (8 bits, 尾碼必為 00) | x(1) | Address (15 bits) |
-[SIC/XE Format 3] | Opcode (6) | n | i | x | b | p | e |   disp (12 bits)   |</pre>
-        <div class="sp-note"><b>相容關鍵</b><p>硬體讀到 n = 0、i = 0 時啟動相容模式，把 b、p、e 與 12-bit disp 合併，還原成 15-bit 絕對位址。</p></div>
-        <div class="sp-scroll"><table class="sp-table">
-          <thead><tr><th>項目</th><th>標準版 SIC</th><th>進階版 SIC/XE</th></tr></thead>
-          <tbody>
-            <tr><td class="strong">記憶體上限</td><td>32 KB（2¹⁵ bytes）</td><td>1 MB（2²⁰ bytes）</td></tr>
-            <tr><td class="strong">定址模式</td><td>Direct／Indexed</td><td>Immediate (#)／Indirect (@)／PC 與 Base Relative</td></tr>
-          </tbody>
-        </table></div>`,
-    },
-    {
-      tab: 'nixbpe 位移手算',
-      run: 'Chapter 2 · Format 3／4 位移量規則',
-      html: `
-        <h5 class="sp-h">PC-Relative 與 Base-Relative 位移量判斷</h5>
-        <div class="sp-scroll"><table class="sp-table">
-          <thead><tr><th>模式</th><th>b, p, e</th><th>位移公式</th><th>範圍限制</th></tr></thead>
-          <tbody>
-            <tr><td class="strong">PC-Relative（優先）</td><td class="c">0, 1, 0</td><td class="en">disp = TA − (PC)</td><td>−2048 ～ +2047（有號二補數）</td></tr>
-            <tr><td class="strong">Base-Relative（備援）</td><td class="c">1, 0, 0</td><td class="en">disp = TA − (B)</td><td>0 ～ 4095（無號）</td></tr>
-            <tr><td class="strong">Extended Format 4</td><td class="c">0, 0, 1</td><td>直接填 20-bit TA</td><td>需補寫 M Record</td></tr>
-          </tbody>
-        </table></div>
-        <div class="sp-note"><b>常錯提醒</b><p>算 disp 時，(PC) 永遠是<b>下一條指令的位址</b>，不是目前這條；負數一定要轉成 12-bit 二補數（3 位十六進位）。</p></div>`,
-    },
-    {
-      tab: 'Two-Pass 流程',
-      run: 'Chapter 2 · Two-Pass Assembler 與 Object Program',
-      html: `
-        <div class="sp-two">
-          <div class="sp-card is-strong"><b>Pass 1｜計算位址、建表</b>掃描原始碼並維護 LOCCTR，把所有 Label 與位址記入 SYMTAB，解決 Forward Reference。</div>
-          <div class="sp-card"><b>Pass 2｜查表組裝、產碼</b>查 OPTAB 與 SYMTAB 組出機器碼，輸出 H／T／M／E 四類紀錄。</div>
-        </div>
-        <h5 class="sp-h">Object Program 紀錄格式</h5>
-        <pre class="sp-mono">H ^ 程式名稱(6) ^ 起始位址(6) ^ 總長度(6)
-T ^ 起始位址(6) ^ 長度(2, 最多 1E) ^ 機器碼內容…
-M ^ 修正位址(6) ^ 半位元組數(2, Format 4 填 05)
-E ^ 第一條可執行指令位址(6)</pre>`,
-    },
-  ],
-
   'CS-SH-EN-W01': [
     {
       tab: '拆句與檢查步驟',
@@ -507,6 +459,177 @@ E ^ 第一條可執行指令位址(6)</pre>`,
           </tbody>
         </table></div>
         <div class="sp-note"><b>常見扣分細節</b><p>☐ emphasize／discuss／reach 直接接受詞，不加 about 或 to。</p><p>☐ suggest 後接 V-ing 或 that + S + 原形動詞，不寫 suggest sb. to V。</p></div>`,
+    },
+  ],
+  // v53：新上架的 10 本（內容取自正式檔；pages_v53.py 產生）
+  'CS-EL-EN-W02': [
+    {
+      tab: '目錄',
+      run: 'CS-EL-EN-W02 · 全書目錄',
+      html: `<div class="sp-cover"><div class="sp-logo" data-logo></div><p class="sp-kicker">ELEMENTARY ENGLISH READING &amp; GRAMMAR</p><h4 class="sp-book">國小中年級美語閱讀學習單</h4><p class="sp-sub">每個單元：閱讀短文・核心單字・實用片語・文法重點・綜合練習</p></div><h5 class="sp-h">目錄</h5><div class="sp-scroll"><table class="sp-table fit"><thead><tr><th>單元</th><th>主題</th><th>核心文法</th></tr></thead><tbody><tr><td class="strong">UNIT 01</td><td>A Sunny Day at the Park</td><td>Be 動詞＋場所介系詞 in／on／under／near</td></tr><tr><td class="strong">UNIT 02</td><td>My Little Pet, Coco</td><td>第三人稱單數 has／likes＋can／can’t</td></tr><tr><td class="strong">UNIT 03</td><td>Yummy Lunch at School</td><td>Do／Does… like?＋可數與不可數名詞</td></tr><tr><td class="strong">UNIT 04</td><td>What Are You Doing, Mom?</td><td>現在進行式＋居家房間</td></tr><tr><td class="strong">UNIT 05</td><td>My Happy Family &amp; Jobs</td><td>人稱代名詞與所有格＋a／an</td></tr><tr><td class="strong">UNIT 06</td><td>Rainy Days and Sunny Days</td><td>How’s the weather?＋on＋星期</td></tr><tr><td class="strong">UNIT 07</td><td>My Busy School Day</td><td>at＋幾點鐘＋頻率</td></tr><tr><td class="strong">UNIT 08</td><td>A Fun Trip to the Zoo</td><td>There is／There are＋How many</td></tr><tr><td class="strong">UNIT 09</td><td>In My Schoolbag</td><td>this／that／these／those＋所有格 ’s</td></tr><tr><td class="strong">UNIT 10</td><td>Let’s Go to the Supermarket!</td><td>Let’s／Don’t＋How much</td></tr><tr><td class="strong">附錄</td><td>核心單字總表・文法速查表・綜合測驗</td><td>解答與全文中譯</td></tr></tbody></table></div><div class="sp-note"><b>使用說明</b><p>每個單元照「閱讀短文 → 核心單字 → 實用片語 → 文法重點 → 綜合練習」的順序，適合國小三、四年級一週做一個單元。</p></div>`,
+    },
+    {
+      tab: '閱讀與單字',
+      run: 'UNIT 01 · A Sunny Day at the Park',
+      html: `<div class="sp-block"><div class="lab">UNIT 01<small>閱讀短文</small></div><div class="txt"><b>A Sunny Day at the Park（公園裡的晴朗一天）</b><span>文法重點：Be 動詞 am／is／are＋場所介系詞</span></div></div><p class="sp-passage">Today is a sunny Sunday. My brother Leo and I are at the park. Look! There is a big green tree near the pond. A small yellow bird is in the tree, and two cute ducks are in the pond. Where is our dog, Lucky? He is under the bench! My red kite is on the grass. Some kids are near the slide. We are not tired. We are very happy today!</p><h5 class="sp-h">核心單字（節錄）</h5><div class="sp-scroll"><table class="sp-table fit"><thead><tr><th>單字</th><th>音節</th><th>中文</th><th>例句</th></tr></thead><tbody><tr><td class="strong en">sunny</td><td class="en">sun-ny</td><td>晴朗的</td><td class="en">Today is a sunny day.</td></tr><tr><td class="strong en">pond</td><td class="en">pond</td><td>池塘</td><td class="en">Two ducks swim in the pond.</td></tr><tr><td class="strong en">bench</td><td class="en">bench</td><td>長椅</td><td class="en">Grandpa sits on the bench.</td></tr><tr><td class="strong en">kite</td><td class="en">kite</td><td>風箏</td><td class="en">I have a red kite.</td></tr><tr><td class="strong en">slide</td><td class="en">slide</td><td>溜滑梯</td><td class="en">The kids like the slide.</td></tr></tbody></table></div><div class="sp-note"><b>易錯對照</b><p>× My brother and I is happy. → ○ My brother and I are happy.（兩個人是複數，用 are）</p><p>× A bird is on the tree. → ○ A bird is in the tree.（小鳥停在枝葉間用 in；長在樹上的果實才用 on）</p></div><p class="sp-more">實用片語、文法重點和 UNIT 02–10 收錄於正式版</p>`,
+    },
+    {
+      tab: '練習與解答',
+      run: 'UNIT 01 · 綜合練習與解答（節錄）',
+      html: `<div class="sp-block"><div class="lab">UNIT 01<small>綜合練習</small></div><div class="txt"><b>Part A 閱讀選擇・Part C 文法填空</b><span>節錄；答案和全文中譯在書末</span></div></div><div class="sp-q"><div class="qh">1.</div><p class="qb"><span class="en">How is the weather today?</span><span class="sp-opts en">(A) It is rainy.　(B) It is sunny.　(C) It is windy.</span></p></div><div class="sp-q"><div class="qh">2.</div><p class="qb"><span class="en">What is in the pond?</span><span class="sp-opts en">(A) A yellow bird.　(B) A red kite.　(C) Two cute ducks.</span></p></div><div class="sp-q"><div class="qh">3.</div><p class="qb"><span class="en">Where is Lucky the dog?</span><span class="sp-opts en">(A) Under the bench.　(B) In the tree.　(C) Near the slide.</span></p></div><div class="sp-q"><div class="qh">C1.</div><p class="qb"><span class="en">I ______ a student, and my sister ______ a student, too.</span><span class="sp-opts en">( am / is / are )</span></p></div><div class="sp-q"><div class="qh">C2.</div><p class="qb"><span class="en">Two cute ducks ______ swimming in the pond.</span><span class="sp-opts en">( am / is / are )</span></p></div><h5 class="sp-h">解答（節錄）</h5><div class="sp-scroll"><table class="sp-table fit"><thead><tr><th class="nw">題號</th><th class="nw">答案</th><th>解析</th></tr></thead><tbody><tr><td class="strong c nw">1</td><td class="c nw">(B)</td><td>Today is a sunny Sunday.</td></tr><tr><td class="strong c nw">2</td><td class="c nw">(C)</td><td>two cute ducks are in the pond</td></tr><tr><td class="strong c nw">3</td><td class="c nw">(A)</td><td>He is under the bench!</td></tr><tr><td class="strong c nw">C1</td><td class="c nw">am；is</td><td>I 配 am；my sister 單數配 is</td></tr><tr><td class="strong c nw">C2</td><td class="c nw">are</td><td>two ducks 是複數</td></tr></tbody></table></div><p class="sp-more">單字測驗、句子重組、仿寫和其他 9 個單元收錄於正式版</p>`,
+    },
+  ],
+  'CS-EL-EN-W03': [
+    {
+      tab: '目錄',
+      run: 'CS-EL-EN-W03 · 全書目錄',
+      html: `<div class="sp-cover"><div class="sp-logo" data-logo></div><p class="sp-kicker">ELEMENTARY ENGLISH TRANSLATION DRILLBOOK</p><h4 class="sp-book">國小英文中翻英 300 句特訓本</h4><p class="sp-sub">12 個句型單元＋2 回總複習，共 300 句，附參考解答</p></div><h5 class="sp-h">目錄</h5><div class="sp-scroll"><table class="sp-table fit"><thead><tr><th>單元</th><th>句型</th><th class="nw">句數</th></tr></thead><tbody><tr><td class="strong">UNIT 01</td><td>身分、外觀與 Be 動詞（am／is／are）</td><td class="c nw">20</td></tr><tr><td class="strong">UNIT 02</td><td>There is／There are 與位置</td><td class="c nw">20</td></tr><tr><td class="strong">UNIT 03</td><td>日常習慣（現在簡單式＋三單 -s）</td><td class="c nw">20</td></tr><tr><td class="strong">UNIT 04</td><td>現在簡單式否定與問答（do／does）</td><td class="c nw">20</td></tr><tr><td class="strong">UNIT 05</td><td>現在進行式（be＋V-ing）</td><td class="c nw">20</td></tr><tr><td class="strong">UNIT 06</td><td>can、祈使句與 Let’s</td><td class="c nw">20</td></tr><tr><td class="strong">UNIT 07</td><td>過去式 was／were 與規則動詞 -ed</td><td class="c nw">20</td></tr><tr><td class="strong">UNIT 08</td><td>不規則過去式與 did</td><td class="c nw">20</td></tr><tr><td class="strong">UNIT 09</td><td>未來式 will／be going to</td><td class="c nw">20</td></tr><tr><td class="strong">UNIT 10</td><td>時間、天氣與交通（in／on／at／by）</td><td class="c nw">20</td></tr><tr><td class="strong">UNIT 11</td><td>5W1H 問句</td><td class="c nw">20</td></tr><tr><td class="strong">UNIT 12</td><td>連接詞 and／but／or／because／so</td><td class="c nw">20</td></tr><tr><td class="strong">總複習</td><td>A 四種時態混合・B 情境短文翻譯</td><td class="c nw">60</td></tr><tr><td class="strong">解答篇</td><td>全書 300 句參考解答</td><td class="c nw"></td></tr></tbody></table></div><div class="sp-note"><b>使用說明</b><p>每個單元先做 Part 1「填關鍵字」，熟悉句型骨架後，再做 Part 2「整句翻譯」。翻完對照書末解答，括號裡的是也對的其他寫法。</p></div>`,
+    },
+    {
+      tab: '句型與填空',
+      run: 'UNIT 01 · 身分、外觀與 Be 動詞',
+      html: `<div class="sp-block"><div class="lab">UNIT 01<small>句型骨架</small></div><div class="txt"><b>身分、外觀與 Be 動詞句</b><span>am／is／are</span></div></div><div class="sp-formula"><b>基本骨架</b><span style="font-family:inherit">主詞＋am／is／are＋名詞／形容詞／地點　例：My father is a doctor.</span></div><div class="sp-points"><p>① 中文沒有「是」字，英文形容詞前面也要加 Be 動詞：× I happy. → ○ I am happy.</p><p>② 單數可數名詞前面別漏掉 a／an：○ She is a student. ／ He is an honest boy.</p></div><h5 class="sp-h">Part 1　句型骨架填空翻譯（節錄）</h5><div class="sp-q"><div class="qh">01.</div><p class="qb"><span>我是一名國小學生。</span><span class="sp-opts">→ ______ ______ a primary school student.</span></p></div><div class="sp-q"><div class="qh">02.</div><p class="qb"><span>她是我最好的朋友。</span><span class="sp-opts">→ ______ ______ my ______ ______.</span></p></div><div class="sp-q"><div class="qh">05.</div><p class="qb"><span>他們不是我的同班同學。</span><span class="sp-opts">→ ______ ______ my ______.</span></p></div><div class="sp-q"><div class="qh">07.</div><p class="qb"><span>你的哥哥現在很忙嗎？</span><span class="sp-opts">→ ______ your ______ ______ now?</span></p></div><p class="sp-more">Part 2 整句翻譯和其他 11 個單元收錄於正式版</p>`,
+    },
+    {
+      tab: '整句翻譯與解答',
+      run: 'UNIT 01 · Part 2 與參考解答（節錄）',
+      html: `<div class="sp-block"><div class="lab">UNIT 01<small>整句翻譯</small></div><div class="txt"><b>Part 2　整句獨立中翻英</b><span>注意大小寫、時態與標點</span></div></div><div class="sp-q"><div class="qh">09.</div><p class="qb"><span>我今年十歲。</span><span class="sp-opts">答：______________________</span></p></div><div class="sp-q"><div class="qh">11.</div><p class="qb"><span>今天的天氣非常冷。</span><span class="sp-opts">答：______________________</span></p></div><div class="sp-q"><div class="qh">13.</div><p class="qb"><span>這雙鞋子太小了。</span><span class="sp-opts">答：______________________</span></p></div><div class="sp-q"><div class="qh">15.</div><p class="qb"><span>他不是一位農夫，他是一位廚師。</span><span class="sp-opts">答：______________________</span></p></div><h5 class="sp-h">參考解答（節錄）</h5><div class="sp-scroll"><table class="sp-table fit"><thead><tr><th class="nw">題號</th><th>參考解答</th></tr></thead><tbody><tr><td class="strong c nw">01</td><td class="en">I am a primary school student.</td></tr><tr><td class="strong c nw">02</td><td class="en">She is my best friend.</td></tr><tr><td class="strong c nw">05</td><td class="en">They aren’t (are not) my classmates.</td></tr><tr><td class="strong c nw">07</td><td class="en">Is your brother busy now?</td></tr><tr><td class="strong c nw">09</td><td class="en">I am ten years old.</td></tr><tr><td class="strong c nw">11</td><td class="en">The weather is very cold today.</td></tr><tr><td class="strong c nw">13</td><td class="en">These shoes are too small.</td></tr><tr><td class="strong c nw">15</td><td class="en">He isn’t (is not) a farmer. He is a cook.</td></tr></tbody></table></div><p class="sp-more">全書 300 句的參考解答收錄於正式版</p>`,
+    },
+  ],
+  'CS-JH-EN-W02': [
+    {
+      tab: '目錄',
+      run: 'CS-JH-EN-W02 · 目錄與得分紀錄',
+      html: `<div class="sp-cover"><div class="sp-logo" data-logo></div><p class="sp-kicker">JUNIOR HIGH CAP VOCABULARY</p><h4 class="sp-book">國中會考核心單字 1,080 題測驗題本</h4><p class="sp-sub">18 回主題測驗：單字選擇 900 題・文意字彙填空 90 題・A++ 挑戰 90 題</p></div><h5 class="sp-h">目錄（節錄）</h5><div class="sp-scroll"><table class="sp-table fit"><thead><tr><th class="nw">回次</th><th>主題</th><th class="nw">題號</th></tr></thead><tbody><tr><td class="strong nw">第 01 回</td><td>人物、家庭、身分與外貌</td><td class="nw">Q001–050</td></tr><tr><td class="strong nw">第 02 回</td><td>情緒、個性與心理狀態</td><td class="nw">Q051–100</td></tr><tr><td class="strong nw">第 03 回</td><td>學校生活、科目與考試</td><td class="nw">Q101–150</td></tr><tr><td class="strong nw">第 04 回</td><td>飲食、餐具、烹飪與味覺</td><td class="nw">Q151–200</td></tr><tr><td class="strong nw">第 05 回</td><td>居家環境、家具與家務</td><td class="nw">Q201–250</td></tr><tr><td class="strong nw">第 06 回</td><td>城市、公共場所與交通</td><td class="nw">Q251–300</td></tr><tr><td class="strong nw">…</td><td>第 07–17 回：自然、動植物、健康、購物、節慶、高頻動詞與形容詞</td><td class="nw">…</td></tr><tr><td class="strong nw">第 18 回</td><td>108 課綱素養名詞與科技永續字彙</td><td class="nw">Q851–900</td></tr></tbody></table></div><div class="sp-note"><b>每一回的結構</b><p>單字選擇 50 題（100 分）＋文意字彙填空 5 題＋A++ 挑戰 5 題；做完馬上對照該回的解答與詳解，目錄表格可以記錄每回得分。</p></div>`,
+    },
+    {
+      tab: '第 01 回試題',
+      run: '第 01 回 · 人物、家庭、身分與外貌（節錄）',
+      html: `<div class="sp-block"><div class="lab">第 01 回<small>單字選擇</small></div><div class="txt"><b>人物、家庭、身分與外貌特徵</b><span>節錄第 001–008 題</span></div></div><div class="sp-note"><b>作答前先看</b><p>常用搭配：dress up as 裝扮成…｜be proud of 以…為榮｜work as 擔任（職業）</p><p>易混淆：cook 廚師 vs. cooker 炊具｜guest 客人 vs. customer 顧客｜elder 只用在家人、不接 than</p></div><div class="sp-q"><div class="qh">001.</div><p class="qb"><span class="en">Children under six can enter for free, but each ______ must pay $200.</span><span class="sp-opts en">(A) guy　(B) adult　(C) king　(D) husband</span></p></div><div class="sp-q"><div class="qh">003.</div><p class="qb"><span class="en">My mother’s sister, ______ Mary, baked a chocolate cake for us.</span><span class="sp-opts en">(A) Manager　(B) Aunt　(C) Lady　(D) Clerk</span></p></div><div class="sp-q"><div class="qh">006.</div><p class="qb"><span class="en">The guide dog helps the ______ man cross the busy street safely.</span><span class="sp-opts en">(A) fat　(B) blind　(C) female　(D) handsome</span></p></div><div class="sp-q"><div class="qh">008.</div><p class="qb"><span class="en">Leo was chosen as the ______ of our school basketball team.</span><span class="sp-opts en">(A) master　(B) driver　(C) captain　(D) cook</span></p></div><p class="sp-more">第 01 回其餘 42 題、文意字彙填空與 A++ 挑戰題收錄於正式版</p>`,
+    },
+    {
+      tab: '解答與詳解',
+      run: '第 01 回 · 解答速查（節錄）',
+      html: `<div class="sp-block"><div class="lab">第 01 回<small>解答與詳解</small></div><div class="txt"><b>基礎題速查表</b><span>每題附核心單字、詞性與中文</span></div></div><div class="sp-scroll"><table class="sp-table fit"><thead><tr><th class="nw">題號</th><th class="nw">答案</th><th>核心單字</th><th>中文</th></tr></thead><tbody><tr><td class="strong c nw">001</td><td class="c nw">B</td><td class="en">adult (n.)</td><td>成年人</td></tr><tr><td class="strong c nw">002</td><td class="c nw">D</td><td class="en">angel (n.)</td><td>天使</td></tr><tr><td class="strong c nw">003</td><td class="c nw">B</td><td class="en">aunt (n.)</td><td>姑媽；阿姨</td></tr><tr><td class="strong c nw">004</td><td class="c nw">A</td><td class="en">baby (n.)</td><td>嬰兒</td></tr><tr><td class="strong c nw">005</td><td class="c nw">C</td><td class="en">beard (n.)</td><td>落腮鬍</td></tr><tr><td class="strong c nw">006</td><td class="c nw">B</td><td class="en">blind (adj.)</td><td>失明的</td></tr><tr><td class="strong c nw">007</td><td class="c nw">A</td><td class="en">boss (n.)</td><td>老闆；上司</td></tr><tr><td class="strong c nw">008</td><td class="c nw">C</td><td class="en">captain (n.)</td><td>隊長；船長</td></tr></tbody></table></div><div class="sp-note"><b>書末附錄</b><p>易混淆字、一字多義和不可數名詞整理，考前一次複習。</p></div><p class="sp-more">全書 18 回的解答與詳解收錄於正式版</p>`,
+    },
+  ],
+  'CS-SH-EN-V01': [
+    {
+      tab: '目錄',
+      run: 'CS-SH-EN-V01 · 全書目錄',
+      html: `<div class="sp-cover"><div class="sp-logo" data-logo></div><p class="sp-kicker">SENIOR HIGH THEMATIC COLLOCATIONS</p><h4 class="sp-book">高中學測英文主題式語塊精編</h4><p class="sp-sub">12 個主題・168 組同義語塊・36 組字源・36 組字辨・60 套句構・60 句作文金句</p></div><h5 class="sp-h">目錄</h5><div class="sp-scroll"><table class="sp-table fit"><thead><tr><th class="nw">單元</th><th>主題</th></tr></thead><tbody><tr><td class="strong nw">Theme 01</td><td>科技浪潮、AI 與數位隱私</td></tr><tr><td class="strong nw">Theme 02</td><td>壓力情緒、心理韌性與自我成長</td></tr><tr><td class="strong nw">Theme 03</td><td>環境危機、極端氣候與永續行動</td></tr><tr><td class="strong nw">Theme 04</td><td>教育學習、校園競爭與生涯抉擇</td></tr><tr><td class="strong nw">Theme 05</td><td>媒體識讀、社群風潮與假訊息</td></tr><tr><td class="strong nw">Theme 06</td><td>人際衝突、溝通同理與社會規範</td></tr><tr><td class="strong nw">Theme 07</td><td>健康生活、飲食習慣與公共衛生</td></tr><tr><td class="strong nw">Theme 08</td><td>經濟消費、城市變遷與全球視野</td></tr><tr><td class="strong nw">Theme 09</td><td>文化傳承、藝術美學與歷史記憶</td></tr><tr><td class="strong nw">Theme 10</td><td>科學探索、醫療突破與太空前沿</td></tr><tr><td class="strong nw">Theme 11</td><td>職場倫理、領導合作與社會責任</td></tr><tr><td class="strong nw">Theme 12</td><td>時間管理、自律習慣與人生哲思</td></tr><tr><td class="strong nw">附錄</td><td>平庸字升級・萬用句型・中式英文診斷</td></tr><tr><td class="strong nw">解答</td><td>60 句作文金句參考解答</td></tr></tbody></table></div><div class="sp-note"><b>每個主題五部分</b><p>核心語塊與同義替換 → 字源延伸 → 精準字辨 → 作文句構 → 作文金句翻譯練習。斜線 / 隔開的是可以互換的說法。</p></div>`,
+    },
+    {
+      tab: '核心語塊',
+      run: 'Theme 01 · 科技浪潮、AI 與數位隱私',
+      html: `<div class="sp-block"><div class="lab">Theme 01<small>TECH &amp; AI</small></div><div class="txt"><b>一、核心語塊與同義替換</b><span>節錄 4 組</span></div></div><div class="sp-points"><p><span class="en">01. Artificial intelligence is rapidly <b>transforming / reshaping / revolutionizing</b> the way we learn and work.</span><br>人工智慧正迅速重塑我們學習與工作的方式。⇨ the way + S + V（不加 how）</p><p><span class="en">02. Heavy <b>dependence on / over-reliance on</b> automated tools may <b>weaken / undermine / erode</b> independent thinking.</span><br>過度依賴自動化工具可能削弱獨立思考。⇨ erode 原指水流侵蝕，引申為能力、信任逐漸流失</p><p><span class="en">03. Weak cybersecurity can <b>expose / jeopardize / compromise</b> users’ personal data.</span><br>薄弱的資安可能危及個人資料。⇨ be vulnerable to + N 易受……侵害</p><p><span class="en">04. We must learn to <b>utilize / leverage / harness</b> AI’s potential responsibly.</span><br>我們必須學會負責任地善用 AI 的潛力。⇨ harness 原指駕馭馬匹</p></div><h5 class="sp-h">二、字源延伸：spec- ＝ 看</h5><div class="sp-scroll"><table class="sp-table fit"><thead><tr><th>單字</th><th>字源</th><th>搭配</th></tr></thead><tbody><tr><td class="strong en">perspective (n.)</td><td>per 穿透＋spec → 觀點</td><td class="en">gain a fresh perspective on</td></tr><tr><td class="strong en">inspect (v.)</td><td>in 向內＋spec → 檢查</td><td class="en">inspect the system for flaws</td></tr><tr><td class="strong en">retrospect (n.)</td><td>retro 向後＋spec → 回顧</td><td class="en">in retrospect（事後回想）</td></tr></tbody></table></div><p class="sp-more">其他 10 組語塊、scrib-／nov- 字源和 Theme 02–12 收錄於正式版</p>`,
+    },
+    {
+      tab: '精準字辨',
+      run: 'Theme 01 · 三、精準字辨（節錄）',
+      html: `<div class="sp-block"><div class="lab">Theme 01<small>精準字辨</small></div><div class="txt"><b>「取代」三兄弟・隱私三兄弟</b><span>語意、語氣和搭配一次比較</span></div></div><div class="sp-scroll"><table class="sp-table fit"><thead><tr><th>單字</th><th>語意</th><th>搭配與例句</th></tr></thead><tbody><tr><td class="strong en">replace</td><td>通用：新的接替舊的</td><td class="en">replace A with B</td></tr><tr><td class="strong en">substitute</td><td>暫時頂替（受詞順序相反）</td><td class="en">substitute B for A</td></tr><tr><td class="strong en">displace</td><td>負面：迫使原有的人失業或離開</td><td class="en">Automation may displace entry-level staff.</td></tr></tbody></table></div><div class="sp-scroll"><table class="sp-table fit"><thead><tr><th>單字</th><th>語意</th><th>搭配</th></tr></thead><tbody><tr><td class="strong en">privacy</td><td>私生活不受窺探的權利</td><td class="en">invade / safeguard one’s privacy</td></tr><tr><td class="strong en">confidentiality</td><td>工作上受託保密的義務</td><td class="en">breach of confidentiality</td></tr><tr><td class="strong en">anonymity</td><td>匿名，隱藏真實身分</td><td class="en">hide behind online anonymity</td></tr></tbody></table></div><div class="sp-note"><b>作文用法</b><p>寫「AI 會取代人力」用 replace／displace；寫「不能用聊天機器人取代老師」用 We can’t substitute chatbots for mentors.</p></div><p class="sp-more">作文句構、金句翻譯練習和全書解答收錄於正式版</p>`,
+    },
+  ],
+  'CS-EX-MA-G01': [
+    {
+      tab: '目錄',
+      run: 'CS-EX-MA-G01 · 全書目錄',
+      html: `<div class="sp-cover"><div class="sp-logo" data-logo></div><p class="sp-kicker">AMERICAN MATHEMATICS COMPETITIONS · AMC 8</p><h4 class="sp-book">AMC 8 美國數學競賽全攻略</h4><p class="sp-sub">賽制與時間分配・數論・代數・幾何・計數與機率・英文術語・壓軸題</p></div><h5 class="sp-h">八個模組</h5><div class="sp-scroll"><table class="sp-table fit"><thead><tr><th class="nw">模組</th><th>內容</th></tr></thead><tbody><tr><td class="strong nw">模組零</td><td>賽制與 40 分鐘時間分配</td></tr><tr><td class="strong nw">模組一</td><td>數論：整除、質因數、GCD／LCM、同餘、位值</td></tr><tr><td class="strong nw">模組二</td><td>代數：數列與級數、統計、五種應用題</td></tr><tr><td class="strong nw">模組三</td><td>幾何：三角形、面積模型、圓與扇形、立體</td></tr><tr><td class="strong nw">模組四</td><td>排列組合、邏輯推理與機率</td></tr><tr><td class="strong nw">模組五</td><td>60 個英文數學術語</td></tr><tr><td class="strong nw">模組六</td><td>第 21–25 題壓軸題解題示範</td></tr><tr><td class="strong nw">模組七</td><td>考前 20 點檢核</td></tr></tbody></table></div><div class="sp-note"><b>使用說明</b><p>AMC 8 題目全是英文；每個模組先整理觀念與公式，再用例題示範，模組五整理考卷上常見的英文術語。</p></div>`,
+    },
+    {
+      tab: '數論：整除判別',
+      run: '模組一 · 1.1 整除性判別（節錄）',
+      html: `<div class="sp-block"><div class="lab">模組一<small>Number Theory</small></div><div class="txt"><b>1.1 整除性判別速查</b><span>看末幾位、看數字和、看交錯和</span></div></div><div class="sp-scroll"><table class="sp-table fit"><thead><tr><th class="nw">除數</th><th>判別方法</th><th>例子</th></tr></thead><tbody><tr><td class="strong c nw">2／5</td><td>看個位數</td><td>7394 是 2 的倍數</td></tr><tr><td class="strong c nw">4／25</td><td>看末兩位</td><td>98376：76 = 4 × 19，所以 4 ∣ 98376</td></tr><tr><td class="strong c nw">8／125</td><td>看末三位</td><td>67104：104 = 8 × 13，所以 8 ∣ 67104</td></tr><tr><td class="strong c nw">3／9</td><td>看各位數字和</td><td>4635：4 + 6 + 3 + 5 = 18，所以 9 ∣ 4635</td></tr><tr><td class="strong c nw">11</td><td>奇數位和 − 偶數位和是 11 的倍數（含 0）</td><td>9185：(9 + 8) − (1 + 5) = 11</td></tr><tr><td class="strong c nw">7</td><td>去掉個位，減去個位的 2 倍</td><td>602：60 − 2 × 2 = 56 = 7 × 8</td></tr></tbody></table></div><div class="sp-formula"><b>階乘尾數 0 的個數</b><span style="font-family:inherit">n! 末尾 0 的個數 ＝ ⌊n／5⌋＋⌊n／25⌋＋⌊n／125⌋＋…　例：100! 有 20 + 4 = 24 個 0</span></div><p class="sp-more">質因數與因數個數公式、GCD／LCM、同餘和位值原理收錄於正式版</p>`,
+    },
+    {
+      tab: '壓軸題示範',
+      run: '模組六 · 6.1 數論綜合（節錄）',
+      html: `<div class="sp-block"><div class="lab">模組六<small>壓軸題</small></div><div class="txt"><b>6.1 階乘與完全平方數</b><span>中英對照題目＋步驟拆解</span></div></div><div class="sp-q"><div class="qh">例題</div><p class="qb"><span class="en">Let N = 15! = 1 × 2 × 3 × ⋯ × 15. What is the sum of the digits of the smallest positive integer m such that 15! × m is a perfect square?</span><span class="sp-opts en">(A) 6　(B) 8　(C) 10　(D) 12　(E) 14</span></p></div><div class="sp-points"><p><b>觀念：</b>完全平方數的質因數分解，每個指數都是偶數。只要找出 15! 裡指數是奇數的質因數，各補一個。</p><p><b>Step 1：</b>15 以內的質數：2、3、5、7、11、13。</p><p><b>Step 2：</b>指數 2：7 + 3 + 1 = 11（奇）；3：5 + 1 = 6（偶）；5：3（奇）；7：2（偶）；11、13：各 1（奇）。</p><p><b>Step 3：</b>m = 2 × 5 × 11 × 13 = 1430，數字和 1 + 4 + 3 + 0 = 8，答案 (B)。</p></div><div class="sp-note"><b>考場提醒</b><p>不要把 15! 乘開（1,307,674,368,000），只看質因數的指數。</p></div><p class="sp-more">幾何、立體與機率的壓軸題示範收錄於正式版</p>`,
+    },
+  ],
+  'CS-EX-FN-G01': [
+    {
+      tab: '目錄',
+      run: 'CS-EX-FN-G01 · 全書目錄',
+      html: `<div class="sp-cover"><div class="sp-logo" data-logo></div><p class="sp-kicker">FINANCIAL MARKETS &amp; PROFESSIONAL ETHICS</p><h4 class="sp-book">金融市場常識與職業道德</h4><p class="sp-sub">銀行、證券、期貨、保險、信託共同科目</p></div><h5 class="sp-h">目錄</h5><div class="sp-scroll"><table class="sp-table fit"><thead><tr><th class="nw">模組</th><th>內容</th></tr></thead><tbody><tr><td class="strong nw">模組零</td><td>考試規則與讀書時間分配</td></tr><tr><td class="strong nw">模組一</td><td>金融市場常識（上）：金融體系、貨幣市場、央行與銀行實務</td></tr><tr><td class="strong nw">模組二</td><td>金融市場常識（下）：股票、債券、衍生性商品、信託與保險</td></tr><tr><td class="strong nw">模組三</td><td>職業道德：七大構面與解題技巧</td></tr><tr><td class="strong nw">模組四</td><td>必考數字、天數與處分總表</td></tr><tr><td class="strong nw">模組五</td><td>12 種容易選錯的題型</td></tr><tr><td class="strong nw">模組六</td><td>模擬測驗 30 題＋詳解</td></tr><tr><td class="strong nw">模組七</td><td>考前檢核表與錯題筆記</td></tr></tbody></table></div><div class="sp-note"><b>使用說明</b><p>先讀模組一到三建立架構，模組四的數字總表考前反覆看；最後做模組六的模擬測驗，錯的題目記在模組七的錯題筆記。</p></div>`,
+    },
+    {
+      tab: '直接與間接金融',
+      run: '模組一 · 1.1 直接金融與間接金融',
+      html: `<div class="sp-block"><div class="lab">模組一<small>金融市場常識</small></div><div class="txt"><b>1.1 直接金融 vs. 間接金融</b><span>資金怎麼流、風險誰承擔</span></div></div><p>金融市場把資金從有多餘資金的人，帶到需要資金的人手上。依資金有沒有經過金融中介機構轉手，分成直接金融和間接金融。</p><div class="sp-scroll"><table class="sp-table fit"><thead><tr><th>比較</th><th>直接金融</th><th>間接金融</th></tr></thead><tbody><tr><td class="strong">運作方式</td><td>資金需求者發行有價證券，由投資人直接買進持有</td><td>資金先存進或交給金融機構，再由機構放款或投資</td></tr><tr><td class="strong">代表機構</td><td>證券商、票券金融公司、證券交易所</td><td>商業銀行、信用合作社、保險公司</td></tr><tr><td class="strong">主要工具</td><td>股票、公司債、公債、商業本票、國庫券</td><td>存款、放款、房屋貸款、保單</td></tr><tr><td class="strong">違約風險</td><td>投資人自己承擔</td><td>主要由金融機構承擔</td></tr></tbody></table></div><div class="sp-note"><b>判斷技巧</b><p>看「錢是不是直接換成發行人的證券」：買公司債、股票是直接金融；存款、貸款、買保單是間接金融。</p></div><p class="sp-more">貨幣市場工具、央行貨幣政策和銀行實務收錄於正式版</p>`,
+    },
+    {
+      tab: '模擬測驗',
+      run: '模組六 · 模擬測驗（節錄）',
+      html: `<div class="sp-block"><div class="lab">模組六<small>模擬測驗</small></div><div class="txt"><b>Part A　金融市場常識</b><span>節錄 3 題；全卷 30 題附逐題詳解</span></div></div><div class="sp-q"><div class="qh">01.</div><p class="qb"><span>下列何種金融行為屬於「直接金融」？</span><span class="sp-opts">(A) 民眾將現金存入商業銀行辦理定期存款<br>(B) 企業向商業銀行申請中長期貸款<br>(C) 投資人透過證券商買進上市公司發行的公司債<br>(D) 民眾向人壽保險公司投保並繳交保費</span></p></div><div class="sp-q"><div class="qh">03.</div><p class="qb"><span>國內通貨膨脹壓力嚴重，中央銀行要採取緊縮性貨幣政策，下列操作何者正確？</span><span class="sp-opts">(A) 公開市場買進政府債券<br>(B) 調降法定存款準備率<br>(C) 調降重貼現率<br>(D) 公開市場賣出債券並調高重貼現率</span></p></div><div class="sp-q"><div class="qh">04.</div><p class="qb"><span>新臺幣兌美元匯率由 32.0 元變為 30.0 元，下列敘述何者正確？</span><span class="sp-opts">(A) 新臺幣貶值，有利於出口商<br>(B) 新臺幣升值，有利於進口商與出國旅客<br>(C) 新臺幣貶值，有利於進口原物料<br>(D) 新臺幣升值，出口產品的美元報價變便宜</span></p></div><div class="sp-scroll"><table class="sp-table fit"><thead><tr><th class="nw">題號</th><th class="nw">答案</th><th>解析</th></tr></thead><tbody><tr><td class="strong c nw">01</td><td class="c nw">(C)</td><td>投資人直接持有公司債，資金沒有經過中介機構轉手。</td></tr><tr><td class="strong c nw">03</td><td class="c nw">(D)</td><td>賣出債券收回市場資金、調高重貼現率提高借款成本，都是緊縮。</td></tr><tr><td class="strong c nw">04</td><td class="c nw">(B)</td><td>1 美元換到的新臺幣變少，新臺幣升值；買美國貨、出國旅行變便宜。</td></tr></tbody></table></div><p class="sp-more">職業道德 15 題和全卷詳解收錄於正式版</p>`,
+    },
+  ],
+  'CS-UN-CS-G01': [
+    {
+      tab: '目錄',
+      run: 'CS-UN-CS-G01 · 目錄',
+      html: `<div class="sp-cover"><div class="sp-logo" data-logo></div><p class="sp-kicker">SYSTEM PROGRAMMING FOCUS · G01</p><h4 class="sp-book">系統程式專題｜SIC/XE 架構與組譯器核心</h4><p class="sp-sub">架構總覽・機制詳解・觀念辨析・手工組譯・逐題詳解</p></div><h5 class="sp-h">目錄</h5><div class="sp-scroll"><table class="sp-table fit"><thead><tr><th class="nw">單元</th><th>內容</th></tr></thead><tbody><tr><td class="strong nw">單元一</td><td>學前診斷</td></tr><tr><td class="strong nw">單元二</td><td>核心架構：SIC 與 SIC/XE、暫存器、指令格式、假指令</td></tr><tr><td class="strong nw">單元三</td><td>核心機制：兩階段組譯、位址計算、重定位與 M 紀錄、常值、目的程式</td></tr><tr><td class="strong nw">單元四</td><td>易混觀念：立即運算元、常值與變數、程式區塊與控制段</td></tr><tr><td class="strong nw">單元五</td><td>基礎演練：位址計算、觀念選擇、運算式與重定位判斷</td></tr><tr><td class="strong nw">單元六</td><td>進階演練：手工組譯與反向解碼、簡答與申論</td></tr><tr><td class="strong nw">單元七</td><td>綜合應用：完整程式組譯、符號表追蹤</td></tr><tr><td class="strong nw">單元八</td><td>答案速查與逐題詳解</td></tr></tbody></table></div><div class="sp-note"><b>使用說明</b><p>以 SIC／SIC/XE 為範本機器整理組譯器的觀念與計算。先做單元一的學前診斷，再讀單元二到四；位址、目的碼一律用十六進位。</p></div>`,
+    },
+    {
+      tab: '位址計算',
+      run: '單元三 · 位址計算順序與 12-bit 二補數',
+      html: `<div class="sp-block"><div class="lab">單元三<small>核心機制詳解</small></div><div class="txt"><b>二、SIC/XE 的位址計算順序</b><span>Pass 2 組譯 Format 3 指令時，已知目標位址 TA</span></div></div><div class="sp-points"><p><b>1. 先試 PC-relative：</b>disp = TA − (PC)，(PC) 是下一條指令的位址。−2048 ≤ disp ≤ 2047（−800～7FF）時設 b = 0、p = 1，負數寫成 12-bit 二補數。</p><p><b>2. 再試 Base-relative：</b>要先用 BASE 告訴組譯器 B 的內容。disp = TA − (B)，0 ≤ disp ≤ 4095（000～FFF）時設 b = 1、p = 0。</p><p><b>3. 都不行：</b>組譯器回報錯誤，在指令前加「+」改用 Format 4（20-bit 位址）。</p></div><div class="sp-note"><b>負的位移量換成 12-bit 二補數（不用借位）</b><p>用 FFF 減去 |disp|，再加 1。</p><p>例：0006 − 001A = −014，FFF − 014 = FEB，加 1 得 FEC。</p></div><div class="sp-scroll"><table class="sp-table fit"><thead><tr><th>類型</th><th>指令</th><th>推導</th><th>目的碼</th></tr></thead><tbody><tr><td class="strong">PC 正向</td><td class="en">STL RETADR</td><td>14 + 3 = 17；xbpe = 2；0030 − 0003 = 02D</td><td class="en">17202D</td></tr><tr><td class="strong">PC 負向</td><td class="en">J CLOOP</td><td>3C + 3 = 3F；xbpe = 2；0006 − 001A → FEC</td><td class="en">3F2FEC</td></tr></tbody></table></div><p class="sp-more">其餘五類指令、重定位與 M 紀錄收錄於正式版</p>`,
+    },
+    {
+      tab: '學前診斷',
+      run: '單元一 · 學前診斷與詳解（節錄）',
+      html: `<div class="sp-block"><div class="lab">單元一<small>學前診斷</small></div><div class="txt"><b>選擇題</b><span>節錄 3 題；詳解在單元八</span></div></div><div class="sp-q"><div class="qh">1.</div><p class="qb"><span>Pass 1 遇到「BUFFER RESB 4096」（4096 為十進位）時，LOCCTR 應增加多少（十六進位）？</span><span class="sp-opts">(A) 0100　(B) 1000　(C) 3000　(D) 4096</span></p></div><div class="sp-q"><div class="qh">2.</div><p class="qb"><span>SIC/XE 硬體解碼 Format 3 指令時，依據哪一組旗標切換為標準 SIC 相容模式？</span><span class="sp-opts">(A) n = 0, i = 0　(B) n = 1, i = 1　(C) b = 0, p = 0　(D) x = 1, e = 0</span></p></div><div class="sp-q"><div class="qh">3.</div><p class="qb"><span>Format 3 採 PC-relative 時，12-bit 位移量可以表示的十進位範圍為何？</span><span class="sp-opts">(A) 0 至 4095　(B) −4096 至 4095　(C) −2048 至 2047　(D) −1024 至 1023</span></p></div><div class="sp-scroll"><table class="sp-table fit"><thead><tr><th class="nw">題號</th><th class="nw">答案</th><th>解析</th></tr></thead><tbody><tr><td class="strong c nw">1</td><td class="c nw">(B)</td><td>十進位 4096 = 16³，十六進位是 1000；(D) 把十進位直接當十六進位。</td></tr><tr><td class="strong c nw">2</td><td class="c nw">(A)</td><td>SIC 的動作碼最後兩位是 00，落在 n、i；n = i = 0 時照 SIC 方式取 15-bit 位址。</td></tr><tr><td class="strong c nw">3</td><td class="c nw">(C)</td><td>有號二補數，−2¹¹ 至 2¹¹ − 1；(A) 是 Base-relative 的範圍。</td></tr></tbody></table></div><p class="sp-more">其餘題目與完整詳解收錄於正式版</p>`,
+    },
+  ],
+  'CS-UN-MA-G01': [
+    {
+      tab: '目錄',
+      run: 'CS-UN-MA-G01 · 目錄',
+      html: `<div class="sp-cover"><div class="sp-logo" data-logo></div><p class="sp-kicker">LINEAR ALGEBRA FOCUS · G01</p><h4 class="sp-book">線性代數專題｜矩陣、子空間、特徵值與分解核心</h4><p class="sp-sub">架構總覽・機制詳解・觀念辨析・分解計算・逐題詳解</p></div><h5 class="sp-h">目錄</h5><div class="sp-scroll"><table class="sp-table fit"><thead><tr><th class="nw">單元</th><th>內容</th></tr></thead><tbody><tr><td class="strong nw">單元一</td><td>學前診斷</td></tr><tr><td class="strong nw">單元二</td><td>核心架構與公式總覽：矩陣乘法四視角、可逆等價條件、行列式、四大子空間</td></tr><tr><td class="strong nw">單元三</td><td>核心機制詳解：LU、四大子空間與通解、相似矩陣、QR 與最小平方、對角化、譜分解、SVD</td></tr><tr><td class="strong nw">單元四</td><td>易混觀念：列運算與子空間、三種分解比較、常見錯誤</td></tr><tr><td class="strong nw">單元五</td><td>基礎演練：計算填空、觀念單選、是非與反例</td></tr><tr><td class="strong nw">單元六</td><td>進階演練：分解計算與定理證明</td></tr><tr><td class="strong nw">單元七</td><td>綜合應用題組</td></tr><tr><td class="strong nw">單元八</td><td>答案速查與逐題詳解</td></tr></tbody></table></div><div class="sp-note"><b>使用說明</b><p>先做單元一並對照單元八的詳解，再讀單元二到四；單元五到七由計算填空進到分解計算、證明和綜合題組。</p></div>`,
+    },
+    {
+      tab: '四大子空間',
+      run: '單元二 · 四大基本子空間總表',
+      html: `<div class="sp-block"><div class="lab">單元二<small>核心架構</small></div><div class="txt"><b>四大基本子空間</b><span>設 A 為 m × n 矩陣，rank(A) = r</span></div></div><div class="sp-scroll"><table class="sp-table fit"><thead><tr><th>子空間</th><th>在哪裡</th><th>維度</th><th>正交補</th></tr></thead><tbody><tr><td class="strong">行空間 C(A)</td><td class="c">ℝᵐ</td><td class="c">r</td><td>左零空間 N(Aᵀ)</td></tr><tr><td class="strong">零空間 N(A)</td><td class="c">ℝⁿ</td><td class="c">n − r</td><td>列空間 C(Aᵀ)</td></tr><tr><td class="strong">列空間 C(Aᵀ)</td><td class="c">ℝⁿ</td><td class="c">r</td><td>零空間 N(A)</td></tr><tr><td class="strong">左零空間 N(Aᵀ)</td><td class="c">ℝᵐ</td><td class="c">m − r</td><td>行空間 C(A)</td></tr></tbody></table></div><div class="sp-formula"><b>秩－零度定理</b><span style="font-family:inherit">dim C(Aᵀ) + dim N(A) = n　；　dim C(A) + dim N(Aᵀ) = m</span></div><div class="sp-points"><p>1. Ax = b 有解 ⇔ b ∈ C(A)，也就是 b 和 N(Aᵀ) 裡每個向量都正交。</p><p>2. 列運算不改變零空間 N(A) 和列空間 C(Aᵀ)，但會改變行空間 C(A)；基底要回到「原矩陣 A」取軸元所在的行。</p><p>3. 通解 x = xₚ + xₙ：xₚ 是任一特解，xₙ ∈ N(A)。</p></div><p class="sp-more">LU、QR、對角化與 SVD 的完整手算範例收錄於正式版</p>`,
+    },
+    {
+      tab: '觀念單選',
+      run: '單元五 · Part B 觀念單選題（節錄）',
+      html: `<div class="sp-block"><div class="lab">單元五<small>基礎演練</small></div><div class="txt"><b>Part B　觀念單選題</b><span>節錄 3 題；逐題推導在單元八</span></div></div><div class="sp-q"><div class="qh">1.</div><p class="qb"><span>A 為 m × n 實矩陣，且 Ax = b 對「每一個」b ∈ ℝᵐ 都至少有一個解。下列何者必定成立？</span><span class="sp-opts">(A) rank(A) = n 且 m ≥ n<br>(B) rank(A) = m 且 m ≤ n<br>(C) A 必為可逆方陣<br>(D) Ax = 0 只有零解</span></p></div><div class="sp-q"><div class="qh">2.</div><p class="qb"><span>A 經一連串基本列運算化為列簡化梯形矩陣 R。下列何者必定相等？</span><span class="sp-opts">(A) C(A) = C(R)<br>(B) N(Aᵀ) = N(Rᵀ)<br>(C) N(A) = N(R) 且 C(Aᵀ) = C(Rᵀ)<br>(D) 四個子空間全部不變</span></p></div><div class="sp-q"><div class="qh">3.</div><p class="qb"><span>A 為 n × n 矩陣且 A² = A（冪等矩陣），A 所有可能的特徵值構成的集合為何？</span><span class="sp-opts">(A) {0, 1}　(B) {−1, 1}　(C) {0, −1}　(D) {0, 2}</span></p></div><div class="sp-scroll"><table class="sp-table fit"><thead><tr><th class="nw">題號</th><th class="nw">答案</th><th>解析</th></tr></thead><tbody><tr><td class="strong c nw">1</td><td class="c nw">(B)</td><td>C(A) = ℝᵐ，列滿秩 rank(A) = m；又 rank ≤ n，所以 m ≤ n。</td></tr><tr><td class="strong c nw">2</td><td class="c nw">(C)</td><td>基本列運算是可逆的列組合，列空間與零空間不變，行空間會變。</td></tr><tr><td class="strong c nw">3</td><td class="c nw">(A)</td><td>Av = λv ⇒ A²v = λ²v；A² = A 得 (λ² − λ)v = 0，λ = 0 或 1。</td></tr></tbody></table></div><p class="sp-more">計算填空、是非反例、證明和綜合題組收錄於正式版</p>`,
+    },
+  ],
+  'CS-EL-CS-G01': [
+    {
+      tab: '目錄',
+      run: 'CS-EL-CS-G01 · 目錄',
+      html: `<div class="sp-cover"><div class="sp-logo" data-logo></div><p class="sp-kicker">COMPUTER SCIENCE FOR KIDS · G01</p><h4 class="sp-book">小學生也能學的資工</h4><p class="sp-sub">從生活例子認識大學資工系在學什麼・全彩電子版</p></div><h5 class="sp-h">目錄</h5><div class="sp-scroll"><table class="sp-table fit"><thead><tr><th class="nw">單元</th><th>主題</th><th>對應大學資工課</th></tr></thead><tbody><tr><td class="strong nw">單元一</td><td>打開電腦，裡面有什麼</td><td>計算機概論與硬體</td></tr><tr><td class="strong nw">單元二</td><td>只用 0 和 1，怎麼裝下全世界</td><td>數位邏輯與資料表示</td></tr><tr><td class="strong nw">單元三</td><td>東西怎麼放，才好找好拿</td><td>資料結構</td></tr><tr><td class="strong nw">單元四</td><td>怎麼找最快，怎麼排最快</td><td>演算法</td></tr><tr><td class="strong nw">單元五</td><td>訊息怎麼穿過半個地球</td><td>計算機網路</td></tr><tr><td class="strong nw">單元六</td><td>電腦怎麼藏秘密，怎麼認出貓咪</td><td>資訊安全與人工智慧</td></tr><tr><td class="strong nw">單元七</td><td>綜合挑戰關卡</td><td>跨單元運算思維</td></tr><tr><td class="strong nw">單元八</td><td>參考解答與在家小活動</td><td></td></tr></tbody></table></div><div class="sp-note"><b>使用說明</b><p>每個單元先讀生活例子和圖解，再做「動動腦」小任務；不用會寫程式，用紙筆和推理就能完成。適合國小中高年級，也適合親子一起讀。</p></div>`,
+    },
+    {
+      tab: '打開電腦',
+      run: '單元一 · 打開電腦，裡面有什麼',
+      html: `<div class="sp-block"><div class="lab">單元一<small>計算機概論</small></div><div class="txt"><b>用「寫功課」看懂電腦裡的三位主角</b><span>對應大學資工課：計算機概論與硬體</span></div></div><div class="sp-scroll"><table class="sp-table fit"><thead><tr><th>零件</th><th>房間裡的比喻</th><th>速度</th><th>關機以後還在嗎？</th></tr></thead><tbody><tr><td class="strong">CPU</td><td>正在寫功課的你</td><td>非常快</td><td>不在</td></tr><tr><td class="strong">記憶體（RAM）</td><td>眼前的書桌</td><td>很快</td><td>不在（會清空）</td></tr><tr><td class="strong">硬碟（SSD／HDD）</td><td>背後的大書櫃</td><td>比較慢</td><td>還在</td></tr></tbody></table></div><div class="sp-points"><p>1. <b>輸入：</b>用鍵盤、滑鼠或觸控告訴電腦要做什麼。</p><p>2. <b>搬到書桌：</b>電腦從書櫃（硬碟）拿出軟體，攤在書桌（記憶體）上。</p><p>3. <b>動腦處理：</b>CPU 一步一步計算。</p><p>4. <b>輸出和存檔：</b>結果顯示在螢幕上；按下存檔，作品才收回書櫃。</p></div><div class="sp-note"><b>生活小知識</b><p>手機規格寫「8GB＋256GB」時，8GB 通常是記憶體（書桌），256GB 是儲存空間（書櫃）。</p></div><p class="sp-more">正式版是全彩，每個單元都有圖解和動動腦小任務</p>`,
+    },
+    {
+      tab: '挑戰與解答',
+      run: '單元七 · 綜合挑戰關卡（節錄）',
+      html: `<div class="sp-block"><div class="lab">單元七<small>綜合挑戰</small></div><div class="txt"><b>Part A 情境選擇・Part B 不插電挑戰</b><span>節錄；參考解答在單元八</span></div></div><div class="sp-q"><div class="qh">1.</div><p class="qb"><span>用四張點數卡（從左到右是 8、4、2、1 點）表示數字，四張全部翻開（1111）代表十進位的多少？</span><span class="sp-opts">(A) 10　(B) 12　(C) 15　(D) 16</span></p></div><div class="sp-q"><div class="qh">2.</div><p class="qb"><span>圖書館規定：「先抽號碼牌的人先辦理，後抽的人往後排。」這個規則像哪一種資料結構？</span><span class="sp-opts">(A) 二進位　(B) 決策樹　(C) 堆疊（Stack）　(D) 佇列（Queue）</span></p></div><div class="sp-q"><div class="qh">挑戰</div><p class="qb"><span>小宇寄來兩個順序亂掉、又用「往後移 3 格」加密的封包：［2/2：FDW］［1/2：ELJ］。先照編號排好，再往回推 3 格，是哪兩個英文單字？</span></p></div><div class="sp-scroll"><table class="sp-table fit"><thead><tr><th class="nw">題號</th><th class="nw">答案</th><th>解析</th></tr></thead><tbody><tr><td class="strong c nw">1</td><td class="c nw">(C)</td><td>8 + 4 + 2 + 1 = 15。</td></tr><tr><td class="strong c nw">2</td><td class="c nw">(D)</td><td>先來的先處理（先進先出），就是佇列。</td></tr><tr><td class="strong c nw">挑戰</td><td class="c nw">BIG CAT</td><td>排成 ELJ、FDW；往回推 3 格是 BIG、CAT。</td></tr></tbody></table></div><p class="sp-more">其他挑戰題和在家小活動收錄於正式版</p>`,
+    },
+  ],
+  'CS-JP-T01': [
+    {
+      tab: '目錄',
+      run: 'CS-JP-T01 · 目錄',
+      html: `<div class="sp-cover"><div class="sp-logo" data-logo></div><p class="sp-kicker">TRAVEL JAPANESE · T01</p><h4 class="sp-book">旅遊日語實戰專題</h4><p class="sp-sub">自由行六大情境：機場交通・餐廳・飯店・購物退稅・景點・緊急求助</p></div><h5 class="sp-h">目錄</h5><div class="sp-scroll"><table class="sp-table fit"><thead><tr><th class="nw">單元</th><th>內容</th></tr></thead><tbody><tr><td class="strong nw">單元一</td><td>學前診斷</td></tr><tr><td class="strong nw">單元二</td><td>核心句型總覽：萬用句型、數字與量詞、緩衝語</td></tr><tr><td class="strong nw">單元三</td><td>情境用法詳解：機場交通、餐廳、飯店、購物退稅、景點、緊急求助</td></tr><tr><td class="strong nw">單元四</td><td>易混用法辨析：「大丈夫です」「いいです」與常見錯誤</td></tr><tr><td class="strong nw">單元五</td><td>基礎演練：填空、情境單選、招牌標示辨識</td></tr><tr><td class="strong nw">單元六</td><td>進階演練：禮貌改寫、中譯日</td></tr><tr><td class="strong nw">單元七</td><td>綜合應用：對話克漏字、店家公告閱讀</td></tr><tr><td class="strong nw">單元八</td><td>答案速查與逐題詳解</td></tr></tbody></table></div><div class="sp-note"><b>讀音</b><p>日語漢字上方的小字是平假名讀音；例句表另附羅馬拼音。適合日語零基礎到 N5／N4 程度、計畫到日本自由行的人。</p></div>`,
+    },
+    {
+      tab: '萬用句型',
+      run: '單元二 · 旅遊萬用句型（節錄）',
+      html: `<div class="sp-block"><div class="lab">單元二<small>核心句型</small></div><div class="txt"><b>一、旅遊萬用句型骨架</b><span>先學骨架，再把名詞、動詞換掉</span></div></div><div class="sp-scroll"><table class="sp-table fit"><thead><tr><th>功能</th><th>句型</th><th>例句</th></tr></thead><tbody><tr><td class="strong">問在哪裡</td><td>（名詞）はどこですか。</td><td>トイレはどこですか。（廁所在哪裡？）</td></tr><tr><td class="strong">請給我</td><td>（名詞）をください。</td><td><ruby>水<rt>みず</rt></ruby>をください。（請給我水。）</td></tr><tr><td class="strong">麻煩辦理</td><td>（名詞）をお<ruby>願<rt>ねが</rt></ruby>いします。</td><td>チェックインをお<ruby>願<rt>ねが</rt></ruby>いします。</td></tr><tr><td class="strong">可以…嗎</td><td>（て形）もいいですか。</td><td><ruby>写真<rt>しゃしん</rt></ruby>を<ruby>撮<rt>と</rt></ruby>ってもいいですか。</td></tr><tr><td class="strong">能麻煩您…嗎</td><td>（て形）いただけますか。</td><td>もう<ruby>一度<rt>いちど</rt></ruby><ruby>言<rt>い</rt></ruby>っていただけますか。</td></tr><tr><td class="strong">有…嗎</td><td>（名詞）はありますか。</td><td><ruby>英語<rt>えいご</rt></ruby>のメニューはありますか。</td></tr><tr><td class="strong">可以用…嗎</td><td>（名詞）は<ruby>使<rt>つか</rt></ruby>えますか。</td><td>クレジットカードは<ruby>使<rt>つか</rt></ruby>えますか。</td></tr></tbody></table></div><div class="sp-note"><b>小提醒</b><p>「（て形）いただけますか」比「（て形）ください」更客氣，請陌生人幫忙時優先用。</p></div><p class="sp-more">數字與量詞速查、六大情境的完整對話收錄於正式版</p>`,
+    },
+    {
+      tab: '學前診斷',
+      run: '單元一 · 學前診斷（節錄）',
+      html: `<div class="sp-block"><div class="lab">單元一<small>學前診斷</small></div><div class="txt"><b>情境選擇題</b><span>節錄 4 題；逐題詳解在單元八</span></div></div><div class="sp-q"><div class="qh">1.</div><p class="qb"><span>便利商店店員問「レジ<ruby>袋<rt>ぶくろ</rt></ruby>はご<ruby>利用<rt>りよう</rt></ruby>ですか」，你自備購物袋、不需要。哪一句回應最自然？</span><span class="sp-opts">(A) はい、お<ruby>願<rt>ねが</rt></ruby>いします。<br>(B) もう<ruby>一<rt>ひと</rt></ruby>つください。<br>(C) いいえ、<ruby>大丈夫<rt>だいじょうぶ</rt></ruby>です。<br>(D) こちらで<ruby>食<rt>た</rt></ruby>べます。</span></p></div><div class="sp-q"><div class="qh">2.</div><p class="qb"><span>兩個人走進拉麵店，店員問「<ruby>何名様<rt>なんめいさま</rt></ruby>ですか」。哪一種回答正確？</span><span class="sp-opts">(A) <ruby>二人<rt>ふたり</rt></ruby>です。　(B) <ruby>二枚<rt>にまい</rt></ruby>です。　(C) <ruby>二個<rt>にこ</rt></ruby>です。　(D) <ruby>二本<rt>にほん</rt></ruby>です。</span></p></div><div class="sp-q"><div class="qh">4.</div><p class="qb"><span>還沒到入住時間，想請櫃檯寄放行李：「チェックインの<ruby>前<rt>まえ</rt></ruby>に、<ruby>荷物<rt>にもつ</rt></ruby>を（　）いただけますか。」</span><span class="sp-opts">(A) <ruby>受<rt>う</rt></ruby>け<ruby>取<rt>と</rt></ruby>って　(B) <ruby>預<rt>あず</rt></ruby>かって　(C) <ruby>払<rt>はら</rt></ruby>って　(D) <ruby>忘<rt>わす</rt></ruby>れて</span></p></div><div class="sp-scroll"><table class="sp-table fit"><thead><tr><th class="nw">題號</th><th class="nw">答案</th><th>解析</th></tr></thead><tbody><tr><td class="strong c nw">1</td><td class="c nw">(C)</td><td>「いいえ、大丈夫です」是「不用了，謝謝」；(A) 會變成要袋子。</td></tr><tr><td class="strong c nw">2</td><td class="c nw">(A)</td><td>算人數用「人」：一人（ひとり）、二人（ふたり）。</td></tr><tr><td class="strong c nw">4</td><td class="c nw">(B)</td><td>預かる＝代為保管；荷物を預かっていただけますか＝可以幫我寄放行李嗎？</td></tr></tbody></table></div><p class="sp-more">全書 8 個單元的題目與詳解收錄於正式版</p>`,
     },
   ],
 };
