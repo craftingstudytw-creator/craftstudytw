@@ -84,6 +84,7 @@ const SITE_CONFIG = {
      ebookUrl      電子檔在 Portaly 的商品頁連結（選填；留空就用 Portaly 電子檔館首頁）
      preview       true = 開放「免費試閱」（試閱內容在檔案下方 SAMPLE_PAGES）
      cover         書封模擬圖：en 英文副標、lines 書封上的書名、band 書腰文字、motif 底紋
+                   img（選填）真正的書封圖，填了就用這張，例：'b/cs-el-cs-g01/cover.webp'
      （系列才有）volumes  每一冊一行：[冊號, 主題, 關鍵字, 適用年級, 分類, 這一冊講什麼]；冊數、冊號範圍會自動算
      （系列才有）priceRange  還沒定價時的預計價格範圍 [最低, 最高]，顯示「預計每冊 NT$ 50～100」；定價後改填 price（每冊）
    ───────────────────────────────────────────────────────────────────── */
@@ -186,12 +187,12 @@ const PRODUCTS = [
     title: '小學生也能學的資工',
     category: 'EL', stageLabel: '國小課外', subject: '資訊',
     format: 'pdf', status: '即將上架', spec: 'PDF 電子檔・全彩',
-    points: '用寫功課、點數卡、排隊和掛鎖盒子這些生活例子，認識電腦硬體、二進位、資料結構、演算法、網路、資訊安全和 AI。每個單元都有動動腦小任務，不用會寫程式。',
+    points: '用寫功課、點數卡、排隊和掛鎖盒子這些生活例子，認識電腦硬體、二進位、資料結構、演算法、網路、資訊安全和 AI。每個單元都有手繪圖解和「動手玩一玩」小任務，不用會寫程式。',
     facts: [['適用', '國小中高年級・親子共讀'], ['內容', '6 個主題＋綜合挑戰'], ['規格', 'PDF 電子檔・全彩・26 頁']],
     priceOriginal: null, price: 149,
-    buy: 'portaly', buyUrl: '',
+    buy: 'shopee', buyUrl: '',
     preview: true,
-    cover: { en: 'Computer Science for Kids', lines: ['小學生也能學的', '資工'], band: '全彩・不插電運算思維', motif: 'dots' },
+    cover: { en: 'Computer Science for Kids', lines: ['小學生也能學的', '資工'], band: '全彩・不插電運算思維', motif: 'dots', img: 'b/cs-el-cs-g01/cover.webp' },
   },
   {
     show: true,
@@ -230,7 +231,7 @@ const PRODUCTS = [
     points: 'SIC 與 SIC/XE 架構、指令格式、兩階段組譯、PC／Base 位移量手算、重定位與 M 紀錄、常值與目的程式。從觀念題、單行組譯一路練到完整程式組譯，附逐題詳解。',
     facts: [['適用', '大學資工「系統程式」・期中期末'], ['內容', '8 個單元・SIC/XE・組譯器'], ['規格', 'PDF 電子檔・A4・43 頁']],
     priceOriginal: null, price: 199,
-    buy: 'portaly', buyUrl: '',
+    buy: 'shopee', buyUrl: '',
     preview: true,
     cover: { en: 'System Programming', lines: ['系統程式專題', 'SIC/XE 與組譯器'], band: '大學專題・電子檔', motif: 'dots' },
   },
@@ -256,9 +257,9 @@ const PRODUCTS = [
     points: '機場交通、餐廳、飯店、購物退稅、景點和緊急求助六個情境的萬用句型，漢字都標讀音、例句附羅馬拼音。另有易誤會說法辨析、招牌標示和 2026 年 11 月起的退稅新制說明。',
     facts: [['適用', '日語零基礎～N5／N4・日本自由行'], ['內容', '6 個旅遊情境・8 個單元'], ['規格', 'PDF 電子檔・A4・39 頁']],
     priceOriginal: null, price: 149,
-    buy: 'portaly', buyUrl: '',
+    buy: 'shopee', buyUrl: '',
     preview: true,
-    cover: { en: 'Travel Japanese', lines: ['旅遊日語', '實戰專題'], band: '自由行六大情境', motif: 'lines' },
+    cover: { en: 'Travel Japanese', lines: ['旅遊日語', '實戰專題'], band: '自由行六大情境', motif: 'lines', img: 'b/cs-jp-t01/cover.webp' },
   },
   {
     show: true,

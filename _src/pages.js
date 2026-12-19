@@ -601,18 +601,24 @@ const SAMPLE_PAGES = {
   'CS-EL-CS-G01': [
     {
       tab: '目錄',
-      run: 'CS-EL-CS-G01 · 目錄',
-      html: `<div class="sp-cover"><div class="sp-logo" data-logo></div><p class="sp-kicker">COMPUTER SCIENCE FOR KIDS · G01</p><h4 class="sp-book">小學生也能學的資工</h4><p class="sp-sub">從生活例子認識大學資工系在學什麼・全彩電子版</p></div><h5 class="sp-h">目錄</h5><div class="sp-scroll"><table class="sp-table fit"><thead><tr><th class="nw">單元</th><th>主題</th><th>對應大學資工課</th></tr></thead><tbody><tr><td class="strong nw">單元一</td><td>打開電腦，裡面有什麼</td><td>計算機概論與硬體</td></tr><tr><td class="strong nw">單元二</td><td>只用 0 和 1，怎麼裝下全世界</td><td>數位邏輯與資料表示</td></tr><tr><td class="strong nw">單元三</td><td>東西怎麼放，才好找好拿</td><td>資料結構</td></tr><tr><td class="strong nw">單元四</td><td>怎麼找最快，怎麼排最快</td><td>演算法</td></tr><tr><td class="strong nw">單元五</td><td>訊息怎麼穿過半個地球</td><td>計算機網路</td></tr><tr><td class="strong nw">單元六</td><td>電腦怎麼藏秘密，怎麼認出貓咪</td><td>資訊安全與人工智慧</td></tr><tr><td class="strong nw">單元七</td><td>綜合挑戰關卡</td><td>跨單元運算思維</td></tr><tr><td class="strong nw">單元八</td><td>參考解答與在家小活動</td><td></td></tr></tbody></table></div><div class="sp-note"><b>使用說明</b><p>每個單元先讀生活例子和圖解，再做「動動腦」小任務；不用會寫程式，用紙筆和推理就能完成。適合國小中高年級，也適合親子一起讀。</p></div>`,
+      run: '目錄・給家長與老師',
+      img: '/b/cs-el-cs-g01/p1.webp',
+      alt: '目錄頁：八個單元的名稱和頁碼，以及給家長與老師的說明',
+      html: `<img class="sp-pageimg" src="/b/cs-el-cs-g01/p1.webp" alt="目錄頁：八個單元的名稱和頁碼，以及給家長與老師的說明" width="1040" height="1471" />`,
     },
     {
       tab: '打開電腦',
       run: '單元一 · 打開電腦，裡面有什麼',
-      html: `<div class="sp-block"><div class="lab">單元一<small>計算機概論</small></div><div class="txt"><b>用「寫功課」看懂電腦裡的三位主角</b><span>對應大學資工課：計算機概論與硬體</span></div></div><div class="sp-scroll"><table class="sp-table fit"><thead><tr><th>零件</th><th>房間裡的比喻</th><th>速度</th><th>關機以後還在嗎？</th></tr></thead><tbody><tr><td class="strong">CPU</td><td>正在寫功課的你</td><td>非常快</td><td>不在</td></tr><tr><td class="strong">記憶體（RAM）</td><td>眼前的書桌</td><td>很快</td><td>不在（會清空）</td></tr><tr><td class="strong">硬碟（SSD／HDD）</td><td>背後的大書櫃</td><td>比較慢</td><td>還在</td></tr></tbody></table></div><div class="sp-points"><p>1. <b>輸入：</b>用鍵盤、滑鼠或觸控告訴電腦要做什麼。</p><p>2. <b>搬到書桌：</b>電腦從書櫃（硬碟）拿出軟體，攤在書桌（記憶體）上。</p><p>3. <b>動腦處理：</b>CPU 一步一步計算。</p><p>4. <b>輸出和存檔：</b>結果顯示在螢幕上；按下存檔，作品才收回書櫃。</p></div><div class="sp-note"><b>生活小知識</b><p>手機規格寫「8GB＋256GB」時，8GB 通常是記憶體（書桌），256GB 是儲存空間（書櫃）。</p></div><p class="sp-more">正式版是全彩，每個單元都有圖解和動動腦小任務</p>`,
+      img: '/b/cs-el-cs-g01/p2.webp',
+      alt: '單元一：用寫功課比喻 CPU、記憶體和硬碟。CPU 是正在寫功課的你，記憶體是眼前的書桌，硬碟是背後的大書櫃',
+      html: `<img class="sp-pageimg" src="/b/cs-el-cs-g01/p2.webp" alt="單元一：用寫功課比喻 CPU、記憶體和硬碟。CPU 是正在寫功課的你，記憶體是眼前的書桌，硬碟是背後的大書櫃" width="1040" height="1471" />`,
     },
     {
-      tab: '挑戰與解答',
-      run: '單元七 · 綜合挑戰關卡（節錄）',
-      html: `<div class="sp-block"><div class="lab">單元七<small>綜合挑戰</small></div><div class="txt"><b>Part A 情境選擇・Part B 不插電挑戰</b><span>節錄；參考解答在單元八</span></div></div><div class="sp-q"><div class="qh">1.</div><p class="qb"><span>用四張點數卡（從左到右是 8、4、2、1 點）表示數字，四張全部翻開（1111）代表十進位的多少？</span><span class="sp-opts">(A) 10　(B) 12　(C) 15　(D) 16</span></p></div><div class="sp-q"><div class="qh">2.</div><p class="qb"><span>圖書館規定：「先抽號碼牌的人先辦理，後抽的人往後排。」這個規則像哪一種資料結構？</span><span class="sp-opts">(A) 二進位　(B) 決策樹　(C) 堆疊（Stack）　(D) 佇列（Queue）</span></p></div><div class="sp-q"><div class="qh">挑戰</div><p class="qb"><span>小宇寄來兩個順序亂掉、又用「往後移 3 格」加密的封包：［2/2：FDW］［1/2：ELJ］。先照編號排好，再往回推 3 格，是哪兩個英文單字？</span></p></div><div class="sp-scroll"><table class="sp-table fit"><thead><tr><th class="nw">題號</th><th class="nw">答案</th><th>解析</th></tr></thead><tbody><tr><td class="strong c nw">1</td><td class="c nw">(C)</td><td>8 + 4 + 2 + 1 = 15。</td></tr><tr><td class="strong c nw">2</td><td class="c nw">(D)</td><td>先來的先處理（先進先出），就是佇列。</td></tr><tr><td class="strong c nw">挑戰</td><td class="c nw">BIG CAT</td><td>排成 ELJ、FDW；往回推 3 格是 BIG、CAT。</td></tr></tbody></table></div><p class="sp-more">其他挑戰題和在家小活動收錄於正式版</p>`,
+      tab: '堆疊和佇列',
+      run: '單元三 · 堆疊和佇列',
+      img: '/b/cs-el-cs-g01/p3.webp',
+      alt: '單元三：疊盤子是堆疊，後進先出；貓咪排隊是佇列，先進先出。下面有比較表和三題動手玩一玩',
+      html: `<img class="sp-pageimg" src="/b/cs-el-cs-g01/p3.webp" alt="單元三：疊盤子是堆疊，後進先出；貓咪排隊是佇列，先進先出。下面有比較表和三題動手玩一玩" width="1040" height="1471" />`,
     },
   ],
   'CS-JP-T01': [

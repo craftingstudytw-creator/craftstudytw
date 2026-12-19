@@ -468,6 +468,8 @@
     var segs = (p.sku || '').split('-');
     var stage = segs.length >= 3 ? segs[1] + ' · ' + segs[2] : '';
     var series = isSeries(p);
+    // 有真正的書封圖（cover.img）就直接用圖
+    if (c.img) return '<div class="mini-book has-img" aria-hidden="true"><img src="/' + esc(c.img) + '" alt="" width="744" height="1052" loading="lazy" decoding="async" draggable="false" /></div>';
     // 系列：書腰沒寫就自動寫「G01–G28・一冊一個文法點」，書號寫整套的範圍；後面疊兩本書的邊（看得出是一套）
     if (series && !c.band) c = Object.assign({}, c, { band: volRange(p) + '・一冊一個文法點' });
     return '<div class="mini-book motif-' + esc(c.motif || 'lines') + (series ? ' is-series' : '') + '" aria-hidden="true">' +
@@ -3884,6 +3886,8 @@
     // ── 內容 ──
     function specOf(p) { var r = (p.facts || []).filter(function (x) { return x[0] === '規格'; })[0]; return r ? r[1] : (p.spec || ''); }
     function sheetHTML(pg, no) {
+      // 整頁圖片的試閱頁（pg.img）：直接放滿整頁
+      if (pg.img) return '<div class="ob-sheet is-img"><img src="' + esc(pg.img) + '" alt="' + esc(pg.alt || pg.run || '') + '" width="1040" height="1471" decoding="async" draggable="false" /></div>';
       return '<div class="ob-sheet"><div class="obs-run"><b>琢學堂｜CraftStudy</b><span>' + esc(pg.run || '') + '</span></div>' +
         '<div class="obs-body">' + (pg.html || '') + '</div><div class="obs-foot"><span>CRAFTSTUDY</span><span>' + pad2(no) + '</span></div></div>';
     }

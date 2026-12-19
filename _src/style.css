@@ -3309,3 +3309,9 @@ html:not(.is-presale) [data-sale="pre"], .is-presale [data-sale="on"] { display:
 .calc-old { color: var(--muted); }
 /* 兩顆按鈕（買紙本／買電子檔）：左右留白收一點，窄手機、平板也是一行字 */
 .card-actions.two .btn { padding-left: .75em; padding-right: .75em; white-space: nowrap; }
+
+
+/* ---------- v54：真正的書封圖、整頁圖片的試閱頁 ---------- */
+.mini-book.has-img > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.ob-sheet.is-img > img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.sp-pageimg { display: block; width: 100%; height: auto; border: 1px solid var(--rule); }
