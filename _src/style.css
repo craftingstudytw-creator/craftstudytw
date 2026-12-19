@@ -3315,3 +3315,7 @@ html:not(.is-presale) [data-sale="pre"], .is-presale [data-sale="on"] { display:
 .mini-book.has-img > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
 .ob-sheet.is-img > img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .sp-pageimg { display: block; width: 100%; height: auto; border: 1px solid var(--rule); }
+
+/* ---------- v56：只賣電子檔時，價格區只有一張卡片，置中、不拉滿整行 ---------- */
+#plans .plans-grid:has(> .plan-featured[hidden]) { grid-template-columns: minmax(0, 560px); justify-content: center; max-width: none; }
+#plans .plans-grid:has(> .plan-featured[hidden]) ~ .plan-bulk { max-width: 560px; margin-left: auto; margin-right: auto; }

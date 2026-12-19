@@ -2,7 +2,7 @@
   <a class="skip-link" href="#catalog">跳到全系列教材</a>
 
   <!-- ================= 頂部公告 ================= -->
-  <div class="topbar">
+  <div class="topbar" data-needs="print" hidden>
     <span class="tb-long">班級團購：5 本以上免運，10 本以上打 9 折</span><span class="tb-short">團購 5 本免運・10 本 9 折</span><a href="#plans">看方案 →</a>
   </div>
 
@@ -18,27 +18,27 @@
       </a>
       <nav class="main-nav" aria-label="主要導覽">
         <a href="#catalog" data-spy="catalog">全部教材</a>
-        <a href="#plans" data-spy="plans">價格與團購</a>
+        <a href="#plans" data-spy="plans">價格</a>
         <button class="nav-free" type="button" data-open-drawer="auto" aria-haspopup="dialog" aria-controls="practiceDrawer">免費資源</button>
         <a href="#about">關於琢學堂</a>
         <a href="#faq" data-spy="faq">常見問題</a>
       </nav>
       <a class="btn btn-solid header-cta" href="#" data-channel="shopee" data-presale="LINE 上架通知" data-presale-subject="上架通知" target="_blank" rel="noopener noreferrer">蝦皮賣場</a>
-      <a class="btn btn-light header-ch" href="#" data-channel="myship" data-sale="on" target="_blank" rel="noopener noreferrer" aria-label="7-11 賣貨便">賣貨便</a>
-      <a class="btn btn-light header-ch" href="#" data-channel="portaly" target="_blank" rel="noopener noreferrer" aria-label="電子檔（Portaly）">電子檔</a>
+      <a class="btn btn-light header-ch" data-needs="print" hidden href="#" data-channel="myship" data-sale="on" target="_blank" rel="noopener noreferrer" aria-label="7-11 賣貨便">賣貨便</a>
+      <a class="btn btn-light header-ch" data-needs="portaly" hidden href="#" data-channel="portaly" target="_blank" rel="noopener noreferrer" aria-label="電子檔（Portaly）">電子檔</a>
       <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="mobileNav" aria-label="開啟選單"><span></span><span></span></button>
     </div>
     <nav class="mobile-nav" id="mobileNav" aria-label="手機選單" hidden>
       <div class="container">
         <a class="m-link" href="#catalog">全部教材<span aria-hidden="true">→</span></a>
-        <a class="m-link" href="#plans">價格與團購<span aria-hidden="true">→</span></a>
+        <a class="m-link" href="#plans">價格<span aria-hidden="true">→</span></a>
         <button class="m-link m-tool" type="button" data-open-drawer="auto" aria-haspopup="dialog" aria-controls="practiceDrawer"><span>免費資源<i class="m-dot" aria-hidden="true"></i></span><span class="mono">今日一題・單字・文法・克漏字</span></button>
         <a class="m-link" href="#about">關於琢學堂<span aria-hidden="true">→</span></a>
         <a class="m-link" href="#faq">常見問題<span aria-hidden="true">→</span></a>
         <div class="m-actions">
           <a class="btn btn-solid" href="#" data-channel="shopee" data-presale="加 LINE 上架通知" data-presale-subject="上架通知" target="_blank" rel="noopener noreferrer">前往蝦皮賣場</a>
-          <a class="btn btn-light" href="#" data-channel="myship" data-sale="on" target="_blank" rel="noopener noreferrer">7-11 賣貨便</a>
-          <a class="btn btn-light" href="#" data-channel="portaly" target="_blank" rel="noopener noreferrer"><span>電子檔<span class="m-sub">（Portaly）</span></span></a>
+          <a class="btn btn-light" data-needs="print" hidden href="#" data-channel="myship" data-sale="on" target="_blank" rel="noopener noreferrer">7-11 賣貨便</a>
+          <a class="btn btn-light" data-needs="portaly" hidden href="#" data-channel="portaly" target="_blank" rel="noopener noreferrer"><span>電子檔<span class="m-sub">（Portaly）</span></span></a>
           <a class="btn btn-ghost" href="#" data-channel="line" data-sale="on" target="_blank" rel="noopener noreferrer">加入官方 LINE</a>
         </div>
       </div>
@@ -76,7 +76,7 @@
 })();
           </script>
           <h1 id="heroTitle"><span class="line"><span>自己讀，</span></span><span class="line"><span>也<em class="hl">讀得懂</em>的講義。</span></span></h1>
-          <p class="hero-lede">琢學堂的講義從題目、詳解到排版都是自己寫的，詳解一步一步寫清楚。<span data-sale="on">國小到大學的英文、數學、資工，還有日語和檢定用書，每一本都能先免費試閱 3 頁。</span><span data-sale="pre">國小到大學的英文、數學、資工，還有日語和檢定用書，<span data-eta data-eta-tail="上架">即將上架</span>（紙本在蝦皮、電子檔在 Portaly）；現在每一本都能先免費試閱 3 頁。</span></p>
+          <p class="hero-lede">琢學堂的講義從題目、詳解到排版都是自己寫的，詳解一步一步寫清楚。<span data-sale="on">國小到大學的英文、數學、資工，還有日語和檢定用書，每一本都能先免費試閱 3 頁。</span><span data-sale="pre">國小到大學的英文、數學、資工，還有日語和檢定用書，<span data-eta data-eta-tail="上架">即將上架</span>（PDF 電子檔，在蝦皮販售）；現在每一本都能先免費試閱 3 頁。</span></p>
           <p class="hero-lede-m">原創講義，詳解一步一步寫清楚。<span data-sale="pre"><br><span data-eta>即將上架</span>，現在可以先免費試閱 3 頁。</span></p>
           <div class="hero-cta">
             <a class="btn btn-solid" href="#" data-channel="line" data-alt="來信預約上架通知" data-alt-subject="預約上架通知" data-sale="pre" target="_blank" rel="noopener noreferrer">加 LINE 上架通知</a>
@@ -115,7 +115,7 @@
           <li><a class="pm" href="#about"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg><span class="pm-t"><b>原創編寫</b><span>依 108 課綱，<span class="nw">各版本都能用</span></span></span><span class="pm-ar" aria-hidden="true">→</span></a></li>
           <li><a class="pm" href="#inside"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"/></svg><span class="pm-t"><b>免費試閱 3 頁</b><span>每一本都能<span class="nw">先看再決定</span></span></span><span class="pm-ar" aria-hidden="true">→</span></a></li>
           <li><button class="pm" type="button" data-open-drawer="auto" aria-haspopup="dialog" aria-controls="practiceDrawer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="1.5"/><path d="M8 10h8M8 14h5"/></svg><span class="pm-t"><b>免費練習</b><span>不用登入，<span class="nw">國小到高中都能練</span></span></span><span class="pm-ar" aria-hidden="true">→</span></button></li>
-          <li><a class="pm" href="#q-cod"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l1.5-5h15L21 9"/><path d="M4 9v11h16V9"/><path d="M3 9h18"/><path d="M9 20v-6h6v6"/></svg><span class="pm-t"><b>超商取貨付款</b><span><span data-sale="pre">上架後在</span>蝦皮、<span class="nw">7-11 賣貨便下單</span></span></span><span class="pm-ar" aria-hidden="true">→</span></a></li>
+          <li><a class="pm" href="#plans"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l1.5-5h15L21 9"/><path d="M4 9v11h16V9"/><path d="M3 9h18"/><path d="M9 20v-6h6v6"/></svg><span class="pm-t"><b>每本 199 元</b><span>PDF 電子檔，<span class="nw">在蝦皮下單</span></span></span><span class="pm-ar" aria-hidden="true">→</span></a></li>
         </ul>
       </div>
     </section>
@@ -125,7 +125,7 @@
       <div class="container">
         <header class="section-head reveal">
           <h2 id="catalogTitle">全部教材</h2>
-          <p class="section-desc">主力講義都能先免費翻 3 頁，看過字的大小、題目多寡和詳解怎麼寫，再決定要不要買。實體書在蝦皮買<span data-needs="pdf">，電子檔在蝦皮或 Portaly 買</span>，都不用註冊。</p>
+          <p class="section-desc">主力講義都能先免費翻 3 頁，看過字的大小、題目多寡和詳解怎麼寫，再決定要不要買。全部是 PDF 電子檔，在蝦皮下單，這個網站不用註冊。</p>
         </header>
         <p class="catalog-lede"><span data-sale="pre">第一批講義<span data-eta>即將上架</span>，</span>點書封可以先免費試閱 3 頁<span data-sale="on">，再決定要不要買</span>。</p>
 
@@ -133,7 +133,7 @@
         <div class="catalog-wrap" id="catalogGrid"></div>
         <noscript><p class="catalog-empty">請開啟瀏覽器的 JavaScript 以瀏覽完整書目，或直接來信 craftingstudytw@gmail.com 洽詢。</p></noscript>
 
-        <p class="catalog-note">實體書在蝦皮官方賣場購買，可以超商取貨付款<span data-needs="pdf">；PDF 電子檔在蝦皮或 Portaly 購買</span>。</p>
+        <p class="catalog-note">全部是 PDF 電子檔，每本同一個價格，在蝦皮官方賣場購買。</p>
       </div>
     </section>
 
@@ -189,23 +189,23 @@
     <section class="section section-tint" id="plans" aria-labelledby="plansTitle">
       <div class="container">
         <header class="section-head reveal">
-          <h2 id="plansTitle">價格與團購</h2>
-          <p class="section-desc">可以單買、買套組，或揪同學一起買。付款都在蝦皮或 7-11 賣貨便，可以超商取貨付款。</p>
+          <h2 id="plansTitle">價格</h2>
+          <p class="section-desc">每一本都是 PDF 電子檔，價格相同，在蝦皮下單。</p>
         </header>
         <p class="plans-promo reveal" id="plansPromo" hidden></p>
 
         <div class="plans-grid">
           <article class="plan reveal">
             <div class="plan-head">
-              <div class="plan-name"><h3>單本</h3></div>
-              <p class="plan-sub">挑需要的那一本</p>
-              <p class="plan-price"><span class="pre-tag" data-sale="pre">預計售價</span><span class="pp-main"><span class="pp-cur">NT$</span><span class="pp-num" id="planSingleFrom">349</span><span class="pp-unit">起</span></span></p>
+              <div class="plan-name"><h3>PDF 電子檔</h3></div>
+              <p class="plan-sub">每一本同一個價格</p>
+              <p class="plan-price"><span class="pre-tag" data-sale="pre">預計售價</span><span class="pp-main"><span class="pp-cur">NT$</span><span class="pp-num" id="planSingleFrom">199</span><span class="pp-unit" id="planUnit">／本</span></span></p>
             </div>
             <ul class="plan-rows">
               <li data-sale="pre"><span class="pr-k">上架</span><i class="pr-dots" aria-hidden="true"></i><span class="pr-v" data-eta data-eta-tail="">即將上架</span></li>
               <li><span class="pr-k">下單</span><i class="pr-dots" aria-hidden="true"></i><span class="pr-v">蝦皮官方賣場</span></li>
-              <li><span class="pr-k">付款</span><i class="pr-dots" aria-hidden="true"></i><span class="pr-v">可以超商取貨付款</span></li>
-              <li><span class="pr-k">包裝</span><i class="pr-dots" aria-hidden="true"></i><span class="pr-v">氣泡紙＋護角</span></li>
+              <li><span class="pr-k">版面</span><i class="pr-dots" aria-hidden="true"></i><span class="pr-v">A4，平板和電腦都能看</span></li>
+              <li><span class="pr-k">使用</span><i class="pr-dots" aria-hidden="true"></i><span class="pr-v">平板手寫，或自己列印</span></li>
               <li id="planEbookRow" hidden><span class="pr-k">電子檔</span><i class="pr-dots" aria-hidden="true"></i><span class="pr-v"></span></li>
             </ul>
             <div class="plan-actions">
@@ -214,7 +214,7 @@
             </div>
           </article>
 
-          <article class="plan plan-featured reveal">
+          <article class="plan plan-featured reveal" data-needs="print" hidden>
             <div class="plan-head">
               <div class="plan-name"><h3>雙冊套組</h3><span class="plan-flag">推薦</span></div>
               <p class="plan-sub"><span class="nw">國中克漏字＋</span><span class="nw">寫作講義</span></p>
@@ -233,7 +233,7 @@
         </div>
 
         <div class="plan-bulk reveal">
-          <p class="pb-text">若有大量需求（例如全班一起訂購），可以<span data-line-text="加官方 LINE 或">直接</span>寫電子郵件給我們。</p>
+          <p class="pb-text">學校、補習班或家教班想給學生使用，可以<span data-line-text="加官方 LINE 或">直接</span>寫電子郵件給我們，洽詢團體授權。</p>
           <div class="pb-btns">
             <a class="pt-btn" href="#" data-channel="line" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.5c-4.7 0-8.5 3-8.5 6.8 0 3.4 3 6.2 7.1 6.7l-.4 2.5c-.1.4.3.7.7.5 2.9-1.6 5.3-3.4 6.9-5.3 1.4-1.3 2.2-2.8 2.2-4.4 0-3.8-3.8-6.8-8-6.8z"/></svg>加官方 LINE</a>
             <a class="pt-btn" href="mailto:craftingstudytw@gmail.com" id="bulkMail"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="M4 7l8 6 8-6"/></svg>寫電子郵件</a>
@@ -254,7 +254,7 @@
           </header>
           <div class="contact-card reveal">
             <h3>還有其他問題？</h3>
-            <p>選書諮詢、勘誤回報、班親團購，都可以<span data-line-text="透過官方 LINE 或來信聯絡">直接來信，我們會盡快回覆</span>。</p>
+            <p>選書諮詢、勘誤回報、團體授權，都可以<span data-line-text="透過官方 LINE 或來信聯絡">直接來信，我們會盡快回覆</span>。</p>
             <div class="btns">
               <a class="btn btn-solid" href="#" data-channel="line" target="_blank" rel="noopener noreferrer">加入官方 LINE</a>
               <a class="btn btn-ghost" href="mailto:craftingstudytw@gmail.com" data-mail>寄信詢問</a>
@@ -265,7 +265,7 @@
         <div class="faq-main">
           <div class="faq-search">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
-            <input type="search" id="faqSearch" placeholder="搜尋：貨到付款、詳解、團購…" aria-label="搜尋常見問題" autocomplete="off" />
+            <input type="search" id="faqSearch" placeholder="搜尋：電子檔、詳解、授權…" aria-label="搜尋常見問題" autocomplete="off" />
           </div>
           <div class="faq-tabs" id="faqTabs" role="group" aria-label="依主題分類常見問題" hidden></div>
           <div class="faq-list" id="faqList">
@@ -287,12 +287,12 @@
                 <div class="faq-a"><div><p>有。國小和國中兩本克漏字，書末都有每一題的詳解；國中英文文法專題每一冊的書末，有答案速查、逐題詳解和錯題紀錄表；寫作講義的每一篇範文都附結構拆解和用字升級說明；單字書每個字都有發音切分和用法提醒。題目和詳解分開編排，練習時不會先看到答案，對答案時也好翻。</p></div></div>
               </div>
               <div id="q-black-white" class="faq-item">
-                <button class="faq-q" type="button" aria-expanded="false"><span class="q">為什麼是黑白印刷？</span><span class="ic" aria-hidden="true"></span></button>
-                <div class="faq-a"><div><p>黑白灰階的版面看起來不刺眼，用紅筆或螢光筆畫重點時最清楚，自行列印也省墨。我們把心力放在內容與排版，而不是彩色插圖。</p></div></div>
+                <button class="faq-q" type="button" aria-expanded="false"><span class="q">為什麼內頁是黑白的？</span><span class="ic" aria-hidden="true"></span></button>
+                <div class="faq-a"><div><p>黑白灰階的版面看起來不刺眼，用紅筆或螢光筆畫重點時最清楚，自行列印也省墨。我們把心力放在內容與排版，而不是彩色插圖。國小課外系列是給平板看的，才做成全彩。</p></div></div>
               </div>
               <div id="q-print-or-pdf" data-needs="pdf" class="faq-item">
-                <button class="faq-q" type="button" aria-expanded="false"><span class="q">實體書與 PDF 電子檔該怎麼選？</span><span class="ic" aria-hidden="true"></span></button>
-                <div class="faq-a"><div><p>要直接寫、反覆翻的題本和講義，推薦 A4 實體膠裝本；大學專題、旅遊日語和《小學生也能學的資工》只出 PDF 電子檔，下單後提供下載，適合匯入 iPad 做筆記。有些書紙本、電子檔都有，電子檔比較便宜；每本書提供哪一種版本、價格多少，都標示在書目卡片上。</p></div></div>
+                <button class="faq-q" type="button" aria-expanded="false"><span class="q">只有電子檔嗎？會出紙本嗎？</span><span class="ic" aria-hidden="true"></span></button>
+                <div class="faq-a"><div><p>目前全部只賣 PDF 電子檔，每本價格相同，紙本暫時不販售。檔案是 A4 版面，可以在 iPad、Android 平板和電腦上看，也可以自己列印來寫。之後如果推出紙本，會在書目和官方 LINE 公告。</p></div></div>
               </div>
               <div id="q-upcoming" class="faq-item">
                 <button class="faq-q" type="button" aria-expanded="false"><span class="q">未來還會推出哪些書？</span><span class="ic" aria-hidden="true"></span></button>
@@ -302,29 +302,29 @@
             <div class="faq-group" data-tab="購買與售後"><p class="faq-cat">購買與售後</p>
               <div id="q-when" class="faq-item" data-sale="pre">
                 <button class="faq-q" type="button" aria-expanded="false"><span class="q">什麼時候可以買？</span><span class="ic" aria-hidden="true"></span></button>
-                <div class="faq-a"><div><p>第一批講義<span data-eta data-eta-tail="在">即將在</span><a href="#" data-channel="shopee" target="_blank" rel="noopener noreferrer">蝦皮官方賣場</a>上架，實體書可以超商取貨付款；PDF 電子檔在蝦皮或 Portaly 販售。《國中英文文法專題》的上架時間另外公布。現在每一本都能先點書封免費試閱 3 頁，也可以先做免費練習；<span data-line-text="加入官方 LINE">來信告訴我們想要哪一本</span>，上架時會第一時間通知你。</p></div></div>
+                <div class="faq-a"><div><p>第一批講義<span data-eta data-eta-tail="在">即將在</span><a href="#" data-channel="shopee" target="_blank" rel="noopener noreferrer">蝦皮官方賣場</a>上架，全部是 PDF 電子檔。《國中英文文法專題》的上架時間另外公布。現在每一本都能先點書封免費試閱 3 頁，也可以先做免費練習；<span data-line-text="加入官方 LINE">來信告訴我們想要哪一本</span>，上架時會第一時間通知你。</p></div></div>
               </div>
                             <div id="q-promo" data-needs="promo" class="faq-item">
                 <button class="faq-q" type="button" aria-expanded="false"><span class="q" id="promoFaqQ">開幕優惠怎麼算？</span><span class="ic" aria-hidden="true"></span></button>
-                <div class="faq-a"><div><p id="promoFaqA">1 月正式開幕，開幕期間紙本、電子檔、套組全面 8 折。</p></div></div>
+                <div class="faq-a"><div><p id="promoFaqA">1 月正式開幕，開幕期間全部電子檔 8 折。</p></div></div>
               </div>
               <div id="q-how-to-buy" class="faq-item">
                 <button class="faq-q" type="button" aria-expanded="false"><span class="q">要怎麼購買？需要註冊會員嗎？</span><span class="ic" aria-hidden="true"></span></button>
-                <div class="faq-a"><div><p>不需要註冊。<span data-sale="pre">講義還在製作中，<span data-eta data-eta-tail="在">即將在</span><a href="#" data-channel="shopee" target="_blank" rel="noopener noreferrer">蝦皮官方賣場</a>上架；現在可以先點書目卡片上的「<span data-line-text="加 LINE 上架通知">來信預約上架通知</span>」，上架時會通知你</span><span data-sale="on">請點書目卡片上的「前往蝦皮購買」或「買紙本」，在<a href="#" data-channel="shopee" target="_blank" rel="noopener noreferrer">蝦皮官方賣場</a>下單</span><span data-needs="pdf">；PDF 電子檔照書目卡片上的按鈕，在蝦皮或 Portaly 購買</span>。本網站不設會員、不蒐集個人資料，付款都在蝦皮<span data-needs="pdf">與 Portaly </span>等第三方平台完成。</p></div></div>
+                <div class="faq-a"><div><p>不需要註冊。<span data-sale="pre">講義還在製作中，<span data-eta data-eta-tail="在">即將在</span><a href="#" data-channel="shopee" target="_blank" rel="noopener noreferrer">蝦皮官方賣場</a>上架；現在可以先點書目卡片上的「<span data-line-text="加 LINE 上架通知">來信預約上架通知</span>」，上架時會通知你</span><span data-sale="on">請點書目卡片上的「前往蝦皮購買」，在<a href="#" data-channel="shopee" target="_blank" rel="noopener noreferrer">蝦皮官方賣場</a>下單</span>。本網站不設會員、不蒐集個人資料，付款都在蝦皮完成。</p></div></div>
               </div>
-              <div id="q-cod" class="faq-item">
+              <div id="q-cod" data-needs="print" hidden class="faq-item">
                 <button class="faq-q" type="button" aria-expanded="false"><span class="q">購買實體書支援貨到付款嗎？</span><span class="ic" aria-hidden="true"></span></button>
                 <div class="faq-a"><div><p>支援。蝦皮官方賣場與團購使用的 7-11 賣貨便，都可以選擇超商取貨付款，收到書再付款。</p></div></div>
               </div>
               <div id="q-pdf-delivery" data-needs="pdf" class="faq-item">
                 <button class="faq-q" type="button" aria-expanded="false"><span class="q">PDF 電子檔付款後怎麼拿到？可以自己印嗎？</span><span class="ic" aria-hidden="true"></span></button>
-                <div class="faq-a"><div><p>在蝦皮購買的電子檔，會寄出下載 QR Code 小卡，取貨後掃描就能下載；在 Portaly 購買的，付款後系統會自動寄出下載連結。檔案是 A4 版面（《小學生也能學的資工》是全彩，其他是黑白），可以匯入 iPad（GoodNotes／Notability）手寫，也可以由購買者本人自行列印練習。</p></div></div>
+                <div class="faq-a"><div><p>在蝦皮購買的電子檔，會寄出下載 QR Code 小卡，取貨後掃描就能下載。檔案是 A4 版面（國小課外系列是全彩，其他大多是黑白），可以匯入 iPad（GoodNotes／Notability）手寫，也可以由購買者本人自行列印練習。</p></div></div>
               </div>
-              <div id="q-shipping" class="faq-item">
+              <div id="q-shipping" data-needs="print" hidden class="faq-item">
                 <button class="faq-q" type="button" aria-expanded="false"><span class="q">下單後多久會收到？</span><span class="ic" aria-hidden="true"></span></button>
                 <div class="faq-a"><div><p>實體書依蝦皮訂單頁顯示的出貨時間寄出，隨時可以在蝦皮查看物流進度；選擇超商取貨的話，到店後會收到取貨通知。團購數量較多時，交期會在確認訂單時另外告知。</p></div></div>
               </div>
-              <div id="q-damaged" class="faq-item">
+              <div id="q-damaged" data-needs="print" hidden class="faq-item">
                 <button class="faq-q" type="button" aria-expanded="false"><span class="q">收到書有破損、缺頁或印刷瑕疵怎麼辦？</span><span class="ic" aria-hidden="true"></span></button>
                 <div class="faq-a"><div><p>請拍照並附上訂單編號，<span data-line-text="透過官方 LINE 或來信">來信 craftingstudytw@gmail.com</span>，我們會協助處理。蝦皮訂單也可以依蝦皮平台的退貨退款流程申請。</p></div></div>
               </div>
@@ -337,14 +337,14 @@
                 <div class="faq-a"><div><p>PDF 屬於數位內容，下載後無法收回，因此購買前請先利用免費試閱確認內容是否適合。若下載連結失效或檔案無法開啟，<span data-line-text="請透過官方 LINE 或來信">請來信 craftingstudytw@gmail.com</span>，我們會協助重新提供。</p></div></div>
               </div>
             </div>
-            <div class="faq-group" data-tab="團購與授權"><p class="faq-cat">團購與授權</p>
-              <div id="q-group-buy" class="faq-item">
+            <div class="faq-group" data-tab="授權與報帳"><p class="faq-cat">授權與報帳</p>
+              <div id="q-group-buy" data-needs="print" hidden class="faq-item">
                 <button class="faq-q" type="button" aria-expanded="false"><span class="q">家長或家教老師想團購，怎麼算優惠？</span><span class="ic" aria-hidden="true"></span></button>
                 <div class="faq-a"><div><p>不同書目可以混搭累計本數：揪滿 5 本免運，滿 10 本全單 9 折，主揪另贈 1 本樣書。《國中英文文法專題》是否列入團購本數，上架時公布。團購透過 7-11 賣貨便專屬連結下單，一樣支援取貨付款。用<a href="#calc">團購試算</a>可以先算好本數和金額，再一鍵複製清單，直接貼到班級群組。<span data-needs="promo" id="promoGroupNote"></span></p></div></div>
               </div>
               <div id="q-receipt" class="faq-item">
                 <button class="faq-q" type="button" aria-expanded="false"><span class="q">學校或補習班需要報帳單據怎麼辦？</span><span class="ic" aria-hidden="true"></span></button>
-                <div class="faq-a"><div><p>有報帳需求的團體訂購，請在下單前<span data-line-text="透過官方 LINE 或來信">來信 craftingstudytw@gmail.com</span>，告知抬頭與數量，我們確認後再為你安排。</p></div></div>
+                <div class="faq-a"><div><p>有報帳需求的話，請在下單前<span data-line-text="透過官方 LINE 或來信">來信 craftingstudytw@gmail.com</span>，告知抬頭與數量，我們確認後再為你安排。</p></div></div>
               </div>
               <div id="q-copying" class="faq-item">
                 <button class="faq-q" type="button" aria-expanded="false"><span class="q">可以影印分享給同學，或給補習班、家教班使用嗎？</span><span class="ic" aria-hidden="true"></span></button>
@@ -425,14 +425,14 @@
             </ul>
           </div>
           <div class="f-col">
-            <p class="f-title">購買與團購</p>
+            <p class="f-title">購買</p>
             <ul>
-              <li><a href="#plans">價格與團購</a></li>
-              <li><a href="#calc">團購試算</a></li>
-              <li><button type="button" data-print-signup>團購登記表</button></li>
+              <li><a href="#plans">價格</a></li>
+              <li data-needs="print" hidden><a href="#calc">團購試算</a></li>
+              <li data-needs="print" hidden><button type="button" data-print-signup>團購登記表</button></li>
               <li><a href="#" data-channel="shopee" target="_blank" rel="noopener noreferrer">蝦皮官方賣場</a></li>
-              <li data-sale="on"><a href="#" data-channel="myship" target="_blank" rel="noopener noreferrer">7-11 賣貨便</a></li>
-              <li><a href="#" data-channel="portaly" target="_blank" rel="noopener noreferrer">Portaly 電子檔館</a></li>
+              <li data-sale="on" data-needs="print" hidden><a href="#" data-channel="myship" target="_blank" rel="noopener noreferrer">7-11 賣貨便</a></li>
+              <li data-needs="portaly" hidden><a href="#" data-channel="portaly" target="_blank" rel="noopener noreferrer">Portaly 電子檔館</a></li>
               <li><a href="#" data-channel="line" target="_blank" rel="noopener noreferrer">官方 LINE</a></li>
             </ul>
           </div>
@@ -458,7 +458,8 @@
             <ul>
               <li><a href="#about">關於琢學堂</a></li>
               <li><a href="#faq">常見問題</a></li>
-              <li><a href="#q-shipping">運送與到貨</a></li>
+              <li data-needs="print" hidden><a href="#q-shipping">運送與到貨</a></li>
+              <li><a href="#q-pdf-delivery">怎麼拿到電子檔</a></li>
               <li><a href="#q-errata">勘誤與提問</a></li>
               <li><a href="#q-receipt">報帳單據</a></li>
               <li><a href="mailto:craftingstudytw@gmail.com" data-mail>聯絡我們</a></li>
@@ -468,7 +469,7 @@
       </div>
       <div class="f-notes">
         <p>本品牌所有教材均由琢學堂 CraftStudy 原創編著，僅依 108 課綱公開學習重點編寫，非各教科書出版社官方出版品，亦不含任何課本原文。</p>
-        <p>本網站不設會員、不蒐集個人資料，付款與出貨皆由蝦皮購物、Portaly 及 7-11 賣貨便等第三方平台處理。</p>
+        <p>本網站不設會員、不蒐集個人資料，付款與交付皆由蝦皮購物等第三方平台處理。</p>
       </div>
       <div class="view-switch" id="viewSwitch" hidden>
         <span class="vs-label">瀏覽版面</span>
@@ -633,7 +634,7 @@
       </div>
       <div class="drawer-body" tabindex="0" aria-label="關於琢學堂內容">
         <div class="about-body">
-        <p class="about-intro">琢學堂專注於原創升學教材的編寫與排版。每一本講義從命題、解析到版面，皆由琢學堂獨立完成，出版前經過四道把關，確認每一頁都經得起考場檢驗，才正式付印。</p>
+        <p class="about-intro">琢學堂專注於原創升學教材的編寫與排版。每一本講義從命題、解析到版面，皆由琢學堂獨立完成，出版前經過四道把關，確認每一頁都經得起考場檢驗，才正式推出。</p>
         <div class="about-stats" role="list" aria-label="目前出版的內容">
           <div class="as-item" role="listitem"><b data-count="440">440</b><span>題原創克漏字</span><small>國小、國中各 220 題</small></div>
           <div class="as-item" role="listitem"><b data-count="120">120</b><span>個國小必背單字</span><small>10 個生活主題</small></div>
@@ -660,7 +661,7 @@
           <article class="std">
             <div class="std-no">04</div>
             <h3>排版校對</h3>
-            <p>反覆校對字級、留白與裝訂邊距，確保印出來好讀、好寫。</p>
+            <p>反覆校對字級、留白與邊距，在平板上看或自己列印，都好讀、好寫。</p>
           </article>
         </div>
         </div>

@@ -38,7 +38,7 @@ const SITE_CONFIG = {
   launchEta: '12 月下旬',
 
   // ⑦ 優惠活動（v47：1 月正式開幕，全面 8 折）
-  //    期間內，網站上所有標價（紙本、電子檔、套組、團購試算、團購登記表）自動打折，原價劃線；結束後自動恢復原價。
+  //    期間內，網站上所有標價自動打折，原價劃線；結束後自動恢復原價。
   //    rate：0.8 = 8 折（不辦了就改成 1）。start／end：'西元年-月-日'，用台灣日期，頭尾兩天都算。
   //    開始前 60 天內，首頁和「價格與團購」會先預告 teaser 這句話。
   //    ⚠ 蝦皮、Portaly、賣貨便的價格要在各自的後台設定同樣的折扣，網站只負責顯示。
@@ -80,6 +80,9 @@ const SITE_CONFIG = {
      price         售價；還沒定價寫 null
      buy           按鈕導向：'shopee' 蝦皮｜'portaly' Portaly｜'line' 預約通知
      buyUrl        這本書的蝦皮商品頁連結（選填；留空就用上面設定的賣場首頁）
+     paperPrice    紙本暫停販售時，把原本的紙本售價記在這裡（網站不會顯示）。12/19 起全站只賣電子檔。
+                   要恢復紙本：format 改回 'print'、price 改成紙本售價、另外填 ebookPrice: 199；有任何一本紙本時，
+                   團購、套組、貨到付款、運送這些內容會自動出現。
      ebookPrice    這本書另外賣的 PDF 電子檔價格（選填，v47）：填了卡片上會多一行「電子檔 NT$…」和「買電子檔」按鈕（Portaly）
      ebookUrl      電子檔在 Portaly 的商品頁連結（選填；留空就用 Portaly 電子檔館首頁）
      preview       true = 開放「免費試閱」（試閱內容在檔案下方 SAMPLE_PAGES）
@@ -96,12 +99,12 @@ const PRODUCTS = [
     sku: 'CS-EL-EN-V01',
     title: '國小必背單字總整理',
     category: 'EL', stageLabel: '國小', subject: '英文單字',
-    format: 'print', status: '即將上架',
+    format: 'pdf', status: '即將上架', spec: 'PDF 電子檔',
     points: '先學自然發音 8 個規則，再用 10 個生活主題背 120 個必備單字。每個字都有發音切分、常用短語和用法提醒。',
-    facts: [['適用', '國小學生'], ['內容', '自然發音 8 規則・10 主題 120 字'], ['附錄', '15 組易混淆字・40 個高頻小字'], ['規格', 'A4 黑白騎馬釘・16 頁']],
-    priceOriginal: null, price: 129,   // v53：12/18 使用者「售價給你訂」：16 頁的薄本，紙本 129、電子檔 99
+    facts: [['適用', '國小學生'], ['內容', '自然發音 8 規則・10 主題 120 字'], ['附錄', '15 組易混淆字・40 個高頻小字'], ['規格', 'PDF 電子檔・A4 黑白・16 頁']],
+    priceOriginal: null, price: 199,   // 12/19 使用者：電子檔一律 199
+    paperPrice: 129,   // 紙本暫停（紙本售價）；要恢復見上面的欄位說明
     buy: 'shopee', buyUrl: '',
-    ebookPrice: 99, ebookUrl: '',   // v47：使用者「電子檔要賣便宜一點」；12/4 盤點建議電子檔 99～129，取低的
     preview: true,
     cover: { en: 'Elementary English Vocabulary', lines: ['國小必背', '單字總整理'], band: '自然發音・120 個必備單字', motif: 'lines' },
   },
@@ -110,10 +113,11 @@ const PRODUCTS = [
     sku: 'CS-EL-EN-W01',
     title: '國小英文知識素養特訓｜克漏字 50 篇全真題本',
     category: 'EL', stageLabel: '國小', subject: '英文閱讀',
-    format: 'print', status: '即將上架',
+    format: 'pdf', status: '即將上架', spec: 'PDF 電子檔',
     points: '動物、美食、校園、自然、太空五個主題，50 篇知識短文共 220 題。每單元先看文法小抄再作答，書末有每一題的白話詳解。',
-    facts: [['適用', '國小中高年級'], ['內容', '50 篇知識短文・共 220 題'], ['題型', '三選一・小小博士挑戰題'], ['規格', 'A4 黑白膠裝・48 頁・附詳解']],
-    priceOriginal: null, price: 299,   // v53：48 頁，比國中版（40 頁 349）便宜一點
+    facts: [['適用', '國小中高年級'], ['內容', '50 篇知識短文・共 220 題'], ['題型', '三選一・小小博士挑戰題'], ['規格', 'PDF 電子檔・A4 黑白・48 頁・附詳解']],
+    priceOriginal: null, price: 199,   // 12/19 使用者：電子檔一律 199
+    paperPrice: 299,   // 紙本暫停（紙本售價）；要恢復見上面的欄位說明
     buy: 'shopee', buyUrl: '',
     preview: true,
     cover: { en: 'Elementary English Cloze', lines: ['國小英文知識素養', '克漏字 50 篇全真題本'], band: '50 篇・220 題・白話詳解', motif: 'dots' },
@@ -125,10 +129,11 @@ const PRODUCTS = [
     sku: 'CS-JH-EN-W01',
     title: '國中英文時事素養克漏字 50 篇全真題本',
     category: 'JH', stageLabel: '國中會考', subject: '英文閱讀',
-    format: 'print', status: '即將上架',
+    format: 'pdf', status: '即將上架', spec: 'PDF 電子檔',
     points: '50 篇原創時事短文，共 220 題，每個單元最後有 4 題比較難的挑戰題。書末附每一題的詳解和錯題訂正表。',
-    facts: [['適用', '國中七～九年級・會考'], ['內容', '50 篇時事短文・共 220 題'], ['題型', '四選一・A++ 挑戰題'], ['規格', 'A4 黑白膠裝・約 40 頁・附詳解']],
-    priceOriginal: 380, price: 349,
+    facts: [['適用', '國中七～九年級・會考'], ['內容', '50 篇時事短文・共 220 題'], ['題型', '四選一・A++ 挑戰題'], ['規格', 'PDF 電子檔・A4 黑白・約 40 頁・附詳解']],
+    priceOriginal: null, price: 199,   // 12/19 使用者：電子檔一律 199
+    paperPrice: 349,   // 紙本暫停（紙本售價，原價 380）；要恢復見上面的欄位說明
     buy: 'shopee', buyUrl: '',
     preview: true,
     cover: { en: 'Junior High English Cloze', lines: ['國中英文時事素養', '克漏字 50 篇全真題本'], band: '全 220 題・逐題詳解', motif: 'lines' },
@@ -140,12 +145,12 @@ const PRODUCTS = [
     sku: 'CS-MS-EN-T01',
     title: '國高中英文寫作分級實戰講義',
     category: 'MS', stageLabel: '國中～高中', subject: '英文寫作',
-    format: 'print', status: '即將上架',
+    format: 'pdf', status: '即將上架', spec: 'PDF 電子檔',
     points: '社會議題、個人經驗、書信、圖表四種題型，共 16 個單元。同一個題目寫成國中、高中、進階三個程度的範文，一看就知道差在哪裡。',
-    facts: [['適用', '國中段考～高中學測'], ['內容', '4 種題型・16 個單元'], ['特色', '每題都有三個程度的範文'], ['規格', 'A4 黑白膠裝・約 70 頁']],
-    priceOriginal: 399, price: 359,
+    facts: [['適用', '國中段考～高中學測'], ['內容', '4 種題型・16 個單元'], ['特色', '每題都有三個程度的範文'], ['規格', 'PDF 電子檔・A4 黑白・約 70 頁']],
+    priceOriginal: null, price: 199,   // 12/19 使用者：電子檔一律 199
+    paperPrice: 359,   // 紙本暫停（紙本售價，原價 399）；要恢復見上面的欄位說明
     buy: 'shopee', buyUrl: '',
-    ebookPrice: 149, ebookUrl: '',  // v47：使用者「電子檔要賣便宜一點」；12/4 盤點建議 PDF 149～199，取低的
     preview: true,
     cover: { en: 'Graded English Writing', lines: ['國高中英文', '寫作分級實戰講義'], band: '16 單元・三級範文對照', motif: 'lines' },
   },
@@ -158,12 +163,12 @@ const PRODUCTS = [
     sku: 'CS-EL-EN-W02',   // 12/12 暫編（原檔寫 W01，和國小克漏字撞號）
     title: '國小中年級美語閱讀學習單',
     category: 'EL', stageLabel: '國小', subject: '英文閱讀',
-    format: 'print', status: '即將上架',
+    format: 'pdf', status: '即將上架', spec: 'PDF 電子檔',
     points: '10 篇生活主題短文，每個單元依序是閱讀、核心單字、實用片語、文法重點和綜合練習。書末附 100 個核心單字總表、文法速查表和綜合測驗。',
-    facts: [['適用', '國小三、四年級'], ['內容', '10 個單元・100 個核心單字'], ['附錄', '單字總表・文法速查・綜合測驗'], ['規格', 'A4 黑白膠裝・55 頁・附解答']],
-    priceOriginal: null, price: 299,
+    facts: [['適用', '國小三、四年級'], ['內容', '10 個單元・100 個核心單字'], ['附錄', '單字總表・文法速查・綜合測驗'], ['規格', 'PDF 電子檔・A4 黑白・55 頁・附解答']],
+    priceOriginal: null, price: 199,   // 12/19 使用者：電子檔一律 199
+    paperPrice: 299,   // 紙本暫停（紙本售價）；要恢復見上面的欄位說明
     buy: 'shopee', buyUrl: '',
-    ebookPrice: 149, ebookUrl: '',
     preview: true,
     cover: { en: 'Elementary English Reading', lines: ['國小中年級', '美語閱讀學習單'], band: '10 單元・閱讀＋單字＋文法', motif: 'dots' },
   },
@@ -172,12 +177,12 @@ const PRODUCTS = [
     sku: 'CS-EL-EN-W03',   // 12/12 暫編（原檔沒有書號）
     title: '國小英文中翻英 300 句特訓本',
     category: 'EL', stageLabel: '國小', subject: '英文寫作',
-    format: 'print', status: '即將上架',
+    format: 'pdf', status: '即將上架', spec: 'PDF 電子檔',
     points: '從 Be 動詞到連接詞，12 個句型單元各 20 句，加上 2 回總複習。每個單元先填關鍵字熟悉句型，再整句翻譯，書末附參考解答。',
-    facts: [['適用', '國小中高年級'], ['內容', '12 個句型單元＋2 回總複習・300 句'], ['規格', 'A4 黑白膠裝・38 頁・附參考解答']],
-    priceOriginal: null, price: 249,
+    facts: [['適用', '國小中高年級'], ['內容', '12 個句型單元＋2 回總複習・300 句'], ['規格', 'PDF 電子檔・A4 黑白・38 頁・附參考解答']],
+    priceOriginal: null, price: 199,   // 12/19 使用者：電子檔一律 199
+    paperPrice: 249,   // 紙本暫停（紙本售價）；要恢復見上面的欄位說明
     buy: 'shopee', buyUrl: '',
-    ebookPrice: 129, ebookUrl: '',
     preview: true,
     cover: { en: 'Elementary Translation Drills', lines: ['國小英文', '中翻英 300 句特訓本'], band: '12 個句型・300 句', motif: 'lines' },
   },
@@ -199,12 +204,12 @@ const PRODUCTS = [
     sku: 'CS-JH-EN-W02',   // 舊草稿寫 750 題；實際 900 選擇＋90 填空＋90 A++＝1,080 題
     title: '國中會考核心單字 1,080 題測驗題本',
     category: 'JH', stageLabel: '國中會考', subject: '英文單字',
-    format: 'print', status: '即將上架',
+    format: 'pdf', status: '即將上架', spec: 'PDF 電子檔',
     points: '18 個生活主題，每回 50 題單字選擇、5 題文意字彙填空和 5 題 A++ 挑戰題。每回附解答與詳解，書末整理易混淆字、一字多義和不可數名詞。',
-    facts: [['適用', '國中七～九年級・會考'], ['內容', '18 回主題測驗・共 1,080 題'], ['題型', '單字選擇・文意字彙填空・A++ 挑戰'], ['規格', 'A4 黑白膠裝・115 頁・附詳解']],
-    priceOriginal: null, price: 399,
+    facts: [['適用', '國中七～九年級・會考'], ['內容', '18 回主題測驗・共 1,080 題'], ['題型', '單字選擇・文意字彙填空・A++ 挑戰'], ['規格', 'PDF 電子檔・A4 黑白・115 頁・附詳解']],
+    priceOriginal: null, price: 199,   // 12/19 使用者：電子檔一律 199
+    paperPrice: 399,   // 紙本暫停（紙本售價）；要恢復見上面的欄位說明
     buy: 'shopee', buyUrl: '',
-    ebookPrice: 199, ebookUrl: '',
     preview: true,
     cover: { en: 'CAP Vocabulary 1,080', lines: ['國中會考核心單字', '1,080 題測驗題本'], band: '18 回主題測驗・附詳解', motif: 'lines' },
   },
@@ -213,12 +218,12 @@ const PRODUCTS = [
     sku: 'CS-SH-EN-V01',
     title: '高中學測英文主題式語塊精編',
     category: 'SH', stageLabel: '高中學測', subject: '英文字彙',
-    format: 'print', status: '即將上架',
+    format: 'pdf', status: '即將上架', spec: 'PDF 電子檔',
     points: '12 個學測常見主題，整理同義語塊、字源、字辨和作文句構，每個主題都有作文金句翻譯練習。書末附平庸字升級、萬用句型和中式英文診斷。',
-    facts: [['適用', '高中一～三年級・學測'], ['內容', '12 個主題・168 組同義語塊'], ['附錄', '平庸字升級・萬用句型・中式英文診斷'], ['規格', 'A4 黑白膠裝・85 頁・附解答']],
-    priceOriginal: null, price: 399,
+    facts: [['適用', '高中一～三年級・學測'], ['內容', '12 個主題・168 組同義語塊'], ['附錄', '平庸字升級・萬用句型・中式英文診斷'], ['規格', 'PDF 電子檔・A4 黑白・85 頁・附解答']],
+    priceOriginal: null, price: 199,   // 12/19 使用者：電子檔一律 199
+    paperPrice: 399,   // 紙本暫停（紙本售價）；要恢復見上面的欄位說明
     buy: 'shopee', buyUrl: '',
-    ebookPrice: 199, ebookUrl: '',
     preview: true,
     cover: { en: 'Thematic Collocations', lines: ['高中學測英文', '主題式語塊精編'], band: '12 主題・語塊＋字源＋字辨', motif: 'grid' },
   },
@@ -279,12 +284,12 @@ const PRODUCTS = [
     sku: 'CS-EX-MA-G01',
     title: 'AMC 8 美國數學競賽全攻略',
     category: 'CERT', stageLabel: '數學競賽', subject: 'AMC 8',
-    format: 'print', status: '即將上架',
+    format: 'pdf', status: '即將上架', spec: 'PDF 電子檔',
     points: '從賽制、時間分配到數論、代數、幾何、計數與機率，8 個模組整理 AMC 8 常考觀念與公式，附 60 個英文數學術語和壓軸題解題示範。',
-    facts: [['適用', 'AMC 8 參賽學生（國小高年級～國中）'], ['內容', '8 個模組・60 個英文術語'], ['規格', 'A4 黑白膠裝・37 頁']],
-    priceOriginal: null, price: 299,
+    facts: [['適用', 'AMC 8 參賽學生（國小高年級～國中）'], ['內容', '8 個模組・60 個英文術語'], ['規格', 'PDF 電子檔・A4 黑白・37 頁']],
+    priceOriginal: null, price: 199,   // 12/19 使用者：電子檔一律 199
+    paperPrice: 299,   // 紙本暫停（紙本售價）；要恢復見上面的欄位說明
     buy: 'shopee', buyUrl: '',
-    ebookPrice: 149, ebookUrl: '',
     preview: true,
     cover: { en: 'AMC 8 Math Competition', lines: ['AMC 8', '美國數學競賽全攻略'], band: '數論・代數・幾何・機率', motif: 'grid' },
   },
@@ -293,12 +298,12 @@ const PRODUCTS = [
     sku: 'CS-EX-FN-G01',
     title: '金融市場常識與職業道德',
     category: 'CERT', stageLabel: '金融證照', subject: '共同科目',
-    format: 'print', status: '即將上架',
+    format: 'pdf', status: '即將上架', spec: 'PDF 電子檔',
     points: '整理金融市場常識與職業道德兩科的重點、必考數字和容易選錯的題型，附 30 題模擬測驗與詳解。銀行、證券、期貨、保險、信託共同科目。',
-    facts: [['適用', '準備「金融市場常識與職業道德」測驗的考生'], ['內容', '8 個模組・30 題模擬測驗'], ['規格', 'A4 黑白膠裝・25 頁・附詳解']],
-    priceOriginal: null, price: 299,   // 原檔封底印 NT$ 580（12/12 拿掉）；25 頁，定 299
+    facts: [['適用', '準備「金融市場常識與職業道德」測驗的考生'], ['內容', '8 個模組・30 題模擬測驗'], ['規格', 'PDF 電子檔・A4 黑白・25 頁・附詳解']],
+    priceOriginal: null, price: 199,   // 12/19 使用者：電子檔一律 199
+    paperPrice: 299,   // 紙本暫停（紙本售價）；要恢復見上面的欄位說明
     buy: 'shopee', buyUrl: '',
-    ebookPrice: 199, ebookUrl: '',
     preview: true,
     cover: { en: 'Financial Markets & Ethics', lines: ['金融市場常識', '與職業道德'], band: '兩科重點・30 題模擬測驗', motif: 'dots' },
   },
@@ -313,8 +318,8 @@ const PRODUCTS = [
     category: 'JH', stageLabel: '國中段考', subject: '英文文法',
     format: 'series', status: '即將上架',
     points: '一冊只講一個文法點：段考考哪個文法，就挑那一冊。每冊從學前診斷、核心句型、用法詳解和易錯辨析開始，再練選擇、改錯、句型轉換、中譯英、克漏字和閱讀題組，書末附逐題詳解和錯題紀錄表。',
-    facts: [['適用', '國中七～九年級・段考複習'], ['內容', '一冊一個文法點'], ['題型', '選擇・改錯・句型轉換・中譯英・克漏字・閱讀'], ['規格', 'A4 黑白・每冊內頁 36 頁・附詳解']],
-    priceOriginal: null, price: 89,   // 每冊；v53：12/13 使用者「一本五十到一百」，12/18「售價給你訂」→ 89（36 頁騎馬釘，扣掉印製和平台手續費還有利潤）
+    facts: [['適用', '國中七～九年級・段考複習'], ['內容', '一冊一個文法點'], ['題型', '選擇・改錯・句型轉換・中譯英・克漏字・閱讀'], ['規格', 'PDF 電子檔・A4 黑白・每冊 36 頁・附詳解']],
+    priceOriginal: null, price: 199,   // 每冊電子檔；12/19 使用者：電子檔一律 199（紙本原定 89）
     buy: 'shopee', buyUrl: '',
     preview: true,
     cover: { en: 'Grammar Focus', lines: ['國中英文', '文法專題'], band: '', motif: 'lines' },   // band 留空：自動寫「G01–G28・一冊一個文法點」
@@ -393,7 +398,7 @@ const PRODUCTS = [
     show: true,
     sku: 'CS-JH-BI-G01', title: '國中生物終極滿分聖經（上冊）',
     category: 'JH', stageLabel: '國中會考', subject: '生物',
-    format: 'print', status: '籌備中', spec: 'A4 黑白膠裝／PDF 電子檔',
+    format: 'pdf', status: '籌備中', spec: 'PDF 電子檔',
     points: '國中生物上冊重點整理，正在編寫中。',
     priceOriginal: null, price: null, buy: 'line', buyUrl: '', preview: false,
     cover: { en: 'Junior High Biology', lines: ['國中生物', '終極滿分聖經（上）'], band: '籌備中', motif: 'dots' },
@@ -402,7 +407,7 @@ const PRODUCTS = [
     show: true,
     sku: 'CS-JH-MA-T02', title: '國中會考數學｜全代數一冊通',
     category: 'JH', stageLabel: '國中會考', subject: '數學',
-    format: 'print', status: '籌備中', spec: '實體本／電子檔・零幾何純算式',
+    format: 'pdf', status: '籌備中', spec: 'PDF 電子檔・零幾何純算式',
     points: '只收代數，不用畫圖，正在編寫中。',
     priceOriginal: null, price: null, buy: 'line', buyUrl: '', preview: false,
     cover: { en: 'Junior High Algebra', lines: ['國中會考數學', '全代數一冊通'], band: '籌備中', motif: 'grid' },
@@ -447,7 +452,7 @@ const PRODUCTS = [
     show: true,
     sku: 'CS-EX-EN-G01', title: '全民英檢初級終極通關聖經',
     category: 'EXAM', stageLabel: '語言檢定', subject: '英文',
-    format: 'pdf', status: '籌備中', spec: '電子檔／實體本',
+    format: 'pdf', status: '籌備中', spec: 'PDF 電子檔',
     points: '初試聽讀、複試寫說 9 大單元，36 張整理表。',
     priceOriginal: null, price: null, buy: 'line', buyUrl: '', preview: false,
     cover: { en: 'GEPT Elementary', lines: ['全民英檢初級', '終極通關聖經'], band: '籌備中', motif: 'lines' },

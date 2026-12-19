@@ -37,6 +37,10 @@
   });
   var SHOWN = ITEMS.filter(function (p) { return p.show !== false; });
   // 還沒有任何一本書可以買（都是 '即將上架'）＝上架前模式
+  // v56：12/19 起先只賣電子檔。書目裡沒有任何紙本時，團購、套組、運送這些內容都不顯示（body.html 標 data-needs="print"）；
+  // 沒有任何一本在 Portaly 賣時，Portaly 的按鈕也不顯示（data-needs="portaly"）
+  var HAS_PRINT = SHOWN.some(function (p) { return p.format === 'print' && !/籌備|即將推出/.test(p.status || ''); });
+  var HAS_PORTALY = SHOWN.some(function (p) { return !/籌備|即將推出/.test(p.status || '') && (p.buy === 'portaly' || p.ebookPrice > 0); });
   var PRESALE = !SHOWN.some(function (p) { return forSale(p) && (p.format === 'print' || p.format === 'pdf'); });
   // 試閱頁（v46）：每本書 3 頁的內容另外放在 pages.js，首頁出現之後才在背景下載（不拖慢首頁）；
   // 首頁裡只留每本書的頁名（SAMPLE_TABS），書目、翻開來看一開始就知道哪幾本可以試閱
@@ -324,6 +328,8 @@
     var sellsPdf = SHOWN.some(function (p) { return (p.format === 'pdf' && !isSoon(p)) || hasEbook(p); });
     // 沒賣 PDF：句子裡的 PDF 說明直接拿掉（不只是藏起來），常見問題的結構化資料和搜尋才不會讀到；整題、整個連結則是隱藏
     if (!sellsPdf) $$('[data-needs="pdf"]').forEach(function (el) { if (el.tagName === 'SPAN' && el.parentNode) el.parentNode.removeChild(el); else el.hidden = true; });
+    if (HAS_PRINT) $$('[data-needs="print"]').forEach(function (el) { el.hidden = false; });
+    if (HAS_PORTALY) $$('[data-needs="portaly"]').forEach(function (el) { el.hidden = false; });
     if (lineReady()) $$('[data-line-text]').forEach(function (el) { el.textContent = el.getAttribute('data-line-text'); });
     var lid = $('#footerLineId');
     if (lid && CFG.lineId) { lid.textContent = '官方 LINE ID：' + CFG.lineId; lid.hidden = false; }
@@ -1220,9 +1226,13 @@
     try { window.print(); } catch (e) { done(); toast('這個瀏覽器不能列印，請改用 Safari 或 Chrome。'); }
   }
   function initPlans() {
-    var prints = SHOWN.filter(function (p) { return p.format === 'print' && hasPrice(p) && !isSoon(p); });
+    // 有紙本時寫紙本的最低價；只賣電子檔時寫電子檔的價格（全部同價就不寫「起」）
+    var prints = SHOWN.filter(function (p) { return (HAS_PRINT ? p.format === 'print' : p.format === 'pdf' || p.format === 'series') && hasPrice(p) && !isSoon(p); });
     var from = $('#planSingleFrom');
     var minP = prints.length ? Math.min.apply(null, prints.map(function (p) { return p.price; })) : 0;
+    var same = prints.length > 0 && Math.max.apply(null, prints.map(function (p) { return p.price; })) === minP;
+    var unit = $('#planUnit');
+    if (unit) unit.textContent = same ? '／本' : '起';
     function num(n) { return Number(n).toLocaleString('en-US'); }
     function row(k, v, cls) { return '<li' + (cls ? ' class="' + cls + '"' : '') + '><span class="pr-k">' + esc(k) + '</span><i class="pr-dots" aria-hidden="true"></i><span class="pr-v">' + esc(v) + '</span></li>'; }
     // 優惠期間：價格換成折扣後的，前面劃掉原價（讀屏唸「原價」），旁邊標「開幕 8 折」
@@ -1237,16 +1247,16 @@
       pp.appendChild(t);
     }
     if (from && minP) { from.textContent = num(promoPrice(minP)); oldBefore(from, minP); }
-    $$('[data-price-from]').forEach(function (el) { if (minP) el.textContent = (PRESALE ? '預計 ' : '') + money(promoPrice(minP)) + ' 起'; });
+    $$('[data-price-from]').forEach(function (el) { if (minP) el.textContent = (PRESALE ? '預計 ' : '') + money(promoPrice(minP)) + (same ? '' : ' 起'); });
     // 單本方案：有電子檔的話多一行「電子檔 NT$… 起・Portaly」
     // v53：上架前也算進去（紙本書的電子檔＋只出電子檔的書），前面加「預計」
     var ebPrices = SHOWN.filter(function (p) { return !isSoon(p) && typeof p.ebookPrice === 'number' && p.ebookPrice > 0 && (hasEbook(p) || notYet(p)); }).map(function (p) { return p.ebookPrice; })
       .concat(SHOWN.filter(function (p) { return p.format === 'pdf' && hasPrice(p) && !isSoon(p); }).map(function (p) { return p.price; }));
     var ebRow = $('#planEbookRow');
     if (ebRow) {
-      if (ebPrices.length) {
+      if (HAS_PRINT && ebPrices.length) {
         var minE = Math.min.apply(null, ebPrices);
-        $('.pr-v', ebRow).textContent = (PRESALE ? '預計 ' : '') + money(promoPrice(minE)) + ' 起・Portaly';
+        $('.pr-v', ebRow).textContent = (PRESALE ? '預計 ' : '') + money(promoPrice(minE)) + ' 起・' + (HAS_PORTALY ? 'Portaly' : '蝦皮');
         ebRow.hidden = false;
       } else ebRow.parentNode.removeChild(ebRow);
     }
@@ -1468,7 +1478,7 @@
       email: EMAIL,
       logo: SITE_URL + 'logo.png',
       contactPoint: { '@type': 'ContactPoint', contactType: 'customer service', email: EMAIL, areaServed: 'TW', availableLanguage: ['zh-Hant'] },
-      sameAs: [channelUrl('shopee'), channelUrl('line'), channelUrl('portaly')].filter(Boolean),
+      sameAs: [channelUrl('shopee'), channelUrl('line'), HAS_PORTALY ? channelUrl('portaly') : ''].filter(Boolean),
       description: '專注編寫高結構、重素養、零廢話的台灣升學與課外自學原創教材。'
     }];
     var sellable = SHOWN.filter(function (p) { return forSale(p) && (hasPrice(p) || hasEbook(p)); });
@@ -3856,7 +3866,7 @@
     // v27：可以選書。先看到那一本的封面（和書目一樣的書封），翻開是扉頁和 3 頁試閱，右邊大大寫著書名
     var sec = $('#inside'), book = $('#openBook'), stage = $('#insideStage');
     if (!sec || !book || !stage) return;
-    var BOOKS = SHOWN.filter(function (p) { return p.format === 'print' && !isSoon(p) && canPreview(p) && pageCount(p.sku) >= 3; });
+    var BOOKS = SHOWN.filter(function (p) { return (p.format === 'print' || p.paperPrice) && !isSoon(p) && canPreview(p) && pageCount(p.sku) >= 3; });
     if (!BOOKS.length) { sec.hidden = true; return; }
     var SHORT = SHORT_NAME;
     var body = $('.ob-body', book), shadow = $('.ob-shadow', book), stackL = $('.ob-stack-l', book), base = $('.ob-base', book), spine = $('.ob-spine', book);
@@ -4633,7 +4643,7 @@
     var SIDES = [
       { el: $('#aboutDrawer'), hashes: ['#about', '#standards'] },
       { el: $('#cap'), hashes: ['#cap'] },
-      { el: $('#calc'), hashes: ['#calc'] },
+      { el: HAS_PRINT ? $('#calc') : null, hashes: ['#calc'] },
       // v50：打開冊別一覽時才排內容，並先下載文法專題的試閱頁（點「試閱 3 頁」就不用等）
       { el: SERIES.length ? $('#grammar') : null, hashes: ['#grammar'], prep: function () { renderSeries(); loadGPages(); } }
     ].filter(function (d) { return d.el && d.el.classList.contains('drawer'); });
@@ -4922,6 +4932,7 @@
     }
     var on = st === 'on', zhe = PROMO.zhe, name = PROMO.name;
     var dates = mdw(PROMO.start) + '～' + mdw(PROMO.end);
+    var what = HAS_PRINT ? '紙本、電子檔、套組' : '全部電子檔';
     var teaser = PROMO.teaser || (name + '・全面 ' + zhe);
     document.documentElement.classList.add('is-promo-' + st);
     if (hero) {
@@ -4932,14 +4943,14 @@
     var pl = $('#plansPromo');
     if (pl) {
       pl.innerHTML = on
-        ? '<b>' + esc(name) + '到 ' + esc(mdw(PROMO.end)) + '</b>紙本、電子檔、套組全面 ' + esc(zhe) + '，下面已經是折扣後的價格。團購滿 5 本免運、10 本以上主揪送 1 本照常（不另打 9 折）。'
-        : '<b>' + esc(teaser) + '</b>優惠期間 ' + esc(dates) + '，紙本、電子檔、套組都打 ' + esc(zhe) + '，到時候網站上的價格會自動換成折扣後的金額。';
+        ? '<b>' + esc(name) + '到 ' + esc(mdw(PROMO.end)) + '</b>' + what + '都打 ' + esc(zhe) + '，下面已經是折扣後的價格。' + (HAS_PRINT ? '團購滿 5 本免運、10 本以上主揪送 1 本照常（不另打 9 折）。' : '')
+        : '<b>' + esc(teaser) + '</b>優惠期間 ' + esc(dates) + '，' + what + '都打 ' + esc(zhe) + '，到時候網站上的價格會自動換成折扣後的金額。';
       pl.hidden = false;
     }
     var q = $('#promoFaqQ'), a = $('#promoFaqA');
     if (q) q.textContent = name + '怎麼算？';
-    if (a) a.textContent = (on ? '' : teaser + '。') + '優惠期間 ' + dates + '，紙本、電子檔、套組都打 ' + zhe + '，網站上的價格' + (on ? '已經是' : '到時候會直接顯示') + '折扣後的金額。' +
-      name + '和團購的 9 折不重複折扣（' + zhe + '已經比 9 折便宜）；團購滿 5 本免運、10 本以上主揪送 1 本照常。實際金額以蝦皮、Portaly、7-11 賣貨便的下單頁面為準。';
+    if (a) a.textContent = (on ? '' : teaser + '。') + '優惠期間 ' + dates + '，' + what + '都打 ' + zhe + '，網站上的價格' + (on ? '已經是' : '到時候會直接顯示') + '折扣後的金額。' +
+      (HAS_PRINT ? name + '和團購的 9 折不重複折扣（' + zhe + '已經比 9 折便宜）；團購滿 5 本免運、10 本以上主揪送 1 本照常。' : '') + '實際金額以下單頁面為準。';
     var g = $('#promoGroupNote');
     if (g) g.textContent = name + ' ' + dates + '全面 ' + zhe + '，這段期間不另打 9 折；免運和主揪贈書照常。';
   }
