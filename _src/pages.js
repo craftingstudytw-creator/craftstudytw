@@ -655,6 +655,46 @@ const SAMPLE_PAGES = {
       html: `<div class="sp-block"><div class="lab">延伸篇<small>易混淆字</small></div><div class="txt"><b>8 組容易混淆的生物英文</b><span>節錄 3 組</span></div></div><div class="sp-scroll"><table class="sp-table fit"><thead><tr><th>組別</th><th>分辨的重點</th></tr></thead><tbody><tr><td class="strong"><span class="en">venomous／poisonous</span></td><td>venomous：牠咬你、螫你會中毒（毒蛇、蠍子）。poisonous：你吃下或碰到牠會中毒（箭毒蛙、河豚）。</td></tr><tr><td class="strong"><span class="en">tortoise／turtle</span></td><td>tortoise 只住陸地、柱狀腿；turtle 住水裡、腳是划水鰭。美式英文常用 turtle 泛稱所有的龜。</td></tr><tr><td class="strong"><span class="en">ape／monkey</span></td><td>ape（猿）沒有尾巴，例如黑猩猩、大猩猩；monkey（猴子）有尾巴，例如獼猴、狒狒。</td></tr></tbody></table></div><div class="sp-q"><div class="qh">A1.</div><p class="qb"><span class="en">Owls are ______ hunters; they are most active at night.</span><span class="sp-opts en">(A) diurnal　(B) nocturnal　(C) arboreal　(D) aquatic</span></p></div><div class="sp-q"><div class="qh">B1.</div><p class="qb"><span class="en">A king cobra is ( venomous / poisonous ): it injects venom through its fangs.</span></p></div><div class="sp-scroll"><table class="sp-table fit"><thead><tr><th class="nw">題號</th><th class="nw">答案</th><th>解析</th></tr></thead><tbody><tr><td class="strong c nw">A1</td><td class="c nw">(B)</td><td>nocturnal＝夜行性的；diurnal 是日行性。</td></tr><tr><td class="strong c nw">B1</td><td class="c nw">venomous</td><td>毒液經由毒牙注入。</td></tr></tbody></table></div><p class="sp-more">10 個動物慣用語和綜合練習 21 題收錄於正式版</p>`,
     },
   ],
+  'CS-EL-CS-G02': [
+    {
+      tab: '目錄',
+      run: '目錄・給家長與老師',
+      img: '/b/cs-el-cs-g02/p1.webp',
+      alt: '目錄頁：八個單元的名稱和頁碼，以及給家長與老師的說明',
+      html: `<img class="sp-pageimg" src="/b/cs-el-cs-g02/p1.webp" alt="目錄頁：八個單元的名稱和頁碼，以及給家長與老師的說明" width="1040" height="1471" />`,
+    },
+    {
+      tab: 'AI 是什麼',
+      run: '單元一 · AI 是什麼，不是什麼',
+      img: '/b/cs-el-cs-g02/p2.webp',
+      alt: '單元一：一般的程式照人寫好的規則做，會學習的 AI 從很多例子和答案裡自己找規則',
+      html: `<img class="sp-pageimg" src="/b/cs-el-cs-g02/p2.webp" alt="單元一：一般的程式照人寫好的規則做，會學習的 AI 從很多例子和答案裡自己找規則" width="1040" height="1471" />`,
+    },
+    {
+      tab: '文字接龍',
+      run: '單元五 · 會聊天的 AI，怎麼接下一句',
+      img: '/b/cs-el-cs-g02/p3.webp',
+      alt: '單元五：聊天 AI 看著前面的文字猜下一個詞，用五個句子自己做一台接話機',
+      html: `<img class="sp-pageimg" src="/b/cs-el-cs-g02/p3.webp" alt="單元五：聊天 AI 看著前面的文字猜下一個詞，用五個句子自己做一台接話機" width="1040" height="1471" />`,
+    },
+  ],
+  'CS-FN-T01': [
+    {
+      tab: '目錄',
+      run: 'CS-FN-T01 · 目錄',
+      html: `<div class="sp-cover"><div class="sp-logo" data-logo></div><p class="sp-kicker">STOCK INVESTING BASICS · T01</p><h4 class="sp-book">股票入門實戰專題</h4><p class="sp-sub">台股、美股、ETF 與風險控管</p></div><h5 class="sp-h">目錄</h5><div class="sp-scroll"><table class="sp-table fit"><thead><tr><th>單元</th><th>內容</th></tr></thead><tbody><tr><td class="strong">單元一</td><td>學前診斷</td></tr><tr><td class="strong">單元二</td><td>股票的本質與市場規則：除息與除權、台股與美股規則、稅費</td></tr><tr><td class="strong">單元三</td><td>開戶、看盤與下單：T+2 交割、五檔報價、委託條件、交易成本</td></tr><tr><td class="strong">單元四</td><td>ETF 與定期定額：四種類型、費用率、複利與 72 法則</td></tr><tr><td class="strong">單元五</td><td>基本面、技術面與籌碼面：EPS、本益比、ROE、K 線、三大法人</td></tr><tr><td class="strong">單元六</td><td>風險控管與投資心理：停損與部位大小、防詐騙、下單前檢核表</td></tr><tr><td class="strong">單元七</td><td>綜合演練：選擇、計算、是非、題組</td></tr><tr><td class="strong">單元八</td><td>答案、詳解與速查表</td></tr></tbody></table></div><div class="sp-note"><b>請先看這一段</b><p>這本書是投資知識教材，不是投資建議。書中的公司和數字是假設的例子。投資可能虧損，請自己判斷並承擔結果。</p></div>`,
+    },
+    {
+      tab: '交易成本',
+      run: '單元三 · 交易成本與損益兩平（節錄）',
+      html: `<div class="sp-block"><div class="lab">單元三<small>下單</small></div><div class="txt"><b>交易成本與損益兩平</b><span>節錄</span></div></div><div class="sp-formula"><b>兩種成本</b><span style="font-family:inherit">手續費 ＝ 成交金額 × 0.1425% × 券商折數（買賣各收一次）<br>證券交易稅 ＝ 賣出金額 × 稅率（只有賣出時收）</span></div><div class="sp-note"><b>示範 3-2　100 元買進、100 元賣出，為什麼會虧錢</b><p>買進 1 張，手續費沒有折扣：手續費 142 元，交割時扣款 100,142 元。<br>用 100 元賣出：手續費 142 元、證交稅 300 元，實際入帳 99,558 元。<br>損益 ＝ 99,558 − 100,142 ＝ −584 元，大約是本金的 0.58%。</p></div><div class="sp-scroll"><table class="sp-table fit"><thead><tr><th>賣出時的商品</th><th>證交稅率</th><th>10 萬元來回一趟的成本</th></tr></thead><tbody><tr><td class="strong">一般股票</td><td>0.3%</td><td>584 元（約 0.58%）</td></tr><tr><td class="strong">股票型 ETF</td><td>0.1%</td><td>384 元（約 0.38%）</td></tr><tr><td class="strong">現股當沖</td><td>0.15%</td><td>434 元（約 0.43%）</td></tr></tbody></table></div><p class="sp-more">要漲到多少才不虧、第一次下單的步驟收錄於正式版</p>`,
+    },
+    {
+      tab: '學前診斷',
+      run: '單元一 · 學前診斷（節錄）',
+      html: `<div class="sp-block"><div class="lab">單元一<small>學前診斷</small></div><div class="txt"><b>先確認自己對股票的了解</b><span>節錄 3 題；逐題詳解在單元八</span></div></div><div class="sp-q"><div class="qh">2.</div><p class="qb"><span>某檔股票除息前一天的收盤價是 80 元，每股配發現金股利 3 元。除息參考價是多少？</span><span class="sp-opts">(A) 83 元　(B) 80 元　(C) 77 元　(D) 73 元</span></p></div><div class="sp-q"><div class="qh">6.</div><p class="qb"><span>某檔股票股價 120 元，過去一年每股盈餘（EPS）6 元。本益比是幾倍？</span><span class="sp-opts">(A) 6 倍　(B) 12 倍　(C) 20 倍　(D) 72 倍</span></p></div><div class="sp-q"><div class="qh">7.</div><p class="qb"><span>一筆投資虧損 50% 以後，剩下的錢要上漲多少，才會回到原本的金額？</span><span class="sp-opts">(A) 25%　(B) 50%　(C) 75%　(D) 100%</span></p></div><div class="sp-scroll"><table class="sp-table fit"><thead><tr><th>題號</th><th>答案</th><th>解析</th></tr></thead><tbody><tr><td class="strong">2</td><td>(C)</td><td>除息參考價 ＝ 80 − 3 ＝ 77 元。</td></tr><tr><td class="strong">6</td><td>(C)</td><td>本益比 ＝ 120 ÷ 6 ＝ 20 倍。</td></tr><tr><td class="strong">7</td><td>(D)</td><td>100 元虧 50% 剩 50 元，要從 50 元回到 100 元，需要上漲 100%。</td></tr></tbody></table></div><p class="sp-more">綜合演練的選擇、計算、是非和題組收錄於正式版</p>`,
+    },
+  ],
 };
 
 /* 雙冊優惠組的試閱：直接沿用兩本書的內頁 */

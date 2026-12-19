@@ -64,7 +64,7 @@ const SITE_CONFIG = {
      show          true 顯示；false 隱藏
      sku           書號（CS-階段-科目-書種編號）
      title         完整書名
-     category      分類：'EL' 國小｜'JH' 國中｜'MS' 國高中｜'SH' 高中｜'UNI' 大學｜'EXAM' 語言檢定
+     category      分類：'EL' 國小｜'JH' 國中｜'MS' 國高中｜'SH' 高中｜'UNI' 大學｜'EXAM' 語言檢定｜'CERT' 檢定與理財
      stageLabel    卡片上的分類文字
      subject       科目
      format        'print' 實體書｜'pdf' 電子檔｜'bundle' 套組｜'merch' 選物｜'series' 系列（一筆代表很多冊，見下方「國中英文文法專題」）
@@ -201,6 +201,19 @@ const PRODUCTS = [
   },
   {
     show: true,
+    sku: 'CS-EL-CS-G02',
+    title: '小學生也能學的 AI',
+    category: 'EL', stageLabel: '國小課外', subject: '資訊',
+    format: 'pdf', status: '即將上架', spec: 'PDF 電子檔・全彩',
+    points: '用分水果、看照片、猜天氣和文字接龍這些生活例子，看懂 AI 怎麼從例子裡學、怎麼認出圖片、怎麼接下一句，也知道它為什麼會出錯。每個單元都有圖解和「動手玩一玩」，不用電腦，也不用註冊 AI 帳號。',
+    facts: [['適用', '國小三到六年級・親子共讀'], ['內容', '6 個主題＋綜合挑戰＋在家小活動'], ['規格', 'PDF 電子檔・全彩・26 頁・附解答']],
+    priceOriginal: null, price: 199,
+    buy: 'shopee', buyUrl: '',
+    preview: true,
+    cover: { en: 'AI for Kids', lines: ['小學生', '也能學的 AI'], band: '全彩・不用電腦', motif: 'dots', img: 'b/cs-el-cs-g02/cover.webp' },
+  },
+  {
+    show: true,
     sku: 'CS-JH-EN-W02',   // 舊草稿寫 750 題；實際 900 選擇＋90 填空＋90 A++＝1,080 題
     title: '國中會考核心單字 1,080 題測驗題本',
     category: 'JH', stageLabel: '國中會考', subject: '英文單字',
@@ -273,8 +286,8 @@ const PRODUCTS = [
     category: 'MS', stageLabel: '科普英文', subject: '英文字彙',
     format: 'pdf', status: '即將上架', spec: 'PDF 電子檔',
     points: '依生態分成七章，整理 108 組、超過 115 種陸地生物，每一組都有 KK 音標、英文介紹、中文說明和必背詞彙。另外整理 16 個生態核心詞、8 組容易混淆的生物英文和 10 個動物慣用語，附綜合練習與詳解。',
-    facts: [['適用', '國中進階～高中・學測與托福雅思科普閱讀'], ['內容', '108 組陸地生物・16 個核心詞・10 個慣用語'], ['規格', 'PDF 電子檔・A4・32 頁']],
-    priceOriginal: null, price: 199,   // 12/19 使用者：電子檔均一價 199
+    facts: [['適用', '國中進階～高中・學測與托福雅思科普閱讀'], ['內容', '108 組陸地生物・16 個核心詞・10 個慣用語'], ['規格', 'PDF 電子檔・A4 黑白・32 頁・文字介紹，沒有動物圖片']],
+    priceOriginal: null, price: 99,   // 12/19 使用者：這本改 99
     buy: 'shopee', buyUrl: '',
     preview: true,
     cover: { en: 'Terrestrial Animals', lines: ['陸地生物', '英文圖鑑'], band: '108 組陸生動物與昆蟲・中英對照', motif: 'dots', img: 'b/cs-ms-en-v01/cover.webp' },
@@ -307,6 +320,19 @@ const PRODUCTS = [
     preview: true,
     cover: { en: 'Financial Markets & Ethics', lines: ['金融市場常識', '與職業道德'], band: '兩科重點・30 題模擬測驗', motif: 'dots' },
   },
+  {
+    show: true,
+    sku: 'CS-FN-T01',
+    title: '股票入門實戰專題｜台股、美股、ETF 與風險控管',
+    category: 'CERT', stageLabel: '實用理財', subject: '股票入門',
+    format: 'pdf', status: '即將上架', spec: 'PDF 電子檔',
+    points: '從持股比例、開戶下單和交易成本，讀到 ETF、財報、線圖和風險控管，每個算法都有示範，附觀念、計算、是非、題組和逐題詳解。交易規則以 2026 年 12 月的規定為準。本書是知識教材，不是投資建議，投資可能虧損。',
+    facts: [['適用', '沒買過股票的成人與大學生'], ['內容', '8 個單元・綜合演練・公式速查表'], ['規格', 'PDF 電子檔・A4 黑白・30 頁・附詳解']],
+    priceOriginal: null, price: 199,
+    buy: 'shopee', buyUrl: '',
+    preview: true,
+    cover: { en: 'Stock Investing', lines: ['股票入門', '實戰專題'], band: '台股・美股・ETF', motif: 'grid', img: 'b/cs-fn-t01/cover.webp' },
+  },
 
   // ── 國中英文文法專題（一冊一個文法點；書目上是一張系列卡，「看全部冊別」打開冊別一覽）──
   //    新的一冊：在 volumes 最後加一行，冊數和「G01–G28」這些字會自動跟著變；每一冊的試閱頁在 gpages.js（請 Claude 產生）。
@@ -319,7 +345,7 @@ const PRODUCTS = [
     format: 'series', status: '即將上架',
     points: '一冊只講一個文法點：段考考哪個文法，就挑那一冊。每冊從學前診斷、核心句型、用法詳解和易錯辨析開始，再練選擇、改錯、句型轉換、中譯英、克漏字和閱讀題組，書末附逐題詳解和錯題紀錄表。',
     facts: [['適用', '國中七～九年級・段考複習'], ['內容', '一冊一個文法點'], ['題型', '選擇・改錯・句型轉換・中譯英・克漏字・閱讀'], ['規格', 'PDF 電子檔・A4 黑白・每冊 36 頁・附詳解']],
-    priceOriginal: null, price: 199,   // 每冊電子檔；12/19 使用者：電子檔一律 199（紙本原定 89）
+    priceOriginal: null, price: 89,   // 每冊電子檔；12/19 使用者：文法專題每冊 89
     buy: 'shopee', buyUrl: '',
     preview: true,
     cover: { en: 'Grammar Focus', lines: ['國中英文', '文法專題'], band: '', motif: 'lines' },   // band 留空：自動寫「G01–G28・一冊一個文法點」

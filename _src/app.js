@@ -426,7 +426,7 @@
     { id: 'SH', label: '高中' },
     { id: 'UNI', label: '大學', always: true },
     { id: 'EXAM', label: '語言檢定', always: true },
-    { id: 'CERT', label: '其他檢定', always: true },
+    { id: 'CERT', label: '檢定與理財', always: true },
     { id: 'SHOP', label: '品牌選物' }
   ];
   var activeCat = 'ALL';
@@ -618,7 +618,7 @@
     var bar = $('#filterBar');
     if (!bar) return;
     bar.innerHTML = CATS.filter(function (c) {
-      // 有書（包含出版預告裡籌備中的書）的分類就放上來；大學、語言檢定、其他檢定沒有書也先放（點進去是「準備中」）
+      // 有書（包含出版預告裡籌備中的書）的分類就放上來；大學、語言檢定、檢定與理財沒有書也先放（點進去是「準備中」）
       return c.id === 'ALL' || c.always || SHOWN.some(function (p) { return p.category === c.id && p.format !== 'bundle'; });
     }).map(function (c) {
       return '<button class="chip" type="button" data-cat="' + c.id + '" aria-pressed="' + (c.id === activeCat) + '">' +
@@ -692,7 +692,7 @@
     $$('[data-count-cat]').forEach(function (el) {
       var c = el.getAttribute('data-count-cat');
       var k = SHOWN.filter(function (p) { return p.category === c && !isSoon(p) && p.format !== 'bundle'; }).length;
-      // 年級入口只放名稱。還沒有書：標了 data-keep 的（大學、語言檢定、其他檢定）留著並標「準備中」，其他的整格收起來
+      // 年級入口只放名稱。還沒有書：標了 data-keep 的（大學、語言檢定、檢定與理財）留著並標「準備中」，其他的整格收起來
       var soonTag = $('.stage-soon', el);
       if (k) { if (soonTag) soonTag.parentNode.removeChild(soonTag); }
       else if (!el.hasAttribute('data-keep')) el.hidden = true;
@@ -1246,7 +1246,19 @@
       t.className = 'promo-tag'; t.textContent = promoTagText();
       pp.appendChild(t);
     }
-    if (from && minP) { from.textContent = num(promoPrice(minP)); oldBefore(from, minP); }
+    // v57：只賣電子檔時，大字寫「最多書用的價格」，價格不同的書各列一行
+    var bigP = minP;
+    if (!HAS_PRINT && prints.length) {
+      var cnt = {};
+      prints.forEach(function (p) { cnt[p.price] = (cnt[p.price] || 0) + 1; });
+      bigP = Number(Object.keys(cnt).sort(function (x, y) { return cnt[y] - cnt[x]; })[0]);
+      var odd = prints.filter(function (p) { return p.price !== bigP; }).sort(function (x, y) { return x.price - y.price; });
+      if (unit) unit.textContent = '／本';
+      var sub = $('#planSub'), list = $('#planRows');
+      if (sub) sub.textContent = odd.length ? '大部分書的價格' : '每一本同一個價格';
+      if (list) list.insertAdjacentHTML('afterbegin', odd.map(function (p) { return row(p.title.split('｜')[0], money(promoPrice(p.price)) + (p.format === 'series' ? '／冊' : '')); }).join(''));
+    }
+    if (from && bigP) { from.textContent = num(promoPrice(bigP)); oldBefore(from, bigP); }
     $$('[data-price-from]').forEach(function (el) { if (minP) el.textContent = (PRESALE ? '預計 ' : '') + money(promoPrice(minP)) + (same ? '' : ' 起'); });
     // 單本方案：有電子檔的話多一行「電子檔 NT$… 起・Portaly」
     // v53：上架前也算進去（紙本書的電子檔＋只出電子檔的書），前面加「預計」
