@@ -298,13 +298,13 @@ const PRODUCTS = [
     title: 'AMC 8 美國數學競賽全攻略',
     category: 'CERT', stageLabel: '數學競賽', subject: 'AMC 8',
     format: 'pdf', status: '即將上架', spec: 'PDF 電子檔',
-    points: '從賽制、時間分配到數論、代數、幾何、計數與機率，8 個模組整理 AMC 8 常考觀念與公式，附 60 個英文數學術語和壓軸題解題示範。',
-    facts: [['適用', 'AMC 8 參賽學生（國小高年級～國中）'], ['內容', '8 個模組・60 個英文術語'], ['規格', 'PDF 電子檔・A4 黑白・37 頁']],
+    points: '依 AMC 8 的四大範圍整理數論、代數與數列、幾何、計數與機率，每章有重點、附詳解的例題和 6 題練習；另有賽制與作答策略、近年分數線、數學英文詞彙，以及 25 題原創全真模擬試題和逐題詳解。所有答案都經過電腦逐題驗算。',
+    facts: [['適用', 'AMC 8 參賽學生（國小高年級～國中）'], ['內容', '4 大範圍・40 題例題與練習・25 題全真模擬'], ['規格', 'PDF 電子檔・A4 黑白・34 頁（第 2 版）']],
     priceOriginal: null, price: 199,   // 12/19 使用者：電子檔一律 199
     paperPrice: 299,   // 紙本暫停（紙本售價）；要恢復見上面的欄位說明
     buy: 'shopee', buyUrl: '',
     preview: true,
-    cover: { en: 'AMC 8 Math Competition', lines: ['AMC 8', '美國數學競賽全攻略'], band: '數論・代數・幾何・機率', motif: 'grid' },
+    cover: { en: 'AMC 8 Complete Guide', lines: ['AMC 8', '數學競賽全攻略'], band: '第 2 版・25 題全真模擬＋逐題詳解', motif: 'grid', img: 'b/cs-ex-ma-g01/cover.webp' },
   },
   {
     show: true,
