@@ -145,12 +145,12 @@ const PRODUCTS = [
     sku: 'CS-MS-EN-T01',
     title: '國高中英文寫作分級實戰講義',
     category: 'MS', stageLabel: '國中～高中', subject: '英文寫作',
-    format: 'pdf', status: '即將上架', spec: 'PDF 電子檔',
+    format: 'pdf', status: '現貨', spec: 'PDF 電子檔',
     points: '社會議題、個人經驗、書信、圖表四種題型，共 16 個單元。同一個題目寫成國中、高中、進階三個程度的範文，一看就知道差在哪裡。',
     facts: [['適用', '國中段考～高中學測'], ['內容', '4 種題型・16 個單元'], ['特色', '每題都有三個程度的範文'], ['規格', 'PDF 電子檔・A4 黑白・約 70 頁']],
     priceOriginal: null, price: 199,   // 12/19 使用者：電子檔一律 199
     paperPrice: 359,   // 紙本暫停（紙本售價，原價 399）；要恢復見上面的欄位說明
-    buy: 'shopee', buyUrl: '',
+    buy: 'shopee', buyUrl: 'https://shopee.tw/product/338019070/47423403238',   // 12/20 蝦皮商品 ID 47423403238
     preview: true,
     cover: { en: 'Graded English Writing', lines: ['國高中英文', '寫作分級實戰講義'], band: '16 單元・三級範文對照', motif: 'lines' },
   },
@@ -191,11 +191,11 @@ const PRODUCTS = [
     sku: 'CS-EL-CS-G01',
     title: '小學生也能學的資工',
     category: 'EL', stageLabel: '國小課外', subject: '資訊',
-    format: 'pdf', status: '即將上架', spec: 'PDF 電子檔・全彩',
+    format: 'pdf', status: '現貨', spec: 'PDF 電子檔・全彩',
     points: '用寫功課、點數卡、排隊和掛鎖盒子這些生活例子，認識電腦硬體、二進位、資料結構、演算法、網路、資訊安全和 AI。每個單元都有手繪圖解和「動手玩一玩」小任務，不用會寫程式。',
     facts: [['適用', '國小中高年級・親子共讀'], ['內容', '6 個主題＋綜合挑戰'], ['規格', 'PDF 電子檔・全彩・26 頁']],
     priceOriginal: null, price: 199,
-    buy: 'shopee', buyUrl: '',
+    buy: 'shopee', buyUrl: 'https://shopee.tw/product/338019070/43387595457',   // 12/20 蝦皮商品 ID 43387595457
     preview: true,
     cover: { en: 'Computer Science for Kids', lines: ['小學生也能學的', '資工'], band: '全彩・不插電運算思維', motif: 'dots', img: 'b/cs-el-cs-g01/cover.webp' },
   },
@@ -204,11 +204,11 @@ const PRODUCTS = [
     sku: 'CS-EL-CS-G02',
     title: '小學生也能學的 AI',
     category: 'EL', stageLabel: '國小課外', subject: '資訊',
-    format: 'pdf', status: '即將上架', spec: 'PDF 電子檔・全彩',
+    format: 'pdf', status: '現貨', spec: 'PDF 電子檔・全彩',
     points: '用分水果、看照片、猜天氣和文字接龍這些生活例子，看懂 AI 怎麼從例子裡學、怎麼認出圖片、怎麼接下一句，也知道它為什麼會出錯。每個單元都有圖解和「動手玩一玩」，不用電腦，也不用註冊 AI 帳號。',
     facts: [['適用', '國小三到六年級・親子共讀'], ['內容', '6 個主題＋綜合挑戰＋在家小活動'], ['規格', 'PDF 電子檔・全彩・26 頁・附解答']],
     priceOriginal: null, price: 199,
-    buy: 'shopee', buyUrl: '',
+    buy: 'shopee', buyUrl: 'https://shopee.tw/product/338019070/49773421396',   // 12/20 蝦皮商品 ID 49773421396
     preview: true,
     cover: { en: 'AI for Kids', lines: ['小學生', '也能學的 AI'], band: '全彩・不用電腦', motif: 'dots', img: 'b/cs-el-cs-g02/cover.webp' },
   },
@@ -217,12 +217,12 @@ const PRODUCTS = [
     sku: 'CS-JH-EN-W02',   // 舊草稿寫 750 題；實際 900 選擇＋90 填空＋90 A++＝1,080 題
     title: '國中會考核心單字 1,080 題測驗題本',
     category: 'JH', stageLabel: '國中會考', subject: '英文單字',
-    format: 'pdf', status: '即將上架', spec: 'PDF 電子檔',
+    format: 'pdf', status: '現貨', spec: 'PDF 電子檔',
     points: '18 個生活主題，每回 50 題單字選擇、5 題文意字彙填空和 5 題 A++ 挑戰題。每回附解答與詳解，書末整理易混淆字、一字多義和不可數名詞。',
     facts: [['適用', '國中七～九年級・會考'], ['內容', '18 回主題測驗・共 1,080 題'], ['題型', '單字選擇・文意字彙填空・A++ 挑戰'], ['規格', 'PDF 電子檔・A4 黑白・115 頁・附詳解']],
     priceOriginal: null, price: 199,   // 12/19 使用者：電子檔一律 199
     paperPrice: 399,   // 紙本暫停（紙本售價）；要恢復見上面的欄位說明
-    buy: 'shopee', buyUrl: '',
+    buy: 'shopee', buyUrl: 'https://shopee.tw/product/338019070/50523369056',   // 12/20 蝦皮商品 ID 50523369056
     preview: true,
     cover: { en: 'CAP Vocabulary 1,080', lines: ['國中會考核心單字', '1,080 題測驗題本'], band: '18 回主題測驗・附詳解', motif: 'lines' },
   },
@@ -231,12 +231,12 @@ const PRODUCTS = [
     sku: 'CS-SH-EN-V01',
     title: '高中學測英文主題式語塊精編',
     category: 'SH', stageLabel: '高中學測', subject: '英文字彙',
-    format: 'pdf', status: '即將上架', spec: 'PDF 電子檔',
+    format: 'pdf', status: '現貨', spec: 'PDF 電子檔',
     points: '12 個學測常見主題，整理同義語塊、字源、字辨和作文句構，每個主題都有作文金句翻譯練習。書末附平庸字升級、萬用句型和中式英文診斷。',
     facts: [['適用', '高中一～三年級・學測'], ['內容', '12 個主題・168 組同義語塊'], ['附錄', '平庸字升級・萬用句型・中式英文診斷'], ['規格', 'PDF 電子檔・A4 黑白・85 頁・附解答']],
-    priceOriginal: null, price: 199,   // 12/19 使用者：電子檔一律 199
+    priceOriginal: null, price: 249,   // 12/20 照蝦皮實際售價 249
     paperPrice: 399,   // 紙本暫停（紙本售價）；要恢復見上面的欄位說明
-    buy: 'shopee', buyUrl: '',
+    buy: 'shopee', buyUrl: 'https://shopee.tw/product/338019070/48273424161',   // 12/20 蝦皮商品 ID 48273424161
     preview: true,
     cover: { en: 'Thematic Collocations', lines: ['高中學測英文', '主題式語塊精編'], band: '12 主題・語塊＋字源＋字辨', motif: 'grid' },
   },
@@ -245,11 +245,11 @@ const PRODUCTS = [
     sku: 'CS-UN-CS-G01',
     title: '系統程式專題｜SIC/XE 架構與組譯器核心',
     category: 'UNI', stageLabel: '大學專業', subject: '資工',
-    format: 'pdf', status: '即將上架', spec: 'PDF 電子檔',
+    format: 'pdf', status: '現貨', spec: 'PDF 電子檔',
     points: 'SIC 與 SIC/XE 架構、指令格式、兩階段組譯、PC／Base 位移量手算、重定位與 M 紀錄、常值與目的程式。從觀念題、單行組譯一路練到完整程式組譯，附逐題詳解。',
     facts: [['適用', '大學資工「系統程式」・期中期末'], ['內容', '8 個單元・SIC/XE・組譯器'], ['規格', 'PDF 電子檔・A4・43 頁']],
     priceOriginal: null, price: 199,
-    buy: 'shopee', buyUrl: '',
+    buy: 'shopee', buyUrl: 'https://shopee.tw/product/338019070/52873385493',   // 12/20 蝦皮商品 ID 52873385493
     preview: true,
     cover: { en: 'System Programming', lines: ['系統程式專題', 'SIC/XE 與組譯器'], band: '大學專題・電子檔', motif: 'dots' },
   },
@@ -258,11 +258,11 @@ const PRODUCTS = [
     sku: 'CS-UN-MA-G01',
     title: '線性代數專題｜矩陣、子空間、特徵值與分解核心',
     category: 'UNI', stageLabel: '大學專業', subject: '數學',
-    format: 'pdf', status: '即將上架', spec: 'PDF 電子檔',
+    format: 'pdf', status: '現貨', spec: 'PDF 電子檔',
     points: '可逆的等價條件、行列式、四大基本子空間與通解、LU、QR 與最小平方、對角化、譜分解、正定判別與 SVD。每個主題都有完整手算範例，附計算、觀念、證明與綜合題組的逐題推導。',
     facts: [['適用', '大學理工「線性代數」・期中期末'], ['內容', '8 個單元・LU／QR／SVD'], ['規格', 'PDF 電子檔・A4・30 頁']],
     priceOriginal: null, price: 199,
-    buy: 'shopee', buyUrl: '',
+    buy: 'shopee', buyUrl: 'https://shopee.tw/product/338019070/46573432267',   // 12/20 蝦皮商品 ID 46573432267
     preview: true,
     cover: { en: 'Linear Algebra', lines: ['線性代數專題', '矩陣・子空間・特徵值'], band: '大學專題・電子檔', motif: 'grid' },
   },
@@ -271,11 +271,11 @@ const PRODUCTS = [
     sku: 'CS-JP-T01',
     title: '旅遊日語實戰專題',
     category: 'EXAM', stageLabel: '實用日語', subject: '旅遊會話',
-    format: 'pdf', status: '即將上架', spec: 'PDF 電子檔',
+    format: 'pdf', status: '現貨', spec: 'PDF 電子檔',
     points: '機場交通、餐廳、飯店、購物退稅、景點和緊急求助六個情境的萬用句型，漢字都標讀音、例句附羅馬拼音。另有易誤會說法辨析、招牌標示和 2026 年 11 月起的退稅新制說明。',
     facts: [['適用', '日語零基礎～N5／N4・日本自由行'], ['內容', '6 個旅遊情境・8 個單元'], ['規格', 'PDF 電子檔・A4・39 頁']],
     priceOriginal: null, price: 199,
-    buy: 'shopee', buyUrl: '',
+    buy: 'shopee', buyUrl: 'https://shopee.tw/product/338019070/53273378916',   // 12/20 蝦皮商品 ID 53273378916
     preview: true,
     cover: { en: 'Travel Japanese', lines: ['旅遊日語', '實戰專題'], band: '自由行六大情境', motif: 'lines', img: 'b/cs-jp-t01/cover.webp' },
   },
@@ -284,11 +284,11 @@ const PRODUCTS = [
     sku: 'CS-MS-EN-V01',
     title: '陸地生物英文圖鑑｜108 組陸生動物與昆蟲中英對照',
     category: 'MS', stageLabel: '科普英文', subject: '英文字彙',
-    format: 'pdf', status: '即將上架', spec: 'PDF 電子檔',
+    format: 'pdf', status: '現貨', spec: 'PDF 電子檔',
     points: '依生態分成七章，整理 108 組、超過 115 種陸地生物，每一組都有 KK 音標、英文介紹、中文說明和必背詞彙。另外整理 16 個生態核心詞、8 組容易混淆的生物英文和 10 個動物慣用語，附綜合練習與詳解。',
     facts: [['適用', '國中進階～高中・學測與托福雅思科普閱讀'], ['內容', '108 組陸地生物・16 個核心詞・10 個慣用語'], ['規格', 'PDF 電子檔・A4 黑白・32 頁・文字介紹，沒有動物圖片']],
     priceOriginal: null, price: 99,   // 12/19 使用者：這本改 99
-    buy: 'shopee', buyUrl: '',
+    buy: 'shopee', buyUrl: 'https://shopee.tw/product/338019070/45573437444',   // 12/20 蝦皮商品 ID 45573437444
     preview: true,
     cover: { en: 'Terrestrial Animals', lines: ['陸地生物', '英文圖鑑'], band: '108 組陸生動物與昆蟲・中英對照', motif: 'dots', img: 'b/cs-ms-en-v01/cover.webp' },
   },
@@ -297,12 +297,12 @@ const PRODUCTS = [
     sku: 'CS-EX-MA-G01',
     title: 'AMC 8 美國數學競賽全攻略',
     category: 'CERT', stageLabel: '數學競賽', subject: 'AMC 8',
-    format: 'pdf', status: '即將上架', spec: 'PDF 電子檔',
+    format: 'pdf', status: '現貨', spec: 'PDF 電子檔',
     points: '依 AMC 8 的四大範圍整理數論、代數與數列、幾何、計數與機率，每章有重點、附詳解的例題和 6 題練習；另有賽制與作答策略、近年分數線、數學英文詞彙，以及 25 題原創全真模擬試題和逐題詳解。所有答案都經過電腦逐題驗算。',
     facts: [['適用', 'AMC 8 參賽學生（國小高年級～國中）'], ['內容', '4 大範圍・40 題例題與練習・25 題全真模擬'], ['規格', 'PDF 電子檔・A4 黑白・34 頁（第 2 版）']],
     priceOriginal: null, price: 199,   // 12/19 使用者：電子檔一律 199
     paperPrice: 299,   // 紙本暫停（紙本售價）；要恢復見上面的欄位說明
-    buy: 'shopee', buyUrl: '',
+    buy: 'shopee', buyUrl: 'https://shopee.tw/product/338019070/26647287659',   // 12/20 蝦皮商品 ID 26647287659
     preview: true,
     cover: { en: 'AMC 8 Complete Guide', lines: ['AMC 8', '數學競賽全攻略'], band: '第 2 版・25 題全真模擬＋逐題詳解', motif: 'grid', img: 'b/cs-ex-ma-g01/cover.webp' },
   },
@@ -325,11 +325,11 @@ const PRODUCTS = [
     sku: 'CS-FN-T01',
     title: '股票入門實戰專題｜台股、美股、ETF 與風險控管',
     category: 'CERT', stageLabel: '實用理財', subject: '股票入門',
-    format: 'pdf', status: '即將上架', spec: 'PDF 電子檔',
+    format: 'pdf', status: '現貨', spec: 'PDF 電子檔',
     points: '從持股比例、開戶下單和交易成本，讀到 ETF、財報、線圖和風險控管，每個算法都有示範，附觀念、計算、是非、題組和逐題詳解。交易規則以 2026 年 12 月的規定為準。本書是知識教材，不是投資建議，投資可能虧損。',
     facts: [['適用', '沒買過股票的成人與大學生'], ['內容', '8 個單元・綜合演練・公式速查表'], ['規格', 'PDF 電子檔・A4 黑白・30 頁・附詳解']],
     priceOriginal: null, price: 199,
-    buy: 'shopee', buyUrl: '',
+    buy: 'shopee', buyUrl: 'https://shopee.tw/product/338019070/57123317286',   // 12/20 蝦皮商品 ID 57123317286
     preview: true,
     cover: { en: 'Stock Investing', lines: ['股票入門', '實戰專題'], band: '台股・美股・ETF', motif: 'grid', img: 'b/cs-fn-t01/cover.webp' },
   },
