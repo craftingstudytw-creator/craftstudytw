@@ -282,9 +282,9 @@ const SAMPLE_PAGES = {
         <div class="sp-scroll"><table class="sp-table">
           <thead><tr><th>段落形式</th><th>常見考試與場合</th><th>建議字數</th></tr></thead>
           <tbody>
-            <tr><td class="strong">單段式</td><td>國中段考、全民英檢初級、寫作新手練習</td><td>60–85 字</td></tr>
-            <tr><td class="strong">兩段式</td><td>台灣高中段考、大學學測英文作文</td><td>120–160 字</td></tr>
-            <tr><td class="strong">三至四段式</td><td>全民英檢中級以上、托福、雅思</td><td>180 字以上</td></tr>
+            <tr><td class="strong">單段式</td><td>國中段考、寫作新手練習</td><td>60–85 字</td></tr>
+            <tr><td class="strong">兩段式</td><td>台灣高中段考、學測英文作文（至少 120 字）、全民英檢中級（約 120 字）</td><td>120–160 字</td></tr>
+            <tr><td class="strong">三至四段式</td><td>雅思等國際考試的長篇作文</td><td>250 字以上</td></tr>
           </tbody>
         </table></div>
         <p class="sp-vocab">最踏實的學習順序：先學會寫好「一個結構完整的段落」。單段寫穩了，遇到兩段式題目，只是把兩個完整段落疊在一起、各自負責題目指定的一半任務。</p>`,
@@ -296,18 +296,18 @@ const SAMPLE_PAGES = {
         <div class="sp-block"><div class="lab">UNIT 01<small>社會議題</small></div><div class="txt"><b>Unit 01｜生成式 AI 對中學生學習的利與弊</b><span>Generative AI in Education: Helpful Tool or Distraction?</span></div></div>
         <div class="sp-note"><b>◆ 題目說明與審題方向</b><p>這是最標準的「雙面討論＋平衡立場」題。不要一面倒稱讚或反對，先客觀各寫一點好壞，再提出「善用但不依賴」的使用原則，文章最穩。</p></div>
         <div class="sp-essay">
-          <div class="eh">第一級｜國中初階版　〔單段架構・77 字〕</div>
+          <div class="eh">第一級｜國中初階版　〔單段架構・78 字〕</div>
           <p class="eb">Many students use AI like ChatGPT to do homework today. On the one hand, AI is very helpful. It can explain hard math problems and check our English grammar quickly. On the other hand, some students become lazy because they just copy answers from AI. In my opinion, AI is a good tool, not a teacher. We should try to think by ourselves first, and then use AI to check our work. This way, we can really learn.</p>
           <div class="ef">▸ 結構拆解：第 1 句點題 → On the one hand 講好處 → On the other hand 講壞處 → In my opinion 立場與做法 → 末句收尾。</div>
         </div>
         <div class="sp-essay">
-          <div class="eh">第二級｜高中初階版　〔學測兩段式・118 字〕</div>
+          <div class="eh">第二級｜高中初階版　〔學測兩段式・119 字〕</div>
           <p class="eb">Nowadays, generative AI tools like ChatGPT have become very popular among students. On the one hand, they work like helpful tutors that explain difficult ideas and give instant feedback on writing. On the other hand, depending too much on AI can make students lazy. If they always let machines solve problems for them, their critical thinking skills will slowly become weaker.</p>
           <p class="eb">In my opinion, AI should be a study assistant rather than a replacement for our own minds. To use it wisely, we must try to solve problems by ourselves first before asking AI for help. Besides, we should always double-check AI's answers because it can still make mistakes. Technology helps us grow only when we use it responsibly.</p>
           <div class="ef">▸ 升級關鍵：拆成標準兩段，把 very helpful 換成 work like helpful tutors，並用 If 條件句把「依賴的後果」寫具體。</div>
         </div>
         <div class="sp-essay">
-          <div class="eh">第三級｜高中進階版　〔學測頂標水準・150 字〕</div>
+          <div class="eh">第三級｜高中進階版　〔學測進階程度・150 字〕</div>
           <p class="eb">The rapid proliferation of generative artificial intelligence has sparked fierce debate within secondary school classrooms. On the one hand, AI tools act as tireless personal tutors, capable of breaking down complex equations, summarizing dense texts, and offering instant feedback on language usage. On the other hand, critics rightly warn that over-reliance on these algorithms breeds intellectual laziness…</p>
         </div>
         <p class="sp-more">第三級完整範文與亮點解析收錄於正式版</p>`,
@@ -325,7 +325,7 @@ const SAMPLE_PAGES = {
             <tr><td class="strong">工具而非取代</td><td class="en">a good tool, not a teacher</td><td class="en">a study assistant rather than a replacement</td><td class="en">a cognitive co-pilot rather than an autopilot</td></tr>
           </tbody>
         </table></div>
-        <h5 class="sp-h">附錄四｜高頻「平庸字 → 頂標字」考場替換速查表（節錄）</h5>
+        <h5 class="sp-h">附錄四｜常見「平庸字 → 進階字」替換表（節錄）</h5>
         <div class="sp-scroll"><table class="sp-table">
           <thead><tr><th>平庸字</th><th>中階穩健替換</th><th>進階亮點替換</th><th>考場實用搭配</th></tr></thead>
           <tbody>
