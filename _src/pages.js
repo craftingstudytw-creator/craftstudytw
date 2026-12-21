@@ -598,6 +598,29 @@ const SAMPLE_PAGES = {
       html: `<div class="sp-block"><div class="lab">單元五<small>基礎演練</small></div><div class="txt"><b>Part B　觀念單選題</b><span>節錄 3 題；逐題推導在單元八</span></div></div><div class="sp-q"><div class="qh">1.</div><p class="qb"><span>A 為 m × n 實矩陣，且 Ax = b 對「每一個」b ∈ ℝᵐ 都至少有一個解。下列何者必定成立？</span><span class="sp-opts">(A) rank(A) = n 且 m ≥ n<br>(B) rank(A) = m 且 m ≤ n<br>(C) A 必為可逆方陣<br>(D) Ax = 0 只有零解</span></p></div><div class="sp-q"><div class="qh">2.</div><p class="qb"><span>A 經一連串基本列運算化為列簡化梯形矩陣 R。下列何者必定相等？</span><span class="sp-opts">(A) C(A) = C(R)<br>(B) N(Aᵀ) = N(Rᵀ)<br>(C) N(A) = N(R) 且 C(Aᵀ) = C(Rᵀ)<br>(D) 四個子空間全部不變</span></p></div><div class="sp-q"><div class="qh">3.</div><p class="qb"><span>A 為 n × n 矩陣且 A² = A（冪等矩陣），A 所有可能的特徵值構成的集合為何？</span><span class="sp-opts">(A) {0, 1}　(B) {−1, 1}　(C) {0, −1}　(D) {0, 2}</span></p></div><div class="sp-scroll"><table class="sp-table fit"><thead><tr><th class="nw">題號</th><th class="nw">答案</th><th>解析</th></tr></thead><tbody><tr><td class="strong c nw">1</td><td class="c nw">(B)</td><td>C(A) = ℝᵐ，列滿秩 rank(A) = m；又 rank ≤ n，所以 m ≤ n。</td></tr><tr><td class="strong c nw">2</td><td class="c nw">(C)</td><td>基本列運算是可逆的列組合，列空間與零空間不變，行空間會變。</td></tr><tr><td class="strong c nw">3</td><td class="c nw">(A)</td><td>Av = λv ⇒ A²v = λ²v；A² = A 得 (λ² − λ)v = 0，λ = 0 或 1。</td></tr></tbody></table></div><p class="sp-more">計算填空、是非反例、證明和綜合題組收錄於正式版</p>`,
     },
   ],
+  'CS-MS-CH-G01': [
+    {
+      tab: '目錄',
+      run: '目錄・使用說明',
+      img: '/b/cs-ms-ch-g01/p1.webp',
+      alt: '目錄頁：七個模組的名稱、內容和頁碼，以及正史、裴注、演義三種標示的說明',
+      html: `<img class="sp-pageimg" src="/b/cs-ms-ch-g01/p1.webp" alt="目錄頁：七個模組的名稱、內容和頁碼，以及正史、裴注、演義三種標示的說明" width="1040" height="1471" />`,
+    },
+    {
+      tab: '史書和小說',
+      run: '模組一 · 人物形象與常考典故出處',
+      img: '/b/cs-ms-ch-g01/p2.webp',
+      alt: '模組一：諸葛亮、劉備、曹操、周瑜、魯肅、關羽在《三國志》和《三國演義》中的形象對照，以及常考典故出自正史還是演義的表格',
+      html: `<img class="sp-pageimg" src="/b/cs-ms-ch-g01/p2.webp" alt="模組一：諸葛亮、劉備、曹操、周瑜、魯肅、關羽在《三國志》和《三國演義》中的形象對照，以及常考典故出自正史還是演義的表格" width="1040" height="1471" />`,
+    },
+    {
+      tab: '〈出師表〉',
+      run: '模組五 · 〈出師表〉逐句字詞',
+      img: '/b/cs-ms-ch-g01/p3.webp',
+      alt: '模組五：〈出師表〉的寫作背景、評價和主旨，以及名句的白話、字音字義與修辭整理表',
+      html: `<img class="sp-pageimg" src="/b/cs-ms-ch-g01/p3.webp" alt="模組五：〈出師表〉的寫作背景、評價和主旨，以及名句的白話、字音字義與修辭整理表" width="1040" height="1471" />`,
+    },
+  ],
   'CS-EL-CS-G01': [
     {
       tab: '目錄',

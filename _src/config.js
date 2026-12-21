@@ -154,6 +154,19 @@ const PRODUCTS = [
     preview: true,
     cover: { en: 'Graded English Writing', lines: ['國高中英文', '寫作分級實戰講義'], band: '16 單元・三級範文對照', motif: 'lines' },
   },
+  {
+    show: true,
+    sku: 'CS-MS-CH-G01',   // 12/21 使用者交付草稿，查證後重寫；預計 12/25（五）蝦皮上架
+    title: '國文《三國》重點專題',
+    category: 'MS', stageLabel: '國中～高中', subject: '國文',
+    format: 'pdf', status: '即將上架', spec: 'PDF 電子檔',
+    points: '分清楚陳壽《三國志》和羅貫中《三國演義》，每個典故都標出出自正史還是小說。整理時間軸與官渡、赤壁、夷陵三大戰役，蜀漢、曹魏、東吳人物典故，〈出師表〉逐句字詞，曹操、杜甫、陸游、蘇軾、杜牧、辛棄疾的詠三國詩詞，以及成語 40 則、歇後語 30 則和寫作素材。',
+    facts: [['適用', '國中會考・高中學測與分科測驗國文'], ['內容', '7 個模組・成語 40 則・歇後語 30 則'], ['練習', '5 道例題・20 題自我檢測・附詳解'], ['規格', 'PDF 電子檔・A4 黑白・40 頁']],
+    priceOriginal: null, price: 199,   // 電子檔一律 199
+    buy: 'shopee', buyUrl: '',   // 上架後填蝦皮連結，status 改 '現貨'
+    preview: true,
+    cover: { en: 'The Three Kingdoms', lines: ['國文《三國》', '重點專題'], band: '7 個模組・成語 40 則・25 題練習', motif: 'lines', img: 'b/cs-ms-ch-g01/cover.webp' },
+  },
 
   // ── v53：12/18 使用者「現在跟先前有做好的都要放官網 售價給你訂」──────────
   //    紙本＋電子檔：12/12 統一排版完成的 6 本（電子檔 ebookPrice 在 Portaly）；純電子檔（format 'pdf'）：12/18 交付的 4 本。
