@@ -26,9 +26,9 @@
     s.volumes.forEach(function (v) {
       var vp = {
         show: false, sku: pre + v[0], title: s.title + ' ' + v[0] + '　' + v[1], vol: v, series: s,
-        category: s.category, stageLabel: s.stageLabel, subject: s.subject, format: 'volume', status: s.status,
+        category: s.category, stageLabel: s.stageLabel, subject: s.subject, format: 'volume', status: v[6] ? '現貨' : (/即將上架|籌備/.test(s.status || '') ? s.status : '即將上架'),   // v62：第 7 欄是這一冊的蝦皮連結；有連結才算上架
         points: v[5] || '', facts: [['適用', '國中' + (v[3] || '')]].concat(spec),
-        price: s.price, priceOriginal: null, priceRange: s.priceRange, buy: s.buy, buyUrl: s.buyUrl, preview: s.preview,
+        price: s.price, priceOriginal: null, priceRange: s.priceRange, buy: s.buy, buyUrl: v[6] || s.buyUrl, preview: s.preview,
         cover: { en: 'Grammar Focus ' + v[0], lines: [v[1], v[2] || ''], band: s.title + '｜' + v[0], motif: 'lines' }
       };
       ITEMS.push(vp);
@@ -4615,7 +4615,11 @@
             (v[2] ? '<p class="gv-k" lang="en">' + esc(v[2]) + '</p>' : '') +
             (v[5] && gNorm(v[5]) !== gNorm(v[2]) ? '<p class="gv-u">' + esc(v[5]) + '</p>' : '') +   // 和關鍵字一樣（例如 G01）就不重複
           '</div>' +
-          (pv ? '<button class="gv-pv" type="button" data-preview="' + esc(sku) + '" aria-label="試閱 3 頁：' + esc(v[0] + ' ' + v[1]) + '">試閱 3 頁</button>' : '') +
+          '<div class="gv-acts">' +
+            (pv ? '<button class="gv-pv" type="button" data-preview="' + esc(sku) + '" aria-label="試閱 3 頁：' + esc(v[0] + ' ' + v[1]) + '">試閱 3 頁</button>' : '') +
+            (v[6] ? '<a class="gv-buy" href="#" data-buy="' + esc(sku) + '" target="_blank" rel="noopener noreferrer" aria-label="到蝦皮購買：' + esc(v[0] + ' ' + v[1]) + '">蝦皮購買</a>'
+                  : '<span class="gv-soon">即將上架</span>') +
+          '</div>' +
         '</li>';
       }).join('') + '</ul>' +
       '<div class="gs-empty" id="gsEmpty" hidden><p class="gs-et">還沒有這個文法的冊別</p>' +

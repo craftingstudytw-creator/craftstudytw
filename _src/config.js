@@ -311,12 +311,12 @@ const PRODUCTS = [
     sku: 'CS-EX-FN-G01',
     title: '金融市場常識與職業道德',
     category: 'CERT', stageLabel: '金融證照', subject: '共同科目',
-    format: 'pdf', status: '即將上架', spec: 'PDF 電子檔',
+    format: 'pdf', status: '現貨', spec: 'PDF 電子檔',
     points: '整理金融市場常識與職業道德兩科的重點、必考數字和容易選錯的題型，附 30 題模擬測驗與詳解。銀行、證券、期貨、保險、信託共同科目。',
     facts: [['適用', '準備「金融市場常識與職業道德」測驗的考生'], ['內容', '8 個模組・30 題模擬測驗'], ['規格', 'PDF 電子檔・A4 黑白・25 頁・附詳解']],
-    priceOriginal: null, price: 199,   // 12/19 使用者：電子檔一律 199
+    priceOriginal: null, price: 119,   // 12/21 照蝦皮實際售價 119
     paperPrice: 299,   // 紙本暫停（紙本售價）；要恢復見上面的欄位說明
-    buy: 'shopee', buyUrl: '',
+    buy: 'shopee', buyUrl: 'https://shopee.tw/product/338019070/57173426989',   // 12/21 蝦皮商品 ID 57173426989
     preview: true,
     cover: { en: 'Financial Markets & Ethics', lines: ['金融市場常識', '與職業道德'], band: '兩科重點・30 題模擬測驗', motif: 'dots' },
   },
@@ -342,7 +342,7 @@ const PRODUCTS = [
     sku: 'CS-JH-EN-G',   // 系列代號；每一冊的書號是 CS-JH-EN-G01、G02……（印在書封上）
     title: '國中英文文法專題',
     category: 'JH', stageLabel: '國中段考', subject: '英文文法',
-    format: 'series', status: '即將上架',
+    format: 'series', status: '現貨',   // 12/21 G01–G17 已上架蝦皮
     points: '一冊只講一個文法點：段考考哪個文法，就挑那一冊。每冊從學前診斷、核心句型、用法詳解和易錯辨析開始，再練選擇、改錯、句型轉換、中譯英、克漏字和閱讀題組，書末附逐題詳解和錯題紀錄表。',
     facts: [['適用', '國中七～九年級・段考複習'], ['內容', '一冊一個文法點'], ['題型', '選擇・改錯・句型轉換・中譯英・克漏字・閱讀'], ['規格', 'PDF 電子檔・A4 黑白・每冊 36 頁・附詳解']],
     priceOriginal: null, price: 89,   // 每冊電子檔；12/19 使用者：文法專題每冊 89
@@ -350,24 +350,24 @@ const PRODUCTS = [
     preview: true,
     cover: { en: 'Grammar Focus', lines: ['國中英文', '文法專題'], band: '', motif: 'lines' },   // band 留空：自動寫「G01–G28・一冊一個文法點」
     volumes: [
-      // 冊號, 主題, 關鍵字（書封第二行）, 適用年級, 分類, 這一冊講什麼（單元三）
-      ['G01', '花費動詞', 'take・spend・cost・pay', '七～九年級', '動詞用法', 'take、spend、cost、pay'],
-      ['G02', '過去簡單式', 'was・were・V-ed', '七～九年級', '時態', 'be 動詞、一般動詞、否定句、疑問句'],
-      ['G03', '現在完成式', 'have・has＋p.p.', '八～九年級', '時態', '經驗、完成、持續、been to 與 gone to'],
-      ['G04', '被動語態', 'be＋p.p.', '八～九年級', '動詞用法', '使用時機、現在與過去、未來與完成、by 與被動片語'],
-      ['G05', '未來式', 'will・be going to', '七～九年級', '時態', 'will、be going to、兩者的區別、其他表達未來的方式'],
-      ['G06', '比較級與最高級', 'as…as・-er・-est', '七～九年級', '詞類', '原級比較、比較級、最高級、比較的常用句型'],
-      ['G07', '關係代名詞', 'who・which・that・whose', '八～九年級', '句型', '主格、受格、所有格、that 的用法與限制'],
-      ['G08', '間接問句', 'wh-＋S＋V', '八～九年級', '句型', 'Wh- 間接問句的語序、be 動詞與助動詞、do／does／did 的處理、if／whether'],
-      ['G09', '使役與感官動詞', 'make・let・have＋O＋V', '八～九年級', '動詞用法', 'make／let／have、get 與 help、感官動詞、被動與其他常見用法'],
-      ['G10', '不定詞與動名詞', 'to V・V-ing', '八～九年級', '動詞用法', '不定詞的用法、動名詞的用法、動詞後面接什麼、意思不同的動詞'],
-      ['G11', '連接詞', 'and・but・so・because', '七～九年級', '句型', '對等連接詞、原因與讓步、時間與條件、相關連接詞'],
-      ['G12', 'too…to 與 so…that', 'enough to・such…that', '八～九年級', '句型', 'too…to、so…that、enough to、such…that 與 so that'],
-      ['G13', '進行式', 'be＋V-ing', '七～九年級', '時態', '現在進行式、現在進行式與現在簡單式、過去進行式、when 與 while'],
-      ['G14', '授與動詞', 'give・send・buy・make', '七～九年級', '動詞用法', '兩種句型、用 to 的動詞、用 for 的動詞、代名詞與常見片語'],
-      ['G15', '連綴動詞', 'look・sound・feel', '七～九年級', '動詞用法', '感官連綴動詞、變化與狀態、look like 與 feel like、形容詞還是副詞'],
-      ['G16', '附加問句', 'isn’t it?・don’t you?', '八～九年級', '句型', 'be 動詞與助動詞、一般動詞、特殊的附加問句、回答與語調'],
-      ['G17', '代名詞', 'it・one・mine・myself', '七～九年級', '詞類', '人稱代名詞、反身代名詞、one 與 the other、不定代名詞'],
+      // 冊號, 主題, 關鍵字（書封第二行）, 適用年級, 分類, 這一冊講什麼（單元三）, 蝦皮連結（上架後填；沒填的冊顯示「即將上架」）
+      ['G01', '花費動詞', 'take・spend・cost・pay', '七～九年級', '動詞用法', 'take、spend、cost、pay', 'https://shopee.tw/product/338019070/51873422829'],
+      ['G02', '過去簡單式', 'was・were・V-ed', '七～九年級', '時態', 'be 動詞、一般動詞、否定句、疑問句', 'https://shopee.tw/product/338019070/46223423498'],
+      ['G03', '現在完成式', 'have・has＋p.p.', '八～九年級', '時態', '經驗、完成、持續、been to 與 gone to', 'https://shopee.tw/product/338019070/56123339582'],
+      ['G04', '被動語態', 'be＋p.p.', '八～九年級', '動詞用法', '使用時機、現在與過去、未來與完成、by 與被動片語', 'https://shopee.tw/product/338019070/47673488586'],
+      ['G05', '未來式', 'will・be going to', '七～九年級', '時態', 'will、be going to、兩者的區別、其他表達未來的方式', 'https://shopee.tw/product/338019070/50223422151'],
+      ['G06', '比較級與最高級', 'as…as・-er・-est', '七～九年級', '詞類', '原級比較、比較級、最高級、比較的常用句型', 'https://shopee.tw/product/338019070/47423442723'],
+      ['G07', '關係代名詞', 'who・which・that・whose', '八～九年級', '句型', '主格、受格、所有格、that 的用法與限制', 'https://shopee.tw/product/338019070/57373422231'],
+      ['G08', '間接問句', 'wh-＋S＋V', '八～九年級', '句型', 'Wh- 間接問句的語序、be 動詞與助動詞、do／does／did 的處理、if／whether', 'https://shopee.tw/product/338019070/26197294652'],
+      ['G09', '使役與感官動詞', 'make・let・have＋O＋V', '八～九年級', '動詞用法', 'make／let／have、get 與 help、感官動詞、被動與其他常見用法', 'https://shopee.tw/product/338019070/57123387155'],
+      ['G10', '不定詞與動名詞', 'to V・V-ing', '八～九年級', '動詞用法', '不定詞的用法、動名詞的用法、動詞後面接什麼、意思不同的動詞', 'https://shopee.tw/product/338019070/42137598274'],
+      ['G11', '連接詞', 'and・but・so・because', '七～九年級', '句型', '對等連接詞、原因與讓步、時間與條件、相關連接詞', 'https://shopee.tw/product/338019070/48523442236'],
+      ['G12', 'too…to 與 so…that', 'enough to・such…that', '八～九年級', '句型', 'too…to、so…that、enough to、such…that 與 so that', 'https://shopee.tw/product/338019070/46973494012'],
+      ['G13', '進行式', 'be＋V-ing', '七～九年級', '時態', '現在進行式、現在進行式與現在簡單式、過去進行式、when 與 while', 'https://shopee.tw/product/338019070/46023464089'],
+      ['G14', '授與動詞', 'give・send・buy・make', '七～九年級', '動詞用法', '兩種句型、用 to 的動詞、用 for 的動詞、代名詞與常見片語', 'https://shopee.tw/product/338019070/41037602560'],
+      ['G15', '連綴動詞', 'look・sound・feel', '七～九年級', '動詞用法', '感官連綴動詞、變化與狀態、look like 與 feel like、形容詞還是副詞', 'https://shopee.tw/product/338019070/56573419237'],
+      ['G16', '附加問句', 'isn’t it?・don’t you?', '八～九年級', '句型', 'be 動詞與助動詞、一般動詞、特殊的附加問句、回答與語調', 'https://shopee.tw/product/338019070/56523379249'],
+      ['G17', '代名詞', 'it・one・mine・myself', '七～九年級', '詞類', '人稱代名詞、反身代名詞、one 與 the other、不定代名詞', 'https://shopee.tw/product/338019070/57673407645'],
       ['G18', '可數與不可數名詞', 'many・much・a piece of', '七～九年級', '詞類', '名詞複數的變化、可數與不可數名詞、單位詞、數量詞'],
       ['G19', '介系詞', 'at・on・in・by', '七～九年級', '詞類', '時間介系詞、地點與位置、方向與交通、常見的介系詞搭配'],
       ['G20', '分詞形容詞', 'boring・bored・broken', '八～九年級', '詞類', '-ing 與 -ed、情緒形容詞與介系詞、分詞放在名詞前面、分詞放在名詞後面'],
