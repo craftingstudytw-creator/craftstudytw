@@ -482,20 +482,27 @@ const SAMPLE_PAGES = {
   'CS-EL-EN-W03': [
     {
       tab: '目錄',
-      run: 'CS-EL-EN-W03 · 全書目錄',
-      html: `<div class="sp-cover"><div class="sp-logo" data-logo></div><p class="sp-kicker">ELEMENTARY ENGLISH TRANSLATION DRILLBOOK</p><h4 class="sp-book">國小英文中翻英 300 句特訓本</h4><p class="sp-sub">12 個句型單元＋2 回總複習，共 300 句，附參考解答</p></div><h5 class="sp-h">目錄</h5><div class="sp-scroll"><table class="sp-table fit"><thead><tr><th>單元</th><th>句型</th><th class="nw">句數</th></tr></thead><tbody><tr><td class="strong">UNIT 01</td><td>身分、外觀與 Be 動詞（am／is／are）</td><td class="c nw">20</td></tr><tr><td class="strong">UNIT 02</td><td>There is／There are 與位置</td><td class="c nw">20</td></tr><tr><td class="strong">UNIT 03</td><td>日常習慣（現在簡單式＋三單 -s）</td><td class="c nw">20</td></tr><tr><td class="strong">UNIT 04</td><td>現在簡單式否定與問答（do／does）</td><td class="c nw">20</td></tr><tr><td class="strong">UNIT 05</td><td>現在進行式（be＋V-ing）</td><td class="c nw">20</td></tr><tr><td class="strong">UNIT 06</td><td>can、祈使句與 Let’s</td><td class="c nw">20</td></tr><tr><td class="strong">UNIT 07</td><td>過去式 was／were 與規則動詞 -ed</td><td class="c nw">20</td></tr><tr><td class="strong">UNIT 08</td><td>不規則過去式與 did</td><td class="c nw">20</td></tr><tr><td class="strong">UNIT 09</td><td>未來式 will／be going to</td><td class="c nw">20</td></tr><tr><td class="strong">UNIT 10</td><td>時間、天氣與交通（in／on／at／by）</td><td class="c nw">20</td></tr><tr><td class="strong">UNIT 11</td><td>5W1H 問句</td><td class="c nw">20</td></tr><tr><td class="strong">UNIT 12</td><td>連接詞 and／but／or／because／so</td><td class="c nw">20</td></tr><tr><td class="strong">總複習</td><td>A 四種時態混合・B 情境短文翻譯</td><td class="c nw">60</td></tr><tr><td class="strong">解答篇</td><td>全書 300 句參考解答</td><td class="c nw"></td></tr></tbody></table></div><div class="sp-note"><b>使用說明</b><p>每個單元先做 Part 1「填關鍵字」，熟悉句型骨架後，再做 Part 2「整句翻譯」。翻完對照書末解答，括號裡的是也對的其他寫法。</p></div>`,
+      run: '目錄・12 個單元與總複習',
+      img: '/b/cs-el-en-w03/p1.webp',
+      alt: '目錄頁：12 個句型單元、2 回總複習和解答篇的主題、句數與頁碼',
+      html: `<img class="sp-pageimg" src="/b/cs-el-en-w03/p1.webp" alt="目錄頁：12 個句型單元、2 回總複習和解答篇的主題、句數與頁碼" width="1040" height="1471" />`,
     },
     {
       tab: '句型與填空',
-      run: 'UNIT 01 · 身分、外觀與 Be 動詞',
-      html: `<div class="sp-block"><div class="lab">UNIT 01<small>句型骨架</small></div><div class="txt"><b>身分、外觀與 Be 動詞句</b><span>am／is／are</span></div></div><div class="sp-formula"><b>基本骨架</b><span style="font-family:inherit">主詞＋am／is／are＋名詞／形容詞／地點　例：My father is a doctor.</span></div><div class="sp-points"><p>① 中文沒有「是」字，英文形容詞前面也要加 Be 動詞：× I happy. → ○ I am happy.</p><p>② 單數可數名詞前面別漏掉 a／an：○ She is a student. ／ He is an honest boy.</p></div><h5 class="sp-h">Part 1　句型骨架填空翻譯（節錄）</h5><div class="sp-q"><div class="qh">01.</div><p class="qb"><span>我是一名國小學生。</span><span class="sp-opts">→ ______ ______ a primary school student.</span></p></div><div class="sp-q"><div class="qh">02.</div><p class="qb"><span>她是我最好的朋友。</span><span class="sp-opts">→ ______ ______ my ______ ______.</span></p></div><div class="sp-q"><div class="qh">05.</div><p class="qb"><span>他們不是我的同班同學。</span><span class="sp-opts">→ ______ ______ my ______.</span></p></div><div class="sp-q"><div class="qh">07.</div><p class="qb"><span>你的哥哥現在很忙嗎？</span><span class="sp-opts">→ ______ your ______ ______ now?</span></p></div><p class="sp-more">Part 2 整句翻譯和其他 11 個單元收錄於正式版</p>`,
+      run: 'UNIT 01 · 句型骨架與關鍵字填空',
+      img: '/b/cs-el-en-w03/p2.webp',
+      alt: 'UNIT 01：Be 動詞句的基本骨架和常見錯誤，接著 8 題依中文填入英文關鍵字',
+      html: `<img class="sp-pageimg" src="/b/cs-el-en-w03/p2.webp" alt="UNIT 01：Be 動詞句的基本骨架和常見錯誤，接著 8 題依中文填入英文關鍵字" width="1040" height="1471" />`,
     },
     {
-      tab: '整句翻譯與解答',
-      run: 'UNIT 01 · Part 2 與參考解答（節錄）',
-      html: `<div class="sp-block"><div class="lab">UNIT 01<small>整句翻譯</small></div><div class="txt"><b>Part 2　整句獨立中翻英</b><span>注意大小寫、時態與標點</span></div></div><div class="sp-q"><div class="qh">09.</div><p class="qb"><span>我今年十歲。</span><span class="sp-opts">答：______________________</span></p></div><div class="sp-q"><div class="qh">11.</div><p class="qb"><span>今天的天氣非常冷。</span><span class="sp-opts">答：______________________</span></p></div><div class="sp-q"><div class="qh">13.</div><p class="qb"><span>這雙鞋子太小了。</span><span class="sp-opts">答：______________________</span></p></div><div class="sp-q"><div class="qh">15.</div><p class="qb"><span>他不是一位農夫，他是一位廚師。</span><span class="sp-opts">答：______________________</span></p></div><h5 class="sp-h">參考解答（節錄）</h5><div class="sp-scroll"><table class="sp-table fit"><thead><tr><th class="nw">題號</th><th>參考解答</th></tr></thead><tbody><tr><td class="strong c nw">01</td><td class="en">I am a primary school student.</td></tr><tr><td class="strong c nw">02</td><td class="en">She is my best friend.</td></tr><tr><td class="strong c nw">05</td><td class="en">They aren’t (are not) my classmates.</td></tr><tr><td class="strong c nw">07</td><td class="en">Is your brother busy now?</td></tr><tr><td class="strong c nw">09</td><td class="en">I am ten years old.</td></tr><tr><td class="strong c nw">11</td><td class="en">The weather is very cold today.</td></tr><tr><td class="strong c nw">13</td><td class="en">These shoes are too small.</td></tr><tr><td class="strong c nw">15</td><td class="en">He isn’t (is not) a farmer. He is a cook.</td></tr></tbody></table></div><p class="sp-more">全書 300 句的參考解答收錄於正式版</p>`,
+      tab: '參考解答',
+      run: '解答篇 · UNIT 01–02',
+      img: '/b/cs-el-en-w03/p3.webp',
+      alt: '解答篇：UNIT 01 和 UNIT 02 共 40 句的參考解答，部分句子附另一種寫法',
+      html: `<img class="sp-pageimg" src="/b/cs-el-en-w03/p3.webp" alt="解答篇：UNIT 01 和 UNIT 02 共 40 句的參考解答，部分句子附另一種寫法" width="1040" height="1471" />`,
     },
   ],
+
   'CS-JH-EN-W02': [
     {
       tab: '目錄',

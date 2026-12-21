@@ -187,17 +187,17 @@ const PRODUCTS = [
   },
   {
     show: true,
-    sku: 'CS-EL-EN-W03',   // 12/12 暫編（原檔沒有書號）
+    sku: 'CS-EL-EN-W03',   // 12/12 暫編（原檔沒有書號）；12/21 逐句校對 300 句後重排，預計 12/25（五）蝦皮上架
     title: '國小英文中翻英 300 句特訓本',
     category: 'EL', stageLabel: '國小', subject: '英文寫作',
     format: 'pdf', status: '即將上架', spec: 'PDF 電子檔',
-    points: '從 Be 動詞到連接詞，12 個句型單元各 20 句，加上 2 回總複習。每個單元先填關鍵字熟悉句型，再整句翻譯，書末附參考解答。',
-    facts: [['適用', '國小中高年級'], ['內容', '12 個句型單元＋2 回總複習・300 句'], ['規格', 'PDF 電子檔・A4 黑白・38 頁・附參考解答']],
+    points: '從 Be 動詞到連接詞，12 個句型單元各 20 句，加上 2 回總複習。每個單元開頭整理句型骨架和常見錯誤，先做 8 題關鍵字填空，再做 12 題整句翻譯；總複習 B 是 6 篇生活情境短文。書末附 300 句參考解答。',
+    facts: [['適用', '國小中高年級'], ['內容', '12 個句型單元＋2 回總複習・300 句'], ['練習', '關鍵字填空→整句翻譯・6 篇短文翻譯'], ['規格', 'PDF 電子檔・A4 黑白・38 頁・附參考解答']],
     priceOriginal: null, price: 199,   // 12/19 使用者：電子檔一律 199
     paperPrice: 249,   // 紙本暫停（紙本售價）；要恢復見上面的欄位說明
-    buy: 'shopee', buyUrl: '',
+    buy: 'shopee', buyUrl: '',   // 上架後填蝦皮連結，status 改 '現貨'
     preview: true,
-    cover: { en: 'Elementary Translation Drills', lines: ['國小英文', '中翻英 300 句特訓本'], band: '12 個句型・300 句', motif: 'lines' },
+    cover: { en: 'Elementary Translation Drills', lines: ['國小英文', '中翻英 300 句特訓本'], band: '12 個句型・300 句', motif: 'lines', img: 'b/cs-el-en-w03/cover.webp' },
   },
   {
     show: true,
