@@ -480,12 +480,15 @@ const PRODUCTS = [
   },
   {
     show: true,
-    sku: 'CS-JH-PC-G01', title: '國中理化雙語全範圍終極聖經',
+    sku: 'CS-JH-PC-G01', title: '國中理化雙語全範圍重點',   // 12/21 使用者交付草稿，驗算查證後重寫；預計 12/25（五）蝦皮上架
     category: 'JH', stageLabel: '國中會考', subject: '理化',
-    format: 'pdf', status: '籌備中', spec: 'PDF 電子檔・可分冊',
-    points: '國中理化全範圍重點，中英雙語對照編排。',
-    priceOriginal: null, price: null, buy: 'line', buyUrl: '', preview: false,
-    cover: { en: 'Bilingual Physics & Chemistry', lines: ['國中理化雙語', '全範圍終極聖經'], band: '籌備中', motif: 'dots' },
+    format: 'pdf', status: '即將上架', spec: 'PDF 電子檔',
+    points: '國中八、九年級理化重點一次整理，重要名詞都附英文：測量與物質、水溶液與氣體、波動與光、熱學、原子與週期表、化學反應、有機化合物、力與浮力、運動與牛頓定律、功與能、電學與電磁。公式都有例題逐步解，另有圖解、20 個易錯觀念和 20 題自我檢測。',
+    facts: [['適用', '國中八、九年級・會考自然科'], ['內容', '10 章・中英術語對照・例題逐步解'], ['練習', '20 個易錯觀念・20 題自我檢測・附詳解'], ['規格', 'PDF 電子檔・A4 黑白・39 頁']],
+    priceOriginal: null, price: 199,   // 電子檔一律 199
+    buy: 'shopee', buyUrl: '',   // 上架後填蝦皮連結，status 改 '現貨'
+    preview: true,
+    cover: { en: 'Physical Science · Bilingual', lines: ['國中理化', '雙語全範圍重點'], band: '10 章・中英術語對照・40 題練習', motif: 'grid', img: 'b/cs-jh-pc-g01/cover.webp' },
   },
   {
     show: true,
