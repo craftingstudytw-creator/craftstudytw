@@ -152,7 +152,7 @@ var PLAY_DATA = {
   // 單字卡下方的書：依程度換
   cardCta: {
     el: { book: 'CS-EL-EN-V01', text: '這裡是其中 3 個單元。《國小必背單字總整理》有 10 個生活主題 120 個字，另外收錄自然發音 8 大規則、15 組易混淆字和 40 個高頻小字。' },
-    jh: { book: 'CS-JH-EN-W01', text: '國中單字題本《750 題國中核心單字測驗題本》還在籌備中。現在可以先用《國中英文時事素養克漏字 50 篇全真題本》，每一篇都附核心字彙和搭配用法，邊練題邊背單字。' },
+    jh: { book: 'CS-JH-EN-W01', text: '國中單字題本《750 題國中核心單字測驗題本》還在籌備中。現在可以先用《國中英文時事素養克漏字 50 篇》，每一篇都附核心字彙和搭配用法，邊練題邊背單字。' },
     sh: { book: 'CS-MS-EN-T01', text: '高中單字可以從寫作累積：《國高中英文寫作分級實戰講義》的高中級與進階級範文用了大量升級用字，每個題目都有國中、高中、進階三個程度的範文對照。' }
   },
 
@@ -193,7 +193,7 @@ var PLAY_DATA = {
   // 聽音辨字下方的書：依程度換
   listenCta: {
     el: { book: 'CS-EL-EN-V01', text: '這些字來自《國小必背單字總整理》附錄「15 組易混淆單字」，書裡每一組都標出嘴型和母音的差別。' },
-    jh: { book: 'CS-JH-EN-W01', text: '想把會考的閱讀和文法一起練起來：《國中英文時事素養克漏字 50 篇全真題本》50 篇時事短文，每一題都有詳解。' }
+    jh: { book: 'CS-JH-EN-W01', text: '想把會考的閱讀和文法一起練起來：《國中英文時事素養克漏字 50 篇》50 篇時事短文，每一題都有詳解。' }
   },
 
   // ── 克漏字挑戰 ────────────────────────────────────────────────────────
@@ -242,7 +242,7 @@ var PLAY_DATA = {
         { stem: 'My mom ______ a cup of bubble tea every morning.', options: ['drinks', 'drink', 'drinking'], answer: 0, why: 'every morning（每天早上）是習慣，用現在式；主詞 My mom 是第三人稱單數，動詞加 s → drinks。' },
         { stem: 'Look! The children ______ in the park now.', options: ['play', 'plays', 'are playing'], answer: 2, why: 'Look! 和 now 表示「正在」，用現在進行式 are playing。' }
       ],
-      cta: '想練更多：《國小英文知識素養特訓｜克漏字 50 篇全真題本》全書 50 篇、220 題，每一題都有詳解。',
+      cta: '想練更多：《國小英文知識素養特訓｜克漏字 50 篇》全書 50 篇、220 題，每一題都有詳解。',
     },
     {
       id: 'el3',
@@ -264,7 +264,7 @@ var PLAY_DATA = {
         { stem: 'My brother can ______ very fast. He is the best runner in his class.', options: ['runs', 'running', 'run'], answer: 2, why: 'can 後面接原形動詞 → can run。' },
         { stem: 'We ______ the relay race last year, too.', options: ['win', 'won', 'wins'], answer: 1, why: 'last year（去年）是過去，用過去式；win 是不規則動詞，過去式是 won。' }
       ],
-      cta: '想練更多：《國小英文知識素養特訓｜克漏字 50 篇全真題本》全書 50 篇、220 題，每一題都有詳解。',
+      cta: '想練更多：《國小英文知識素養特訓｜克漏字 50 篇》全書 50 篇、220 題，每一題都有詳解。',
     },
     {
       id: 'jh',
@@ -282,7 +282,7 @@ var PLAY_DATA = {
         { options: ['copy', 'copies', 'copied', 'will copy'], answer: 1, why: 'if 條件子句用現在式代替未來，主詞 a student 是單數，用 copies。' },
         { options: ['help', 'helping', 'helped', 'to help'], answer: 3, why: 'be used to + 原形動詞，意思是「被用來做…」，所以用 to help。' },
       ],
-      bonusLabel: 'A++ 魔王挑戰',
+      bonusLabel: 'A++ 挑戰題',
       bonus: [
         { stem: 'My brother wants to know if the new AI robot ______ on sale next month. If it ______, he will save money to buy one.', options: ['is ; will be', 'will be ; is', 'will be ; will be', 'was ; is'], answer: 1, why: '第一格的 if 接在 know 後面，是「是否」，配 next month 用未來式 will be；第二格的 if 是「如果」，條件子句用現在式 is 代替未來。' },
         { stem: 'Before the police caught the scammer last night, he ______ more than twenty people online.', options: ['cheats', 'cheated', 'has cheated', 'had cheated'], answer: 3, why: '「騙了二十多人」發生在「被抓」之前，是過去的過去，用過去完成式 had cheated。' }
@@ -303,12 +303,12 @@ var PLAY_DATA = {
         { options: ['which', 'who', 'whose', 'what'], answer: 1, why: '先行詞 customers 是人，在子句裡當主詞，用 who（也可以用 that）。' },
         { options: ['but', 'so', 'because', 'if'], answer: 0, why: '前後語意相反（看起來不重要 ↔ 卻能帶來很大的改變），用 but。' },
       ],
-      bonusLabel: 'A++ 魔王挑戰',
+      bonusLabel: 'A++ 挑戰題',
       bonus: [
         { stem: 'The more you practice, ______ you will become.', options: ['the good', 'better', 'the best', 'the better'], answer: 3, why: '「越…就越…」的句型是 The ＋ 比較級…, the ＋ 比較級…，所以用 the better。' },
         { stem: 'I have never seen ______ beautiful sunset before.', options: ['such a', 'so', 'such', 'so a'], answer: 0, why: 'such ＋ a ＋ 形容詞 ＋ 單數名詞（such a beautiful sunset）；so 的寫法是 so beautiful a sunset。' }
       ],
-      cta: '想練更多：《國中英文時事素養克漏字 50 篇全真題本》全書 50 篇、220 題，每一題都有詳解。',
+      cta: '想練更多：《國中英文時事素養克漏字 50 篇》全書 50 篇、220 題，每一題都有詳解。',
     },
     {
       id: 'jh3',
@@ -325,12 +325,12 @@ var PLAY_DATA = {
         { options: ['let', 'allowed', 'wanted', 'asked'], answer: 0, why: '使役動詞 let ＋ 受詞 ＋ 原形動詞 → let Ken touch；allowed、wanted、asked 後面都要接 to V（allowed Ken to touch）。' },
         { options: ['to play', 'played', 'plays', 'play'], answer: 3, why: '感官動詞 see ＋ 受詞 ＋ 原形動詞（或 V-ing）→ seeing them play（看到牠們玩）。' },
       ],
-      bonusLabel: 'A++ 魔王挑戰',
+      bonusLabel: 'A++ 挑戰題',
       bonus: [
         { stem: 'Ken spends two hours ______ the dogs every Saturday.', options: ['walk', 'to walk', 'walking', 'walked'], answer: 2, why: '人 ＋ spend ＋ 時間 ＋ V-ing → spends two hours walking the dogs。' },
         { stem: 'The dog ______ Ken found in the park last week now has a new home.', options: ['who', 'which', 'whose', 'what'], answer: 1, why: '先行詞 the dog 是動物，在子句裡當 found 的受詞，用 which（也可以用 that 或省略）。' }
       ],
-      cta: '想練更多：《國中英文時事素養克漏字 50 篇全真題本》全書 50 篇、220 題，每一題都有詳解。',
+      cta: '想練更多：《國中英文時事素養克漏字 50 篇》全書 50 篇、220 題，每一題都有詳解。',
     },
     {
       id: 'sh',
@@ -408,7 +408,7 @@ var PLAY_DATA = {
   // 正解位置要平均分配：同一個程度裡 A、B、C、D 出現的次數差不多（測試會檢查）
   grammar: [
     // 國小：琢學堂免費加練（不是講義內容），三選一
-    { level: 'el', cta: { book: 'CS-EL-EN-W01', text: '想在短文裡練這些文法：《國小英文知識素養特訓｜克漏字 50 篇全真題本》50 篇動物、美食、自然主題的短文，練 be 動詞、時態、介系詞這些國小必考文法，每一題都有白話詳解。' }, topics: [
+    { level: 'el', cta: { book: 'CS-EL-EN-W01', text: '想在短文裡練這些文法：《國小英文知識素養特訓｜克漏字 50 篇》50 篇動物、美食、自然主題的短文，練 be 動詞、時態、介系詞這些國小必考文法，每一題都有白話詳解。' }, topics: [
       { id: 'el-be', title: 'be 動詞', rules: [
         'I 用 am；you 和複數（we、they、two cats）用 are；he、she、it 和單數名詞用 is',
         "縮寫：I am → I'm，he is → he's，they are → they're",
@@ -507,7 +507,7 @@ var PLAY_DATA = {
       ] }
     ] },
     // 國中：琢學堂免費加練，四選一
-    { level: 'jh', cta: { book: 'CS-JH-EN-W01', text: '想在文章裡練這些文法：《國中英文時事素養克漏字 50 篇全真題本》50 篇時事短文，考時態、子句、花費動詞這些會考常見文法，每一題都有詳解。' }, topics: [
+    { level: 'jh', cta: { book: 'CS-JH-EN-W01', text: '想在文章裡練這些文法：《國中英文時事素養克漏字 50 篇》50 篇時事短文，考時態、子句、花費動詞這些會考常見文法，每一題都有詳解。' }, topics: [
       { id: 'jh-pp', title: '現在完成式', rules: [
         '從過去持續到現在，或過去發生、影響到現在：have／has ＋ p.p.',
         'since ＋ 時間點（since 2019）；for ＋ 一段時間（for six years）',
@@ -994,7 +994,7 @@ var PLAY_DATA = {
         ['啟封詞', '長輩：鈞啟、安啟；師長：道啟；平輩：大啟、台啟；晚輩：啟、收。信封上不能寫「敬啟」。']
       ] }
     ] },
-    { id: 'eng', name: '英語', lang: 'en', books: ['CS-JH-EN-R01'], cta: { book: 'CS-JH-EN-W01', text: '會考英語的閱讀題想多練：《國中英文時事素養克漏字 50 篇全真題本》有 50 篇時事短文、共 220 題，每一題都有詳解。' }, items: [
+    { id: 'eng', name: '英語', lang: 'en', books: ['CS-JH-EN-R01'], cta: { book: 'CS-JH-EN-W01', text: '會考英語的閱讀題想多練：《國中英文時事素養克漏字 50 篇》有 50 篇時事短文、共 220 題，每一題都有詳解。' }, items: [
       { topic: '字彙', q: 'It\'s raining hard outside. Don\'t forget to take your ______.', o: ['sunglasses', 'umbrella', 'swimsuit', 'fan'], a: 1,
         why: 'umbrella（雨傘）：外面在下大雨，要記得帶傘。sunglasses 是太陽眼鏡、swimsuit 是泳衣、fan 是扇子，都不合。' },
       { topic: '字彙', q: 'My little brother is afraid of the dark, so he always sleeps with the light ______.', o: ['off', 'up', 'down', 'on'], a: 3,

@@ -100,7 +100,7 @@ const SAMPLE_PAGES = {
         <div class="sp-cover">
           <div class="sp-logo" data-logo></div>
           <p class="sp-kicker">適用對象：國小中高年級學生／基礎閱讀起步／課外素養培力</p>
-          <h4 class="sp-book">國小英文知識素養特訓<br>克漏字 50 篇全真題本</h4>
+          <h4 class="sp-book">國小英文知識素養特訓<br>克漏字 50 篇</h4>
         </div>
         <h5 class="sp-h">全書五大單元闖關進度表</h5>
         <div class="sp-scroll"><table class="sp-table">
@@ -125,12 +125,12 @@ const SAMPLE_PAGES = {
     },
     {
       tab: 'Unit 1 實戰試題',
-      run: 'Unit 1 · Passage 01 全真試題',
+      run: 'Unit 1 · Passage 01',
       html: `
         <div class="sp-block"><div class="lab">UNIT 01<small>P01–P10</small></div><div class="txt"><b>Unit 1｜神奇動物王國與可愛寵物</b><span>Passages 01–10（第 1–40 題）＋ 小小博士挑戰題（第 201–204 題）</span></div></div>
-        <h5 class="sp-h">Unit 1 單元文法小抄與避雷針（節錄）</h5>
+        <h5 class="sp-h">Unit 1 單元文法小抄與易錯提醒（節錄）</h5>
         <div class="sp-scroll"><table class="sp-table">
-          <thead><tr><th>核心重點</th><th>必背黃金規則</th><th>小小避雷針</th></tr></thead>
+          <thead><tr><th>核心重點</th><th>規則</th><th>易錯提醒</th></tr></thead>
           <tbody>
             <tr><td class="strong">be 動詞三兄弟<br>am / is / are</td><td>I 配 am；he / she / it／單數名詞配 is；you / we / they／複數名詞配 are。</td><td>看到兩隻以上，或用 and 連起來（Dogs and cats），要用 are！</td></tr>
             <tr><td class="strong">冠詞 a 與 an</td><td>字首發音是母音（a, e, i, o, u）用 an，其他用 a。</td><td>an owl、an egg、an apple 都要用 an！</td></tr>
@@ -154,7 +154,7 @@ const SAMPLE_PAGES = {
       tab: '白話詳解',
       run: '解答 · 逐題解析與小小博士挑戰題',
       html: `
-        <div class="sp-block"><div class="lab">ANSWER<small>KEY</small></div><div class="txt"><b>全真題本 1–220 題標準答案與解析</b><span>每一題都用白話說明為什麼選這個答案</span></div></div>
+        <div class="sp-block"><div class="lab">ANSWER<small>KEY</small></div><div class="txt"><b>1–220 題答案與解析</b><span>每一題都用白話說明為什麼選這個答案</span></div></div>
         <h5 class="sp-h">第一部分：Passages 01–50 逐題解析（節錄）</h5>
         <div class="sp-scroll"><table class="sp-table">
           <thead><tr><th>篇章</th><th>答案</th><th>逐題白話解析</th></tr></thead>
@@ -174,13 +174,13 @@ const SAMPLE_PAGES = {
   'CS-JH-EN-W01': [
     {
       tab: '封面與目錄',
-      run: 'CS-JH-EN-W01 · 全書總覽與刷題攻略',
+      run: 'CS-JH-EN-W01 · 全書總覽與使用方法',
       html: `
         <div class="sp-cover">
           <div class="sp-logo" data-logo></div>
-          <p class="sp-kicker">【全 220 題全真精編版・適用國中七～九年級／會考衝刺 A++】</p>
-          <h4 class="sp-book">國中英文時事素養克漏字 50 篇全真題本</h4>
-          <p class="sp-sub">從必考文法掃雷、50 篇時事全真演練、A++ 魔王挑戰到逐題詳解</p>
+          <p class="sp-kicker">JUNIOR HIGH ENGLISH CLOZE・國中七～九年級・會考</p>
+          <h4 class="sp-book">國中英文時事素養克漏字 50 篇</h4>
+          <p class="sp-sub">常考文法複習・50 篇時事短文・A++ 挑戰題・逐題詳解</p>
         </div>
         <h5 class="sp-h">全書五大單元與解答總覽</h5>
         <div class="sp-scroll"><table class="sp-table">
@@ -191,28 +191,28 @@ const SAMPLE_PAGES = {
             <tr><td class="strong">Unit 3</td><td>台灣驕傲、運動熱潮與流行文化</td><td>P21–30｜第 81–120 題</td></tr>
             <tr><td class="strong">Unit 4</td><td>校園新制、身心健康與動物保育</td><td>P31–40｜第 121–160 題</td></tr>
             <tr><td class="strong">Unit 5</td><td>國際視野、太空探索與未來世界</td><td>P41–50｜第 161–200 題</td></tr>
-            <tr><td class="strong">考前工具</td><td>刷題進度追蹤與必考文法速查</td><td>—</td></tr>
+            <tr><td class="strong">考前工具</td><td>刷題進度追蹤與常考文法速查</td><td>—</td></tr>
             <tr><td class="strong">解答別冊</td><td>1～220 題標準答案與考點解析</td><td>含 A++ 第 201–220 題</td></tr>
           </tbody>
         </table></div>
         <div class="sp-note">
-          <b>◆ 琢學堂 CraftStudy 編輯部導讀｜本題本 A++ 滿分刷題三步驟</b>
-          <p>▸ <b>Step 1｜1 分鐘考前掃雷：</b>作答每一單元前，先快速掃描「超高頻必考文法速查表」與該單元「必考文法公式表」，建立防錯雷達。</p>
-          <p>▸ <b>Step 2｜計時全真演練：</b>建議每 5 篇（20 題）限時 18 分鐘完成，並挑戰壓軸「A++ 魔王陷阱挑戰題」，實戰訓練語境判讀與配速。</p>
-          <p>▸ <b>Step 3｜錯題精修複盤：</b>對照書末【解答別冊】逐題核對文法考點，將失分題與易混字彙登錄至「個人錯題訂正表」，考前翻閱即能滿分定案。</p>
+          <b>使用說明｜三個步驟</b>
+          <p>• <b>Step 1｜考前複習：</b>作答每一單元前，先花 1 分鐘看過「高頻文法速查表」和該單元的「文法公式表」，記住容易出錯的地方。</p>
+          <p>• <b>Step 2｜計時練習：</b>建議每 5 篇（20 題）在 18 分鐘內完成，再做單元最後的「A++ 挑戰題」，練習看懂上下文和分配作答時間。</p>
+          <p>• <b>Step 3｜訂正錯題：</b>對照書末的解答逐題核對考點，把答錯的題目和容易混淆的字寫進「錯題訂正表」，考前再翻閱複習。</p>
         </div>`,
     },
     {
-      tab: 'Unit 1 實戰試題',
-      run: 'Unit 1 · Passage 01 全真試題',
+      tab: 'Unit 1 試題',
+      run: 'Unit 1 · Passage 01',
       html: `
-        <div class="sp-block"><div class="lab">UNIT 01<small>P01–P10</small></div><div class="txt"><b>Unit 1｜AI 科技、社群媒體與數位防詐</b><span>Passages 01–10（第 1–40 題）＋ A++ 魔王挑戰題（第 201–204 題）</span></div></div>
-        <h5 class="sp-h">Unit 1 必考文法公式與魔鬼陷阱特訓表（節錄）</h5>
+        <div class="sp-block"><div class="lab">UNIT 01<small>P01–P10</small></div><div class="txt"><b>Unit 1｜AI 科技、社群媒體與數位防詐</b><span>Passages 01–10（第 1–40 題）＋ A++ 挑戰題（第 201–204 題）</span></div></div>
+        <h5 class="sp-h">Unit 1 文法公式與易錯重點（節錄）</h5>
         <div class="sp-scroll"><table class="sp-table">
-          <thead><tr><th>核心考點</th><th>必背黃金公式與句型</th><th>考場避雷針</th></tr></thead>
+          <thead><tr><th>核心考點</th><th>核心公式與句型</th><th>考場易錯提醒</th></tr></thead>
           <tbody>
             <tr><td class="strong">現在完成式 vs.<br>過去完成式</td><td>Since + 過去式／過去時間點，主句用 have/has + p.p.；Before + 過去式（比過去更早發生）用 had + p.p.</td><td>看到 last year／yesterday 只能用過去式，不可誤用現在完成式！</td></tr>
-            <tr><td class="strong">花費四動詞對決</td><td>人 + spend + 時間/錢 + V-ing／on N；物/It + cost + 錢（三態同形）；It + take + 時間 + to V；人 + pay + 錢 + for N</td><td>spend 後面絕對不可接 to V；cost 過去式沒有 costed！</td></tr>
+            <tr><td class="strong">花費四動詞對決</td><td>人 + spend + 時間/錢 + V-ing／on N；物/It + cost + 錢（三態同形）；It + take + 時間 + to V；人 + pay + 錢 + for N</td><td>spend 後面不可接 to V；cost 過去式沒有 costed！</td></tr>
           </tbody>
         </table></div>
         <div class="sp-passage-head"><b>[P01] 生成式 AI 學習助手</b><i>Generative AI Homework Helper</i><span class="pt">★ 考點：現在完成式、花費動詞 spend、if 條件句、be used to V</span></div>
@@ -230,9 +230,9 @@ const SAMPLE_PAGES = {
     },
     {
       tab: '逐題詳解',
-      run: '解答 · 逐題考點與 A++ 魔王題解析',
+      run: '解答 · 逐題考點與 A++ 挑戰題解析',
       html: `
-        <div class="sp-block"><div class="lab">ANSWER<small>KEY</small></div><div class="txt"><b>全真題本 1～220 題標準答案與核心考點解析</b><span>琢學堂｜CraftStudy　全真逐題解析與考點透析</span></div></div>
+        <div class="sp-block"><div class="lab">ANSWER<small>KEY</small></div><div class="txt"><b>1～220 題答案與考點解析</b><span>每一題都有考點說明</span></div></div>
         <h5 class="sp-h">第一部分：Passages 01–50 標準答案與逐題考點（節錄）</h5>
         <div class="sp-scroll"><table class="sp-table">
           <thead><tr><th>篇章</th><th>答案</th><th>逐題考點解析</th></tr></thead>
@@ -241,12 +241,12 @@ const SAMPLE_PAGES = {
             <tr><td class="strong">P02<br>短影音與<br>大腦專注力</td><td class="strong">(5) B<br>(6) D<br>(7) A<br>(8) C</td><td>(5) 動名詞片語 watching… 當主詞視為單數，配 makes；(6) 修飾事物 textbooks 用 boring，搭配 than 用 much more boring；(7) decide to + 原形 V（stop）；(8) that 子句缺主詞，用動名詞 reading。</td></tr>
           </tbody>
         </table></div>
-        <h5 class="sp-h">第二部分：A++ 魔王陷阱挑戰題｜深度解析示範</h5>
+        <h5 class="sp-h">第二部分：A++ 挑戰題（節錄）</h5>
         <div class="sp-q">
           <div class="qh"><em>A++</em>(201) Unit 1 壓軸辨析題</div>
           <p class="qb"><span class="sp-passage" style="display:block;margin:0;">My brother wants to know if the new AI robot _______ on sale next month. If it _______, he will save money to buy one.</span>(A) is ; will be　(B) will be ; is　(C) will be ; will be　(D) was ; is</p>
         </div>
-        <div class="sp-note"><b>正解 (B)｜破題關鍵與魔王陷阱透析</b><p>第一格 if 放在 know 後面，是名詞子句「是否」，配 next month 用未來式 will be；第二格 if 為條件副詞子句「如果」，用現在式 is 代替未來。</p></div>
+        <div class="sp-note"><b>正解 (B)</b><p>第一格 if 放在 know 後面，是名詞子句「是否」，配 next month 用未來式 will be；第二格 if 為條件副詞子句「如果」，用現在式 is 代替未來。</p></div>
         <div class="sp-q">
           <div class="qh"><em>A++</em>(203) 過去的過去</div>
           <p class="qb"><span class="sp-passage" style="display:block;margin:0;">Before the police caught the scammer last night, he _______ more than twenty people online.</span>(A) cheats　(B) cheated　(C) has cheated　(D) had cheated</p>
@@ -466,7 +466,7 @@ const SAMPLE_PAGES = {
     {
       tab: '目錄',
       run: 'CS-EL-EN-W02 · 全書目錄',
-      html: `<div class="sp-cover"><div class="sp-logo" data-logo></div><p class="sp-kicker">ELEMENTARY ENGLISH READING &amp; GRAMMAR</p><h4 class="sp-book">國小中年級美語閱讀學習單</h4><p class="sp-sub">每個單元：閱讀短文・核心單字・實用片語・文法重點・綜合練習</p></div><h5 class="sp-h">目錄</h5><div class="sp-scroll"><table class="sp-table fit"><thead><tr><th>單元</th><th>主題</th><th>核心文法</th></tr></thead><tbody><tr><td class="strong">UNIT 01</td><td>A Sunny Day at the Park</td><td>Be 動詞＋場所介系詞 in／on／under／near</td></tr><tr><td class="strong">UNIT 02</td><td>My Little Pet, Coco</td><td>第三人稱單數 has／likes＋can／can’t</td></tr><tr><td class="strong">UNIT 03</td><td>Yummy Lunch at School</td><td>Do／Does… like?＋可數與不可數名詞</td></tr><tr><td class="strong">UNIT 04</td><td>What Are You Doing, Mom?</td><td>現在進行式＋居家房間</td></tr><tr><td class="strong">UNIT 05</td><td>My Happy Family &amp; Jobs</td><td>人稱代名詞與所有格＋a／an</td></tr><tr><td class="strong">UNIT 06</td><td>Rainy Days and Sunny Days</td><td>How’s the weather?＋on＋星期</td></tr><tr><td class="strong">UNIT 07</td><td>My Busy School Day</td><td>at＋幾點鐘＋頻率</td></tr><tr><td class="strong">UNIT 08</td><td>A Fun Trip to the Zoo</td><td>There is／There are＋How many</td></tr><tr><td class="strong">UNIT 09</td><td>In My Schoolbag</td><td>this／that／these／those＋所有格 ’s</td></tr><tr><td class="strong">UNIT 10</td><td>Let’s Go to the Supermarket!</td><td>Let’s／Don’t＋How much</td></tr><tr><td class="strong">附錄</td><td>核心單字總表・文法速查表・綜合測驗</td><td>解答與全文中譯</td></tr></tbody></table></div><div class="sp-note"><b>使用說明</b><p>每個單元照「閱讀短文 → 核心單字 → 實用片語 → 文法重點 → 綜合練習」的順序，適合國小三、四年級一週做一個單元。</p></div>`,
+      html: `<div class="sp-cover"><div class="sp-logo" data-logo></div><p class="sp-kicker">ELEMENTARY ENGLISH READING &amp; GRAMMAR</p><h4 class="sp-book">國小中年級美語閱讀學習單</h4><p class="sp-sub">每個單元：閱讀短文・核心單字・實用片語・文法重點・綜合練習</p></div><h5 class="sp-h">目錄</h5><div class="sp-scroll"><table class="sp-table fit"><thead><tr><th>單元</th><th>主題</th><th>核心文法</th></tr></thead><tbody><tr><td class="strong">UNIT 01</td><td>A Sunny Day at the Park</td><td>Be 動詞＋場所介系詞 in／on／under／near</td></tr><tr><td class="strong">UNIT 02</td><td>My Little Pet, Coco</td><td>第三人稱單數 has／likes＋can／can’t</td></tr><tr><td class="strong">UNIT 03</td><td>Yummy Lunch at School</td><td>Do／Does… like?＋可數與不可數名詞</td></tr><tr><td class="strong">UNIT 04</td><td>What Are You Doing, Mom?</td><td>現在進行式＋居家房間</td></tr><tr><td class="strong">UNIT 05</td><td>My Happy Family &amp; Jobs</td><td>人稱代名詞與所有格＋a／an</td></tr><tr><td class="strong">UNIT 06</td><td>Rainy Days and Sunny Days</td><td>How’s the weather?＋on＋星期</td></tr><tr><td class="strong">UNIT 07</td><td>My Busy School Day</td><td>at＋幾點鐘＋時間說法</td></tr><tr><td class="strong">UNIT 08</td><td>A Fun Trip to the Zoo</td><td>There is／There are＋How many</td></tr><tr><td class="strong">UNIT 09</td><td>In My Schoolbag</td><td>this／that／these／those＋所有格 ’s</td></tr><tr><td class="strong">UNIT 10</td><td>Let’s Go to the Supermarket!</td><td>Let’s／Don’t＋How much</td></tr><tr><td class="strong">附錄</td><td>核心單字總表・文法速查表・綜合測驗</td><td>解答與全文中譯</td></tr></tbody></table></div><div class="sp-note"><b>使用說明</b><p>每個單元照「閱讀短文 → 核心單字 → 實用片語 → 文法重點 → 綜合練習」的順序，適合國小三、四年級一週做一個單元。</p></div>`,
     },
     {
       tab: '閱讀與單字',

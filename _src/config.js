@@ -111,7 +111,7 @@ const PRODUCTS = [
   {
     show: true,
     sku: 'CS-EL-EN-W01',
-    title: '國小英文知識素養特訓｜克漏字 50 篇全真題本',
+    title: '國小英文知識素養特訓｜克漏字 50 篇',
     category: 'EL', stageLabel: '國小', subject: '英文閱讀',
     format: 'pdf', status: '即將上架', spec: 'PDF 電子檔',
     points: '動物、美食、校園、自然、太空五個主題，50 篇知識短文共 220 題。每單元先看文法小抄再作答，書末有每一題的白話詳解。',
@@ -120,23 +120,23 @@ const PRODUCTS = [
     paperPrice: 299,   // 紙本暫停（紙本售價）；要恢復見上面的欄位說明
     buy: 'shopee', buyUrl: '',
     preview: true,
-    cover: { en: 'Elementary English Cloze', lines: ['國小英文知識素養', '克漏字 50 篇全真題本'], band: '50 篇・220 題・白話詳解', motif: 'dots' },
+    cover: { en: 'Elementary English Cloze', lines: ['國小英文知識素養', '克漏字 50 篇'], band: '50 篇・220 題・白話詳解', motif: 'dots' },
   },
 
   // ── 國中 ─────────────────────────────────────────────────────
   {
     show: true,
     sku: 'CS-JH-EN-W01',
-    title: '國中英文時事素養克漏字 50 篇全真題本',
+    title: '國中英文時事素養克漏字 50 篇',
     category: 'JH', stageLabel: '國中會考', subject: '英文閱讀',
     format: 'pdf', status: '即將上架', spec: 'PDF 電子檔',
     points: '50 篇原創時事短文，共 220 題，每個單元最後有 4 題比較難的挑戰題。書末附每一題的詳解和錯題訂正表。',
-    facts: [['適用', '國中七～九年級・會考'], ['內容', '50 篇時事短文・共 220 題'], ['題型', '四選一・A++ 挑戰題'], ['規格', 'PDF 電子檔・A4 黑白・約 40 頁・附詳解']],
+    facts: [['適用', '國中七～九年級・會考'], ['內容', '50 篇時事短文・共 220 題'], ['題型', '四選一・A++ 挑戰題'], ['規格', 'PDF 電子檔・A4 黑白・44 頁・附詳解']],
     priceOriginal: null, price: 199,   // 12/19 使用者：電子檔一律 199
     paperPrice: 349,   // 紙本暫停（紙本售價，原價 380）；要恢復見上面的欄位說明
     buy: 'shopee', buyUrl: '',
     preview: true,
-    cover: { en: 'Junior High English Cloze', lines: ['國中英文時事素養', '克漏字 50 篇全真題本'], band: '全 220 題・逐題詳解', motif: 'lines' },
+    cover: { en: 'Junior High English Cloze', lines: ['國中英文時事素養', '克漏字 50 篇'], band: '50 篇・220 題・逐題詳解', motif: 'lines' },
   },
 
   // ── 國高中 ───────────────────────────────────────────────────
@@ -165,7 +165,7 @@ const PRODUCTS = [
     category: 'EL', stageLabel: '國小', subject: '英文閱讀',
     format: 'pdf', status: '即將上架', spec: 'PDF 電子檔',
     points: '10 篇生活主題短文，每個單元依序是閱讀、核心單字、實用片語、文法重點和綜合練習。書末附 100 個核心單字總表、文法速查表和綜合測驗。',
-    facts: [['適用', '國小三、四年級'], ['內容', '10 個單元・100 個核心單字'], ['附錄', '單字總表・文法速查・綜合測驗'], ['規格', 'PDF 電子檔・A4 黑白・55 頁・附解答']],
+    facts: [['適用', '國小三、四年級'], ['內容', '10 個單元・100 個核心單字'], ['附錄', '單字總表・文法速查・綜合測驗'], ['規格', 'PDF 電子檔・A4 黑白・57 頁・附解答']],
     priceOriginal: null, price: 199,   // 12/19 使用者：電子檔一律 199
     paperPrice: 299,   // 紙本暫停（紙本售價）；要恢復見上面的欄位說明
     buy: 'shopee', buyUrl: '',
