@@ -594,6 +594,29 @@ const SAMPLE_PAGES = {
       html: `<img class="sp-pageimg" src="/b/cs-sh-cs-g01/p3.webp" alt="第十章：迷宮的廣度優先搜尋，格子裡標出最少步數，下方是 Python 程式" width="1040" height="1471" />`,
     },
   ],
+  'CS-EL-CS-G03': [
+    {
+      tab: '目錄',
+      run: '給家長與老師・目錄',
+      img: '/b/cs-el-cs-g03/p1.webp',
+      alt: '書名頁：給家長與老師的說明，以及九個單元的目錄',
+      html: `<img class="sp-pageimg" src="/b/cs-el-cs-g03/p1.webp" alt="書名頁：給家長與老師的說明，以及九個單元的目錄" width="1040" height="1471" />`,
+    },
+    {
+      tab: '方格小鎮',
+      run: '單元一 · 歡迎來到方格小鎮',
+      img: '/b/cs-el-cs-g03/p2.webp',
+      alt: '單元一首頁：機器人 Karel 和貓咪，介紹 Karel 名字的由來和方格小鎮的地圖',
+      html: `<img class="sp-pageimg" src="/b/cs-el-cs-g03/p2.webp" alt="單元一首頁：機器人 Karel 和貓咪，介紹 Karel 名字的由來和方格小鎮的地圖" width="1040" height="1471" />`,
+    },
+    {
+      tab: '走迷宮',
+      run: '單元七 · 右手扶牆走迷宮',
+      img: '/b/cs-el-cs-g03/p3.webp',
+      alt: '單元七：走迷宮的 Python 程式，以及 Karel 從起點走到寶藏的路線圖',
+      html: `<img class="sp-pageimg" src="/b/cs-el-cs-g03/p3.webp" alt="單元七：走迷宮的 Python 程式，以及 Karel 從起點走到寶藏的路線圖" width="1040" height="1471" />`,
+    },
+  ],
   'CS-UN-CS-G01': [
     {
       tab: '目錄',

@@ -227,6 +227,19 @@ const PRODUCTS = [
   },
   {
     show: true,
+    sku: 'CS-EL-CS-G03',   // 12/22 新書；預計和其他新書一起在 12/25（五）蝦皮上架
+    title: '小學生也能學的 Python',
+    category: 'EL', stageLabel: '國小課外', subject: '資訊',
+    format: 'pdf', status: '即將上架', spec: 'PDF 電子檔・全彩',
+    points: '和機器人 Karel 一起在方格小鎮闖關：從四個基本指令開始，學會 Python 的程式格式、def 函式、for 迴圈、while 迴圈和 if 判斷，最後挑戰跨欄、打掃教室和右手扶牆走迷宮。每單元都有圖解和「動手玩一玩」，紙上就能玩，也附電腦安裝教學、指令卡和闖關徽章。',
+    facts: [['適用', '國小三到六年級・親子共讀'], ['內容', '8 個單元＋三個闖關挑戰＋解答'], ['附錄', '人體 Karel 遊戲・指令卡・闖關徽章'], ['規格', 'PDF 電子檔・全彩・38 頁・附解答']],
+    priceOriginal: null, price: 199,   // 電子檔一律 199
+    buy: 'shopee', buyUrl: '',   // 上架後填蝦皮連結，status 改 '現貨'
+    preview: true,
+    cover: { en: 'Python for Kids', lines: ['小學生', '也能學的 Python'], band: '全彩・紙上就能玩', motif: 'dots', img: 'b/cs-el-cs-g03/cover.webp' },
+  },
+  {
+    show: true,
     sku: 'CS-JH-EN-W02',   // 舊草稿寫 750 題；實際 900 選擇＋90 填空＋90 A++＝1,080 題
     title: '國中會考核心單字 1,080 題測驗題本',
     category: 'JH', stageLabel: '國中會考', subject: '英文單字',
