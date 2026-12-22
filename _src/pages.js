@@ -571,6 +571,29 @@ const SAMPLE_PAGES = {
       html: `<div class="sp-block"><div class="lab">模組六<small>模擬測驗</small></div><div class="txt"><b>Part A　金融市場常識</b><span>節錄 3 題；全卷 30 題附逐題詳解</span></div></div><div class="sp-q"><div class="qh">01.</div><p class="qb"><span>下列何種金融行為屬於「直接金融」？</span><span class="sp-opts">(A) 民眾將現金存入商業銀行辦理定期存款<br>(B) 企業向商業銀行申請中長期貸款<br>(C) 投資人透過證券商買進上市公司發行的公司債<br>(D) 民眾向人壽保險公司投保並繳交保費</span></p></div><div class="sp-q"><div class="qh">03.</div><p class="qb"><span>國內通貨膨脹壓力嚴重，中央銀行要採取緊縮性貨幣政策，下列操作何者正確？</span><span class="sp-opts">(A) 公開市場買進政府債券<br>(B) 調降法定存款準備率<br>(C) 調降重貼現率<br>(D) 公開市場賣出債券並調高重貼現率</span></p></div><div class="sp-q"><div class="qh">04.</div><p class="qb"><span>新臺幣兌美元匯率由 32.0 元變為 30.0 元，下列敘述何者正確？</span><span class="sp-opts">(A) 新臺幣貶值，有利於出口商<br>(B) 新臺幣升值，有利於進口商與出國旅客<br>(C) 新臺幣貶值，有利於進口原物料<br>(D) 新臺幣升值，出口產品的美元報價變便宜</span></p></div><div class="sp-scroll"><table class="sp-table fit"><thead><tr><th class="nw">題號</th><th class="nw">答案</th><th>解析</th></tr></thead><tbody><tr><td class="strong c nw">01</td><td class="c nw">(C)</td><td>投資人直接持有公司債，資金沒有經過中介機構轉手。</td></tr><tr><td class="strong c nw">03</td><td class="c nw">(D)</td><td>賣出債券收回市場資金、調高重貼現率提高借款成本，都是緊縮。</td></tr><tr><td class="strong c nw">04</td><td class="c nw">(B)</td><td>1 美元換到的新臺幣變少，新臺幣升值；買美國貨、出國旅行變便宜。</td></tr></tbody></table></div><p class="sp-more">職業道德 15 題和全卷詳解收錄於正式版</p>`,
     },
   ],
+  'CS-SH-CS-G01': [
+    {
+      tab: '目錄',
+      run: '目錄・使用說明',
+      img: '/b/cs-sh-cs-g01/p1.webp',
+      alt: '目錄頁：11 章的名稱、內容和頁碼，以及使用說明',
+      html: `<img class="sp-pageimg" src="/b/cs-sh-cs-g01/p1.webp" alt="目錄頁：11 章的名稱、內容和頁碼，以及使用說明" width="1040" height="1471" />`,
+    },
+    {
+      tab: '二分搜尋',
+      run: '第五章 · 二分搜尋圖解與程式',
+      img: '/b/cs-sh-cs-g01/p2.webp',
+      alt: '第五章：二分搜尋每一次比較的圖解，接著是完整的 Python 程式和執行結果',
+      html: `<img class="sp-pageimg" src="/b/cs-sh-cs-g01/p2.webp" alt="第五章：二分搜尋每一次比較的圖解，接著是完整的 Python 程式和執行結果" width="1040" height="1471" />`,
+    },
+    {
+      tab: '迷宮 BFS',
+      run: '第十章 · 迷宮最短路徑',
+      img: '/b/cs-sh-cs-g01/p3.webp',
+      alt: '第十章：迷宮的廣度優先搜尋，格子裡標出最少步數，下方是 Python 程式',
+      html: `<img class="sp-pageimg" src="/b/cs-sh-cs-g01/p3.webp" alt="第十章：迷宮的廣度優先搜尋，格子裡標出最少步數，下方是 Python 程式" width="1040" height="1471" />`,
+    },
+  ],
   'CS-UN-CS-G01': [
     {
       tab: '目錄',

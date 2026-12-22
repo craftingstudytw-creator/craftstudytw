@@ -255,6 +255,18 @@ const PRODUCTS = [
   },
   {
     show: true,
+    sku: 'CS-SH-CS-G01', title: '高中演算法入門：從想法到 Python 程式',   // 12/22 新書；預計和其他新書一起在 12/25（五）蝦皮上架
+    category: 'SH', stageLabel: '高中資訊', subject: '演算法',
+    format: 'pdf', status: '即將上架', spec: 'PDF 電子檔',
+    points: '寫給高中生的演算法入門：從時間複雜度開始，依序學資料結構、前綴和與雙指標、排序、二分搜尋、遞迴與分治、枚舉與回溯、貪心、動態規劃和圖論（BFS、DFS、拓撲排序、Dijkstra）。每個方法都有 Python 範例程式和執行結果，搭配步驟圖解；書末有 20 題程式識讀和 5 題實作練習，附詳解。',
+    facts: [['適用', '高中生・資訊科技課延伸・APCS 準備'], ['內容', '11 章・44 段可執行範例・7 張步驟圖解'], ['練習', '20 題程式識讀・5 題實作・附詳解與參考程式'], ['規格', 'PDF 電子檔・A4 黑白・52 頁']],
+    priceOriginal: null, price: 199,   // 電子檔一律 199
+    buy: 'shopee', buyUrl: '',   // 上架後填蝦皮連結，status 改 '現貨'
+    preview: true,
+    cover: { en: 'Algorithms in Python', lines: ['高中演算法入門', '從想法到 Python 程式'], band: '11 章・圖解＋可執行範例', motif: 'grid', img: 'b/cs-sh-cs-g01/cover.webp' },
+  },
+  {
+    show: true,
     sku: 'CS-UN-CS-G01',
     title: '系統程式專題｜SIC/XE 架構與組譯器核心',
     category: 'UNI', stageLabel: '大學專業', subject: '資工',
