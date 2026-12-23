@@ -617,6 +617,29 @@ const SAMPLE_PAGES = {
       html: `<img class="sp-pageimg" src="/b/cs-el-cs-g03/p3.webp" alt="單元七：走迷宮的 Python 程式，以及 Karel 從起點走到寶藏的路線圖" width="1040" height="1471" />`,
     },
   ],
+  'CS-JH-ES-G01': [
+    {
+      tab: '目錄',
+      run: '目錄・使用說明',
+      img: '/b/cs-jh-es-g01/p1.webp',
+      alt: '目錄頁：十二章的名稱、內容和頁碼，以及使用說明',
+      html: `<img class="sp-pageimg" src="/b/cs-jh-es-g01/p1.webp" alt="目錄頁：十二章的名稱、內容和頁碼，以及使用說明" width="1040" height="1471" />`,
+    },
+    {
+      tab: '地層判讀',
+      run: '第五章 · 判讀地質剖面',
+      img: '/b/cs-jh-es-g01/p2.webp',
+      alt: '第五章：判讀岩層的三個原則、不整合，以及地質剖面圖',
+      html: `<img class="sp-pageimg" src="/b/cs-jh-es-g01/p2.webp" alt="第五章：判讀岩層的三個原則、不整合，以及地質剖面圖" width="1040" height="1471" />`,
+    },
+    {
+      tab: '月相',
+      run: '第八章 · 月相的變化',
+      img: '/b/cs-jh-es-g01/p3.webp',
+      alt: '第八章：月相示意圖，月球在軌道上的位置對照從地球看到的月相與農曆日期',
+      html: `<img class="sp-pageimg" src="/b/cs-jh-es-g01/p3.webp" alt="第八章：月相示意圖，月球在軌道上的位置對照從地球看到的月相與農曆日期" width="1040" height="1471" />`,
+    },
+  ],
   'CS-UN-CS-G01': [
     {
       tab: '目錄',

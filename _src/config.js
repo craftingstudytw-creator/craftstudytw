@@ -517,6 +517,18 @@ const PRODUCTS = [
   },
   {
     show: true,
+    sku: 'CS-JH-ES-G01', title: '國中地球科學雙語全範圍重點',   // 12/23 新書；課本檔只用來確認範圍，內容與圖全部自編；預計 12/25（五）蝦皮上架
+    category: 'JH', stageLabel: '國中會考', subject: '地球科學',
+    format: 'pdf', status: '即將上架', spec: 'PDF 電子檔',
+    points: '國中九年級地球科學重點一次整理，重要名詞都附英文：地球環境與水循環、地表變化、岩石與礦物、板塊與斷層、地層與化石、宇宙與太陽系、晝夜與四季、月相與潮汐、大氣與天氣、鋒面與颱風、洋流與全球暖化。19 張自繪圖解和例題，另有 20 個易錯觀念和 30 題自我檢測。',
+    facts: [['適用', '國中九年級・會考自然科'], ['內容', '12 章・19 張圖解・中英術語對照'], ['練習', '20 個易錯觀念・30 題自我檢測・附詳解'], ['規格', 'PDF 電子檔・A4 黑白・54 頁']],
+    priceOriginal: null, price: 199,   // 電子檔 199
+    buy: 'shopee', buyUrl: '',   // 上架後填蝦皮連結，status 改 '現貨'
+    preview: true,
+    cover: { en: 'Earth Science · Bilingual', lines: ['國中地球科學', '雙語全範圍重點'], band: '12 章・19 張圖解・50 題練習', motif: 'dots', img: 'b/cs-jh-es-g01/cover.webp' },
+  },
+  {
+    show: true,
     sku: 'CS-EX-EN-G01', title: '全民英檢初級終極通關聖經',
     category: 'EXAM', stageLabel: '語言檢定', subject: '英文',
     format: 'pdf', status: '籌備中', spec: 'PDF 電子檔',
