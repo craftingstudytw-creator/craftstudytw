@@ -16,6 +16,7 @@
 | `pages.js` | 每本書的試閱頁內容 |
 | `gpages.js` | 國中英文文法專題每一冊的試閱頁（程式產生：講義資料夾的 `tools/site_pages.py`；打開文法專題的試閱或冊別一覽時才下載） |
 | `play.js` | 免費練習的題目（單字卡、聽音辨字、克漏字） |
+| `prep.js` | 段考準備：文法健檢的題目和程式、讀書計畫、一週練習紀錄、計算紙（build.py 接在 play.js 後面，一起下載） |
 | `app.js` | 互動功能 |
 | `assets/` | 內嵌的 Logo 與網站小圖示 |
 | `build.py` | 把以上檔案組成單一 `index.html` |
@@ -33,3 +34,4 @@ python3 _src/build.py --pretty --out /tmp/site   # 產生好讀的版本（除�
 ## 國中英文文法專題（系列）
 - 設定區裡是一筆 `format: 'series'`，每一冊寫在 `volumes`（冊號、主題、關鍵字、適用年級、分類、這一冊講什麼）。冊數和「G01–G28」會自動算。
 - 新增一冊：`volumes` 加一行 → 講義資料夾跑 `python3 tools/site_pages.py`（重新產生 `gpages.js`）→ `python3 _src/build.py --out .` → `python3 _src/og_share.py CS-JH-EN-G`（冊數變了，分享圖要重畫）→ 再跑一次 build.py。
+- 新增一冊時，`prep.js` 的 `CS_CHECK.items` 也加一行（一句重點＋兩題），文法健檢才測得到那一冊。

@@ -280,7 +280,7 @@
               </div>
               <div id="q-grammar" class="faq-item">
                 <button class="faq-q" type="button" aria-expanded="false"><span class="q">國中英文文法專題是什麼？要買哪一冊？</span><span class="ic" aria-hidden="true"></span></button>
-                <div class="faq-a"><div><p>一冊只講一個文法點，例如現在完成式、被動語態、關係代名詞。每冊內頁 36 頁：先做學前診斷，再看核心句型、用法詳解和常見錯誤，接著練選擇、改錯、句型轉換、中譯英、克漏字和閱讀題組，書末有逐題詳解和錯題紀錄表。書上不寫出版社和課次，依 108 課綱編寫，各版本都能用；看學校這次段考範圍有哪些文法，挑對應的那幾冊就好。<a href="#grammar">看全部冊別</a><!--pv-->，每一冊都能先免費試閱 3 頁<!--/pv-->。</p></div></div>
+                <div class="faq-a"><div><p>一冊只講一個文法點，例如現在完成式、被動語態、關係代名詞。每冊內頁 36 頁：先做學前診斷，再看核心句型、用法詳解和常見錯誤，接著練選擇、改錯、句型轉換、中譯英、克漏字和閱讀題組，書末有逐題詳解和錯題紀錄表。書上不寫出版社和課次，依 108 課綱編寫，各版本都能用；看學校這次段考範圍有哪些文法，挑對應的那幾冊就好；不確定要補哪一個，可以先做免費的<a href="#grammar-check">文法健檢</a>，它會列出要先補的文法和對應的冊別。<a href="#grammar">看全部冊別</a><!--pv-->，每一冊都能先免費試閱 3 頁<!--/pv-->。</p></div></div>
               </div>
               <div id="q-explanations" class="faq-item">
                 <button class="faq-q" type="button" aria-expanded="false"><span class="q">有附詳解嗎？自己讀看得懂嗎？</span><span class="ic" aria-hidden="true"></span></button>
@@ -355,6 +355,14 @@
               <div id="q-review" class="faq-item">
                 <button class="faq-q" type="button" aria-expanded="false"><span class="q">錯題本的「今天要複習」是怎麼排的？</span><span class="ic" aria-hidden="true"></span></button>
                 <div class="faq-a"><div><p>答錯的題目，隔天會出現在「今天要複習」。複習答對，3 天後、7 天後會再各出現一次；三次都答對就算學會，自動移出錯題本。中途答錯，就從隔天重新開始。這些紀錄只存在你自己的這台裝置。<a href="#mistakes">打開錯題本</a></p></div></div>
+              </div>
+              <div id="q-study-plan" class="faq-item">
+                <button class="faq-q" type="button" aria-expanded="false"><span class="q">段考的「讀書計畫」怎麼排？</span><span class="ic" aria-hidden="true"></span></button>
+                <div class="faq-a"><div><p>填考試日期、要考的科目和單元數，就會平均分到每一天：先讀重點，隔天以後才寫題目，比較弱的科目再多練一次，考前一天只複習。要補習的日子可以不排；有幾天沒做完，按「重新分配」就會分到剩下的日子。做過文法健檢的話，要加強的文法也可以一起排進去。計畫可以列印成 A4 貼在書桌前。<a href="#study-plan">打開讀書計畫</a></p></div></div>
+              </div>
+              <div id="q-parents" class="faq-item">
+                <button class="faq-q" type="button" aria-expanded="false"><span class="q">家長怎麼知道孩子練了什麼？</span><span class="ic" aria-hidden="true"></span></button>
+                <div class="faq-a"><div><p>孩子練習之後，「錯題本」會有最近 7 天的紀錄，按「傳給家長」就能把練了幾天、幾題、答對率和常錯的地方傳到 LINE，也可以列印出來。不用註冊，也不用留 Email；紀錄只存在孩子練習的那台裝置，我們看不到，所以要由孩子傳出來。<a href="#mistakes">打開錯題本</a></p></div></div>
               </div>
               <div id="q-translate" class="faq-item">
                 <button class="faq-q" type="button" aria-expanded="false"><span class="q">中譯英練習會幫我批改、打分數嗎？</span><span class="ic" aria-hidden="true"></span></button>
@@ -436,6 +444,8 @@
             <p class="f-title">免費資源</p>
             <ul>
               <li><button type="button" data-open-drawer="tabDaily" aria-haspopup="dialog" aria-controls="practiceDrawer">今日一題</button></li>
+              <li><button type="button" data-open-drawer="tabPrep" data-play-level="gcheck" aria-haspopup="dialog" aria-controls="practiceDrawer">文法健檢</button></li>
+              <li><button type="button" data-open-drawer="tabPrep" data-play-level="plan" aria-haspopup="dialog" aria-controls="practiceDrawer">段考讀書計畫</button></li>
               <li><button type="button" data-open-drawer="tabCards" aria-haspopup="dialog" aria-controls="practiceDrawer">單字卡</button></li>
               <li><button type="button" data-open-drawer="tabListen" aria-haspopup="dialog" aria-controls="practiceDrawer">聽音辨字</button></li>
               <li><button type="button" data-open-drawer="tabCloze" aria-haspopup="dialog" aria-controls="practiceDrawer">克漏字挑戰</button></li>
@@ -697,6 +707,7 @@
       </div>
       <div class="play-tabs" role="tablist" aria-label="練習項目">
         <button class="play-tab" type="button" role="tab" id="tabDaily" aria-controls="panelDaily" aria-selected="false" tabindex="-1"><b>今日一題</b><span>每天換一題</span></button>
+        <button class="play-tab" type="button" role="tab" id="tabPrep" aria-controls="panelPrep" aria-selected="false" tabindex="-1"><b>段考準備</b><span>文法健檢・讀書計畫</span></button>
         <button class="play-tab" type="button" role="tab" id="tabCards" aria-controls="panelCards" aria-selected="true"><b>單字卡</b><span>國小到高中</span></button>
         <button class="play-tab" type="button" role="tab" id="tabListen" aria-controls="panelListen" aria-selected="false" tabindex="-1"><b>聽音辨字</b><span>國小・國中</span></button>
         <button class="play-tab" type="button" role="tab" id="tabCloze" aria-controls="panelCloze" aria-selected="false" tabindex="-1"><b>克漏字挑戰</b><span>國小到高中</span></button>
@@ -725,6 +736,18 @@
               <a class="btn btn-solid" href="#" data-buy="CS-JH-EN-W01" target="_blank" rel="noopener noreferrer">前往蝦皮購買</a>
             </div>
           </div>
+        </div>
+
+        <!-- v71 段考準備：文法健檢（找出要先補的文法、對應的冊別）、讀書計畫（依考試日期排每天的進度）；內容由 prep.js 產生 -->
+        <div class="play-panel" role="tabpanel" id="panelPrep" aria-labelledby="tabPrep" hidden>
+          <div class="lv-row">
+            <div class="set"><span class="set-k" aria-hidden="true">功能</span><div class="seg" id="ppMode" role="group" aria-label="切換功能">
+              <button type="button" data-pp="gcheck" aria-pressed="true">文法健檢</button>
+              <button type="button" data-pp="plan" aria-pressed="false">讀書計畫</button>
+            </div></div>
+          </div>
+          <div id="gcMain"></div>
+          <div id="dpMain" hidden></div>
         </div>
 
           <!-- 單字卡 -->
@@ -918,6 +941,7 @@
           </div>
           <p class="ls-status q-bar"><span class="mono" id="sjRound"></span><span id="sjScore"></span></p>
           <div class="cz-q sj-q" id="sjQ" aria-live="polite"></div>
+          <div class="sj-pad" id="sjPad" hidden></div>
           <div class="play-end" id="sjEnd" hidden></div>
           <div class="sj-notes" id="sjNotes" hidden></div>
           <div class="play-tools"><button class="btn btn-ghost play-print" type="button" id="sjPrint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 9V4h10v5"/><rect x="4" y="9" width="16" height="7" rx="1.5"/><path d="M7 14h10v6H7z"/></svg><span data-print-text>列印這一回（附解答，可存 PDF）</span></button></div>

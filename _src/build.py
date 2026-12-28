@@ -4,8 +4,8 @@ The settings block (config.js) is copied as-is, so the Shopee link stays on
 line 49 and the LINE link on line 50 for hand editing. Styles and the app
 script are minified; readable sources live next to this script.
 
-play.js (all free-practice questions) is written as its own file next to
-index.html. The page downloads it after it has appeared on screen, or at once
+play.js (all free-practice questions, plus prep.js: the 段考準備 tab) is written
+as its own file next to index.html. The page downloads it after it has appeared on screen, or at once
 when someone opens the free-practice drawer, so adding questions never makes
 the home page heavier. Its URL carries a version taken from its contents, so
 browsers never use an old copy.
@@ -40,6 +40,8 @@ GP = B / 'gpages.js'
 gpages = GP.read_text(encoding='utf-8').rstrip() if GP.exists() else ''
 app = (B / 'app.js').read_text(encoding='utf-8').rstrip()
 play = (B / 'play.js').read_text(encoding='utf-8').rstrip()
+# v71：段考準備（文法健檢、讀書計畫、一週紀錄、計算紙）的程式和題目，接在題目檔後面一起下載
+play += '\n' + (B / 'prep.js').read_text(encoding='utf-8').rstrip()
 logo = (A / 'logo_inline.png.b64').read_text().strip()
 fav = (A / 'favicon.png.b64').read_text().strip()
 

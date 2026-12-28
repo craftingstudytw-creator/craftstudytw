@@ -571,7 +571,7 @@
       '<a class="btn ' + (soon ? 'btn-ghost' : 'btn-solid') + '" href="#" data-buy="' + esc(keyOf(p)) + '" target="_blank" rel="noopener noreferrer"' + buyLabel + '>' + esc(eb ? '買紙本' : buyText(p)) + ICON_ARROW + '</a>' +
       (eb ? '<a class="btn btn-ghost" href="#" data-ebook="' + esc(keyOf(p)) + '" target="_blank" rel="noopener noreferrer" aria-label="買電子檔：《' + esc(p.title) + '》，Portaly">買電子檔' + ICON_ARROW + '</a>' : '') +
       (series ? '<a class="btn btn-ghost" href="#grammar">看全部冊別</a>' : '') +
-    '</div>';
+    '</div>' + (series ? '<p class="card-check"><a href="#grammar-check" data-play-level="gcheck">不知道買哪一冊？先做免費的文法健檢</a></p>' : '');
     return '<article class="card' + (series ? ' is-series' : '') + '" data-card="' + esc(p.sku) + '" style="animation-delay:' + Math.min(i, 8) * 70 + 'ms">' +
       cover +
       '<div class="card-body">' +
@@ -1719,7 +1719,7 @@
   /* ---------- 14-1. 練習紀錄和錯題本（只存在這台裝置）----------
      每答一題記一筆（算連續練習天數、今天練幾題）；答錯的題目收進錯題本，之後在練習裡答對就自動移出。 */
   var practice = (function () {
-    var BOOK = 'cs-mistakes', ACT = 'cs-activity', subs = [];
+    var BOOK = 'cs-mistakes', ACT = 'cs-activity', LOG = 'cs-log', subs = [];
     function day(ms) { return new Date((ms || Date.now()) + 8 * 3600e3).toISOString().slice(0, 10); }  // 台灣日期
     function addDays(d, n) { var t = Date.parse(d + 'T00:00:00Z'); return isNaN(t) ? day() : new Date(t + n * 864e5).toISOString().slice(0, 10); }
     function book() { var b = store.get(BOOK, []); return Array.isArray(b) ? b : []; }
@@ -1732,10 +1732,32 @@
       while (ks.length > 120) delete a[ks.shift()];
       store.set(ACT, a);
     }
+    // v71 一週練習紀錄：每天各項練習做了幾題、答對幾題（會考加練分科記），留 40 天
+    function daily() { var l = store.get(LOG, {}); return l && typeof l === 'object' && !Array.isArray(l) ? l : {}; }
+    function kindOf(e) { return e && e.t ? (e.t === 'sub' ? String(e.k || '').split(':')[1] || 'sub' : e.t) : ''; }
+    function mark(ok, e) {
+      var k = kindOf(e), l = daily(), t = day();
+      if (!k) return;
+      if (!l[t]) l[t] = {};
+      var c = Array.isArray(l[t][k]) ? l[t][k] : [0, 0];
+      l[t][k] = [c[0] + 1, c[1] + (ok ? 1 : 0)];
+      var ks = Object.keys(l).sort();
+      while (ks.length > 40) delete l[ks.shift()];
+      store.set(LOG, l);
+    }
+    // 最近 7 天的合計：{ 項目: [題數, 答對] }
+    function tally() {
+      var l = daily(), out = {}, t = day();
+      for (var i = 0; i < 7; i++) {
+        var x = l[addDays(t, -i)] || {};
+        Object.keys(x).forEach(function (k) { if (!Array.isArray(x[k])) return; var c = out[k] || [0, 0]; out[k] = [c[0] + (+x[k][0] || 0), c[1] + (+x[k][1] || 0)]; });
+      }
+      return out;
+    }
     // v40 每天複習：答錯的題目 bx = 1，隔天複習；複習答對 → 3 天後、7 天後再複習；三次都對就算學會（移出）
     function dueOf(e) { return e.due || (e.d ? addDays(e.d, 1) : day()); }
     function log(ok, e) {
-      bump();
+      bump(); mark(ok, e);
       if (e && e.k) {
         var b = book(), old = null;
         b = b.filter(function (x) { if (x && x.k === e.k) { old = x; return false; } return !!x; });
@@ -1755,6 +1777,7 @@
       var t = day(), res = '', next = '';
       var b = book().filter(function (x) {
         if (!x || x.k !== k) return !!x;
+        mark(ok, x);
         if (ok) {
           x.bx = (x.bx || 1) + 1;
           if (x.bx > 3) { res = 'done'; return false; }
@@ -1790,7 +1813,7 @@
       while (a[day(ms)]) { streak++; ms -= 864e5; }
       return { streak: streak, today: a[t] || 0, book: book().length, due: due().length };
     }
-    return { log: log, review: review, due: due, nextDue: nextDue, week: week, dueOf: dueOf, day: day, book: book, remove: remove, clear: clear, stats: stats, on: function (f) { subs.push(f); } };
+    return { log: log, review: review, due: due, nextDue: nextDue, week: week, tally: tally, dueOf: dueOf, day: day, book: book, remove: remove, clear: clear, stats: stats, on: function (f) { subs.push(f); } };
   })();
   function shuffle(a) {
     for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; }
@@ -2951,7 +2974,7 @@
         return '<li class="' + (x.today ? 'is-today' : '') + (x.n ? '' : ' is-zero') + '" aria-label="' + md(x.d) + '（' + wd(x.d) + '）' + x.n + ' 題">' +
           '<span class="wk-n" aria-hidden="true">' + (x.n || '') + '</span><span class="wk-bar" aria-hidden="true" style="--h:' + Math.max(x.n ? 8 : 2, Math.round(x.n / max * 100)) + '%"></span>' +
           '<span class="wk-d" aria-hidden="true">' + (x.today ? '今天' : wd(x.d)) + '</span></li>';
-      }).join('') + '</ol>';
+      }).join('') + '</ol><p class="wk-acts"><button class="btn-text" type="button" data-wk="share">傳給家長</button><button class="btn-text" type="button" data-wk="print">列印一週紀錄</button></p>';
     }
     function bannerHTML() {
       var b = practice.book();
@@ -3112,6 +3135,12 @@
       var sf = e.target.closest('[data-rv-self]');
       if (sf && it) { it.self = sf.getAttribute('data-rv-self') === '1'; grade(it, it.self); return; }
       if (e.target.closest('[data-rv-next]')) { rv.i++; renderReview(true); }
+    });
+    // v71 一週練習紀錄（程式在 prep.js，和題目檔一起下載）
+    el.week.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-wk]');
+      if (!b) return;
+      loadPlay(function (ok) { flushLater(); if (ok && prepApi.week) prepApi.week(b.getAttribute('data-wk')); else toast('沒有載入成功，請再按一次。'); });
     });
     playTabs.on('tabBook', function () { if (!rv) render(); });
     practice.on(function () { tabLabel(); if (!panel.hidden) render(); });
@@ -3609,14 +3638,18 @@
       if (notes) { box.hidden = true; el.end.hidden = true; el.round.textContent = ''; el.score.textContent = ''; renderNotes(); }
       else if (st.ended) { box.hidden = true; el.end.hidden = false; el.round.textContent = ''; el.score.textContent = ''; }
       else { box.hidden = false; render(); }
+      if ((notes || st.ended) && prepApi.pad) prepApi.pad(st.s.id, null);
       var pt = el.print && $('[data-print-text]', el.print);
       if (pt) pt.textContent = notes ? '列印這一科的重點整理（A4，可存 PDF）' : multi ? '列印這一回（附解答，可存 PDF）' : '列印這一科（附解答，可存 PDF）';
     }
+    // v71：可以先遮住說明，自己想過再一列一列打開
+    var hide = playPos.get('subj', 'hide', 0) === 1;
     function renderNotes() {
       var ns = st.s.notes || [];
       el.notes.innerHTML = '<p class="cz-qh"><em>' + esc(st.s.name + '・重點整理') + '</em><span class="sj-src">琢學堂免費加練</span></p>' +
+        (ns.length ? '<label class="fc-filter nt-hide"><input type="checkbox" data-nt-hide' + (hide ? ' checked' : '') + ' /><span>先遮住說明，自己考自己</span></label>' : '') +
         (ns.length ? ns.map(function (n) {
-          return '<section class="sj-ns"><h3>' + esc(n.h) + '</h3><dl>' + n.rows.map(function (r) { return '<div><dt>' + esc(r[0]) + '</dt><dd>' + esc(r[1]) + '</dd></div>'; }).join('') + '</dl></section>';
+          return '<section class="sj-ns"><h3>' + esc(n.h) + '</h3><dl>' + n.rows.map(function (r) { return '<div><dt>' + esc(r[0]) + '</dt><dd>' + (hide ? '<button class="nt-show" type="button" data-nt aria-label="看說明：' + esc(r[0]) + '">看說明</button><span hidden>' + esc(r[1]) + '</span>' : esc(r[1])) + '</dd></div>'; }).join('') + '</dl></section>';
         }).join('') : '<p class="sj-nempty">這一科的重點整理還在準備中。</p>') +
         '<p class="sj-nnext"><button class="btn btn-ghost" type="button" data-sjm-go="quiz">看完了，做' + esc(st.s.name) + '的練習題</button></p>';
     }
@@ -3638,6 +3671,7 @@
       }
       box.innerHTML = '<p class="cz-qh"><em>' + esc(st.s.name + '・' + (q.topic || '').replace(/^.*・/, '')) + '</em><span class="sj-src">琢學堂免費加練</span></p>' +
         '<p class="cz-stem sj-stem"' + L + '>' + esc(q.q) + '</p><div class="cz-opts">' + opts + '</div>' + fb + nav + keysHTML(q.o.length);
+      if (prepApi.pad) prepApi.pad(st.s.id, st.s.id + ':' + st.s.items.indexOf(q) + ':' + st.i);   // 數學、自然：計算紙
     }
     function finish() {
       var n = st.qs.length, s = right(), all = setItems(st.s, st.set);
@@ -3654,6 +3688,7 @@
       }
       st.ended = true;
       box.hidden = true;
+      if (prepApi.pad) prepApi.pad(st.s.id, null);
       el.round.textContent = ''; el.score.textContent = '';
       var next = nextSet ? '<button class="btn ' + (wrong.length ? 'btn-ghost' : 'btn-solid') + '" type="button" data-sj-set="' + (st.set + 1) + '">下一回：第 ' + (st.set + 2) + ' 回</button>'
         : subs.length > 1 ? '<button class="btn ' + (wrong.length ? 'btn-ghost' : 'btn-solid') + '" type="button" data-sj-next="' + esc(nx.id) + '">下一科：' + esc(nx.name) + '</button>' : '';
@@ -3675,7 +3710,19 @@
     }
     el.mode.addEventListener('click', function (e) { var b = e.target.closest('[data-sjm]'); if (b) setMode(b.getAttribute('data-sjm')); });
     // 重點整理最下面「看完了，做練習題」：這一回已經做完的話，直接開始還沒全對的那一回
+    el.notes.addEventListener('change', function (e) {
+      if (!e.target.hasAttribute('data-nt-hide')) return;
+      hide = e.target.checked; playPos.set('subj', 'hide', hide ? 1 : 0);
+      renderNotes();
+      var c = $('[data-nt-hide]', el.notes); if (c) c.focus({ preventScroll: true });
+    });
     el.notes.addEventListener('click', function (e) {
+      var nt = e.target.closest('[data-nt]');
+      if (nt) {
+        var tx = nt.nextElementSibling;
+        tx.hidden = false; tx.tabIndex = -1; nt.hidden = true; tx.focus({ preventScroll: true });
+        return;
+      }
       if (!e.target.closest('[data-sjm-go]')) return;
       if (st.ended) { st.mode = 'quiz'; playPos.set('subj', 'mode', 'quiz'); setSubj(st.s.id, null, firstOpen(st.s)); var f = $('[data-pick]', box); if (f) f.focus({ preventScroll: true }); drawerReveal(box); }
       else setMode('quiz');
@@ -3709,6 +3756,21 @@
     playTabs.onLevel('tabSubj', function (k) { if (k && find(k) && k !== st.s.id) setSubj(k); });
     if (el.print) el.print.addEventListener('click', function () { printSheet(st.mode === 'notes' ? notesSheet(st.s) : subjectSheet(st.s, st.set)); });
     setSubj(st.s.id, null, st.set);
+  }
+
+  /* ---------- 19-2. 段考準備（v71）：文法健檢、讀書計畫、一週練習紀錄、計算紙 ---------- */
+  // 程式和題目都在 prep.js（和 play.js 一起下載），這裡只把共用的工具交給它
+  var prepApi = {};
+  function initPrep() {
+    var tb = $('#tabPrep');
+    if (typeof window.CS_PREP !== 'function' || !SERIES.length) { if (tb) tb.hidden = true; return; }
+    window.CS_PREP({
+      $: $, $$: $$, esc: esc, store: store, practice: practice, playTabs: playTabs, playPos: playPos, myLevel: myLevel, lvLabel: lvLabel, LETTERS: LETTERS,
+      SERIES: SERIES, SITE_URL: SITE_URL, api: prepApi, shuffle: shuffle, findItem: findItem, hasPrice: hasPrice, promoPrice: promoPrice, money: money, bindLinks: bindLinks,
+      drawerReveal: drawerReveal, focusFirst: focusFirst, keysHTML: keysHTML, toast: toast, shareLink: shareLink,
+      printSheet: printSheet, sheetHead: sheetHead, sheetBlank: sheetBlank,
+      syncHash: function (id) { drawerApi.syncHash(id); }
+    });
   }
 
   /* ---------- 20. 團購試算 ---------- */
@@ -4502,13 +4564,14 @@
   }
 
   /* ---------- 27. 免費練習夾層（側邊抽屜） ---------- */
+  var sideApi = { close: function () { return null; } };
   function initDrawer() {
     var dr = $('#practiceDrawer');
     if (!dr) return;
     var panel = $('.drawer-panel', dr), bodyEl = $('#drawerBody'), side = $('#sideTab');
     var opener = null, closeTimer = 0;
-    var HASH = { '#play': 'auto', '#practice': 'auto', '#daily': 'tabDaily', '#play-cards': 'tabCards', '#play-listen': 'tabListen', '#play-cloze': 'tabCloze', '#play-grammar': 'tabGrammar', '#mistakes': 'tabBook', '#checker': 'tabChecker', '#phrases': 'tabChecker', '#translate': 'tabChecker', '#subjects': 'tabSubj', '#past-exams': 'tabExams' };
-    var SLUG = { tabDaily: '#daily', tabCards: '#play-cards', tabListen: '#play-listen', tabCloze: '#play-cloze', tabGrammar: '#play-grammar', tabChecker: '#checker', tabBook: '#mistakes', tabSubj: '#subjects', tabExams: '#past-exams' };
+    var HASH = { '#play': 'auto', '#practice': 'auto', '#daily': 'tabDaily', '#play-cards': 'tabCards', '#play-listen': 'tabListen', '#play-cloze': 'tabCloze', '#play-grammar': 'tabGrammar', '#mistakes': 'tabBook', '#checker': 'tabChecker', '#phrases': 'tabChecker', '#translate': 'tabChecker', '#subjects': 'tabSubj', '#past-exams': 'tabExams', '#exam-prep': 'tabPrep', '#grammar-check': 'tabPrep', '#study-plan': 'tabPrep' };
+    var SLUG = { tabDaily: '#daily', tabCards: '#play-cards', tabListen: '#play-listen', tabCloze: '#play-cloze', tabGrammar: '#play-grammar', tabChecker: '#checker', tabBook: '#mistakes', tabSubj: '#subjects', tabExams: '#past-exams', tabPrep: '#grammar-check' };
     function isOpen() { return !dr.hidden && dr.classList.contains('is-open'); }
     function setHash(h) { try { history.replaceState(null, '', location.pathname + location.search + (h || '')); } catch (e) { /* ignore */ } }
     // 「免費練習」入口：今天的今日一題還沒做就先開今日一題，做過了就回到上次練的那一項
@@ -4521,14 +4584,15 @@
       flushLater();
       loadPlay(); // 題目檔還沒下載就馬上開始下載
       var lv = from && from.getAttribute ? from.getAttribute('data-play-level') : '';
-      var HLV = { '#phrases': 'phrases', '#translate': 'translate', '#checker': 'check' };
-      if (!lv && HLV[location.hash]) lv = HLV[location.hash];
+      var HLV = { '#phrases': 'phrases', '#translate': 'translate', '#checker': 'check', '#grammar-check': 'gcheck', '#study-plan': 'plan' };
+      if (!lv) lv = HLV[(from && from.getAttribute && from.getAttribute('href')) || (from ? '' : location.hash)] || lv;   // 連結看自己的網址，直接開網址時看網址列
       var mn = $('#mobileNav'), mt = $('#menuToggle');
       if (mn && !mn.hidden && mt) mt.click();
       clearTimeout(closeTimer);
       var fresh = !isOpen();
       if (fresh) {
-        opener = from || document.activeElement;
+        var so = sideApi.close();   // 從冊別一覽這種夾層裡打開練習：先關掉那個夾層，之後焦點回到原本的按鈕
+        opener = so || from || document.activeElement;
         dr.hidden = false;
         lockScroll(true);
         void dr.offsetWidth;
@@ -4564,6 +4628,11 @@
         var m = lv === 'phrases' || lv === 'translate' || lv === 'check' ? lv : '';
         if (!m) { var b = $('#ckMode [aria-pressed="true"]'); m = b ? b.getAttribute('data-ck') : 'check'; }
         return m === 'phrases' ? '#phrases' : m === 'translate' ? '#translate' : '#checker';
+      }
+      if (tabId === 'tabPrep') {
+        var pm = lv === 'plan' || lv === 'gcheck' ? lv : '';
+        if (!pm) { var pb = $('#ppMode [aria-pressed="true"]'); pm = pb ? pb.getAttribute('data-pp') : 'gcheck'; }
+        return pm === 'plan' ? '#study-plan' : '#grammar-check';
       }
       return SLUG[tabId] || '#play-cards';
     }
@@ -4641,6 +4710,7 @@
         '</div>' +
       '</div>' +
       '<div class="gs-flow"><p class="gs-cap">每一冊都有</p><ol>' + FLOW.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ol></div>' +
+      '<p class="gs-check"><span>不知道從哪一冊開始？免費的文法健檢會列出要先補的文法和對應的冊別。</span><a class="btn btn-ghost" href="#grammar-check" data-play-level="gcheck">做文法健檢</a></p>' +
       '<div class="gs-tools">' +
         '<label class="gs-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>' +
           '<span class="sr-only">找文法</span><input type="search" id="gsSearch" placeholder="找文法：例如 完成式、被動、比較級" autocomplete="off" enterkeyhint="search" /></label>' +
@@ -4741,6 +4811,7 @@
       setHash('');
       if (opener && opener.focus && document.contains(opener)) { try { opener.focus({ preventScroll: true }); } catch (e) { /* ignore */ } }
     }
+    sideApi.close = function () { if (!cur) return null; var o = opener; close(); return o; };
     document.addEventListener('click', function (e) {
       var a = e.target.closest ? e.target.closest('a[href^="#"]') : null;
       var d = a ? find(a.getAttribute('href')) : null;
@@ -5054,6 +5125,7 @@
   afterData('文法快測', initGrammar);
   afterData('作文升級句型', initPhrases);
   afterData('中譯英練習', initTranslate);
+  afterData('段考準備', initPrep);
   afterData('會考加練', initSubjects);
   later('慢速發音', initSlowSpeech);
   later('作文體檢機', initChecker);
