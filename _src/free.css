@@ -31,7 +31,7 @@
 #lab .lh-lv button { flex: 1 1 0; }
 
 /* 今天 */
-.lt { background: #fff; border: 1px solid var(--rule); border-radius: var(--r-lg); box-shadow: var(--shadow-sm); padding: 18px 20px 20px; }
+.lt { background: var(--fill); border-radius: var(--r-lg); padding: 18px 20px 20px; }
 .lt-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
 .lt-head h2 { margin: 0; font-family: var(--serif); font-weight: 700; font-size: 1.375rem; letter-spacing: .04em; }
 .lt-head h2 span { margin-left: 10px; font-family: var(--sans); font-weight: 400; font-size: .9375rem; color: var(--muted); letter-spacing: .02em; }
@@ -70,7 +70,7 @@
 .lh-g li + li { border-top: 1px solid var(--rule); }
 .lh-g li[hidden] + li { border-top: 0; }
 .lh-i { display: flex; align-items: center; gap: 14px; min-height: 68px; padding: 10px 14px 10px 16px; text-decoration: none; color: var(--ink); transition: background .2s; }
-.lh-i:hover { background: #FCFCFB; }
+.lh-i:hover { background: #FCFCFE; }
 .lh-i:focus-visible { outline-offset: -3px; }
 .lh-ic { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 10px; background: var(--tint); }
 .lh-ic svg { width: 22px; height: 22px; }
@@ -161,7 +161,7 @@ html:not(.at-tool) #viewTool { display: none; }
 }
 
 #lab .pe-msg, .lab-src, .lab-wait p { text-wrap: balance; }
-.gr-more { margin: 10px 0 0; }
+.gr-more { margin: 0; padding: 2px 20px 16px; }
 
 /* 做完可以接著練的 */
 .lab-next { margin-top: 36px; }
@@ -199,7 +199,7 @@ html:not(.at-tool) #viewTool { display: none; }
 }
 
 /* 相關的書：一張白色小卡（練習之後才看，不搶題目） */
-#lab .tool-cta { grid-template-columns: auto 1fr; align-items: center; gap: 12px 16px; margin: 32px 0 0; padding: 16px; background: #fff; border: 1px solid var(--rule); border-radius: var(--r-lg); }
+#lab .tool-cta { grid-template-columns: auto 1fr; align-items: center; gap: 12px 16px; margin: 32px 0 0; padding: 16px; background: var(--fill); border: 0; border-radius: var(--r-lg); }
 #lab .tool-cta .mini-book { zoom: .8; }
 #lab .tool-cta p { font-size: .9375rem; line-height: 1.75; }
 #lab .tool-cta .cta-btns { grid-column: 1 / -1; grid-template-columns: 1fr; }
@@ -218,7 +218,7 @@ html:not(.at-tool) #viewTool { display: none; }
 .gl-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin: 0 0 14px; font-size: .875rem; color: var(--muted); }
 .gl-meta span:not(.gl-sub) { padding: 2px 10px; border-radius: 999px; background: var(--tint); color: var(--charcoal); }
 .gl-sub { flex-basis: 100%; font-size: .9375rem; }
-.gl-lead { margin: 0; padding: 16px 20px; background: #fff; border: 1px solid var(--rule); border-left: 3px solid var(--ink); border-radius: 0 var(--r) var(--r) 0; font-size: 1.125rem; line-height: 1.85; }
+.gl-lead { margin: 0; padding: 16px 20px; background: var(--fill); border-left: 3px solid var(--ink); border-radius: 0 var(--r) var(--r) 0; font-size: 1.125rem; line-height: 1.85; }
 /* 例句：英文、中文、唸一次 */
 .gl-ex { position: relative; display: grid; gap: 1px; padding: 8px 52px 8px 0; }
 .gl-en { margin: 0; font-family: var(--en); font-size: 1.125rem; line-height: 1.6; }
@@ -261,11 +261,11 @@ html:not(.at-tool) #viewTool { display: none; }
 .gl-print svg { width: 18px; height: 18px; }
 .gl-print .btn { display: inline-flex; align-items: center; gap: 8px; }
 /* 對應的那一冊 */
-.gl-book { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 14px 18px; margin-top: 36px; padding: 18px; background: #fff; border: 1px solid var(--rule); border-radius: var(--r-lg); }
+.gl-book { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 14px 18px; margin-top: 36px; padding: 18px; background: var(--fill); border-radius: var(--r-lg); }
 .gl-book .btn { grid-column: 1 / -1; }
 .gl-bt p { margin: 0; font-size: .9375rem; line-height: 1.75; color: var(--charcoal); }
 .gl-bt .gl-bh { font-family: var(--serif); font-weight: 700; font-size: 1.0625rem; color: var(--ink); }
-.gl-cv { display: flex; flex-direction: column; align-items: center; justify-content: space-between; width: 78px; height: 110px; padding: 10px 6px 8px; background: #fff; border: 1px solid var(--ink); outline: 1px solid var(--rule-strong); outline-offset: -5px; box-shadow: 5px 7px 14px -8px rgba(22, 22, 22, .4); text-align: center; }
+.gl-cv { display: flex; flex-direction: column; align-items: center; justify-content: space-between; width: 78px; height: 110px; padding: 10px 6px 8px; background: #fff; border: 1px solid var(--ink); outline: 1px solid var(--rule-strong); outline-offset: -5px; box-shadow: 5px 7px 14px -8px rgba(17, 17, 20, .4); text-align: center; }
 .gl-cv i { font: 600 .75rem/1.4 var(--mono); }
 .gl-cv b { font-family: var(--serif); font-size: .75rem; line-height: 1.45; }
 .gl-cv span { font-size: .625rem; color: var(--muted); }
@@ -279,7 +279,7 @@ html:not(.at-tool) #viewTool { display: none; }
 .gl-pf { display: none; }
 /* 目錄 */
 .gx-intro { margin: 0 0 16px; line-height: 1.8; color: var(--charcoal); }
-.gx-check { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 20px; margin: 0 0 30px; padding: 14px 18px; background: #fff; border: 1px solid var(--rule); border-radius: var(--r-lg); }
+.gx-check { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 20px; margin: 0 0 30px; padding: 14px 18px; background: var(--fill); border-radius: var(--r-lg); }
 .gx-g { margin-bottom: 28px; }
 .gx-g h2 { font-family: var(--sans); font-size: 1rem; letter-spacing: .06em; margin-bottom: 8px; }
 .gx-g ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }

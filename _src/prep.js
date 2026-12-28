@@ -623,7 +623,7 @@ function CS_PREP(K) {
     }
     function line(l) {
       cx.globalCompositeOperation = l.e ? 'destination-out' : 'source-over';
-      cx.strokeStyle = '#161616'; cx.lineWidth = l.e ? 22 : 2.2;
+      cx.strokeStyle = '#111114'; cx.lineWidth = l.e ? 22 : 2.2;
       cx.beginPath(); cx.moveTo(l.p[0][0], l.p[0][1]);
       if (l.p.length === 1) cx.lineTo(l.p[0][0] + .1, l.p[0][1]);
       for (var i = 1; i < l.p.length; i++) cx.lineTo(l.p[i][0], l.p[i][1]);

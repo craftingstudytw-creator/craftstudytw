@@ -1,8 +1,9 @@
-"""分享圖（1200×630）：免費學習館 /free/、文法重點 /grammar/ 和每一個文法。
+"""分享圖（1200×630）：首頁、免費學習館 /free/、文法重點 /grammar/ 和每一個文法。
 
 用法（在網站根目錄，build.py 之後）：
     python3 _src/og_learn.py          # 全部重畫
     python3 _src/og_learn.py G03      # 只畫某一個文法
+    python3 _src/og_learn.py home     # 只畫首頁的（畫完把 head.html、build.py 裡 og-image.png?v= 的數字加 1，LINE、臉書才會換新圖）
     python3 _src/build.py --out .     # 再跑一次，分享圖的網址才會換新版本
 
 需要 Pillow 和 Noto CJK 字型。
@@ -17,7 +18,7 @@ import lessons
 
 ROOT = SRC.parent
 W, H = 1200, 630
-BG, INK, CHAR, MUTED, RULE = (249, 249, 248), (22, 22, 22), (44, 44, 44), (90, 90, 90), (211, 211, 207)
+BG, INK, CHAR, MUTED, RULE = (245, 245, 247), (17, 17, 20), (42, 42, 46), (92, 92, 99), (212, 212, 217)   # 和 style.css 的 :root 同一組
 NOTO = '/usr/share/fonts/opentype/noto/'
 serif = lambda s: ImageFont.truetype(NOTO + 'NotoSerifCJK-Bold.ttc', s, index=3)
 sans = lambda s: ImageFont.truetype(NOTO + 'NotoSansCJK-Regular.ttc', s, index=3)
@@ -30,6 +31,30 @@ def english(size, bold=False):
         if pathlib.Path(p).exists():
             return ImageFont.truetype(p, size)
     return serif(size)
+
+
+def spaced(d, x, y, text, font, fill, gap):
+    for ch in text:
+        d.text((x, y), ch, font=font, fill=fill, anchor='ls'); x += d.textlength(ch, font=font) + gap
+    return x
+
+
+def home_card():
+    im = Image.new('RGB', (W, H), BG)
+    d = ImageDraw.Draw(im)
+    d.rounded_rectangle([40, 40, W - 40, H - 40], radius=26, fill=(255, 255, 255), outline=RULE, width=2)
+    logo = Image.open(ROOT / 'logo.png').convert('RGBA').resize((316, 316), Image.LANCZOS)
+    im.paste(logo, (102, 157), logo)
+    x = 500
+    d.text((x, 226), '琢學堂', font=serif(80), fill=INK, anchor='ls')
+    d.text((x + 266, 224), 'CraftStudy', font=ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf', 34) if pathlib.Path('/usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf').exists() else sans_m(36), fill=CHAR, anchor='ls')
+    spaced(d, x + 2, 280, '升學複習・課外精進', sans(28), MUTED, 7)
+    d.line([x, 322, W - 100, 322], fill=RULE, width=2)
+    d.text((x, 398), '自己讀，', font=serif(50), fill=INK, anchor='ls')
+    d.text((x, 466), '也讀得懂的講義。', font=serif(50), fill=INK, anchor='ls')
+    d.text((x, H - 82), '國小到大學・PDF 電子檔', font=sans(26), fill=MUTED, anchor='ls')
+    d.text((W - 100, H - 82), 'craftstudytw.com', font=sans(26), fill=MUTED, anchor='rs')
+    return im
 
 
 def base():
@@ -110,6 +135,8 @@ def volumes():
 
 if __name__ == '__main__':
     only, vols = sys.argv[1:], volumes()
+    if not only or 'home' in only:
+        home_card().quantize(128, dither=Image.Dither.NONE).save(ROOT / 'og-image.png', optimize=True)
     if not only:
         save(big_card('免費・不用登入', '免費學習館', '國小到高中的線上練習，錯題自動收集，每一項都能列印', ['今日一題', '文法健檢', '文法重點', '單字卡', '會考加練', '讀書計畫', '克漏字', '作文體檢'], 'craftstudytw.com/free'), '/free/')
         save(big_card('免費・可以列印', '國中文法重點', f'{len(lessons.LESSONS)} 個文法，一頁看懂一個', ['現在完成式', '被動語態', '關係代名詞', '間接問句', '不定詞與動名詞', '比較級與最高級'], 'craftstudytw.com/grammar'), '/grammar/')

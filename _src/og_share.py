@@ -22,7 +22,7 @@ ROOT = SRC.parent
 SHARE = json.loads((SRC / '_check' / 'share.json').read_text(encoding='utf-8'))
 
 W, H = 1200, 630
-BG, INK, CHAR, MUTED, RULE = (241, 241, 239), (22, 22, 22), (44, 44, 44), (90, 90, 90), (211, 211, 207)
+BG, INK, CHAR, MUTED, RULE = (245, 245, 247), (17, 17, 20), (42, 42, 46), (92, 92, 99), (212, 212, 217)   # 和 style.css 的 :root 同一組
 NOTO = '/usr/share/fonts/opentype/noto/'
 
 

@@ -1,6 +1,6 @@
 /* 免費學習館的離線備份（只管 /free/）：有網路一定拿最新的網頁，沒有網路才用上次存的那一份。
    題目檔的網址有版本號，存過就直接用；換新題目時網址會變，舊的那一份會刪掉。 */
-var BOX = 'cs-free-1', PAGE = '/free/', FILES = ['/play.js?v=b42a19878e', '/apple-touch-icon.png', '/free/manifest.webmanifest'];
+var BOX = 'cs-free-1', PAGE = '/free/', FILES = ['/play.js?v=97cf6a7f5d', '/apple-touch-icon.png', '/free/manifest.webmanifest'];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(BOX).then(function (c) { return c.addAll([PAGE].concat(FILES)); }).then(function () { return self.skipWaiting(); }));
 });

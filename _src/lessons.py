@@ -107,7 +107,7 @@ def head(title, desc, path, ogv, extra='', og_title=''):
   <title>{esc(title)}</title>
   <meta name="description" content="{html.escape(desc)}" />
   <link rel="canonical" href="{SITE}{path}" />
-  <meta name="theme-color" content="#F9F9F8" />
+  <meta name="theme-color" content="#FFFFFF" />
   <meta property="og:type" content="article" />
   <meta property="og:locale" content="zh_TW" />
   <meta property="og:site_name" content="琢學堂｜CraftStudy" />

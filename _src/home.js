@@ -157,8 +157,9 @@
     // 有電子檔：兩顆按鈕「買紙本」「買電子檔」，和上面的「紙本／電子檔」價格對得起來；讀屏唸出去哪裡買
     // 讀屏的名稱以看得到的字開頭（「買紙本」「買電子檔」），聲控「點買紙本」也點得到
     var buyLabel = eb ? ' aria-label="買紙本：《' + esc(p.title) + '》，' + esc((CHANNELS[p.buy || 'shopee'] || CHANNELS.shopee).label) + '"' : '';
+    // 黑色按鈕只給買得到的書；還沒上架的「加 LINE 上架通知」是白底框線（v73）
     var actions = '<div class="card-actions' + ((eb || series) ? ' two' : '') + '">' +
-      '<a class="btn ' + (soon ? 'btn-ghost' : 'btn-solid') + '" href="#" data-buy="' + esc(keyOf(p)) + '" target="_blank" rel="noopener noreferrer"' + buyLabel + '>' + esc(eb ? '買紙本' : buyText(p)) + ICON_ARROW + '</a>' +
+      '<a class="btn ' + (soon || notYet(p) ? 'btn-ghost' : 'btn-solid') + '" href="#" data-buy="' + esc(keyOf(p)) + '" target="_blank" rel="noopener noreferrer"' + buyLabel + '>' + esc(eb ? '買紙本' : buyText(p)) + ICON_ARROW + '</a>' +
       (eb ? '<a class="btn btn-ghost" href="#" data-ebook="' + esc(keyOf(p)) + '" target="_blank" rel="noopener noreferrer" aria-label="買電子檔：《' + esc(p.title) + '》，Portaly">買電子檔' + ICON_ARROW + '</a>' : '') +
       (series ? '<a class="btn btn-ghost" href="#grammar">看全部冊別</a>' : '') +
     '</div>' + (series ? '<p class="card-check"><a href="/free/#grammar-check">不知道買哪一冊？先做免費的文法健檢</a></p>' : '');
@@ -169,8 +170,8 @@
         '<h3 class="card-title">' + esc(p.title) + '</h3>' +
         (cardSum(p) ? '<p class="card-sum">' + esc(cardSum(p)) + '</p>' : '') +
         (series ? seriesListHTML(p) : '') +
-        // 手機版：內容說明和規格先收起來，點「看內容與規格」才打開（電腦版一直顯示）
-        '<button class="card-more" type="button" aria-expanded="false" aria-controls="cd-' + i + '"><span>看內容與規格</span>' +
+        // 手機版：內容說明和規格先收起來，點「內容與規格」才打開
+        '<button class="card-more" type="button" aria-expanded="false" aria-controls="cd-' + i + '"><span>內容與規格</span>' +
           '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>' +
         '<div class="card-detail" id="cd-' + i + '">' +
           '<p class="card-points">' + esc(p.points || '') + '</p>' +
@@ -260,10 +261,16 @@
       var more = e.target.closest ? e.target.closest('.card-more') : null;
       if (!more) return;
       var card = more.closest('.card'), open = !card.classList.contains('is-open');
+      // 同一排的另一張卡維持原本的高度，不跟著拉長（不然中間會空一大塊）
+      var isOpen = function (c) { return c.classList.contains('is-open'); };
+      var row = $$('.card', grid).filter(function (c) { return Math.abs(c.offsetTop - card.offsetTop) < 2; });
+      if (!row.some(isOpen)) row.forEach(function (c) { c.style.minHeight = c.offsetHeight + 'px'; });
       card.classList.toggle('is-open', open);
       more.setAttribute('aria-expanded', String(open));
-      more.firstChild.textContent = open ? '收起內容與規格' : '看內容與規格';
+      var any = row.some(isOpen);
+      row.forEach(function (c) { c.style.alignSelf = any ? 'start' : ''; if (!any) c.style.minHeight = ''; });
     });
+    if (grid) window.addEventListener('resize', function () { $$('.card', grid).forEach(function (c) { c.style.minHeight = ''; }); });   // 轉螢幕方向後，高度重新算
     if (bar) bar.addEventListener('click', function (e) {
       var chip = e.target.closest ? e.target.closest('.chip') : null;
       if (!chip) return;

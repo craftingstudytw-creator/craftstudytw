@@ -313,7 +313,7 @@ SHARE_PAGE = """<!DOCTYPE html>
   <title>{title}｜琢學堂 CraftStudy</title>
   <meta name="description" content="{desc}" />
   <meta name="robots" content="noindex, follow" />
-  <meta name="theme-color" content="#F9F9F8" />
+  <meta name="theme-color" content="#FFFFFF" />
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="zh_TW" />
   <meta property="og:site_name" content="琢學堂｜CraftStudy" />
@@ -327,7 +327,7 @@ SHARE_PAGE = """<!DOCTYPE html>
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" type="image/png" href="/apple-touch-icon.png" />
   <script>location.replace('/?book={sku}' + location.hash);</script>
-  <style>body{{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;box-sizing:border-box;background:#F9F9F8;color:#2C2C2C;font:16px/1.8 -apple-system,BlinkMacSystemFont,"PingFang TC","Microsoft JhengHei","Noto Sans TC",sans-serif;text-align:center}}a{{color:#161616}}</style>
+  <style>body{{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;box-sizing:border-box;background:#FFFFFF;color:#2A2A2E;font:16px/1.8 -apple-system,BlinkMacSystemFont,"PingFang TC","Microsoft JhengHei","Noto Sans TC",sans-serif;text-align:center}}a{{color:#111114}}</style>
 </head>
 <body>
   <p>正在打開《{name}》的{opening}…<br /><a href="/?book={sku}">沒有自動打開的話，請點這裡</a></p>
@@ -343,7 +343,7 @@ for p in share:
     if img.exists():
         og = f'{site}/b/{slug}/og.png?v=' + hashlib.md5(img.read_bytes()).hexdigest()[:8]
     else:
-        og = f'{site}/og-image.png?v=8'
+        og = f'{site}/og-image.png?v=9'
         print(f'note: {slug} has no og.png yet (run og_share.py); using the site image')
     title = f'《{p["title"]}》免費試閱 {n} 頁' if PREVIEW_ON else f'《{p["title"]}》'
     (d / 'index.html').write_text(SHARE_PAGE.format(
