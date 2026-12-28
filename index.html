@@ -76,17 +76,17 @@ const SITE_CONFIG = {
   //    時間改了就改這裡（例如 '1 月上旬'）；寫 '' 就只寫「即將上架」。書在蝦皮上架後（status 改 '現貨'）不會顯示。
   launchEta: '12 月下旬',
 
-  // ⑦ 優惠活動（v47：1 月正式開幕，全面 8 折）
+  // ⑦ 優惠活動（目前沒有活動，全部照原價）
   //    期間內，網站上所有標價自動打折，原價劃線；結束後自動恢復原價。
-  //    rate：0.8 = 8 折（不辦了就改成 1）。start／end：'西元年-月-日'，用台灣日期，頭尾兩天都算。
+  //    rate：1 = 沒有優惠；之後要辦，例如 0.9 = 9 折。start／end：'西元年-月-日'，用台灣日期，頭尾兩天都算。
   //    開始前 60 天內，首頁和「價格與團購」會先預告 teaser 這句話。
   //    ⚠ 蝦皮、Portaly、賣貨便的價格要在各自的後台設定同樣的折扣，網站只負責顯示。
   promo: {
-    name: '開幕優惠',
-    rate: 0.8,
-    start: '2027-01-01',
-    end: '2027-01-31',
-    teaser: '1 月正式開幕・全面 8 折',
+    name: '優惠活動',
+    rate: 1,
+    start: '',
+    end: '',
+    teaser: '',
   },
 };
 
@@ -861,10 +861,6 @@ try { if (!PRODUCTS.some(function (p) { return p.show !== false && !/籌備|即�
               <div id="q-when" class="faq-item" data-sale="pre">
                 <button class="faq-q" type="button" aria-expanded="false"><span class="q">什麼時候可以買？</span><span class="ic" aria-hidden="true"></span></button>
                 <div class="faq-a"><div><p>第一批講義<span data-eta data-eta-tail="在">即將在</span><a href="#" data-channel="shopee" target="_blank" rel="noopener noreferrer">蝦皮官方賣場</a>上架，全部是 PDF 電子檔。《國中英文文法專題》的上架時間另外公布。現在可以先做免費練習；<span data-line-text="加入官方 LINE">來信告訴我們想要哪一本</span>，上架時會第一時間通知你。</p></div></div>
-              </div>
-                            <div id="q-promo" data-needs="promo" class="faq-item">
-                <button class="faq-q" type="button" aria-expanded="false"><span class="q" id="promoFaqQ">開幕優惠怎麼算？</span><span class="ic" aria-hidden="true"></span></button>
-                <div class="faq-a"><div><p id="promoFaqA">1 月正式開幕，開幕期間全部電子檔 8 折。</p></div></div>
               </div>
               <div id="q-how-to-buy" class="faq-item">
                 <button class="faq-q" type="button" aria-expanded="false"><span class="q">要怎麼購買？需要註冊會員嗎？</span><span class="ic" aria-hidden="true"></span></button>
