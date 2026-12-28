@@ -2003,7 +2003,7 @@ html:not(.is-presale) [data-sale="pre"], .is-presale [data-sale="on"] { display:
 .pb-list { display: grid; gap: 18px; }
 @media (min-width: 56.25em) { .pb-list { grid-template-columns: 1fr 1fr; gap: 18px 24px; } }
 .pb-group { border: 1px solid var(--rule); border-radius: var(--r-lg); background: #fff; overflow: hidden; }
-.pb-group h3 { margin: 0; padding: 12px 18px; font-family: var(--serif); font-size: 1.0625rem; letter-spacing: .08em; background: var(--paper); border-bottom: 1px solid var(--rule); }
+.pb-group h2 { margin: 0; padding: 12px 18px; font-family: var(--serif); font-size: 1.0625rem; letter-spacing: .08em; background: var(--paper); border-bottom: 1px solid var(--rule); }
 .pb-group ul { list-style: none; margin: 0; padding: 0; }
 .pb-group li { display: grid; grid-template-columns: auto 1fr auto; gap: 4px 12px; align-items: start; padding: 14px 18px; border-top: 1px solid var(--rule); }
 .pb-group li:first-child { border-top: 0; }
@@ -2783,27 +2783,27 @@ html:not(.is-presale) [data-sale="pre"], .is-presale [data-sale="on"] { display:
    ========================================================================== */
 /* 免費練習夾層（電腦、平板）：說明放在標題同一行；矮螢幕時分頁變矮一點，練習的按鈕不用往下捲就看得到 */
 @media (min-width: 48em) {
-  #practiceDrawer .drawer-head > div:first-child { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 16px; }
-  #practiceDrawer .drawer-head p { margin: 0; }
+  #lab .drawer-head > div:first-child { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 16px; }
+  #lab .drawer-head p { margin: 0; }
 }
 @media (min-width: 40em) and (max-height: 51.24em) {
-  #practiceDrawer .drawer-head { padding-top: 16px; padding-bottom: 12px; }
-  #practiceDrawer .play-tab { min-height: 54px; padding-top: 7px; padding-bottom: 7px; }
+  #lab .drawer-head { padding-top: 16px; padding-bottom: 12px; }
+  #lab .play-tab { min-height: 54px; padding-top: 7px; padding-bottom: 7px; }
 }
 /* 免費練習夾層（手機）：標題列只留標題和按鈕；分頁改成一行（副標收起來，讀屏照樣念），一排看得到更多分頁；
    錯題本今天有要複習的題目時，分頁上有一個小點 */
 @media (max-width: 39.99em), (max-height: 31.24em) {
-  #practiceDrawer .play-tab { min-width: 0; min-height: 46px; padding: 9px 15px; }
-  #practiceDrawer .play-tab b { font-size: 1rem; white-space: nowrap; }
-  #practiceDrawer .play-tab span { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-  #practiceDrawer #tabBook.has-due b::after { content: ''; display: inline-block; width: 7px; height: 7px; margin-left: 5px; border-radius: 50%; background: var(--ink); vertical-align: 3px; }
+  #lab .play-tab { min-width: 0; min-height: 46px; padding: 9px 15px; }
+  #lab .play-tab b { font-size: 1rem; white-space: nowrap; }
+  #lab .play-tab span { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  #lab #tabBook.has-due b::after { content: ''; display: inline-block; width: 7px; height: 7px; margin-left: 5px; border-radius: 50%; background: var(--ink); vertical-align: 3px; }
 }
 /* 手機橫放（螢幕高度 500 以下）：標題列再矮一點 */
-@media (max-height: 31.24em) { #practiceDrawer .drawer-head { padding-top: 10px; padding-bottom: 8px; } }
+@media (max-height: 31.24em) { #lab .drawer-head { padding-top: 10px; padding-bottom: 8px; } }
 @media (max-width: 39.99em) {
-  #practiceDrawer .drawer-head { align-items: center; padding: 18px 16px 10px; }
-  #practiceDrawer .drawer-head h2 { font-size: 1.25rem; }
-  #practiceDrawer .drawer-head p { display: none; }
+  #lab .drawer-head { align-items: center; padding: 18px 16px 10px; }
+  #lab .drawer-head h2 { font-size: 1.25rem; }
+  #lab .drawer-head p { display: none; }
   .panel-intro { margin-bottom: 14px; font-size: .9375rem; line-height: 1.75; }
   /* 文法快測：「第 1 / 5 題　答對 0」放回程度按鈕同一行 */
   .gr-status { margin-left: auto; width: auto; }
@@ -2943,7 +2943,7 @@ html:not(.is-presale) [data-sale="pre"], .is-presale [data-sale="on"] { display:
 .sj-sub .ls-status:empty { display: none; }
 .sj-notes .cz-qh { margin-bottom: 16px; }
 .sj-ns { margin: 0 0 24px; }
-.sj-ns h3 { margin: 0 0 4px; padding-bottom: 8px; border-bottom: 1px solid var(--rule-strong); font-size: 1.0625rem; letter-spacing: .04em; }
+.sj-ns h2 { margin: 0 0 4px; padding-bottom: 8px; border-bottom: 1px solid var(--rule-strong); font-size: 1.0625rem; letter-spacing: .04em; }
 .sj-ns dl { margin: 0; }
 .sj-ns dl > div { display: grid; grid-template-columns: 9.5em 1fr; gap: 14px; padding: 10px 0; border-bottom: 1px solid var(--rule); }
 .sj-ns dt { font-weight: 700; line-height: 1.75; }
@@ -2978,20 +2978,20 @@ html:not(.is-presale) [data-sale="pre"], .is-presale [data-sale="on"] { display:
    5. 慢速發音有開關，看得出開或關；按鈕都至少 44px 高
    ========================================================================== */
 /* 4. 分頁 */
-#practiceDrawer .play-tab {
+#lab .play-tab {
   flex: 1 0 auto; min-width: 0; min-height: 52px; padding: 0 16px;
   display: flex; align-items: center; justify-content: center; border-right: 0 !important;
 }
-#practiceDrawer .play-tab b { font-size: 1rem; color: var(--muted); white-space: nowrap; transition: color .2s; }
-#practiceDrawer .play-tab:hover b, #practiceDrawer .play-tab[aria-selected="true"] b { color: var(--ink); }
-#practiceDrawer .play-tab span { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-#practiceDrawer #tabBook.has-due b::after { content: ''; display: inline-block; width: 7px; height: 7px; margin-left: 5px; border-radius: 50%; background: var(--ink); vertical-align: 3px; }
-@media (max-width: 63.99em) { #practiceDrawer .play-tab { padding: 0 12px; } }
-@media (max-height: 51.24em) { #practiceDrawer .play-tab { min-height: 48px; padding-top: 0; padding-bottom: 0; } }
-@media (max-width: 39.99em), (max-height: 31.24em) { #practiceDrawer .play-tab { min-height: 46px; padding: 0 15px; } }
+#lab .play-tab b { font-size: 1rem; color: var(--muted); white-space: nowrap; transition: color .2s; }
+#lab .play-tab:hover b, #lab .play-tab[aria-selected="true"] b { color: var(--ink); }
+#lab .play-tab span { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+#lab #tabBook.has-due b::after { content: ''; display: inline-block; width: 7px; height: 7px; margin-left: 5px; border-radius: 50%; background: var(--ink); vertical-align: 3px; }
+@media (max-width: 63.99em) { #lab .play-tab { padding: 0 12px; } }
+@media (max-height: 51.24em) { #lab .play-tab { min-height: 48px; padding-top: 0; padding-bottom: 0; } }
+@media (max-width: 39.99em), (max-height: 31.24em) { #lab .play-tab { min-height: 46px; padding: 0 15px; } }
 
 /* 標題列 */
-@media (min-width: 48em) { #practiceDrawer .drawer-head { align-items: center; padding-top: 20px; padding-bottom: 16px; } }
+@media (min-width: 48em) { #lab .drawer-head { align-items: center; padding-top: 20px; padding-bottom: 16px; } }
 
 /* 5. 慢速發音：右邊的小開關，關是灰色、開是黑色往右 */
 .tts-slow { min-height: 44px; gap: 8px; padding: 0 12px 0 14px; }
@@ -3005,56 +3005,56 @@ html:not(.is-presale) [data-sale="pre"], .is-presale [data-sale="on"] { display:
 @media (prefers-reduced-motion: reduce) { .tts-sw, .tts-sw::after { transition: none; } }
 
 /* 1. 分段按鈕：灰色軌道，選中的是白底黑框（不再是黑底） */
-#practiceDrawer .seg { gap: 2px; padding: 2px; background: var(--tint); border: 0; border-radius: calc(var(--r) + 2px); overflow: visible; }
-#practiceDrawer .seg button { min-height: 44px; border: 0; border-radius: var(--r); background: transparent; color: var(--muted); }
-#practiceDrawer .seg button:not([aria-pressed="true"]):hover { background: #E4E4E1; color: var(--ink); }
-#practiceDrawer .seg button[aria-pressed="true"] { background: #fff; color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink), 0 1px 3px rgba(22, 22, 22, .14); }
+#lab .seg { gap: 2px; padding: 2px; background: var(--tint); border: 0; border-radius: calc(var(--r) + 2px); overflow: visible; }
+#lab .seg button { min-height: 44px; border: 0; border-radius: var(--r); background: transparent; color: var(--muted); }
+#lab .seg button:not([aria-pressed="true"]):hover { background: #E4E4E1; color: var(--ink); }
+#lab .seg button[aria-pressed="true"] { background: #fff; color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink), 0 1px 3px rgba(22, 22, 22, .14); }
 /* 單元、主題、文章、第幾回、錯題篩選：選中的也是白底黑框 */
-#practiceDrawer .chip[aria-pressed="true"] { background: #fff; border-color: var(--ink); color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
-#practiceDrawer .chip:not([aria-pressed="true"]):hover { border-color: var(--ink); color: var(--ink); }
-#practiceDrawer .cz-sets .chip, #practiceDrawer .gr-topics .chip, #practiceDrawer .fc-units .chip, #practiceDrawer .bk-filter .chip { min-height: 44px; }
+#lab .chip[aria-pressed="true"] { background: #fff; border-color: var(--ink); color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+#lab .chip:not([aria-pressed="true"]):hover { border-color: var(--ink); color: var(--ink); }
+#lab .cz-sets .chip, #lab .gr-topics .chip, #lab .fc-units .chip, #lab .bk-filter .chip { min-height: 44px; }
 /* 題目上的分類標籤：淺灰底（只是說明，不能按） */
-#practiceDrawer .cz-qh em, #practiceDrawer .tr-src span { background: var(--accent-soft); color: var(--ink); box-shadow: inset 0 0 0 1px var(--accent-line); }
+#lab .cz-qh em, #lab .tr-src span { background: var(--accent-soft); color: var(--ink); box-shadow: inset 0 0 0 1px var(--accent-line); }
 /* 單字卡的「發音」是輔助按鈕：白底黑框 */
-#practiceDrawer .fc-say { min-height: 44px; background: #fff; color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
-#practiceDrawer .fc-say:hover { background: var(--accent-soft); }
+#lab .fc-say { min-height: 44px; background: #fff; color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+#lab .fc-say:hover { background: var(--accent-soft); }
 /* 練習下面的書：兩個都是白底框線按鈕，不跟練習搶 */
-#practiceDrawer .tool-cta .btn-solid, #practiceDrawer .tool-cta .btn-solid:hover { background: #fff; border-color: var(--ink); color: var(--ink); }
-#practiceDrawer .tool-cta .btn-solid:hover { background: var(--accent-soft); }
-#practiceDrawer .tool-cta .btn-ghost { border-color: var(--rule-strong); }
-#practiceDrawer .tool-cta .btn-ghost:hover { border-color: var(--ink); }
+#lab .tool-cta .btn-solid, #lab .tool-cta .btn-solid:hover { background: #fff; border-color: var(--ink); color: var(--ink); }
+#lab .tool-cta .btn-solid:hover { background: var(--accent-soft); }
+#lab .tool-cta .btn-ghost { border-color: var(--rule-strong); }
+#lab .tool-cta .btn-ghost:hover { border-color: var(--ink); }
 
 /* 2. 設定列：每個設定前面有小標；出處自己一行 */
-#practiceDrawer .set { display: inline-flex; align-items: center; gap: 10px; min-width: 0; max-width: 100%; }
-#practiceDrawer .set-k { flex: none; font-size: .8125rem; letter-spacing: .1em; color: var(--muted); }
-#practiceDrawer .lv-row { column-gap: 28px; }
-#practiceDrawer .lv-row .lv-src { flex-basis: 100%; order: 9; margin: -2px 0 0; width: auto; font-size: .8125rem; }
-#practiceDrawer .sj-sub { margin-top: -4px; }
+#lab .set { display: inline-flex; align-items: center; gap: 10px; min-width: 0; max-width: 100%; }
+#lab .set-k { flex: none; font-size: .8125rem; letter-spacing: .1em; color: var(--muted); }
+#lab .lv-row { column-gap: 28px; }
+#lab .lv-row .lv-src { flex-basis: 100%; order: 9; margin: -2px 0 0; width: auto; font-size: .8125rem; }
+#lab .sj-sub { margin-top: -4px; }
 
 /* 3. 作答進度：題目正上方，左邊第幾題、右邊答對幾題 */
 /* 和題目的距離放在字上：看重點整理、看成績的時候進度是空的，這一列就不佔位置 */
-#practiceDrawer .q-bar { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; width: auto; margin: 0; padding: 0 2px; font-size: .9375rem; }
-#practiceDrawer .q-bar > span:not(:empty) { margin-bottom: 12px; }
-#practiceDrawer .q-bar span:last-child { font-weight: 600; }
-#practiceDrawer .ls-stage .q-bar > span:not(:empty) { margin-bottom: 18px; }
+#lab .q-bar { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; width: auto; margin: 0; padding: 0 2px; font-size: .9375rem; }
+#lab .q-bar > span:not(:empty) { margin-bottom: 12px; }
+#lab .q-bar span:last-child { font-weight: 600; }
+#lab .ls-stage .q-bar > span:not(:empty) { margin-bottom: 18px; }
 .gr-main { min-width: 0; }
 @media (min-width: 56.25em) { .gr-rule[hidden] + .gr-main { grid-column: 1 / -1; } }
 
 /* 聽音辨字：答完之後「下一題」才是要按的，播放鈕改成白底黑框（再聽一次還是可以按） */
-#practiceDrawer .ls-stage.is-answered .ls-play { background: #fff; color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
-#practiceDrawer .ls-stage.is-answered .ls-play:hover { background: var(--accent-soft); }
+#lab .ls-stage.is-answered .ls-play { background: #fff; color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+#lab .ls-stage.is-answered .ls-play:hover { background: var(--accent-soft); }
 /* 聽音辨字：「手機請關掉靜音」只在手機、平板顯示；瀏覽器不支援語音的提醒照樣顯示 */
 @media (hover: hover) and (pointer: fine) { #lsTip:not(.is-warn) { display: none; } }
 
 @media (max-width: 39.99em) {
-  #practiceDrawer .lv-row { margin-bottom: 12px; }
-  #practiceDrawer .q-bar > span:not(:empty) { margin-bottom: 8px; }
-  #practiceDrawer .ls-stage .q-bar > span:not(:empty) { margin-bottom: 14px; }
+  #lab .lv-row { margin-bottom: 12px; }
+  #lab .q-bar > span:not(:empty) { margin-bottom: 8px; }
+  #lab .ls-stage .q-bar > span:not(:empty) { margin-bottom: 14px; }
   /* 會考加練：七個科目、練習題／重點整理和第幾回都要一排放得下，手機上不放小標（按鈕上的字已經看得懂） */
   #panelSubj .lv-row .set { width: 100%; }
   #panelSubj .set-k { display: none; }
-  #practiceDrawer #sjSubj { gap: 0; }
-  #practiceDrawer .bk-filter .chip { min-height: 44px; }
+  #lab #sjSubj { gap: 0; }
+  #lab .bk-filter .chip { min-height: 44px; }
 }
 
 /* ==========================================================================
@@ -3277,7 +3277,7 @@ html:not(.is-presale) [data-sale="pre"], .is-presale [data-sale="on"] { display:
 .ex-more a { color: var(--ink); }
 .ex-note { margin: 28px 0 32px; max-width: 48rem; font-size: .8125rem; line-height: 1.7; color: var(--muted); }
 /* 分頁變成 9 個（多了考古題）：768～859 寬左右內距收一點，一排還是放得下 */
-@media (min-width: 48em) and (max-width: 53.74em) and (min-height: 31.25em) { #practiceDrawer .play-tab { padding: 0 9px; } }
+@media (min-width: 48em) and (max-width: 53.74em) and (min-height: 31.25em) { #lab .play-tab { padding: 0 9px; } }
    v47：優惠活動（1 月正式開幕・全面 8 折）＋電子檔價格
    日期在設定區 ⑥ promo；開始前 60 天內預告，期間內所有標價打折、原價劃線，結束後自動恢復
    ========================================================================== */
@@ -3335,15 +3335,15 @@ html:not(.is-presale) [data-sale="pre"], .is-presale [data-sale="on"] { display:
    沿用 v48 的規則：黑底只給現在要按的那一個、選中是白底黑框、不用紅黃綠
    ========================================================================== */
 /* 分頁變成 10 個：平板、小筆電收字距和左右內距，一排放得下 */
-@media (min-width: 48em) and (max-width: 63.99em) and (min-height: 31.25em) { #practiceDrawer .play-tab { padding: 0 6px; } #practiceDrawer .play-tab b { font-size: .9375rem; letter-spacing: .01em; } }
-@media (min-width: 64em) and (max-width: 87.5em) { #practiceDrawer .play-tab { min-width: 0; padding: 0 8px; } }
+@media (min-width: 48em) and (max-width: 63.99em) and (min-height: 31.25em) { #lab .play-tab { padding: 0 6px; } #lab .play-tab b { font-size: .9375rem; letter-spacing: .01em; } }
+@media (min-width: 64em) and (max-width: 87.5em) { #lab .play-tab { min-width: 0; padding: 0 8px; } }
 
 /* 文法健檢 */
 #panelPrep .panel-intro { max-width: 44rem; }
 #panelPrep .rv-bar { max-width: 44rem; }
 .gc-hint { max-width: 44rem; margin: 0 0 16px; font-size: .9375rem; line-height: 1.8; color: var(--charcoal); }
 .gc-pick { display: flex; flex-wrap: wrap; gap: 8px; max-width: 52rem; margin: 0 0 18px; }
-#practiceDrawer .gc-pick .chip, #practiceDrawer .dp-f .chip { min-height: 44px; }
+#lab .gc-pick .chip, #lab .dp-f .chip { min-height: 44px; }
 .gc-start { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin: 4px 0 0; }
 .gc-n { font-size: .9375rem; color: var(--muted); }
 .gc-src { margin: 18px 0 0; font-size: .8125rem; line-height: 1.7; color: var(--muted); }
@@ -3422,8 +3422,8 @@ html:not(.is-presale) [data-sale="pre"], .is-presale [data-sale="on"] { display:
 .dp-cd { margin: 0; font-size: 1rem; }
 .dp-cd b { font-family: var(--serif); font-size: 2rem; line-height: 1.2; font-variant-numeric: tabular-nums; }
 .dp-day { max-width: 44rem; margin: 0 0 18px; padding: 16px 18px; border: 1px solid var(--ink); border-radius: var(--r-lg); background: #fff; }
-.dp-day h3 { display: flex; align-items: baseline; gap: 10px; margin: 0 0 4px; font-family: var(--serif); font-size: 1.125rem; letter-spacing: .06em; }
-.dp-day h3 span { font-family: var(--sans); font-size: .875rem; font-weight: 400; color: var(--muted); letter-spacing: 0; }
+.dp-day h2 { display: flex; align-items: baseline; gap: 10px; margin: 0 0 4px; font-family: var(--serif); font-size: 1.125rem; letter-spacing: .06em; }
+.dp-day h2 span { font-family: var(--sans); font-size: .875rem; font-weight: 400; color: var(--muted); letter-spacing: 0; }
 .dp-rest { margin: 6px 0 0; }
 .dp-ts { list-style: none; margin: 0; padding: 0; }
 .dp-ts li { display: flex; align-items: center; justify-content: space-between; gap: 12px; }

@@ -1,0 +1,425 @@
+<body class="lab-page">
+  <a class="skip-link" href="#labMain">跳到主要內容</a>
+
+<!--__HEADER__-->
+
+  <div class="container lab" id="lab">
+    <!-- 電腦版左邊的側欄；內容在 tools.py -->
+    <nav class="lab-side" aria-label="免費學習館">
+      <div class="lb">
+        <!--__SIDE__-->
+      </div>
+    </nav>
+
+    <main class="lab-main" id="labMain" tabindex="-1">
+      <!-- ================= 總覽 ================= -->
+      <section class="lh" id="viewHome" aria-labelledby="lhTitle">
+        <header class="lh-head">
+          <h1 id="lhTitle" tabindex="-1">免費學習館</h1>
+          <p>國小到高中都能練，不用登入。</p>
+          <div class="seg lh-lv" id="lhLevel" role="group" aria-label="我的程度">
+            <button type="button" data-lv="el" aria-pressed="false">國小</button>
+            <button type="button" data-lv="jh" aria-pressed="true">國中</button>
+            <button type="button" data-lv="sh" aria-pressed="false">高中</button>
+          </div>
+        </header>
+
+        <section class="lt" aria-labelledby="ltTitle">
+          <div class="lt-head"><h2 id="ltTitle">今天<span id="lhDate"></span></h2><p class="lt-cd" id="lhCd" hidden></p></div>
+          <ul class="lt-list">
+            <li id="ltDaily"><a href="#daily"><i class="lt-ck"></i><span class="lt-tx"><b>今日一題</b><span class="sr-only sr-done"></span><span data-sub>每天換一題，答完馬上看解析</span></span>__CHEV__</a></li>
+            <li id="ltBook"><a href="#mistakes"><i class="lt-ck"></i><span class="lt-tx"><b>錯題本</b><span class="sr-only sr-done"></span><span data-sub>答錯的題目會自動收在這裡</span></span>__CHEV__</a></li>
+            <li id="ltThird"><a href="#grammar-check"><i class="lt-ck"></i><span class="lt-tx"><b>文法健檢</b><span class="sr-only sr-done"></span><span data-sub>還沒做過，12 題找出要先補的文法</span></span>__CHEV__</a></li>
+          </ul>
+          <div class="lt-foot">
+            <a class="btn btn-solid" id="ltGo" href="#daily">開始今日一題</a>
+            <div class="lt-week" id="ltWeek" hidden></div>
+          </div>
+        </section>
+
+        <div class="lh-groups">
+        <!--__GROUPS__-->
+        </div>
+        <p class="lh-note" id="lhNote">練習紀錄只存在這台裝置，不會上傳；換手機或清除瀏覽器資料就會不見。</p>
+      </section>
+
+      <!-- ================= 練習 ================= -->
+      <section class="lw" id="viewTool" aria-labelledby="labTitle" hidden>
+        <div class="lab-bar" id="labBar">
+          <a class="lab-back" href="/free/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>總覽</a>
+          <h1 id="labTitle" tabindex="-1"></h1>
+          <button class="btn-text lab-slow" type="button" id="ttsSlow" aria-pressed="false" hidden>慢速發音</button>
+        </div>
+        <div class="lab-wait" id="labWait" role="status" hidden></div>
+        <div class="lab-panels" id="labPanels">
+        <!-- 今日一題：每天 00:00（台灣時間）換一題，每個程度各一題；答錯的自動收進錯題本 -->
+        <div class="play-panel" id="panelDaily" hidden>
+          <div class="lab-set"><div id="dqLevel"></div><p class="lab-date" id="dqDate"></p></div>
+          <div class="cz-q dq-q" id="dqBox" aria-live="polite"></div>
+          <div class="dq-after" id="dqAfter" hidden></div>
+          <div class="tool-cta play-cta" id="dqCta" data-cta="CS-JH-EN-W01" hidden>
+            <div data-cta-book></div>
+            <p data-cta-text></p>
+            <div class="cta-btns">
+              <a class="btn btn-solid" href="#" data-buy="CS-JH-EN-W01" target="_blank" rel="noopener noreferrer">前往蝦皮購買</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- v71 段考準備：文法健檢（找出要先補的文法、對應的冊別）、讀書計畫（依考試日期排每天的進度）；內容由 prep.js 產生 -->
+        <div class="play-panel" id="panelPrep" hidden>
+          <div id="gcMain"></div>
+          <div id="dpMain" hidden></div>
+        </div>
+
+          <!-- 單字卡 -->
+          <div class="play-panel" id="panelCards" hidden>
+            <div class="lab-set"><div id="fcLevel"></div><div class="seg seg-mode" id="fcMode" role="group" aria-label="練習方式">
+                <button type="button" data-mode="flip" aria-pressed="true">翻卡</button>
+                <button type="button" data-mode="choice" aria-pressed="false">選擇題</button>
+                <button type="button" data-mode="spell" aria-pressed="false">聽音拼字</button>
+              </div></div>
+            <div class="lab-chips" id="fcUnits" role="group" aria-label="選擇單元"></div>
+            <div class="lab-sub"><p class="lv-src" id="fcSrc"></p><label class="fc-filter"><input type="checkbox" id="fcOnlyNew" /><span>只看還不熟的</span></label></div>
+            <div class="fc-layout">
+              <div class="fc-main">
+                <div class="fc-stage">
+                  <div class="fc-card" id="fcCard" role="button" tabindex="0">
+                    <div class="fc-inner">
+                      <div class="fc-face fc-front">
+                        <span class="fc-idx mono" id="fcIdx"></span>
+                        <p class="fc-word" id="fcWord" lang="en"></p>
+                        <p class="fc-syl" id="fcSyl" lang="en"></p>
+                        <p class="fc-hint" id="fcHint">點卡片看中文</p>
+                      </div>
+                      <div class="fc-face fc-back" aria-hidden="true">
+                        <p class="fc-zh"><span class="fc-pos" id="fcPos"></span><span id="fcZh"></span></p>
+                        <p class="fc-phrase"><span class="en" id="fcPe" lang="en"></span><span id="fcPz"></span></p>
+                        <p class="fc-use" id="fcUse"></p>
+                      </div>
+                    </div>
+                    <span class="fc-known-tag" id="fcKnownTag" hidden>已會</span>
+                  </div>
+                  <button class="fc-say" id="fcSay" type="button" aria-label="發音（播放單字的發音）"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg><span id="fcSayText">發音</span></button>
+                  <div class="fc-empty" id="fcEmpty" hidden>
+                    <p><b>這個單元都會了！</b>可以換下一個單元，或取消「只看還不熟的」再複習一次。</p>
+                    <button class="btn btn-ghost" type="button" id="fcNextUnit">換下一個單元</button>
+                  </div>
+                </div>
+                <div class="fc-controls">
+                  <button class="icon-btn" type="button" id="fcPrev" aria-label="上一張"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+                  <button class="btn btn-light fc-again" type="button" id="fcAgain">還不熟</button>
+                  <button class="btn btn-solid fc-know" type="button" id="fcKnow">我會了</button>
+                  <button class="icon-btn" type="button" id="fcNext" aria-label="下一張"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+                </div>
+                <p class="fc-keys only-lg">鍵盤也可以：空白鍵翻面，← → 換卡</p>
+              </div>
+              <aside class="fc-side">
+                <div class="fc-progress">
+                  <div class="meter-label"><span>這個單元</span><span class="mono" id="fcStat">0 / 12</span></div>
+                  <div class="meter-track"><div class="meter-fill" id="fcBar"></div></div>
+                </div>
+                <ol class="fc-list" id="fcList"></ol>
+                <button class="btn btn-ghost fc-print" type="button" id="fcPrint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 9V4h10v5"/><rect x="4" y="9" width="16" height="7" rx="1.5"/><path d="M7 14h10v6H7z"/></svg>列印單字學習單（可存 PDF）</button>
+                <button class="btn-text fc-reset" type="button" id="fcReset">清除這個單元的紀錄</button>
+              </aside>
+            </div>
+            <div class="vq" id="vqBox" hidden aria-live="polite"></div>
+            <div class="tool-cta play-cta" id="fcCta" data-cta="CS-EL-EN-V01">
+              <div data-cta-book></div>
+              <p data-cta-text>這裡是其中 3 個單元。<strong>《國小必背單字總整理》</strong>有 10 個生活主題 120 個字，另外收錄自然發音 8 大規則、15 組易混淆字和 40 個高頻小字。</p>
+              <div class="cta-btns">
+                <a class="btn btn-solid" href="#" data-buy="CS-EL-EN-V01" target="_blank" rel="noopener noreferrer">前往蝦皮購買</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- 聽音辨字 -->
+          <div class="play-panel" id="panelListen" hidden>
+            <div class="lab-set"><div id="lsLevel"></div><div class="seg" id="lsMode" role="group" aria-label="出題方式">
+                <button type="button" data-mode="audio" aria-pressed="true">聽發音選字</button>
+                <button type="button" data-mode="meaning" aria-pressed="false">看中文選字</button>
+              </div></div>
+            <div class="ls-stage" id="lsStage">
+              <p class="ls-status q-bar"><span class="mono" id="lsRound"></span><span id="lsScore"></span></p>
+              <div class="ls-prompt">
+                <button class="ls-play" type="button" id="lsPlay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg><span id="lsPlayText">播放題目</span></button>
+                <p class="ls-meaning" id="lsMeaning" hidden></p>
+                <p class="ls-ask" id="lsAsk">聽到的是哪一個字？</p>
+              </div>
+              <div class="ls-choices" id="lsChoices"></div>
+              <div class="ls-feedback" id="lsFeedback" aria-live="polite"></div>
+              <div class="ls-actions"><button class="btn btn-solid" type="button" id="lsNext" hidden>下一題</button></div>
+              <p class="play-keys" aria-hidden="true">鍵盤也可以：按 1 或 2 選答案，Enter 下一題</p>
+              <p class="ls-tip" id="lsTip">沒有聲音的話，手機請先關掉靜音，或改用「看中文選字」。</p>
+            </div>
+            <div class="play-end" id="lsEnd" hidden></div>
+            <p class="lab-src lv-src" id="lsSrc"></p>
+            <div class="tool-cta play-cta" id="lsCta" data-cta="CS-EL-EN-V01">
+              <div data-cta-book></div>
+              <p data-cta-text>這些字來自<strong>《國小必背單字總整理》</strong>附錄「15 組易混淆單字」，書裡每一組都標出嘴型和母音的差別。</p>
+              <div class="cta-btns">
+                <a class="btn btn-solid" href="#" data-buy="CS-EL-EN-V01" target="_blank" rel="noopener noreferrer">前往蝦皮購買</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- 克漏字挑戰 -->
+          <div class="play-panel" id="panelCloze" hidden>
+            <div class="lab-set"><div id="czLevel"></div><div class="lab-chips" id="czSets" role="group" aria-label="選擇文章" hidden></div></div>
+            <ol class="cz-dots" id="czDots" aria-label="作答進度"></ol>
+            <div class="cz-grid">
+              <article class="cz-passage" id="czPassage"></article>
+              <div class="cz-q" id="czQ" aria-live="polite"></div>
+            </div>
+            <div class="play-end" id="czEnd" hidden></div>
+            <div class="play-tools"><button class="btn btn-ghost play-print" type="button" id="czPrint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 9V4h10v5"/><rect x="4" y="9" width="16" height="7" rx="1.5"/><path d="M7 14h10v6H7z"/></svg>列印這篇（附解答，可存 PDF）</button></div>
+            <div class="tool-cta play-cta" id="czCta" data-cta="CS-EL-EN-W01">
+              <div data-cta-book></div>
+              <p id="czCtaText" data-cta-text></p>
+              <div class="cta-btns">
+                <a class="btn btn-solid" href="#" data-buy="CS-EL-EN-W01" target="_blank" rel="noopener noreferrer" id="czCtaBuy">前往蝦皮購買</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- 文法快測 -->
+          <div class="play-panel" id="panelGrammar" hidden>
+            <div class="lab-set"><div id="grLevel"></div><div class="lab-chips" id="grTopics" role="group" aria-label="選擇文法主題"></div></div>
+            <div class="gr-grid" id="grGrid">
+              <details class="gr-rule" id="grRule"><summary>文法小抄<span>先看重點再作答</span></summary><ul id="grRuleList"></ul><p class="gr-more" id="grMore" hidden><a class="btn-text" href="/grammar/">看完整的一頁重點</a></p></details>
+              <div class="gr-main">
+                <p class="ls-status gr-status q-bar"><span class="mono" id="grRound"></span><span id="grScore"></span></p>
+                <div class="cz-q gr-q" id="grQ" aria-live="polite"></div>
+              </div>
+            </div>
+            <div class="play-end" id="grEnd" hidden></div>
+            <p class="lab-src lv-src" id="grSrc">琢學堂免費加練</p>
+            <div class="play-tools"><button class="btn btn-ghost play-print" type="button" id="grPrint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 9V4h10v5"/><rect x="4" y="9" width="16" height="7" rx="1.5"/><path d="M7 14h10v6H7z"/></svg>列印這個主題（附解答，可存 PDF）</button></div>
+            <div class="tool-cta play-cta" id="grCta" data-cta="CS-JH-EN-W01">
+              <div data-cta-book></div>
+              <p data-cta-text></p>
+              <div class="cta-btns">
+                <a class="btn btn-solid" href="#" data-buy="CS-JH-EN-W01" target="_blank" rel="noopener noreferrer">前往蝦皮購買</a>
+              </div>
+            </div>
+          </div>
+
+        <!-- 錯題本：各個練習答錯的題目自動收在這裡（只存在這台裝置） -->
+        <div class="play-panel" id="panelBook" hidden>
+          <div class="bk-review" id="mbReview"></div>
+          <div class="bk-stats" id="mbStats"></div>
+          <div class="bk-week" id="mbWeek" hidden></div>
+          <div id="mbMain">
+          <p class="bk-intro">答錯的題目會自動收在這裡；複習三次都答對，或在練習裡再答對，就會移出。紀錄只存在這台裝置。</p>
+          <div class="bk-bar">
+            <div class="bk-filter" id="mbFilter" role="group" aria-label="篩選錯題"></div>
+            <label class="fc-filter"><input type="checkbox" id="mbHide" checked /><span>先遮住答案</span></label>
+          </div>
+          <ol class="bk-list" id="mbList"></ol>
+          <div class="bk-empty" id="mbEmpty" hidden>
+            <p><b>目前沒有錯題。</b>去做一次單字測驗或文法快測吧，答錯的題目會自動收進來。</p>
+            <div class="cta-btns">
+              <button class="btn btn-ghost" type="button" data-book-go="tabCards">單字測驗</button>
+              <button class="btn btn-ghost" type="button" data-book-go="tabGrammar">文法快測</button>
+            </div>
+          </div>
+          <div class="bk-actions" id="mbActions">
+            <button class="btn btn-ghost" type="button" id="mbPrint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 9V4h10v5"/><rect x="4" y="9" width="16" height="7" rx="1.5"/><path d="M7 14h10v6H7z"/></svg>列印錯題本（可存 PDF）</button>
+            <button class="btn-text" type="button" id="mbClear">全部清除</button>
+          </div>
+          </div>
+        </div>
+
+        <!-- v40 會考加練：每科 15 題（全部是琢學堂免費加練，不是講義內容）；v44 起國文、英語、數學、自然、歷史、地理、公民七科 -->
+        <div class="play-panel" id="panelSubj" hidden>
+          <div class="seg" id="sjSubj" role="group" aria-label="選擇科目"></div>
+          <div class="lab-set sj-sub"><div class="seg" id="sjMode" role="group" aria-label="練習題或重點整理"><button type="button" data-sjm="quiz" aria-pressed="true">練習題</button><button type="button" data-sjm="notes" aria-pressed="false">重點整理</button></div><div class="sj-sets" id="sjSets" role="group" aria-label="選擇第幾回" hidden></div></div>
+          <p class="ls-status q-bar"><span class="mono" id="sjRound"></span><span id="sjScore"></span></p>
+          <div class="cz-q sj-q" id="sjQ" aria-live="polite"></div>
+          <div class="sj-pad" id="sjPad" hidden></div>
+          <div class="play-end" id="sjEnd" hidden></div>
+          <div class="sj-notes" id="sjNotes" hidden></div>
+          <div class="play-tools"><button class="btn btn-ghost play-print" type="button" id="sjPrint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 9V4h10v5"/><rect x="4" y="9" width="16" height="7" rx="1.5"/><path d="M7 14h10v6H7z"/></svg><span data-print-text>列印這一回（附解答，可存 PDF）</span></button></div>
+          <p class="lab-src">每科 30 題分兩回，附解析。全部是琢學堂另外寫的加練，不是講義內容。</p>
+          <p class="sj-official">想寫整份考卷：<a href="https://cap.rcpet.edu.tw/" target="_blank" rel="noopener noreferrer">國中教育會考網站</a>上方選單的「歷屆試題」，可以免費下載歷年的會考試題。學測、統測、英檢的考古題在「<a href="#past-exams">考古題</a>」。</p>
+          <div class="tool-cta play-cta" id="sjCta" data-cta="CS-JH-EN-W01" hidden>
+            <div data-cta-book></div>
+            <p data-cta-text></p>
+            <div class="cta-btns">
+              <a class="btn btn-solid" href="#" data-buy="CS-JH-EN-W01" target="_blank" rel="noopener noreferrer">前往蝦皮購買</a>
+            </div>
+          </div>
+          <div class="soon-cta" id="sjSoon" hidden><p data-soon-text></p><a class="btn btn-ghost" href="#" data-channel="line" data-alt="來信預約上架通知" data-alt-subject="預約上架通知" target="_blank" rel="noopener noreferrer">加入官方 LINE，上架通知我</a></div>
+        </div>
+
+        <!-- v52 考古題：官方網站的歷屆試題、參考試卷、例題連結（只放官方網站；琢學堂不轉存試題） -->
+        <div class="play-panel" id="panelExams" hidden>
+          <p class="panel-intro">官方公布的歷屆試題、參考試卷、例題和練習題，都能免費下載或線上看，附答案。點了會另開官方網站，琢學堂沒有轉存試題。</p>
+          <div class="ex-wrap">
+            <section class="ex-g" aria-labelledby="exJh">
+              <h2 class="ex-h" id="exJh">國中</h2>
+              <ul class="ex-list">
+              <li><a class="ex-a" href="https://cap.rcpet.edu.tw/" target="_blank" rel="noopener noreferrer"><span class="ex-main"><span class="ex-top">國中教育會考網站（臺師大心測中心）</span><span class="ex-t">國中教育會考　歷屆試題</span><span class="ex-u">國文、英語（閱讀、聽力）、數學、社會、自然和寫作測驗，每一年的試題和答案；寫作測驗有範卷說明。</span><span class="ex-how">進網站後點上方選單的「歷屆試題」。</span></span><svg class="ex-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 5h5v5"/><path d="M19 5l-8 8"/><path d="M17 14v4.5A1.5 1.5 0 0 1 15.5 20h-10A1.5 1.5 0 0 1 4 18.5v-10A1.5 1.5 0 0 1 5.5 7H10"/></svg><span class="sr-only">（另開新視窗）</span></a></li>
+              </ul>
+              <p class="ex-more">寫完考古題，弱的科目到 <a href="#subjects">會考加練</a> 再練一回；英文用 <a href="#play-cloze">克漏字挑戰</a>、<a href="#play-grammar">文法快測</a> 補觀念。</p>
+            </section>
+            <section class="ex-g" aria-labelledby="exSh">
+              <h2 class="ex-h" id="exSh">高中</h2>
+              <ul class="ex-list">
+              <li><a class="ex-a" href="https://www.ceec.edu.tw/xmfile?xsmsid=0J052424829869345634" target="_blank" rel="noopener noreferrer"><span class="ex-main"><span class="ex-top">大考中心・83 學年度起</span><span class="ex-t">學科能力測驗（學測）　歷屆試題</span><span class="ex-u">國綜、國寫、英文、數學 A／B、社會、自然：試題、答題卷、選擇題答案、非選擇題評分原則。</span></span><svg class="ex-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 5h5v5"/><path d="M19 5l-8 8"/><path d="M17 14v4.5A1.5 1.5 0 0 1 15.5 20h-10A1.5 1.5 0 0 1 4 18.5v-10A1.5 1.5 0 0 1 5.5 7H10"/></svg><span class="sr-only">（另開新視窗）</span></a></li>
+              <li><a class="ex-a" href="https://www.ceec.edu.tw/xmfile?xsmsid=0J052427633128416650" target="_blank" rel="noopener noreferrer"><span class="ex-main"><span class="ex-top">大考中心・含 110 學年度以前的指考</span><span class="ex-t">分科測驗　歷屆試題</span><span class="ex-u">數學甲、數學乙、物理、化學、生物、歷史、地理、公民與社會：試題、答題卷、選擇題答案、非選擇題評分原則。</span></span><svg class="ex-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 5h5v5"/><path d="M19 5l-8 8"/><path d="M17 14v4.5A1.5 1.5 0 0 1 15.5 20h-10A1.5 1.5 0 0 1 4 18.5v-10A1.5 1.5 0 0 1 5.5 7H10"/></svg><span class="sr-only">（另開新視窗）</span></a></li>
+              <li><a class="ex-a" href="https://www.ceec.edu.tw/xmdoc?xsmsid=0J018576253614017417" target="_blank" rel="noopener noreferrer"><span class="ex-main"><span class="ex-top">大考中心</span><span class="ex-t">高中英語聽力測驗　試題示例與參考試卷</span><span class="ex-u">英聽不公布正式考題，大考中心另外公布試題示例和參考試卷，可以拿來模擬練習。</span></span><svg class="ex-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 5h5v5"/><path d="M19 5l-8 8"/><path d="M17 14v4.5A1.5 1.5 0 0 1 15.5 20h-10A1.5 1.5 0 0 1 4 18.5v-10A1.5 1.5 0 0 1 5.5 7H10"/></svg><span class="sr-only">（另開新視窗）</span></a></li>
+              </ul>
+              <p class="ex-more">英文作文和翻譯：<a href="#translate">中譯英</a>、<a href="#checker">作文體檢</a>。</p>
+            </section>
+            <section class="ex-g" aria-labelledby="exVh">
+              <h2 class="ex-h" id="exVh">高職（技術型高中）</h2>
+              <ul class="ex-list">
+              <li><a class="ex-a" href="https://www.tcte.edu.tw/index.php?mod=TVETest/down_exam4y" target="_blank" rel="noopener noreferrer"><span class="ex-main"><span class="ex-top">技專校院入學測驗中心・90 學年度起</span><span class="ex-t">四技二專統一入學測驗（統測）　歷屆試題</span><span class="ex-u">共同科目（國文、英文、數學）和各群類專業科目的試題和答案。</span><span class="ex-how">每一年的試題在表格的「試題答案及組距」。</span></span><svg class="ex-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 5h5v5"/><path d="M19 5l-8 8"/><path d="M17 14v4.5A1.5 1.5 0 0 1 15.5 20h-10A1.5 1.5 0 0 1 4 18.5v-10A1.5 1.5 0 0 1 5.5 7H10"/></svg><span class="sr-only">（另開新視窗）</span></a></li>
+              </ul>
+            </section>
+            <section class="ex-g" aria-labelledby="exEn">
+              <h2 class="ex-h" id="exEn">英語檢定</h2>
+              <ul class="ex-list">
+              <li><a class="ex-a" href="https://www.lttc.ntu.edu.tw/english_worksheets/" target="_blank" rel="noopener noreferrer"><span class="ex-main"><span class="ex-top">語言訓練測驗中心（全民英檢主辦單位）</span><span class="ex-t">全民英檢　官方練習學習單</span><span class="ex-u">初級、中級各 12 個主題的學習單和參考答案，還有解題影片。</span></span><svg class="ex-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 5h5v5"/><path d="M19 5l-8 8"/><path d="M17 14v4.5A1.5 1.5 0 0 1 15.5 20h-10A1.5 1.5 0 0 1 4 18.5v-10A1.5 1.5 0 0 1 5.5 7H10"/></svg><span class="sr-only">（另開新視窗）</span></a></li>
+              <li><a class="ex-a" href="https://www.geptkids.org.tw/Home/examContent" target="_blank" rel="noopener noreferrer"><span class="ex-main"><span class="ex-top">小學英檢網（語言訓練測驗中心）</span><span class="ex-t">小學英檢　測驗方式與例題</span><span class="ex-u">聽力（附錄音）、閱讀、寫作、口說的例題，每一題都能看答案。</span></span><svg class="ex-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 5h5v5"/><path d="M19 5l-8 8"/><path d="M17 14v4.5A1.5 1.5 0 0 1 15.5 20h-10A1.5 1.5 0 0 1 4 18.5v-10A1.5 1.5 0 0 1 5.5 7H10"/></svg><span class="sr-only">（另開新視窗）</span></a></li>
+              </ul>
+              <p class="ex-more">單字和聽力：<a href="#play-cards">單字卡</a>、<a href="#play-listen">聽音辨字</a>。</p>
+            </section>
+          </div>
+          <p class="ex-note">連結都是各考試單位的官方網站；對方改版時網址可能會變，找不到就到該單位的首頁找「歷屆試題」。</p>
+        </div>
+
+        <div class="play-panel" id="panelChecker" hidden>
+          <!-- v40 中譯英練習：看中文寫英文，檢查有沒有寫到關鍵，附穩健寫法和進階寫法（全部是琢學堂免費加練） -->
+          <div class="tr" id="trMain" hidden>
+            <p class="panel-intro">看中文寫英文，按「對照答案」看關鍵寫法和兩種參考答案；不打分數，對不對自己判斷。</p>
+            <div class="lab-set"><div id="trLevel"></div><p class="ls-status q-bar"><span class="mono" id="trRound"></span><span id="trScore"></span></p></div>
+            <div class="tr-card" id="trCard"></div>
+            <div class="play-end" id="trEnd" hidden></div>
+            <div class="play-tools"><button class="btn btn-ghost play-print" type="button" id="trPrint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 9V4h10v5"/><rect x="4" y="9" width="16" height="7" rx="1.5"/><path d="M7 14h10v6H7z"/></svg>列印這組句子（附參考答案，可存 PDF）</button></div>
+            <div class="tool-cta play-cta" id="trCta" data-cta="CS-MS-EN-T01" hidden>
+              <div data-cta-book></div>
+              <p data-cta-text></p>
+              <div class="cta-btns">
+                <a class="btn btn-solid" href="#" data-buy="CS-MS-EN-T01" target="_blank" rel="noopener noreferrer">前往蝦皮購買</a>
+              </div>
+            </div>
+            <div class="soon-cta" id="trSoon" hidden><p data-soon-text></p><a class="btn btn-ghost" href="#" data-channel="line" data-alt="來信預約上架通知" data-alt-subject="預約上架通知" target="_blank" rel="noopener noreferrer">加入官方 LINE，上架通知我</a></div>
+          </div>
+          <div class="pb" id="phraseBank" hidden>
+            <p class="panel-intro">同一個意思的國中、高中、進階三種寫法，例句都圍繞「學生該不該用手機」，一眼看出程度差別。</p>
+            <div class="seg pb-filter" id="pbLevel" role="group" aria-label="只看某個程度">
+              <button type="button" data-pb="all" aria-pressed="true">全部</button>
+              <button type="button" data-pb="國中" aria-pressed="false">國中</button>
+              <button type="button" data-pb="高中" aria-pressed="false">高中</button>
+              <button type="button" data-pb="進階" aria-pressed="false">進階</button>
+            </div>
+            <div class="pb-list" id="pbList"></div>
+            <div class="tool-cta play-cta" data-cta="CS-MS-EN-T01">
+              <div data-cta-book></div>
+              <p>想看這些句型放進整篇作文：<strong>《國高中英文寫作分級實戰講義》</strong>16 個單元，每個題目都有國中、高中、進階三個程度的範文對照。</p>
+              <div class="cta-btns">
+                <a class="btn btn-solid" href="#" data-buy="CS-MS-EN-T01" target="_blank" rel="noopener noreferrer">前往蝦皮購買</a>
+              </div>
+            </div>
+          </div>
+          <div class="ck-main" id="ckMain">
+          <p class="panel-intro">貼上英文作文，會標出太常重複的簡單字、附替換說法，也會抓 although…but、there have 這類常見錯誤。</p>
+        <div class="tool">
+          <div class="tool-bar">
+            <p class="privacy">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="1"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+              文章只在你的瀏覽器裡分析，不會上傳
+            </p>
+          </div>
+
+          <div class="tool-grid">
+            <div class="tool-input">
+              <label class="tool-label" for="essay">貼上或輸入你的英文作文<span class="mono" id="liveCount">0 words</span></label>
+              <div class="tool-actions">
+                <button class="btn btn-solid" type="button" id="fillSample">一鍵填入範例文章</button>
+                <button class="btn btn-ghost" type="button" id="clearEssay">清空</button>
+              </div>
+              <textarea id="essay" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off" placeholder="例如：Nowadays, many students use AI to do their homework. I think..."></textarea>
+
+              <div class="marked">
+                <div class="marked-head">
+                  <span>原文標記預覽</span>
+                  <span class="legend"><span><i class="lg-weak"></i>平庸字</span><span><i class="lg-err"></i>台式英文</span></span>
+                </div>
+                <div class="marked-body" id="markedPreview"><span class="placeholder">輸入文章後，平庸字與台式英文會直接在這裡畫線標記。</span></div>
+              </div>
+            </div>
+
+            <div class="tool-report" id="report" aria-live="polite">
+              <section>
+                <h2 class="rp-title">字數</h2>
+                <div class="stat-grid">
+                  <div><b id="stWords">0</b><span>總字數</span></div>
+                  <div><b id="stSent">0</b><span>句子</span></div>
+                  <div><b id="stPara">0</b><span>段落</span></div>
+                  <div><b id="stAvg">0</b><span>平均句長</span></div>
+                </div>
+                <div class="meter">
+                  <div class="meter-label"><span>國中段考標準</span><span class="mono" id="m60Label">0 / 60 字</span></div>
+                  <div class="meter-track"><div class="meter-fill" id="m60"></div></div>
+                </div>
+                <div class="meter">
+                  <div class="meter-label"><span>學測作文標準</span><span class="mono" id="m120Label">0 / 120 字</span></div>
+                  <div class="meter-track"><div class="meter-fill" id="m120"></div></div>
+                </div>
+                <p class="rp-hint" id="lengthHint">國中段考約 60–85 字；學測作文至少 120 字、文分兩段。</p>
+              </section>
+
+              <section>
+                <h2 class="rp-title">重複的簡單字<span class="rp-count" id="weakCount"></span></h2>
+                <div id="weakOut"><p class="rp-empty">還沒有文章可以分析。</p></div>
+              </section>
+
+              <section>
+                <h2 class="rp-title">常見文法錯誤<span class="rp-count" id="errCount"></span></h2>
+                <div id="errOut"><p class="rp-empty">還沒有文章可以分析。</p></div>
+              </section>
+            </div>
+          </div>
+
+          <aside class="tool-cta" id="toolCta">
+            <div id="ctaBook"></div>
+            <p>想多練寫作，可以看<strong>《國高中英文寫作分級實戰講義》</strong>：16 個單元，每個題目都有國中、高中、進階三個程度的範文對照。</p>
+            <div class="cta-btns">
+              <a class="btn btn-solid" href="#" data-buy="CS-MS-EN-T01" target="_blank" rel="noopener noreferrer">前往蝦皮購買</a>
+            </div>
+          </aside>
+        </div>
+          </div>
+        </div>
+        </div>
+        <nav class="lab-next" id="labNext" aria-label="接著練"></nav>
+      </section>
+    </main>
+  </div>
+
+<!--__FOOTER__-->
+
+  <div class="modal" id="copyModal" role="dialog" aria-modal="true" aria-labelledby="copyTitle" hidden>
+    <div class="modal-backdrop" data-close></div>
+    <div class="copy-panel">
+      <h3 id="copyTitle">請手動複製</h3>
+      <p>這個瀏覽器不允許自動複製，請長按下方文字 → 全選 → 複製。</p>
+      <textarea id="copyArea" readonly></textarea>
+      <button class="btn btn-solid btn-block" type="button" data-close>完成</button>
+    </div>
+  </div>
+
+  <div class="toast-wrap" id="toastWrap" aria-live="polite" aria-atomic="true"></div>
+
+  <script>
+/*__DATA__*/
+  </script>
+  <script>
+/*__APP__*/
+  </script>
+</body>
+</html>

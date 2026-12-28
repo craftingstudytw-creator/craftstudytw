@@ -1,0 +1,640 @@
+# 文法重點 /grammar/ 的內容：國中 28 個文法，一個一頁。全部是另外寫的，不是文法專題裡的內容。
+# 寫法（一行一筆，欄位用 | 隔開；*星號* 裡的字會加粗）：
+#   == 冊號 | 網址 | 副標（也用在搜尋結果的標題）
+#   lead: 一句話重點
+#   form: 名稱 | 句型 | 例句 | 中文
+#   use:  小標 | 說明
+#   ex:   例句 | 中文（跟在 use 後面）
+#   bad:  錯的句子 | 正確的句子 | 為什麼
+
+== G01 | spend-take-cost-pay | spend、take、cost、pay 怎麼分
+lead: 人當主詞用 spend 或 pay，東西當主詞用 cost；「花時間做某事」常用 It takes。
+form: spend | 人＋spend＋時間／錢＋on 名詞／V-ing | She *spent* two hours *cleaning* her room. | 她花了兩個小時打掃房間。
+form: take | It takes＋人＋時間＋to V | It *takes* me ten minutes *to walk* to school. | 我走路上學要十分鐘。
+form: cost | 東西＋cost＋人＋錢 | The jacket *cost* me 900 dollars. | 這件外套花了我九百元。
+form: pay | 人＋pay＋錢＋for＋東西 | I *paid* 900 dollars *for* the jacket. | 這件外套我付了九百元。
+use: 先看主詞是人還是東西 | 主詞是人，只能用 spend 或 pay；主詞是東西，用 cost；主詞是 It、後面有 to V，用 take。
+ex: *My brother spends* a lot of money on games. | 我哥哥花很多錢在遊戲上。
+ex: *These tickets cost* 1,200 dollars. | 這些票要一千兩百元。
+use: spend 後面接 on 名詞，或直接接 V-ing | 花在「東西」上加 on；花在「做一件事」上直接接 V-ing。
+ex: We *spent* the whole afternoon *on* the report. | 我們把整個下午花在這份報告上。
+ex: Amy *spent* three days *reading* the novel. | 艾咪花了三天讀這本小說。
+use: 過去式要記 | spend → spent，take → took，pay → paid；cost 的過去式還是 cost。
+ex: It *took* us an hour to get to the airport. | 我們花了一個小時才到機場。
+ex: The repair *cost* him 500 dollars last week. | 上星期的修理費花了他五百元。
+use: 問「花多少」：How much 和 How long | 問錢用 How much，搭配 cost 或 pay；問時間用 How long，搭配 take。
+ex: *How much* did the bag *cost*? | 這個包包多少錢？
+ex: *How long* does it *take* to get there? | 到那裡要多久？
+bad: The shoes *spent* me 2,000 dollars. | The shoes *cost* me 2,000 dollars. | 主詞是鞋子（東西），用 cost。
+bad: I spent two hours *to finish* my homework. | I spent two hours *finishing* my homework. | spend＋時間，後面接 V-ing，不接 to V。
+bad: It takes me 30 minutes *finish* dinner. | It takes me 30 minutes *to finish* dinner. | It takes＋人＋時間，後面要接 to V。
+bad: He paid 300 dollars *on* the book. | He paid 300 dollars *for* the book. | pay 後面接 for；spend 後面才接 on。
+
+== G02 | past-simple | was／were 和過去式動詞
+lead: 在過去某個時間發生、已經結束的事用過去式：be 動詞用 was／were，一般動詞用過去式。
+form: be 動詞 | 主詞＋was／were | I *was* at home last night. | 我昨晚在家。
+form: 肯定 | 主詞＋過去式動詞 | We *played* basketball yesterday. | 我們昨天打了籃球。
+form: 否定 | 主詞＋didn't＋原形動詞 | We *didn't play* basketball yesterday. | 我們昨天沒有打籃球。
+form: 問句 | Did＋主詞＋原形動詞…？ | *Did* you *play* basketball yesterday? | 你們昨天有打籃球嗎？
+use: 看到過去的時間，就用過去式 | yesterday、last week、two days ago、in 2020 都是已經過去的時間。
+ex: My grandmother *moved* to Tainan *in 2020*. | 我奶奶在 2020 年搬到臺南。
+ex: I *saw* this movie *two weeks ago*. | 我兩個星期前看了這部電影。
+use: was 和 were 怎麼選 | I、he、she、it 和單數名詞用 was；you、we、they 和複數名詞用 were。
+ex: The soup *was* too hot. | 那碗湯太燙了。
+ex: *Were* your parents angry? | 你爸媽有生氣嗎？
+use: 句子裡有 did，動詞就變回原形 | 過去式的變化已經在 did 上面了，後面的動詞不用再變。
+ex: She *didn't eat* breakfast this morning. | 她今天早上沒吃早餐。
+ex: Where *did* they *go* last Sunday? | 他們上星期天去了哪裡？
+use: 規則和不規則變化 | 多數動詞加 -ed（play → played、study → studied、stop → stopped）；常用的不規則動詞要背，例如 go → went、take → took、buy → bought。
+ex: He *stopped* and *took* a picture. | 他停下來拍了一張照片。
+ex: Mom *bought* some fruit after work. | 媽媽下班後買了一些水果。
+bad: Did you *went* to school yesterday? | Did you *go* to school yesterday? | 有 did，後面的動詞用原形 go。
+bad: I *was go* to the park last Sunday. | I *went* to the park last Sunday. | go 是一般動詞，直接用過去式 went，不加 was。
+bad: She *didn't was* at home. | She *wasn't* at home. | at home 前面用 be 動詞，否定是 wasn't。
+bad: We *studyed* English last night. | We *studied* English last night. | 子音＋y 結尾，把 y 改成 i 再加 -ed。
+
+== G03 | present-perfect | have／has＋p.p.，since 和 for 怎麼分
+lead: 過去開始、到現在還有關係的事，用 have／has＋p.p.。
+form: 肯定 | 主詞＋have／has＋p.p. | I *have finished* my homework. | 我寫完功課了。
+form: 否定 | 主詞＋haven't／hasn't＋p.p. | I *haven't finished* my homework yet. | 我還沒寫完功課。
+form: 問句 | Have／Has＋主詞＋p.p.…？ | *Have* you *finished* your homework? | 你寫完功課了嗎？
+use: 經驗：到現在為止做過幾次 | 常和 ever（曾經，用在問句）、never（從來沒有）、once、twice、three times 一起用。
+ex: I *have never seen* snow. | 我從來沒看過雪。
+ex: *Have* you *ever been* to Green Island? | 你去過綠島嗎？
+use: 完成：剛做完或還沒做 | just（剛剛）、already（已經）放在 have／has 後面；yet 放在問句和否定句的句尾。
+ex: The bus *has just left*. | 公車剛走。
+ex: She *hasn't called* me *yet*. | 她還沒打電話給我。
+use: 持續：從以前到現在一直都是 | since＋開始的時間點；for＋一段時間。
+ex: We *have lived* here *since* 2018. | 我們從 2018 年就住在這裡。
+ex: He *has been* sick *for* three days. | 他已經病了三天。
+use: have been to 和 have gone to | 去過、人已經回來了，用 been to；去了、還沒回來，用 gone to。
+ex: My aunt *has been to* Canada twice. | 我阿姨去過加拿大兩次。
+ex: Dad isn't here. He *has gone to* the bank. | 爸爸不在，他去銀行了。
+bad: I *have seen* him yesterday. | I *saw* him yesterday. | yesterday 是明確的過去時間，用過去簡單式。
+bad: They have lived here *since* ten years. | They have lived here *for* ten years. | 一段時間用 for；since 後面接開始的時間點。
+bad: Have you *finish* your lunch? | Have you *finished* your lunch? | have 後面用過去分詞 finished。
+bad: He has *bought* the phone for a year. | He has *had* the phone for a year. | buy 是一下子就結束的動作，不能說「買了一年」；用 has had 表示「擁有了一年」。
+
+== G04 | passive-voice | be＋p.p. 的用法和改寫步驟
+lead: 主詞是「被做」的一方，用 be＋p.p.；時間的變化都放在 be 動詞上。
+form: 現在 | am／is／are＋p.p. | The park *is cleaned* every morning. | 公園每天早上都有人打掃。
+form: 過去 | was／were＋p.p. | The window *was broken* last night. | 窗戶昨晚被打破了。
+form: 助動詞 | will／can＋be＋p.p. | The game *will be played* on Friday. | 比賽會在星期五舉行。
+form: 完成式 | have／has been＋p.p. | The letter *has been sent*. | 信已經寄出去了。
+use: 什麼時候用被動 | 不知道是誰做的、是誰做的不重要，或想強調被做的那樣東西。
+ex: My bike *was stolen* yesterday. | 我的腳踏車昨天被偷了。
+ex: English *is spoken* in many countries. | 很多國家都說英文。
+use: 主動改被動的三個步驟 | 受詞搬到前面當主詞 → 動詞改成 be＋p.p. → 原來的主詞放到 by 後面（不重要就省略）。
+ex: Tom *wrote* the letter. → The letter *was written by* Tom. | 這封信是湯姆寫的。
+ex: People *grow* rice here. → Rice *is grown* here. | 這裡種稻米。
+use: 不一定用 by | 有些說法固定接別的介系詞：be made of（看得出材料）、be made from（看不出材料）、be covered with、be interested in。
+ex: The table *is made of* wood. | 這張桌子是木頭做的。
+ex: The mountain *was covered with* snow. | 山上覆蓋著雪。
+use: 沒有被動的動詞 | happen、arrive、disappear 這類後面不接受詞的動詞，不能改成被動。
+ex: What *happened* to your hand? | 你的手怎麼了？
+ex: The train *arrived* on time. | 火車準時到了。
+bad: The house *built* in 1990. | The house *was built* in 1990. | 房子是「被蓋」的，p.p. 前面要有 be 動詞。
+bad: The accident *was happened* last week. | The accident *happened* last week. | happen 沒有被動。
+bad: The cake was *ate* by my brother. | The cake was *eaten* by my brother. | be 後面用過去分詞 eaten，不是過去式 ate。
+bad: The room will *cleaned* tomorrow. | The room will *be cleaned* tomorrow. | will 後面接原形 be，再接 p.p.。
+
+== G05 | future-tense | will 和 be going to 的差別
+lead: 還沒發生的事，用 will＋原形動詞，或 be going to＋原形動詞。
+form: will | 主詞＋will＋原形動詞 | I *will call* you tonight. | 我今晚會打給你。
+form: be going to | 主詞＋am／is／are＋going to＋原形動詞 | We *are going to visit* my uncle this Saturday. | 我們這個星期六要去看我叔叔。
+form: 否定 | won't＋原形動詞／be not going to＋原形動詞 | She *won't be* late. | 她不會遲到。
+form: 問句 | Will＋主詞…？／Are you going to…？ | *Are* you *going to join* the club? | 你要加入那個社團嗎？
+use: 用 will 的時候 | 當下才決定的事、主動說要幫忙、答應別人，或說自己對未來的猜測。
+ex: The phone is ringing. *I'll answer* it. | 電話在響，我來接。
+ex: I think it *will be* a great game. | 我覺得會是一場精彩的比賽。
+use: 用 be going to 的時候 | 早就計畫好的事，或看到跡象、快要發生的事。
+ex: My cousin *is going to study* in Japan next year. | 我表哥明年要去日本念書。
+ex: Look at those clouds. It's *going to rain*. | 你看那些雲，快下雨了。
+use: 其他表示未來的方式 | 已經約好的行程可以用現在進行式；車班、課表這種固定時間用現在簡單式。
+ex: I'm *seeing* the dentist this afternoon. | 我今天下午要看牙醫。
+ex: The train *leaves* at 7:30 tomorrow. | 火車明天七點半開。
+use: when、if 後面不用 will | 時間和條件的子句用現在式代替未來式，主要子句才用 will。
+ex: I *will tell* her when she *comes* back. | 她回來的時候，我會告訴她。
+ex: If it *rains*, we *will stay* home. | 如果下雨，我們就待在家。
+bad: She will *goes* to the library tomorrow. | She will *go* to the library tomorrow. | will 後面接原形動詞。
+bad: I *going* to buy a new phone. | I *am going* to buy a new phone. | be going to 的 be 動詞不能漏。
+bad: I will call you when I *will get* home. | I will call you when I *get* home. | when 的子句用現在式代替未來式。
+
+== G06 | comparatives-superlatives | -er、-est 和 as…as 的用法
+lead: 兩個比用比較級＋than；三個以上選一個，用 the＋最高級。
+form: 一樣 | as＋原級＋as | My bag is *as heavy as* yours. | 我的書包和你的一樣重。
+form: 比較級 | 比較級＋than | Taipei 101 is *taller than* that building. | 台北 101 比那棟大樓高。
+form: 最高級 | the＋最高級＋in／of | She is *the tallest* student *in* our class. | 她是我們班最高的學生。
+use: 字尾怎麼變 | 短的字加 -er／-est（tall → taller → tallest）；長的字加 more／most（beautiful → more beautiful → most beautiful）。
+ex: This bag is *cheaper* than that one. | 這個包包比那個便宜。
+ex: Health is *more important* than money. | 健康比錢重要。
+use: 不規則的要背 | good／well → better → best；bad → worse → worst；many／much → more → most；little → less → least。
+ex: My English is *better* than before. | 我的英文比以前好。
+ex: This is *the worst* day of my life. | 這是我人生中最糟的一天。
+use: 加強比較的程度 | 「…得多」用 much、a lot、even＋比較級，不能用 very。
+ex: Today is *much hotter* than yesterday. | 今天比昨天熱多了。
+ex: This question is *even harder*. | 這一題更難。
+use: 常用句型 | the＋比較級…, the＋比較級…（越…就越…）；one of the＋最高級＋複數名詞（最…的其中之一）；比較級＋and＋比較級（越來越…）。
+ex: *The more* you practice, *the better* you will play. | 你練得越多，就會打得越好。
+ex: It is *one of the most popular songs* this year. | 這是今年最紅的歌之一。
+bad: He is *more taller* than me. | He is *taller* than me. | -er 和 more 只能用一個。
+bad: This is the *most easy* question. | This is the *easiest* question. | easy 去 y 加 -iest，不用 most。
+bad: My room is bigger than my *sister*. | My room is bigger than my *sister's*. | 要和「妹妹的房間」比，不是和妹妹比，用 my sister's。
+bad: She is one of the best *player* in our school. | She is one of the best *players* in our school. | one of the＋最高級，後面接複數名詞。
+
+== G07 | relative-pronouns | who、which、that、whose 怎麼選
+lead: 用 who、which、that 把一個句子接在名詞後面，說明是「哪一個」。
+form: 人 | 人＋who／that＋動詞… | The girl *who* sits next to me is from Japan. | 坐在我旁邊的女生來自日本。
+form: 東西、動物 | 東西＋which／that＋動詞… | This is the bus *which* goes to the station. | 這是開往車站的公車。
+form: 當受詞 | 名詞＋（who／which／that）＋主詞＋動詞 | The book *(that) I bought* is interesting. | 我買的那本書很有趣。
+form: 「他的」 | 名詞＋whose＋名詞 | I know a boy *whose* mother is a doctor. | 我認識一個男生，他媽媽是醫生。
+use: 當主詞：後面直接接動詞 | 動詞跟著前面的名詞變化，這時候關係代名詞不能省略。
+ex: The students *who finish* early can leave. | 早寫完的學生可以先離開。
+ex: I like movies *that make* me laugh. | 我喜歡會讓我笑的電影。
+use: 當受詞：後面接「主詞＋動詞」 | 這時候關係代名詞可以省略。
+ex: The cake *(which) Mom made* was delicious. | 媽媽做的蛋糕很好吃。
+ex: The man *(who) we met* yesterday is my teacher. | 我們昨天遇到的那個人是我的老師。
+use: whose 後面一定緊接名詞 | 意思是「他的、她的、它的」，人和東西都可以用。
+ex: The boy *whose bike* was stolen is crying. | 腳踏車被偷的那個男生在哭。
+ex: I have a dog *whose ears* are very long. | 我有一隻耳朵很長的狗。
+use: that 的用法和限制 | 前面有最高級、the only、the first 時常用 that；前面有逗號或介系詞時，不能用 that。
+ex: This is *the best* book *that* I have ever read. | 這是我讀過最好的書。
+ex: My father, *who* is a cook, loves Thai food. | 我爸爸是廚師，他很愛泰國菜。
+bad: The boy *which* is singing is my brother. | The boy *who* is singing is my brother. | 前面是人，用 who 或 that。
+bad: The book that I bought *it* is new. | The book that I bought is new. | that 已經代替 book，後面不用再寫 it。
+bad: I know the girl *who* father is a pilot. | I know the girl *whose* father is a pilot. | 後面緊接名詞 father，要用 whose。
+bad: The girls who *lives* here are sisters. | The girls who *live* here are sisters. | 動詞跟著前面的 the girls（複數）。
+
+== G08 | indirect-questions | 疑問詞＋主詞＋動詞的順序
+lead: 把問句放進另一個句子裡，要改成「疑問詞＋主詞＋動詞」。
+form: 一般動詞 | 疑問詞＋主詞＋動詞 | I don't know *where he lives*. | 我不知道他住哪裡。
+form: be 動詞 | 疑問詞＋主詞＋be 動詞 | Do you know *who that man is*? | 你知道那個人是誰嗎？
+form: 沒有疑問詞 | if／whether＋主詞＋動詞 | I wonder *if she is coming*. | 我想知道她會不會來。
+use: 主詞和動詞要換回來 | 直接問句的動詞在主詞前面；放進句子裡之後，主詞在前、動詞在後。
+ex: What time *is it*? → Can you tell me what time *it is*? | 你可以告訴我現在幾點嗎？
+ex: Where *is the station*? → I don't know where *the station is*. | 我不知道車站在哪裡。
+use: do、does、did 要拿掉 | 拿掉之後動詞自己要變化：拿掉 does 就加 -s，拿掉 did 就改過去式。
+ex: What *does he want*? → I know what *he wants*. | 我知道他想要什麼。
+ex: When *did she leave*? → Do you know when *she left*? | 你知道她什麼時候離開的嗎？
+use: 是非問句用 if 或 whether | 意思是「是不是、有沒有、會不會」；後面緊接 or not 的時候，只能用 whether。
+ex: Is he at home? → I'm not sure *if* he is at home. | 我不確定他在不在家。
+ex: Ask her *whether* she likes fish. | 問問她喜不喜歡魚。
+use: 標點看外面那一句 | 外面是直述句就用句點，外面是問句才用問號。
+ex: I want to know how much it is*.* | 我想知道這個多少錢。
+ex: Could you tell me how much it is*?* | 可以告訴我這個多少錢嗎？
+bad: Do you know where *is my phone*? | Do you know where *my phone is*? | 放進句子裡，要用「主詞＋動詞」的順序。
+bad: I don't know what *does she like*. | I don't know what *she likes*. | does 拿掉，動詞加 -s。
+bad: Tell me *that* you are hungry or not. | Tell me *whether* you are hungry or not. | 「是否」用 whether，不用 that。
+
+== G09 | causative-sense-verbs | make、let、have 和 see、hear 後面接什麼
+lead: make、let、have＋人＋原形動詞；see、hear、feel＋人＋原形動詞或 V-ing。
+form: 使役動詞 | make／let／have＋人＋原形動詞 | Mom *made me clean* my room. | 媽媽要我打掃房間。
+form: get | get＋人＋to V | I *got my brother to help* me. | 我請哥哥來幫我。
+form: help | help＋人＋（to）V | She *helped me carry* the box. | 她幫我搬箱子。
+form: 感官動詞 | see／hear／feel＋人＋原形動詞／V-ing | I *saw him cross* the street. | 我看到他過了馬路。
+use: make、let、have 的差別 | make 是「強迫、使得」；let 是「允許」；have 是「請、叫」對方做他該做的事。
+ex: My parents *let me stay* up late on Fridays. | 爸媽星期五讓我晚睡。
+ex: The teacher *had us read* the story aloud. | 老師要我們把故事唸出來。
+use: 感官動詞接原形還是 V-ing | 看到、聽到整件事做完，用原形；看到、聽到「正在做」，用 V-ing。
+ex: I heard someone *knock* on the door. | 我聽到有人敲了門。
+ex: I heard someone *singing* in the next room. | 我聽到隔壁房間有人在唱歌。
+use: 東西是「被做」的，用 p.p. | have＋東西＋p.p. 常表示「請別人做」。
+ex: I *had my hair cut* yesterday. | 我昨天去剪了頭髮。
+ex: She *had her bike repaired*. | 她請人修了腳踏車。
+use: 改成被動時，to 要寫出來 | 主動句的 make、see、hear 後面不加 to；改成被動，to 就要放回來。
+ex: We *were made to wait* for an hour. | 我們被迫等了一個小時。
+ex: He *was seen to enter* the building. | 有人看到他走進大樓。
+bad: My mom made me *to do* the dishes. | My mom made me *do* the dishes. | make＋人，後面接原形動詞，不加 to。
+bad: I got him *fix* my computer. | I got him *to fix* my computer. | get＋人，後面要接 to V。
+bad: I saw a cat *slept* on the sofa. | I saw a cat *sleeping* on the sofa. | 感官動詞後面接原形或 V-ing，不接過去式。
+bad: She let her son *to go* out. | She let her son *go* out. | let＋人，後面接原形動詞。
+
+== G10 | infinitives-gerunds | to V 和 V-ing 怎麼選
+lead: 有些動詞後面接 to V，有些接 V-ing，有些兩種都可以、但意思不同。
+form: 接 to V | want／decide／hope／plan＋to V | I *want to learn* Japanese. | 我想學日文。
+form: 接 V-ing | enjoy／finish／keep／mind＋V-ing | She *enjoys cooking*. | 她喜歡煮飯。
+form: 當主詞 | V-ing＋單數動詞 | *Reading is* my favorite hobby. | 閱讀是我最喜歡的嗜好。
+form: It 開頭 | It is＋形容詞＋to V | It is fun *to play* chess. | 下棋很有趣。
+use: 後面接 to V 的動詞 | 多半是「還沒做、打算做」的事：want、need、hope、plan、decide、learn、agree、promise。
+ex: We *decided to take* a taxi. | 我們決定搭計程車。
+ex: He *promised to come* back early. | 他答應早點回來。
+use: 後面接 V-ing 的動詞 | enjoy、finish、keep、mind、practice、avoid、give up；介系詞後面也接 V-ing。
+ex: Would you *mind opening* the window? | 你介意打開窗戶嗎？
+ex: She is good *at drawing*. | 她很會畫畫。
+use: 兩種都可以，意思不同 | stop to V 是「停下來去做」，stop V-ing 是「不再做」；remember、forget＋to V 是「要去做」，＋V-ing 是「已經做過」。
+ex: *Remember to lock* the door. | 記得要鎖門。
+ex: I *remember locking* the door. | 我記得我鎖過門了。
+use: 兩種都可以，意思差不多 | like、love、hate、start、begin 後面接 to V 或 V-ing 都可以。
+ex: It *started raining* at noon. | 中午開始下雨。
+ex: I *like to swim* in summer. | 我夏天喜歡游泳。
+bad: I enjoy *to read* comic books. | I enjoy *reading* comic books. | enjoy 後面接 V-ing。
+bad: Thank you for *help* me. | Thank you for *helping* me. | 介系詞 for 後面接 V-ing。
+bad: *Play* basketball is good for your health. | *Playing* basketball is good for your health. | 動詞當主詞，要改成 V-ing。
+bad: She wants *going* home now. | She wants *to go* home now. | want 後面接 to V。
+
+== G11 | conjunctions | because、so、although、but 的用法
+lead: 連接詞把兩件事接成一句；because 和 so、although 和 but，一句裡只能選一個。
+form: 對等 | A＋and／but／or／so＋B | I was tired, *so* I went to bed early. | 我很累，所以很早就睡了。
+form: 原因 | because＋句子 | I went to bed early *because* I was tired. | 因為很累，我很早就睡了。
+form: 雖然 | although＋句子 | *Although* it was cold, we went out. | 雖然很冷，我們還是出門了。
+form: 成對 | both A and B／either A or B／neither A nor B | *Both* Tom *and* Amy like music. | 湯姆和艾咪都喜歡音樂。
+use: because 和 because of | because 後面接句子，because of 後面接名詞。
+ex: The game was canceled *because it rained*. | 比賽因為下雨取消了。
+ex: The game was canceled *because of the rain*. | 比賽因為那場雨取消了。
+use: 時間：when、before、after、until | 說未來的事時，這些字後面用現在式。
+ex: Brush your teeth *before* you go to bed. | 睡覺前先刷牙。
+ex: She didn't leave *until* the rain stopped. | 她直到雨停才離開。
+use: 條件：if 和 unless | if 是「如果」；unless 是「除非」，意思等於 if…not。
+ex: *If* you have time, please help me. | 如果你有空，請幫我。
+ex: You will be late *unless* you hurry. | 除非你快一點，不然會遲到。
+use: 成對連接詞的動詞 | both A and B 用複數動詞；either…or、neither…nor、not only…but also 的動詞，跟著靠近動詞的那一個。
+ex: Neither my parents nor *my brother is* home. | 我爸媽和我哥哥都不在家。
+ex: Not only Amy but also *her sisters play* the piano. | 不只艾咪，她的姊妹也彈鋼琴。
+bad: Because I was sick, *so* I stayed home. | Because I was sick, I stayed home. | because 和 so 只留一個。
+bad: Although he is rich, *but* he is not happy. | Although he is rich, he is not happy. | although 和 but 只留一個。
+bad: We stayed home *because* the typhoon. | We stayed home *because of* the typhoon. | 後面是名詞，用 because of。
+bad: Both my mom and my dad *is* teachers. | Both my mom and my dad *are* teachers. | both A and B 用複數動詞。
+
+== G12 | too-to-so-that | too…to、so…that、enough to 的用法
+lead: too＋形容詞＋to V 是「太…而不能」；so＋形容詞＋that＋句子是「如此…以至於」。
+form: 太…而不能 | too＋形容詞／副詞＋to V | The tea is *too hot to drink*. | 茶太燙，不能喝。
+form: 如此…以至於 | so＋形容詞／副詞＋that＋句子 | The tea is *so hot that* I can't drink it. | 茶太燙了，我沒辦法喝。
+form: 夠…可以 | 形容詞／副詞＋enough＋to V | He is *old enough to drive*. | 他年紀夠大，可以開車。
+form: 後面是名詞 | such＋（a／an）＋形容詞＋名詞＋that＋句子 | It was *such a good book that* I read it twice. | 這本書好看到我讀了兩遍。
+use: too…to 和 so…that 互換 | too…to 已經有「不能」的意思，不加 not；換成 so…that 時，後面要寫 can't。
+ex: She is *too young to go* alone. | 她年紀太小，不能自己去。
+ex: She is *so young that she can't go* alone. | 她年紀太小，不能自己去。
+use: enough 放在形容詞後面 | 形容詞、副詞放在 enough 前面；名詞放在 enough 後面。
+ex: The room is *big enough* for ten people. | 這個房間夠大，容得下十個人。
+ex: We have *enough time* to finish it. | 我們有足夠的時間完成。
+use: so 和 such | so 後面接形容詞或副詞；such 後面接名詞，名詞前面可以有形容詞。
+ex: The test was *so easy* that everyone passed. | 考試簡單到每個人都及格。
+ex: It was *such an easy test* that everyone passed. | 那場考試簡單到每個人都及格。
+use: so that：為了、這樣才能 | so 和 that 放在一起，後面的句子說目的，常和 can、could、will 一起用。
+ex: I got up early *so that* I could catch the first bus. | 我很早起床，才能趕上第一班公車。
+ex: Speak louder *so that* everyone can hear you. | 講大聲一點，大家才聽得到。
+bad: The box is *too* heavy that I can't lift it. | The box is *so* heavy that I can't lift it. | 後面有 that 句子，用 so…that。
+bad: He is *enough tall* to reach the shelf. | He is *tall enough* to reach the shelf. | enough 放在形容詞後面。
+bad: The soup is too hot to *not eat*. | The soup is too hot to *eat*. | too…to 已經有「不能」的意思，不加 not。
+bad: It was *so a* cold day that we stayed home. | It was *such a* cold day that we stayed home. | 後面是名詞 day，用 such a。
+
+== G13 | continuous-tenses | 現在進行式和過去進行式
+lead: 某個時間「正在做」的事用 be＋V-ing；現在用 am／is／are，過去用 was／were。
+form: 現在進行式 | am／is／are＋V-ing | I *am doing* my homework now. | 我現在正在寫功課。
+form: 過去進行式 | was／were＋V-ing | I *was doing* my homework at eight. | 八點的時候，我正在寫功課。
+form: 否定 | be 動詞＋not＋V-ing | She *isn't sleeping*. | 她沒有在睡覺。
+form: 問句 | be 動詞＋主詞＋V-ing…？ | What *are* you *doing*? | 你在做什麼？
+use: V-ing 怎麼寫 | 直接加 -ing（play → playing）；字尾有不發音的 e，去 e 加 -ing（write → writing）；短母音＋一個子音，重複最後一個字母（run → running）。
+ex: Someone is *writing* on the board. | 有人在黑板上寫字。
+ex: The kids are *running* in the yard. | 孩子們在院子裡跑。
+use: 進行式和簡單式 | 「正在」發生用進行式（now、Look!、Listen!）；習慣或固定的事用簡單式（every day、usually）。
+ex: Listen! Someone *is playing* the piano. | 你聽！有人在彈鋼琴。
+ex: She *plays* the piano every evening. | 她每天晚上彈鋼琴。
+use: 過去進行式和 when、while | 「正在做 A 的時候，B 發生了」：進行比較久的動作用過去進行式，突然發生的用過去簡單式。
+ex: I *was taking* a shower when you *called*. | 你打來的時候，我正在洗澡。
+ex: While we *were eating*, the lights *went* out. | 我們正在吃飯時，燈熄了。
+use: 通常不用進行式的動詞 | know、like、want、need、believe、have（擁有）說的是狀態，不是動作。
+ex: I *know* the answer. | 我知道答案。
+ex: He *wants* some water. | 他想喝水。
+bad: I *doing* my homework now. | I *am doing* my homework now. | V-ing 前面要有 be 動詞。
+bad: She is *swiming* in the pool. | She is *swimming* in the pool. | swim 要重複最後的 m，再加 -ing。
+bad: I *am knowing* him very well. | I *know* him very well. | know 說的是狀態，不用進行式。
+bad: Look! The bus *comes*. | Look! The bus *is coming*. | 叫人「看」，表示正在發生，用現在進行式。
+
+== G14 | dative-verbs | give、show、buy 後面用 to 還是 for
+lead: give、show、buy 這類動詞後面有兩個受詞：給「誰」、給「什麼」。
+form: 先說人 | 動詞＋人＋東西 | She *gave me a book*. | 她給我一本書。
+form: 先說東西（to） | 動詞＋東西＋to＋人 | She *gave a book to me*. | 她給我一本書。
+form: 先說東西（for） | 動詞＋東西＋for＋人 | Dad *bought a cake for us*. | 爸爸買了蛋糕給我們。
+use: 用 to 的動詞 | 把東西「交給、傳給」對方：give、send、show、lend、teach、tell、write、pass。
+ex: Please *send* the photo *to* me. | 請把照片傳給我。
+ex: Mr. Lin *teaches* English *to* us. | 林老師教我們英文。
+use: 用 for 的動詞 | 「為了」對方去做、去買：buy、make、cook、get、find。
+ex: Grandma *made* some dumplings *for* me. | 奶奶包了水餃給我。
+ex: Can you *find* a seat *for* her? | 你可以幫她找個位子嗎？
+use: 東西是 it 或 them，一定先說東西 | 「東西＋to／for＋人」是唯一的順序。
+ex: Give *it to me*. | 把它給我。
+ex: I bought *them for you*. | 這些是我買給你的。
+use: 問「給誰」和「給什麼」 | 問人用 who，to 或 for 留在句尾；問東西用 what。
+ex: *Who* did you give the key *to*? | 你把鑰匙給了誰？
+ex: *What* did she show you? | 她給你看了什麼？
+bad: He gave *to me* a pen. | He gave *me* a pen. | 先說人的時候，不加 to。
+bad: My mom made a cake *to* me. | My mom made a cake *for* me. | make 用 for。
+bad: Show *me it*. | Show *it to me*. | 東西是 it，要先說東西。
+bad: I lent *to him my bike*. | I lent *my bike to him*. | 用 to 的時候，東西放前面，to＋人放後面。
+
+== G15 | linking-verbs | look、sound、smell 後面接形容詞
+lead: look、sound、smell、taste、feel 後面接形容詞，說明主詞「是什麼樣子」。
+form: 感官 | look／sound／smell／taste／feel＋形容詞 | The soup *smells good*. | 湯聞起來很香。
+form: 像 | look／sound／smell／taste／feel＋like＋名詞 | It *looks like* a cat. | 它看起來像一隻貓。
+form: 變得 | get／become／turn＋形容詞 | The leaves *turned red*. | 葉子變紅了。
+form: 保持 | keep／stay＋形容詞 | Please *keep quiet*. | 請保持安靜。
+use: 後面接形容詞，不接副詞 | 連綴動詞的意思接近 be 動詞，所以後面和 be 動詞一樣接形容詞。
+ex: Your idea *sounds great*. | 你的點子聽起來很棒。
+ex: This blanket *feels soft*. | 這條毯子摸起來很軟。
+use: 後面是名詞，要加 like | look like（看起來像）、sound like（聽起來像）。
+ex: You *look like* your father. | 你長得像你爸爸。
+ex: That *sounds like* a good plan. | 聽起來是個好計畫。
+use: 變化和狀態 | get、become、turn、go 是「變得」；keep、stay 是「保持」。
+ex: It's *getting dark*. | 天漸漸黑了。
+ex: *Stay calm* and call for help. | 保持冷靜，打電話求救。
+use: 同一個字，也可能是動作 | look at（看著）、taste（嚐一口）是動作的時候，用副詞修飾。
+ex: She *looked at* me *angrily*. | 她生氣地看著我。
+ex: He *tasted* the soup *carefully*. | 他小心地嚐了一口湯。
+bad: The flowers smell *sweetly*. | The flowers smell *sweet*. | smell 後面接形容詞 sweet。
+bad: The boy looks *like happy*. | The boy looks *happy*. | 後面是形容詞，不加 like。
+bad: Your voice sounds *strangely* today. | Your voice sounds *strange* today. | sound 後面接形容詞。
+bad: He looks *a* singer. | He looks *like a* singer. | 後面是名詞，要加 like。
+
+== G16 | tag-questions | 肯定否定相反和特殊用法
+lead: 句尾加一個短問句，意思是「對吧、好嗎」：前面肯定，後面就否定；前面否定，後面就肯定。
+form: be 動詞 | …, isn't／aren't＋代名詞？ | You are tired, *aren't you*? | 你累了，對吧？
+form: 一般動詞 | …, don't／doesn't／didn't＋代名詞？ | She likes cats, *doesn't she*? | 她喜歡貓，對吧？
+form: 助動詞 | …, can't／won't＋代名詞？ | You can swim, *can't you*? | 你會游泳，對吧？
+form: 前面是否定 | …, 肯定的 be／助動詞＋代名詞？ | He isn't angry, *is he*? | 他沒有生氣，對吧？
+use: 三個步驟 | 看動詞是 be、助動詞還是一般動詞 → 肯定和否定相反 → 主詞換成代名詞。
+ex: *Your brother works* here, *doesn't he*? | 你哥哥在這裡工作，對吧？
+ex: They *didn't call* you, *did they*? | 他們沒打給你，對吧？
+use: 有否定意思的字，也算否定 | never、hardly、little、few、nothing 出現時，後面用肯定。
+ex: She *never* eats meat, *does she*? | 她從來不吃肉，對吧？
+ex: There is *little* milk left, *is there*? | 牛奶所剩不多了，對吧？
+use: 特別的附加問句 | I am → aren't I；Let's → shall we；祈使句 → will you；There is → isn't there。
+ex: *Let's* go, *shall we*? | 我們走吧，好嗎？
+ex: *I'm* late, *aren't I*? | 我遲到了，對吧？
+use: 回答看事實 | 事實是肯定就答 Yes，是否定就答 No，和中文的「對、不對」不一樣。
+ex: You don't like fish, do you? — *No, I don't*. | 你不喜歡魚，對吧？——對，我不喜歡。
+ex: You aren't busy, are you? — *Yes, I am*. | 你不忙，對吧？——不，我很忙。
+bad: Tom is your cousin, isn't *Tom*? | Tom is your cousin, isn't *he*? | 附加問句的主詞用代名詞。
+bad: She can dance, *doesn't* she? | She can dance, *can't* she? | 前面是 can，後面也用 can。
+bad: He never tells lies, *doesn't* he? | He never tells lies, *does* he? | never 是否定的意思，後面用肯定。
+bad: Let's have lunch, *will you*? | Let's have lunch, *shall we*? | Let's 開頭，用 shall we。
+
+== G17 | pronouns | 主格、受格、所有格和反身代名詞
+lead: 代名詞代替名詞：當主詞用 I、he；當受詞用 me、him；「我的（東西）」用 mine。
+form: 主格 | I／you／he／she／it／we／they＋動詞 | *They* live next door. | 他們住在隔壁。
+form: 受格 | 動詞／介系詞＋me／him／her／us／them | I'll go with *them*. | 我會和他們一起去。
+form: 所有格 | my／your／his／her／our／their＋名詞 | This is *my seat*. | 這是我的位子。
+form: 所有格代名詞 | mine／yours／his／hers／ours／theirs | This seat is *mine*. | 這個位子是我的。
+use: 反身代名詞：自己 | 主詞和受詞是同一個人，用 myself、himself、themselves 這類字；by oneself 是「自己一個人」。
+ex: I taught *myself* to swim. | 我自學游泳。
+ex: She lives *by herself*. | 她自己一個人住。
+use: one、another、the other | 只有兩個：one…the other；三個以上的「另一個」：another；「剩下的全部」：the others。
+ex: I have two sisters. *One* is a nurse, and *the other* is a teacher. | 我有兩個姊姊，一個是護理師，另一個是老師。
+ex: This cup is dirty. Please give me *another* one. | 這個杯子髒了，請給我另一個。
+use: it 和 one | it 是「就是那一個」；one 是「同一種，但不是那一個」。
+ex: I lost my pen. I can't find *it*. | 我的筆不見了，我找不到它。
+ex: I lost my pen. I need to buy a new *one*. | 我的筆不見了，我要買一枝新的。
+use: everyone、something 這類字 | everyone、nobody 當主詞用單數動詞；something 多用在肯定句，anything 用在否定句和問句；形容詞放在它們後面。
+ex: *Everyone is* here. | 每個人都到了。
+ex: I want *something cold*. | 我想要冰的東西。
+bad: *Me and Tom* are good friends. | *Tom and I* are good friends. | 當主詞用 I，習慣把自己放後面。
+bad: This book is *her*. | This book is *hers*. | 後面沒有名詞，用 hers。
+bad: Everyone *have* a phone. | Everyone *has* a phone. | everyone 用單數動詞。
+bad: Be careful! Don't hurt *you*. | Be careful! Don't hurt *yourself*. | 「你弄傷你自己」是同一個人，用 yourself。
+
+== G18 | countable-uncountable-nouns | many、much、a few、a little 怎麼用
+lead: 能一個一個數的名詞有單複數；水、麵包、資訊這類不能數的，沒有複數，前面也不加 a。
+form: 可數單數 | a／an＋單數名詞 | I ate *an apple*. | 我吃了一顆蘋果。
+form: 可數複數 | many／a few＋複數名詞 | She has *many books*. | 她有很多書。
+form: 不可數 | much／a little＋不可數名詞 | We don't have *much time*. | 我們沒有很多時間。
+form: 加單位 | 數字＋單位＋of＋名詞 | He drank *two glasses of milk*. | 他喝了兩杯牛奶。
+use: 複數怎麼變 | 多數加 -s；s、x、ch、sh 結尾加 -es（boxes）；子音＋y 改成 -ies（babies）；不規則的要背（child → children、foot → feet）。
+ex: The *children* are washing the *dishes*. | 孩子們在洗碗。
+ex: Two *babies* are sleeping. | 兩個寶寶在睡覺。
+use: 常見的不可數名詞 | water、rice、bread、money、homework、information、advice、furniture、news，後面用單數動詞。
+ex: The *news is* good. | 這個消息很好。
+ex: I have a lot of *homework*. | 我有很多功課。
+use: 不可數名詞要數，就加單位 | a piece of（一片、一張、一則）、a cup of、a glass of、a bottle of；複數加在單位上。
+ex: Can I have two *pieces* of bread? | 我可以要兩片麵包嗎？
+ex: She gave me *a piece of* advice. | 她給了我一個建議。
+use: few 和 a few、little 和 a little | 有 a 是「有一些」，沒有 a 是「幾乎沒有」；few 接可數，little 接不可數。
+ex: I have *a few* friends here. | 我在這裡有幾個朋友。
+ex: There is *little* time left. | 時間所剩不多。
+bad: I need some *informations*. | I need some *information*. | information 不可數，不加 s。
+bad: How *much* books do you have? | How *many* books do you have? | books 是可數複數，用 how many。
+bad: She drank two *cup* of coffee. | She drank two *cups* of coffee. | 兩杯，單位 cup 要加 s。
+bad: There *are many* furniture in the room. | There *is a lot of* furniture in the room. | furniture 不可數，用單數動詞和 a lot of。
+
+== G19 | prepositions | at、on、in 的時間和地點
+lead: 說時間和地點：一個點用 at，日期和表面用 on，比較大的範圍用 in。
+form: at | at＋幾點／某個地點 | I'll meet you *at* 7:30 *at* the bus stop. | 我七點半在公車站等你。
+form: on | on＋星期、日期／表面上 | The test is *on* Monday. | 考試在星期一。
+form: in | in＋月、年、早上／空間裡面 | School starts *in* September. | 學校九月開學。
+form: by | by＋交通工具（不加 the） | We went there *by train*. | 我們搭火車去那裡。
+use: 時間：at、on、in | 幾點幾分用 at；哪一天用 on；月、年、早上下午用 in；有說是哪一天的早上，用 on。
+ex: Class starts *at 8:10 in the morning*. | 早上八點十分上課。
+ex: See you *on Sunday morning*. | 星期天早上見。
+use: 一段時間：for、since、by、until | for＋多久；since＋從什麼時候開始；by＋最晚到什麼時候；until＋一直到什麼時候。
+ex: Please finish it *by* Friday. | 請在星期五以前完成。
+ex: The store is open *until* ten. | 這間店開到十點。
+use: 位置和方向 | next to（旁邊）、between（兩者之間）、in front of（前面）、behind（後面）；across（穿越平面）、through（穿過空間）。
+ex: The bank is *between* the school *and* the park. | 銀行在學校和公園之間。
+ex: The train went *through* the tunnel. | 火車穿過隧道。
+use: 固定搭配，整組一起記 | good at、afraid of、interested in、different from、look for、wait for、listen to。
+ex: I'm *waiting for* my sister. | 我在等我姊姊。
+ex: She is *afraid of* dogs. | 她怕狗。
+bad: I was born *in* May 5. | I was born *on* May 5. | 有日期用 on；只有月份才用 in。
+bad: We go to school *by* foot. | We go to school *on* foot. | 走路是 on foot，搭車才用 by。
+bad: He listens music every night. | He listens *to* music every night. | listen 後面要有 to，才能接聽的東西。
+bad: I'm looking *at* my keys. I can't find them. | I'm looking *for* my keys. I can't find them. | 「找」是 look for；look at 是「看著」。
+
+== G20 | participial-adjectives | -ing 和 -ed 形容詞怎麼分
+lead: -ing 形容「讓人覺得…」的事物；-ed 形容「覺得…」的人。
+form: -ing | 事物＋be 動詞＋V-ing | The movie is *boring*. | 這部電影很無聊。
+form: -ed | 人＋be 動詞＋V-ed | I am *bored*. | 我覺得很無聊。
+form: 名詞前面 | 分詞＋名詞 | He fixed the *broken window*. | 他修好了破掉的窗戶。
+form: 名詞後面 | 名詞＋分詞＋其他字 | *The girl standing there* is my sister. | 站在那裡的女生是我妹妹。
+use: 情緒的兩種形容詞 | interesting／interested、exciting／excited、surprising／surprised、tiring／tired。
+ex: The news was *surprising*. | 那個消息令人驚訝。
+ex: We were *surprised* at the news. | 我們對那個消息感到驚訝。
+use: -ed 後面的介系詞 | interested in、excited about、worried about、surprised at、tired of，要一起記。
+ex: Are you *interested in* science? | 你對科學有興趣嗎？
+ex: I'm *worried about* the test. | 我很擔心這次考試。
+use: 放在名詞前面 | V-ing 是「正在…的」；p.p. 是「被…的、已經…的」。
+ex: Look at the *sleeping* baby. | 你看那個睡著的寶寶。
+ex: He found his *stolen* bike. | 他找到了被偷的腳踏車。
+use: 放在名詞後面 | 從關係子句省略而來：主動用 V-ing，被動用 p.p.。
+ex: The man *talking to Amy* is my uncle. | 正在和艾咪說話的那個人是我叔叔。
+ex: I like the songs *written by her*. | 我喜歡她寫的歌。
+bad: I am very *interesting* in music. | I am very *interested* in music. | 人「感到」有興趣，用 interested。
+bad: The game was *excited*. | The game was *exciting*. | 比賽是「令人興奮」的，用 exciting。
+bad: The boy *sits* by the window is new. | The boy *sitting* by the window is new. | 句子已經有動詞 is，前面要改成 sitting（坐著的）。
+bad: This is a book *writing* by a student. | This is a book *written* by a student. | 書是「被寫」的，用 p.p. written。
+
+== G21 | modal-verbs | can、may、must、should 的用法
+lead: 助動詞後面接原形動詞；否定直接加 not，問句把助動詞搬到最前面。
+form: 肯定 | 主詞＋助動詞＋原形動詞 | You *should see* a doctor. | 你應該去看醫生。
+form: 否定 | 主詞＋助動詞＋not＋原形動詞 | You *must not run* here. | 這裡不准奔跑。
+form: 問句 | 助動詞＋主詞＋原形動詞…？ | *Can* you *help* me? | 你可以幫我嗎？
+use: 能力和請求：can、could、be able to | 現在的能力用 can，過去用 could，未來用 will be able to；請人幫忙時，could 比 can 客氣。
+ex: I *could swim* when I was six. | 我六歲就會游泳了。
+ex: *Could* you *open* the door, please? | 可以請你開門嗎？
+use: 可能：may、might | 意思是「可能、也許」，might 的把握比較小。
+ex: It *may rain* this afternoon. | 今天下午可能會下雨。
+ex: She *might be* at the library. | 她也許在圖書館。
+use: 必須：must、have to | 肯定都是「必須」；否定差很多，must not 是「不准」，don't have to 是「不必」。
+ex: We *have to wear* uniforms on Mondays. | 我們星期一必須穿制服。
+ex: You *don't have to come* tomorrow. | 你明天不必來。
+use: 建議和意願：should、had better、would like to | should 是「應該」；had better 是「最好」，語氣比較強；would like to 是「想要」的客氣說法。
+ex: You *had better take* an umbrella. | 你最好帶把傘。
+ex: I *would like to order* a pizza. | 我想點一個披薩。
+bad: She can *sings* very well. | She can *sing* very well. | 助動詞後面接原形動詞。
+bad: You should *to study* harder. | You should *study* harder. | should 後面不加 to。
+bad: *Do you can* help me? | *Can you* help me? | 問句直接把 can 搬到最前面，不加 do。
+bad: You had better *to go* now. | You had better *go* now. | had better 後面接原形動詞，不加 to。
+
+== G22 | wh-questions | 疑問詞怎麼選、問句怎麼排
+lead: 先選疑問詞，再接「助動詞或 be 動詞＋主詞＋動詞」。
+form: be 動詞 | 疑問詞＋be 動詞＋主詞…？ | *Where is* my bag? | 我的書包在哪裡？
+form: 一般動詞 | 疑問詞＋do／does／did＋主詞＋原形動詞…？ | *What did* you *buy*? | 你買了什麼？
+form: 助動詞 | 疑問詞＋can／will＋主詞＋原形動詞…？ | *When will* he *come*? | 他什麼時候會來？
+form: 疑問詞當主詞 | who／what＋動詞…？ | *Who broke* the cup? | 誰打破了杯子？
+use: 問人和東西 | who（誰）、what（什麼）、whose（誰的）、which（哪一個，有範圍可以選）。
+ex: *Whose* jacket is this? | 這是誰的外套？
+ex: *Which* do you like better, tea or coffee? | 茶和咖啡，你比較喜歡哪一個？
+use: 問時間、地點、原因、方法 | when（什麼時候）、where（哪裡）、why（為什麼，用 because 回答）、how（怎麼）。
+ex: *Why* were you late? — *Because* I missed the bus. | 你為什麼遲到？——因為我沒趕上公車。
+ex: *How* do you go to school? | 你怎麼去上學？
+use: how＋形容詞或副詞 | how old（幾歲）、how long（多久、多長）、how often（多久一次）、how far（多遠）、how many／how much（多少）。
+ex: *How often* do you exercise? — Twice a week. | 你多久運動一次？——一星期兩次。
+ex: *How long* does it take? | 要花多久時間？
+use: 疑問詞當主詞，不加 do／does／did | 問「誰做的」「什麼事發生了」，疑問詞後面直接接動詞。
+ex: *Who lives* here? | 誰住在這裡？
+ex: *What happened*? | 發生了什麼事？
+bad: What *you want*? | What *do you want*? | 一般動詞的問句要加 do。
+bad: Where did you *went*? | Where did you *go*? | 有 did，動詞用原形。
+bad: Who *did tell* you that? | Who *told* you that? | who 當主詞，直接接過去式動詞。
+bad: *How long* do you visit your grandparents? — Once a month. | *How often* do you visit your grandparents? — Once a month. | 回答是「一個月一次」，要問 how often。
+
+== G23 | articles | a、an、the 什麼時候用
+lead: 第一次提到、不特定的「一個」用 a／an；說的人和聽的人都知道是哪一個，用 the。
+form: a | a＋子音「發音」開頭的單數名詞 | He wears *a uniform*. | 他穿制服。
+form: an | an＋母音「發音」開頭的單數名詞 | I waited for *an hour*. | 我等了一個小時。
+form: the | the＋特定的名詞 | Please close *the door*. | 請把門關上。
+use: a 還是 an，看發音不看字母 | uniform 雖然是 u 開頭，發音像 you，用 a；hour 的 h 不發音，用 an。
+ex: She is *an honest* girl. | 她是個誠實的女孩。
+ex: There is *a university* near my home. | 我家附近有一所大學。
+use: 用 the 的時候 | 前面提過的、只有一個的（the sun）、最高級和序數（the first）、樂器（play the piano）。
+ex: I saw *a dog*. *The dog* was very big. | 我看到一隻狗，那隻狗很大。
+ex: Can you play *the guitar*? | 你會彈吉他嗎？
+use: 不加冠詞的時候 | 運動、三餐、語言、學科、交通方式（by bus），還有泛指一整類的複數名詞和不可數名詞。
+ex: We have *lunch* at noon. | 我們中午吃午餐。
+ex: I like *cats*. | 我喜歡貓。
+use: go to school 和 go to the school | 去上學不加 the；去「那所學校」辦別的事，才加 the。go to bed（去睡覺）也不加。
+ex: I *go to school* by bus. | 我搭公車上學。
+ex: My mom *went to the school* to meet my teacher. | 我媽媽去學校見我的老師。
+bad: She bought *a* umbrella. | She bought *an* umbrella. | umbrella 是母音發音開頭，用 an。
+bad: She plays *the tennis* after school. | She plays *tennis* after school. | 運動前面不加 the。
+bad: He is *best* player on the team. | He is *the best* player on the team. | 最高級前面要加 the。
+bad: I have *a breakfast* at seven. | I have *breakfast* at seven. | 三餐前面不加冠詞。
+
+== G24 | present-simple-frequency-adverbs | 第三人稱單數和 always、usually 的位置
+lead: 習慣、事實和固定的事用現在簡單式；主詞是 he、she、it 時，動詞要加 -s 或 -es。
+form: 肯定 | 主詞＋動詞（he／she／it 加 -s） | She *walks* to school. | 她走路上學。
+form: 否定 | 主詞＋don't／doesn't＋原形動詞 | He *doesn't eat* beef. | 他不吃牛肉。
+form: 問句 | Do／Does＋主詞＋原形動詞…？ | *Does* she *live* here? | 她住在這裡嗎？
+form: 頻率副詞 | 放在一般動詞前面、be 動詞後面 | I *always* eat breakfast. | 我每天都吃早餐。
+use: 什麼時候用現在簡單式 | 習慣（every day）、不變的事實、固定的時間表。
+ex: The sun *rises* in the east. | 太陽從東邊升起。
+ex: My father *reads* the news every morning. | 我爸爸每天早上看新聞。
+use: 第三人稱單數怎麼變 | 多數加 -s；o、s、x、ch、sh 結尾加 -es（goes、watches）；子音＋y 改成 -ies（studies）；have 變成 has。
+ex: Amy *studies* in the library on weekends. | 艾咪週末在圖書館念書。
+ex: He *goes* to bed at ten. | 他十點睡覺。
+use: 頻率由高到低 | always（總是）→ usually（通常）→ often（常常）→ sometimes（有時）→ seldom（很少）→ never（從不）。
+ex: We *sometimes* eat out. | 我們有時候在外面吃。
+ex: I *never* drink coffee. | 我從不喝咖啡。
+use: 頻率副詞放哪裡 | 在 be 動詞和助動詞後面、一般動詞前面；every day、twice a week 放在句尾。
+ex: She is *often* late for class. | 她上課常常遲到。
+ex: I exercise *twice a week*. | 我一星期運動兩次。
+bad: He *don't* like milk. | He *doesn't* like milk. | 主詞是 he，用 doesn't。
+bad: She doesn't *likes* math. | She doesn't *like* math. | 有 doesn't，動詞用原形。
+bad: I *go usually* to school by bus. | I *usually go* to school by bus. | 頻率副詞放在一般動詞前面。
+bad: Does your brother *has* a bike? | Does your brother *have* a bike? | 有 does，動詞用原形 have。
+
+== G25 | exclamations | What 和 How 開頭怎麼選
+lead: 感嘆句用 What 或 How 開頭：What 後面接名詞，How 後面接形容詞或副詞。
+form: What＋單數 | What＋a／an＋形容詞＋單數名詞！ | *What a beautiful day* it is! | 多麼美好的一天！
+form: What＋複數、不可數 | What＋形容詞＋複數或不可數名詞！ | *What cute dogs* they are! | 好可愛的狗！
+form: How | How＋形容詞／副詞＋主詞＋動詞！ | *How tall* he is! | 他好高！
+use: 先找有沒有名詞 | 形容詞後面緊接名詞，用 What；沒有，就用 How。
+ex: *What a big house*! | 好大的房子！
+ex: *How big* the house is! | 這房子好大！
+use: What 後面要不要加 a | 單數可數名詞加 a／an；複數名詞和不可數名詞（weather、news、advice）不加。
+ex: *What an interesting story*! | 好有趣的故事！
+ex: *What bad weather*! | 天氣真糟！
+use: 後面是「主詞＋動詞」 | 順序和直述句一樣，不是問句；說話時常常省略。
+ex: How fast *he runs*! | 他跑得好快！
+ex: What a smart girl *she is*! | 她真是個聰明的女孩！
+use: 從 very 的句子改寫 | 改成感嘆句之後，very 要拿掉。
+ex: The cake is *very sweet*. → *How sweet* the cake is! | 蛋糕好甜！
+ex: It is *a very long river*. → *What a long river* it is! | 好長的一條河！
+bad: *What* beautiful the flowers are! | *How* beautiful the flowers are! | 形容詞後面沒有緊接名詞，用 How。
+bad: *How* a nice bag! | *What* a nice bag! | 後面有名詞 bag，用 What。
+bad: What *a* terrible weather! | What *terrible* weather! | weather 不可數，不加 a。
+bad: How tall *is he*! | How tall *he is*! | 感嘆句用「主詞＋動詞」的順序。
+
+== G26 | if-conditionals | if 後面用現在式、unless 的用法
+lead: 「如果…就…」：if 的子句用現在式，主要子句用 will＋原形動詞。
+form: 可能發生的事 | If＋現在式, 主詞＋will＋原形動詞 | If it *rains*, we *will stay* home. | 如果下雨，我們就待在家。
+form: 固定的事實 | If＋現在式, 現在式 | If you *heat* ice, it *melts*. | 冰加熱就會融化。
+form: 指示、建議 | If＋現在式, 祈使句 | If you *feel* sick, *see* a doctor. | 如果不舒服，就去看醫生。
+use: if 的子句不用 will | 說的是未來，但 if 後面用現在式代替。
+ex: If she *comes*, I will tell her. | 如果她來，我會告訴她。
+ex: What will you do if you *miss* the bus? | 如果沒趕上公車，你會怎麼辦？
+use: 位置和逗號 | if 子句放前面要加逗號，放後面不加。
+ex: *If you are free*, call me. | 如果你有空，打給我。
+ex: Call me *if you are free*. | 有空的話打給我。
+use: unless 是「除非」 | 意思等於 if…not，所以後面不再加 not。
+ex: I won't go *unless* you go with me. | 除非你和我一起去，不然我不去。
+ex: *Unless* it rains, we will have the party outside. | 除非下雨，不然我們會在戶外辦派對。
+use: if 也可以是「是否」 | 放在 know、ask、wonder 後面的 if 是「是否」，這時候未來的事要用 will。
+ex: I don't know *if he will come*. | 我不知道他會不會來。
+ex: Ask her *if she needs* help. | 問問她需不需要幫忙。
+bad: If it *will rain* tomorrow, we will cancel the trip. | If it *rains* tomorrow, we will cancel the trip. | if（如果）的子句用現在式代替未來式。
+bad: Unless you *don't hurry*, you will be late. | Unless you *hurry*, you will be late. | unless 已經有否定的意思，不再加 not。
+bad: If he *study* harder, he will pass the test. | If he *studies* harder, he will pass the test. | 主詞是 he，現在式動詞要變化。
+
+== G27 | there-is-there-are | 「有」用 There is 還是 have
+lead: 「某個地方有某樣東西」用 There is／are，不用 have；單複數看後面第一個名詞。
+form: 單數、不可數 | There is＋單數／不可數名詞＋地點 | *There is* a park near my house. | 我家附近有一座公園。
+form: 複數 | There are＋複數名詞＋地點 | *There are* two cats on the roof. | 屋頂上有兩隻貓。
+form: 否定 | There isn't／aren't… | *There isn't* any milk in the fridge. | 冰箱裡沒有牛奶。
+form: 問句 | Is／Are there…？ | *Is there* a bank near here? | 這附近有銀行嗎？
+use: There is 和 have | 地方「有」東西用 There is／are；人或動物「擁有」用 have／has。
+ex: *There are* 30 students in my class. | 我們班上有三十個學生。
+ex: I *have* two brothers. | 我有兩個哥哥。
+use: 後面有好幾樣東西，看第一個 | 動詞跟著最靠近的那個名詞。
+ex: *There is a pen* and two books on the desk. | 桌上有一枝筆和兩本書。
+ex: *There are two books* and a pen on the desk. | 桌上有兩本書和一枝筆。
+use: 問「有多少」 | How many＋複數名詞＋are there…？／How much＋不可數名詞＋is there…？
+ex: *How many* people *are there* in your family? | 你家有幾個人？
+ex: *How much* water *is there* in the bottle? | 瓶子裡有多少水？
+use: 過去和未來 | 過去用 There was／were；未來用 There will be。
+ex: *There was* a fire last night. | 昨晚有一場火災。
+ex: *There will be* a test next Monday. | 下星期一有考試。
+bad: There *have* many people in the park. | There *are* many people in the park. | 地方「有」用 There are，不用 have。
+bad: There *is* three apples on the table. | There *are* three apples on the table. | three apples 是複數，用 are。
+bad: There will *have* a concert tonight. | There will *be* a concert tonight. | 未來用 There will be。
+
+== G28 | imperatives-lets | 原形動詞開頭、Don't 和 Let's
+lead: 叫別人做事，用原形動詞開頭；叫別人不要做，在前面加 Don't。
+form: 一般動詞 | 原形動詞… | *Open* your book, please. | 請打開書。
+form: be 動詞 | Be＋形容詞 | *Be careful*. | 小心。
+form: 否定 | Don't＋原形動詞 | *Don't touch* it. | 不要碰它。
+form: Let's | Let's＋原形動詞 | *Let's take* a break. | 我們休息一下吧。
+use: 形容詞前面要有 Be | 「安靜、小心、準時」是形容詞，前面一定要加 Be；否定是 Don't be。
+ex: *Be quiet*, please. | 請安靜。
+ex: *Don't be late* again. | 不要再遲到了。
+use: 標示上的「禁止」：No＋V-ing | 寫在牌子上的「禁止…」，常用 No＋V-ing。
+ex: *No smoking*. | 禁止吸菸。
+ex: *No parking* here. | 這裡禁止停車。
+use: Let's 的否定和附加問句 | 否定是 Let's not＋原形動詞；附加問句用 shall we。
+ex: *Let's not talk* about it. | 我們別談這件事了。
+ex: Let's order some pizza, *shall we*? | 我們點披薩吧，好嗎？
+use: 祈使句＋and／or | and 是「這樣就會…」，or 是「不然就會…」。
+ex: Turn left, *and* you will see the library. | 左轉，就會看到圖書館。
+ex: Hurry up, *or* you will miss the train. | 快一點，不然會趕不上火車。
+bad: Please *quiet* in the library. | Please *be quiet* in the library. | quiet 是形容詞，前面要有 be。
+bad: Don't *late* for school. | Don't *be late* for school. | late 是形容詞，要說 Don't be late。
+bad: Let's *to go* swimming. | Let's *go* swimming. | Let's 後面接原形動詞，不加 to。
+bad: *Not open* the window. | *Don't open* the window. | 否定的祈使句用 Don't 開頭。

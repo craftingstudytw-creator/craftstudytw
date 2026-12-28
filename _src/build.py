@@ -1,14 +1,19 @@
-"""Assemble the single-file site: craftstudy-site/index.html
+"""Assemble the site: index.html, free/index.html (免費學習館) and grammar/ (文法重點)
+
+Three kinds of pages come out of the same sources (v72):
+  index.html        head.html + body.html + footer.html, shared.js + home.js
+  free/index.html   free_head.html + sub_header.html + free_body.html + footer.html, shared.js + free.js
+  grammar/…         one light page per grammar topic, made by lessons.py from lessons.json
+Each page only carries the styles it uses (css_subset.py picks them out of style.css + free.css).
 
 The settings block (config.js) is copied as-is, so the Shopee link stays on
 line 49 and the LINE link on line 50 for hand editing. Styles and the app
 script are minified; readable sources live next to this script.
 
-play.js (all free-practice questions, plus prep.js: the 段考準備 tab) is written
-as its own file next to index.html. The page downloads it after it has appeared on screen, or at once
-when someone opens the free-practice drawer, so adding questions never makes
-the home page heavier. Its URL carries a version taken from its contents, so
-browsers never use an old copy.
+play.js (all free-practice questions, plus prep.js: 文法健檢 and 讀書計畫) is written
+as its own file next to index.html. Only the learning hub (/free/) downloads it, so adding
+questions never makes the home page heavier. Its URL carries a version taken from its
+contents, so browsers never use an old copy.
 
 pages.js (the 3 free preview pages of every book) is written the same way
 (v46). The home page keeps only each book's page names inline (SAMPLE_TABS),
@@ -26,6 +31,9 @@ Usage:  python3 build.py            (minified, for publishing)
 import hashlib, pathlib, re, subprocess, sys
 
 B = pathlib.Path(__file__).resolve().parent
+sys.path.insert(0, str(B))
+sys.dont_write_bytecode = True
+import css_subset, tools
 A = B / 'assets'
 OUT = pathlib.Path(sys.argv[sys.argv.index('--out') + 1]) if '--out' in sys.argv else B.parent
 OUT.mkdir(parents=True, exist_ok=True)
@@ -38,7 +46,17 @@ style = (B / 'style.css').read_text(encoding='utf-8').rstrip()
 pages = (B / 'pages.js').read_text(encoding='utf-8').rstrip()
 GP = B / 'gpages.js'
 gpages = GP.read_text(encoding='utf-8').rstrip() if GP.exists() else ''
-app = (B / 'app.js').read_text(encoding='utf-8').rstrip()
+footer = (B / 'footer.html').read_text(encoding='utf-8').rstrip()
+shared = (B / 'shared.js').read_text(encoding='utf-8').rstrip()
+
+
+def program(name):
+    """共用程式＋這一頁的程式，包在同一個函式裡（不會和別的程式撞名）"""
+    return '(function () {\n' + shared + '\n' + (B / name).read_text(encoding='utf-8').rstrip() + '\n})();'
+
+
+app = program('home.js')
+free_app = program('free.js')
 play = (B / 'play.js').read_text(encoding='utf-8').rstrip()
 # v71：段考準備（文法健檢、讀書計畫、一週紀錄、計算紙）的程式和題目，接在題目檔後面一起下載
 play += '\n' + (B / 'prep.js').read_text(encoding='utf-8').rstrip()
@@ -62,9 +80,9 @@ def pv_blocks(text):
     return text
 
 
-head, body = pv_blocks(head), pv_blocks(body)
+head, body = pv_blocks(head), pv_blocks(body).replace('<!--__FOOTER__-->', footer.replace('{H}', ''))
 
-for name, chunk in [('config', config), ('app', app)]:
+for name, chunk in [('config', config), ('app', app), ('free app', free_app)]:
     if re.search(r'</script', chunk, re.I):
         sys.exit(f'{name} contains </script')
 
@@ -122,13 +140,25 @@ if gpages:
     (OUT / 'gpages.js').write_text(gpages + '\n', encoding='utf-8')
     gpages_url = 'gpages.js?v=' + hashlib.sha1(gpages.encode('utf-8')).hexdigest()[:10]
 
-app = app.replace('__LOGO__', logo).replace('__PLAYJS__', play_url).replace('__PAGESJS__', pages_url).replace('__GPAGESJS__', gpages_url)
-if not PRETTY:
-    style = run(['csso', '--no-restructure'], style)
-    app = run(['terser', '--compress', 'passes=2', '--mangle', '--ecma', '2017', '--comments', 'false'], app)
+def minify_js(code):
+    return code if PRETTY else run(['terser', '--compress', 'passes=2', '--mangle', '--ecma', '2017', '--comments', 'false'], code)
 
-html = (head.replace('/*__CONFIG__*/', config)
-            .replace('/*__STYLE__*/', style)
+
+def styles_for(css, *texts):
+    """這一頁用得到的樣式"""
+    have, pre = css_subset.words(*texts)
+    out, dropped = css_subset.subset(css, have, pre)
+    return (out if PRETTY else run(['csso', '--no-restructure'], out)), dropped
+
+
+app = app.replace('__LOGO__', logo).replace('__PAGESJS__', pages_url).replace('__GPAGESJS__', gpages_url)
+home_css, _drop_home = styles_for(style, head, body, app)
+(B / '_check').mkdir(exist_ok=True)
+(B / '_check' / 'dropped_home.json').write_text(_json.dumps(_drop_home, ensure_ascii=False), encoding='utf-8')
+app = minify_js(app)
+
+html = (head.replace('__SLUGS__', '|'.join(t['slug'][1:] for t in tools.TOOLS if t.get('tab'))).replace('/*__CONFIG__*/', config)
+            .replace('/*__STYLE__*/', home_css)
             .replace('__FAVICON__', fav)
         + '\n' + body.replace('/*__TABS__*/', tabs).replace('/*__APP__*/', app))
 
@@ -139,6 +169,120 @@ lines = html.split('\n')
 if "shopeeUrl:" not in lines[48] or "lineUrl:" not in lines[49]:
     sys.exit('settings moved: shopeeUrl must stay on line 49 and lineUrl on line 50')
 (OUT / 'index.html').write_text(html, encoding='utf-8')
+
+# ---------- 免費學習館 /free/ ----------
+# 設定區只帶需要的部分（通路連結、考試日期、書名、價格、冊別），不把整份書目放進來
+FREE_NODE = r"""
+const fs = require('fs'), vm = require('vm'), ctx = {};
+vm.runInNewContext(fs.readFileSync(process.argv[1], 'utf8') + '\n;this.__c = SITE_CONFIG; this.__p = PRODUCTS;', ctx);
+const c = ctx.__c, keep = ['sku', 'title', 'category', 'stageLabel', 'subject', 'format', 'status', 'show', 'price', 'priceOriginal', 'priceRange', 'ebookPrice', 'ebookUrl', 'buy', 'buyUrl', 'cover', 'volumes', 'points'];
+const cfg = {}; ['siteUrl', 'shopeeUrl', 'lineUrl', 'lineId', 'portalyUrl', 'myshipUrl', 'email', 'logoImage', 'previewOn', 'exams', 'promo'].forEach(k => { if (c[k] !== undefined) cfg[k] = c[k]; });
+cfg.previewOn = false;   // 免費學習館沒有試閱視窗
+const items = ctx.__p.map(p => { const o = {}; keep.forEach(k => { if (p[k] !== undefined && p[k] !== null) o[k] = p[k]; }); return o; });
+const live = p => !/籌備|即將推出/.test(p.status || ''), shown = items.filter(p => p.show !== false);
+process.stdout.write(JSON.stringify({ cfg, items, print: shown.some(p => p.format === 'print' && live(p)), portaly: shown.some(p => live(p) && (p.buy === 'portaly' || p.ebookPrice > 0)) }));
+"""
+r = subprocess.run(['node', '-e', FREE_NODE, str(B / 'config.js')], capture_output=True, text=True, encoding='utf-8')
+if r.returncode != 0:
+    sys.exit('reading settings failed:\n' + r.stderr)
+SET = _json.loads(r.stdout)
+CFG = SET['cfg']
+
+
+def dumps(x):
+    return _json.dumps(x, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
+
+
+def fixed_links(text):
+    """免費學習館、文法重點的頁首頁尾：購買通路直接寫成連結，用不到的項目拿掉（這兩種頁面不用等程式才有連結）"""
+    for need, on in (('print', SET['print']), ('portaly', SET['portaly'])):
+        if not on:
+            text = re.sub(r'[ \t]*<li[^>]*\sdata-needs="%s"[^>]*>.*?</li>\n' % need, '', text)
+    text = re.sub(r'\s(?:data-needs="[^"]*"|data-sale="[^"]*"|data-goto-cat="[^"]*")', '', text).replace('<li hidden>', '<li>')
+    for ch, key in (('shopee', 'shopeeUrl'), ('line', 'lineUrl'), ('myship', 'myshipUrl'), ('portaly', 'portalyUrl')):
+        text = text.replace('href="#" data-channel="%s"' % ch, 'href="%s"' % CFG.get(key, '/#plans'))
+    return text
+
+
+sub_header = fixed_links((B / 'sub_header.html').read_text(encoding='utf-8').rstrip()).replace('__SHOPEE__', CFG['shopeeUrl']).replace('__LINE__', CFG['lineUrl'])
+sub_footer = fixed_links(footer.replace('{H}', '/')).replace('<span class="logo" data-logo></span>', '<span class="logo"><img class="logo-img" src="/apple-touch-icon.png" alt="" width="96" height="96" loading="lazy" /></span>')
+if 'loading="lazy"' not in sub_footer:
+    sys.exit('footer.html: logo slot not found')
+# 文法重點是靜態頁面：「複製信箱」要靠程式，這裡不放
+static_footer = re.sub(r'\s*<button type="button" id="copyMail">.*?</button>', '', re.sub(r'\s*<div class="view-switch".*?</div>\s*</div>', '', sub_footer, flags=re.S))
+sub_style = style + '\n' + (B / 'free.css').read_text(encoding='utf-8').rstrip()
+
+import lessons
+LESSON_SLUGS = lessons.slugs()
+QR = _json.loads((B / 'assets' / 'qr.json').read_text(encoding='utf-8'))
+
+free_body = (B / 'free_body.html').read_text(encoding='utf-8')
+free_body = (free_body.replace('<!--__HEADER__-->', sub_header).replace('<!--__FOOTER__-->', sub_footer)
+             .replace('<!--__SIDE__-->', tools.side_html()).replace('<!--__GROUPS__-->', tools.groups_html()).replace('__CHEV__', tools.CHEV))
+free_head = (B / 'free_head.html').read_text(encoding='utf-8')
+slugs = [t['slug'][1:] for t in tools.TOOLS if t.get('tab')]
+ld = {'@context': 'https://schema.org', '@type': 'CollectionPage', 'name': '琢學堂免費學習館', 'url': 'https://craftstudytw.com/free/', 'inLanguage': 'zh-Hant-TW', 'isAccessibleForFree': True,
+      'description': '國小到高中的免費練習：單字、文法、會考題、克漏字、作文體檢和段考讀書計畫，不用登入。',
+      'publisher': {'@type': 'Organization', 'name': '琢學堂 CraftStudy', 'url': 'https://craftstudytw.com/'},
+      'mainEntity': {'@type': 'ItemList', 'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'name': t['name'], 'url': 'https://craftstudytw.com' + (t['slug'] if t['slug'].startswith('/') else '/free/' + t['slug'])} for i, t in enumerate(tools.TOOLS)]}}
+data_js = ('var SITE_CONFIG=' + dumps(CFG) + ';\nvar PRODUCTS=' + dumps(SET['items']) + ';\nvar CS_TOOLS=' + tools.tools_json() + ';\nvar CS_LESSONS=' + dumps(LESSON_SLUGS) + ';')
+# 列印的學習單上，QR code 直接開到免費學習館
+free_app, _n = re.subn(r"var QR_SITE = \{.*?\};", lambda m: 'var QR_SITE = ' + dumps(dict(site='https://craftstudytw.com', **QR['/free/'])) + ';', free_app, count=1)
+if _n != 1:
+    sys.exit('shared.js: QR_SITE not found')
+free_app = free_app.replace('__LOGO__', logo).replace('__PLAYJS__', '/' + play_url)
+free_css, _drop_free = styles_for(sub_style, free_head, free_body, free_app, (B / 'prep.js').read_text(encoding='utf-8'), '"motif-"')
+(B / '_check' / 'dropped_free.json').write_text(_json.dumps(_drop_free, ensure_ascii=False), encoding='utf-8')
+FREE = OUT / 'free'
+FREE.mkdir(exist_ok=True)
+
+
+def ver(path):
+    return hashlib.md5(path.read_bytes()).hexdigest()[:8] if path.exists() else '0'
+
+
+free_html = (free_head.replace('__SLUGS__', '|'.join(slugs)).replace('__OGV__', ver(FREE / 'og.png')).replace('__FAVICON__', fav).replace('__PLAYJS__', play_url)
+             .replace('/*__STYLE__*/', free_css).replace('__LD__', dumps(ld))
+             + free_body.replace('/*__DATA__*/', data_js).replace('/*__APP__*/', minify_js(free_app)))
+left = re.findall(r'__[A-Z]+__', free_html)
+if left:
+    sys.exit(f'free page: unreplaced placeholders {left}')
+(FREE / 'index.html').write_text(free_html, encoding='utf-8')
+# 離線備份：只管 /free/（sw.js 換了內容，瀏覽器下次打開就會更新）
+(FREE / 'sw.js').write_text((B / 'sw.js').read_text(encoding='utf-8').replace('__PLAYJS__', '/' + play_url), encoding='utf-8')
+print('free/index.html', len(free_html.encode('utf-8')) // 1024, 'KB')
+
+# ---------- 文法重點 /grammar/ ----------
+series = next(p for p in SET['items'] if p.get('format') == 'series' and p.get('volumes'))
+vols = {v[0]: v for v in series['volumes']}
+_missing = [c for c in LESSON_SLUGS if c not in vols] + [c for c in vols if c not in LESSON_SLUGS]
+if _missing:
+    sys.exit(f'文法重點和文法專題的冊別對不起來：{_missing}')
+less_script = minify_js(lessons.SCRIPT)
+made_pages = lessons.build(OUT, {
+    'vols': vols, 'price': series.get('price'), 'line': CFG['lineUrl'], 'qr': QR, 'dumps': dumps, 'header': sub_header, 'footer': static_footer,
+    'side': tools.side_html('lessons'), 'icons': {t['id']: tools.svg(t['icon']) for t in tools.TOOLS}, 'script': less_script,
+    'styles': lambda *texts: styles_for(sub_style, *texts, lessons.SCRIPT)[0],
+    'ogv': lambda path: ver(OUT / path.strip('/') / 'og.png'),
+})
+print('grammar/', len(made_pages), 'pages')
+
+# ---------- sitemap ----------
+import datetime
+today = (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=8)).date().isoformat()
+sm = OUT / 'sitemap.xml'
+old = dict(re.findall(r'<loc>([^<]+)</loc>\s*<lastmod>([^<]+)</lastmod>', sm.read_text(encoding='utf-8'))) if sm.exists() else {}
+stamp = B / 'assets' / 'sitemap.json'
+was = _json.loads(stamp.read_text()) if stamp.exists() else {}
+now, rows = {}, []
+for loc, freq, pri in [('/', 'weekly', '1.0'), ('/free/', 'weekly', '0.9')] + [(p, 'monthly', '0.8' if p == '/grammar/' else '0.7') for p in made_pages] + [('/privacy.html', 'yearly', '0.3')]:
+    page = OUT / (loc.strip('/') if loc.endswith('.html') else loc.strip('/') + '/index.html' if loc != '/' else 'index.html')
+    now[loc] = hashlib.sha1(page.read_bytes()).hexdigest()[:12]
+    url = 'https://craftstudytw.com' + loc
+    mod = old.get(url, today) if was.get(loc) in (None, now[loc]) else today   # 內容有變才更新日期
+    rows.append(f'  <url>\n    <loc>{url}</loc>\n    <lastmod>{mod}</lastmod>\n    <changefreq>{freq}</changefreq>\n    <priority>{pri}</priority>\n  </url>')
+sm.write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + '\n'.join(rows) + '\n</urlset>\n', encoding='utf-8')
+stamp.write_text(_json.dumps(now), encoding='utf-8')
 
 # ---------- per-book share pages: /b/<sku>/ ----------
 # Each previewable book gets a tiny page with its own title and preview image, so a

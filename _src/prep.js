@@ -113,23 +113,19 @@ function CS_PREP(K) {
   function md(d) { var p = String(d).split('-'); return (+p[1]) + '/' + (+p[2]); }
   function mdw(d) { return md(d) + '（' + WD[wdi(d)] + '）'; }
   function isDay(d) { return /^\d{4}-\d\d-\d\d$/.test(d || '') && !isNaN(utc(d)); }
-  function site() { return K.SITE_URL.replace(/\/+$/, '') + '/'; }
   function clean(a) { return Array.isArray(a) ? a : []; }
 
-  /* ---------- 分頁裡的兩個功能：文法健檢、讀書計畫 ---------- */
-  var seg = $('#ppMode'), gcBox = $('#gcMain'), plBox = $('#dpMain');
-  if (!seg || !gcBox || !plBox) return;
+  /* ---------- 文法健檢、讀書計畫：共用一個畫面（各有自己的網址） ---------- */
+  var gcBox = $('#gcMain'), plBox = $('#dpMain');
+  if (!gcBox || !plBox) return;
   var mode = K.playPos.get('prep', 'mode', 'gcheck') === 'plan' ? 'plan' : 'gcheck';
   function setMode(m, keep) {
     mode = m === 'plan' ? 'plan' : 'gcheck';
-    if (!keep) K.playPos.set('prep', 'mode', mode);
-    $$('[data-pp]', seg).forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-pp') === mode)); });
     gcBox.hidden = mode !== 'gcheck'; plBox.hidden = mode !== 'plan';
     if (mode === 'plan') renderPlan(); else if (!gc.on) renderCheck();
-    K.syncHash('tabPrep');
+    if (!keep) { K.playPos.set('prep', 'mode', mode); K.sync('tabPrep'); }   // keep：剛載入時只是把畫面準備好，不換網址
   }
-  seg.addEventListener('click', function (e) { var b = e.target.closest('[data-pp]'); if (b && b.getAttribute('aria-pressed') !== 'true') setMode(b.getAttribute('data-pp')); });
-  // 換到下一個畫面（開始、結果、計畫…）時回到分頁最上面，上緣才不會被切到
+  // 換到下一個畫面（開始、結果、計畫…）時回到最上面，上緣才不會被切到
   function top() { K.drawerReveal($('#panelPrep'), 'start'); }
   K.playTabs.onLevel('tabPrep', function (k) { if (k === 'gcheck' || k === 'plan') setMode(k); });
   K.playTabs.on('tabPrep', function () { if (mode === 'plan') renderPlan(); });
@@ -141,6 +137,8 @@ function CS_PREP(K) {
   var CODES = CS_CHECK.items.map(function (x) { return x[0]; }).filter(function (c) { return !!VOL[c]; });
   var SETS = [['g7', '七年級'], ['g8', '八年級'], ['g9', '九年級'], ['me', '自己挑']];
   function name(c) { return VOL[c] ? VOL[c][1] : c; }
+  // 一頁文法重點（/grammar/…）的連結
+  function lessonHTML(c, t) { return K.LESSONS[c] ? '<a class="btn-text" href="/grammar/' + esc(K.LESSONS[c]) + '/" aria-label="' + esc(t + '：' + name(c)) + '">' + t + '</a>' : ''; }
   function skuOf(c) { return series.sku.slice(0, series.sku.lastIndexOf('-') + 1) + c; }
   // on：正在作答；list：這一輪的題目 [{c 冊號, r 第幾題（0／1）, o 選項, a 正解位置, pick}]；main：前面有幾題是第一輪
   var gc = { set: K.playPos.get('prep', 'set', 'g8'), mine: clean(K.playPos.get('prep', 'mine', [])).filter(function (c) { return CODES.indexOf(c) >= 0; }), on: false, list: [], main: 0, i: 0 };
@@ -163,8 +161,8 @@ function CS_PREP(K) {
     gcBox.innerHTML =
       '<p class="panel-intro">一個文法出一題，找出國中文法要先補哪幾個。答錯的會再出一題確認，最後列出重點和對應的冊別。</p>' +
       (r ? '<div class="rv-bar is-quiet gc-last"><div class="rv-txt"><p class="rv-k">上次健檢：' + mdw(r.d) + '</p><p class="rv-d">' + (weak ? '有 ' + weak + ' 個文法可以再加強。' : '測過的文法都會了。') + '</p></div><button class="btn btn-ghost" type="button" data-gc-last>看結果</button></div>' : '') +
-      '<div class="lv-row gc-scope"><div class="set"><span class="set-k" aria-hidden="true">範圍</span><div class="seg" role="group" aria-label="選擇範圍">' +
-        SETS.map(function (s) { return '<button type="button" data-gc-set="' + s[0] + '" aria-pressed="' + (s[0] === gc.set) + '">' + s[1] + '</button>'; }).join('') + '</div></div></div>' +
+      '<div class="gc-scope"><div class="seg" role="group" aria-label="選擇範圍">' +
+        SETS.map(function (s) { return '<button type="button" data-gc-set="' + s[0] + '" aria-pressed="' + (s[0] === gc.set) + '">' + s[1] + '</button>'; }).join('') + '</div></div>' +
       (me
         ? '<p class="gc-hint">看這次段考考哪些文法，勾起來就好。</p><div class="gc-pick" role="group" aria-label="挑要測的文法">' + CODES.map(function (c) {
             return '<button class="chip" type="button" data-gc-c="' + c + '" aria-pressed="' + (gc.mine.indexOf(c) >= 0) + '">' + esc(name(c)) + '</button>';
@@ -256,7 +254,7 @@ function CS_PREP(K) {
     return '<li class="gc-item"><div class="gc-main"><p class="gv-top"><span class="gv-code">' + esc(c) + '</span><span class="gv-cat">' + esc(VOL[c][4] || '') + '</span>' + (r.res[c] === 3 ? '<span class="gc-new">還沒學過</span>' : '') + '</p>' +
       '<h4 class="gv-t">' + esc(name(c)) + '</h4><p class="gc-tip">' + esc(CK[c].tip) + '</p>' +
       (bad ? '<details class="gc-det"><summary>' + (r.res[c] === 3 ? '看題目和解析' : '看答錯的題目') + '</summary>' + bad + '</details>' : '') + '</div>' +
-      '<div class="gc-acts">' + buyHTML(c) + (f ? '<button class="btn-text" type="button" data-gc-free="' + c + '">先做免費練習</button>' : '') + '</div></li>';
+      '<div class="gc-acts">' + buyHTML(c) + lessonHTML(c, '看一頁重點') + (f ? '<button class="btn-text" type="button" data-gc-free="' + c + '">先做免費練習</button>' : '') + '</div></li>';
   }
   function renderResult() {
     var r = last();
@@ -265,7 +263,7 @@ function CS_PREP(K) {
     function sec(t, d, list) { return list.length ? '<section class="gc-sec"><h3>' + t + '<span>' + d + '</span></h3><ul class="gc-list">' + list.map(function (c) { return itemHTML(r, c); }).join('') + '</ul></section>' : ''; }
     function box(n, t) { return '<div class="bk-stat"><b>' + n + '</b><span>' + t + '</span></div>'; }
     gcBox.innerHTML =
-      '<h3 class="gc-rh" tabindex="-1">' + mdw(r.d) + ' 健檢結果</h3>' +
+      '<h2 class="gc-rh" tabindex="-1">' + mdw(r.d) + ' 健檢結果</h2>' +
       '<div class="bk-stats gc-stats">' + box(need.length, '先補') + box(more.length, '再練一下') + box(ok.length, '會了') + '</div>' +
       '<p class="gc-hint">' + (weak.length ? (need.length ? '從「先補」開始，一次補一個就好。' : '觀念大致有了，再練幾題會更穩。') : '這次測的文法都會了，可以換一個範圍再測。') + '每個文法只出一到兩題，是快速檢查，不是成績。</p>' +
       sec('先補', '兩題都錯，或還沒學過', need) + sec('再練一下', '第一題錯，第二題對了', more) +
@@ -322,9 +320,9 @@ function CS_PREP(K) {
     if (t.closest('[data-gc-last]')) { renderResult(); top(); return; }
     if (t.closest('[data-gc-again]')) { renderCheck(); top(); K.focusFirst(gcBox, '[data-gc-start]'); return; }
     if (t.closest('[data-gc-plan]')) { form = null; editing = true; setMode('plan'); top(); K.focusFirst(plBox, 'input, button'); return; }
-    if (t.closest('[data-gc-share]')) { K.shareLink(site() + '#grammar-check', '國中文法健檢', checkText(), '已複製健檢結果，可以貼到 LINE。'); return; }
+    if (t.closest('[data-gc-share]')) { K.shareLink(K.FREE_URL + '#grammar-check', '國中文法健檢', checkText(), '已複製健檢結果，可以貼到 LINE。'); return; }
     if (t.closest('[data-gc-print]')) { K.printSheet(checkSheet()); return; }
-    if ((b = t.closest('[data-gc-free]'))) { var f = CS_CHECK.free[b.getAttribute('data-gc-free')]; K.playTabs.go('tabGrammar'); K.playTabs.level('tabGrammar', f[0], f[1]); }
+    if ((b = t.closest('[data-gc-free]'))) { var f = CS_CHECK.free[b.getAttribute('data-gc-free')]; K.playTabs.go('tabGrammar', false, f[0], f[1]); }
   });
 
   /* ==================== 讀書計畫 ==================== */
@@ -454,8 +452,8 @@ function CS_PREP(K) {
     var f = form, weak = f.lv === 'jh' ? weakNow() : [], sm = summary(f), n = isDay(f.date) ? diff(practice.day(), f.date) : 0;
     plBox.innerHTML =
       '<p class="panel-intro">填考試日期和範圍，幫你排好每天讀什麼：先讀重點，隔天以後才寫題目，比較弱的科目多練一次，考前一天只複習。</p>' +
-      '<div class="lv-row"><div class="set"><span class="set-k" aria-hidden="true">程度</span><div class="seg" role="group" aria-label="選擇程度">' +
-        ['el', 'jh', 'sh'].map(function (k) { return '<button type="button" data-dp-lv="' + k + '" aria-pressed="' + (k === f.lv) + '">' + esc(K.lvLabel(k)) + '</button>'; }).join('') + '</div></div></div>' +
+      '<div class="dp-f"><p class="dp-l" id="dpLvL">程度</p><div class="seg" role="group" aria-labelledby="dpLvL">' +
+        ['el', 'jh', 'sh'].map(function (k) { return '<button type="button" data-dp-lv="' + k + '" aria-pressed="' + (k === f.lv) + '">' + esc(K.lvLabel(k)) + '</button>'; }).join('') + '</div></div>' +
       '<div class="dp-f"><label class="dp-l" for="dpDate">考試第一天</label><div class="dp-date"><input type="date" id="dpDate" value="' + esc(f.date) + '" min="' + addDays(practice.day(), 1) + '" /><span id="dpLeft">' + (n > 0 ? '還有 ' + n + ' 天' : '') + '</span></div></div>' +
       '<div class="dp-f"><p class="dp-l" id="dpSubL">科目和範圍<span>幾個單元（課、章）；不考的點一下科目取消</span></p><ul class="dp-subs" aria-labelledby="dpSubL">' +
         SUBJ[f.lv].map(function (nm) {
@@ -479,7 +477,7 @@ function CS_PREP(K) {
   }
   function taskHTML(t, di, ti) {
     var link = '';
-    if (t.g && VOL[t.g]) link = t.s === 1 && CS_CHECK.free[t.g] ? '<button class="btn-text" type="button" data-dp-free="' + esc(t.g) + '">免費練習</button>'
+    if (t.g && VOL[t.g]) link = t.s === 0 && K.LESSONS[t.g] ? lessonHTML(t.g, '看一頁重點') : t.s === 1 && CS_CHECK.free[t.g] ? '<button class="btn-text" type="button" data-dp-free="' + esc(t.g) + '">免費練習</button>'
       : VOL[t.g][6] ? '<a class="btn-text" href="#" data-buy="' + esc(skuOf(t.g)) + '" target="_blank" rel="noopener noreferrer" aria-label="到蝦皮看 ' + esc(t.g + ' ' + name(t.g)) + '">' + esc(t.g) + ' 這一冊</a>' : '';
     return '<li><label class="dp-t"><input type="checkbox" data-dp-ok="' + di + ':' + ti + '"' + (t.ok ? ' checked' : '') + ' /><span>' + esc(t.x) + '</span></label>' + link + '</li>';
   }
@@ -507,7 +505,7 @@ function CS_PREP(K) {
     plBox.innerHTML =
       '<div class="dp-top"><div><p class="dp-ex">考試 ' + mdw(p.date) + '</p><p class="dp-cd">' + (left ? '還有 <b>' + left + '</b> 天' : '就是今天') + '</p></div><div class="dp-prog" id="dpProg">' + progHTML(p) + '</div></div>' +
       (miss && left > 0 ? '<div class="rv-bar dp-miss"><div class="rv-txt"><p class="rv-k">前幾天有 <b>' + miss + '</b> 項還沒做</p><p class="rv-d">可以平均分到剩下的日子，不用一次補完。</p></div><button class="btn btn-solid" type="button" data-dp-re>重新分配</button></div>' : '') +
-      '<section class="dp-day is-today"><h3>今天<span>' + mdw(t) + '</span></h3>' + today + '</section>' +
+      '<section class="dp-day is-today"><h2>今天<span>' + mdw(t) + '</span></h2>' + today + '</section>' +
       '<details class="dp-all"><summary>看整份計畫</summary><ol>' + p.days.map(function (x, i) {
         return '<li class="' + (x.d < t ? 'is-past' : x.d === t ? 'is-now' : '') + '"><p class="dp-d">' + mdw(x.d) + (x.d === t ? '<span>今天</span>' : '') + '</p><ul class="dp-ts">' + x.t.map(function (k, j) { return taskHTML(k, i, j); }).join('') + '</ul></li>';
       }).join('') + '</ol></details>' +
@@ -557,7 +555,7 @@ function CS_PREP(K) {
     if (t.closest('[data-dp-edit]')) { editing = true; form = null; renderPlan(); top(); K.focusFirst(plBox, 'button, input'); return; }
     if (t.closest('[data-dp-re]')) { var p = plan(); if (p) { savePlan(replan(p)); renderPlan(); K.toast('重新分配好了。'); K.focusFirst(plBox, '[data-dp-ok]'); } return; }
     if (t.closest('[data-dp-print]')) { var q = plan(); if (q) K.printSheet(planSheet(q)); return; }
-    if ((b = t.closest('[data-dp-free]'))) { var f = CS_CHECK.free[b.getAttribute('data-dp-free')]; K.playTabs.go('tabGrammar'); K.playTabs.level('tabGrammar', f[0], f[1]); }
+    if ((b = t.closest('[data-dp-free]'))) { var f = CS_CHECK.free[b.getAttribute('data-dp-free')]; K.playTabs.go('tabGrammar', false, f[0], f[1]); }
   });
   plBox.addEventListener('change', function (e) {
     var t = e.target;
@@ -607,7 +605,7 @@ function CS_PREP(K) {
   }
   K.api.week = function (k) {
     if (k === 'print') K.printSheet(weekSheet());
-    else K.shareLink(site(), '一週練習紀錄', weekText(), '已複製一週練習紀錄，可以貼到 LINE。');
+    else K.shareLink(K.FREE_URL, '一週練習紀錄', weekText(), '已複製一週練習紀錄，可以貼到 LINE。');
   };
 
   /* ==================== 計算紙（會考加練：數學、自然） ==================== */
