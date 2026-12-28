@@ -8,6 +8,7 @@
   /* ---------- 0. 讀取設定：設定區就算打錯字，網站其他部分也照常運作 ---------- */
   function read(getter, fallback) { try { var v = getter(); return v == null ? fallback : v; } catch (e) { return fallback; } }
   var CFG = read(function () { return SITE_CONFIG; }, {});
+  var PREVIEW_ON = CFG.previewOn !== false;   // 12/28：設定區 previewOn: false 時整站不放試閱
   var RAW_ITEMS = read(function () { return PRODUCTS; }, null);
   var ITEMS_OK = Array.isArray(RAW_ITEMS);
   var ITEMS = ITEMS_OK ? RAW_ITEMS.filter(function (p) { return p && typeof p === 'object' && p.title; }) : [];
@@ -455,7 +456,7 @@
   function isSoon(p) { return /籌備|即將推出/.test(p.status || ''); }
   function notYet(p) { return !!p && /即將上架/.test(p.status || ''); }
   function forSale(p) { return !!p && !isSoon(p) && !notYet(p); }
-  function canPreview(p) { return !!(p && p.preview && p.sku && pageCount(p.sku)); }
+  function canPreview(p) { return PREVIEW_ON && !!(p && p.preview && p.sku && pageCount(p.sku)); }
   function buyText(p) {
     if (notYet(p)) return lineReady() ? '加 LINE 上架通知' : '來信預約上架通知';
     if (p.buy === 'portaly') return '前往 Portaly 購買';
@@ -571,7 +572,7 @@
       (eb ? '<a class="btn btn-ghost" href="#" data-ebook="' + esc(keyOf(p)) + '" target="_blank" rel="noopener noreferrer" aria-label="買電子檔：《' + esc(p.title) + '》，Portaly">買電子檔' + ICON_ARROW + '</a>' : '') +
       (series ? '<a class="btn btn-ghost" href="#grammar">看全部冊別</a>' : '') +
     '</div>';
-    return '<article class="card' + (series ? ' is-series' : '') + '" style="animation-delay:' + Math.min(i, 8) * 70 + 'ms">' +
+    return '<article class="card' + (series ? ' is-series' : '') + '" data-card="' + esc(p.sku) + '" style="animation-delay:' + Math.min(i, 8) * 70 + 'ms">' +
       cover +
       '<div class="card-body">' +
         '<div class="card-meta"><span class="stage-tag">' + esc([p.stageLabel, p.subject].filter(Boolean).join('・')) + '</span><span class="mono">' + esc(codeOf(p)) + '</span></div>' +
@@ -850,6 +851,17 @@
     else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
   }
   function initPreview() {
+    document.addEventListener('click', function (e) {
+      var g = e.target.closest ? e.target.closest('[data-go-book]') : null;
+      if (!g) return;
+      e.preventDefault();
+      goBook(g.getAttribute('data-go-book'));
+    });
+    if (!PREVIEW_ON) {
+      // 不開試閱：網頁上剩下的試閱按鈕（例如之後新加的）一律收起來
+      $$('[data-preview]').forEach(function (b) { if (!b.closest('.wb')) b.hidden = true; });
+      return;
+    }
     var modal = $('#pvModal');
     if (!modal) return;
     $('#pvWatermark').style.backgroundImage = watermarkUrl();
@@ -917,7 +929,35 @@
   function openFromUrl() {
     var sku = null;
     try { sku = new URLSearchParams(window.location.search).get('book'); } catch (e) { sku = null; }
-    if (sku && findItem(sku) && pageCount(sku)) openPreview(sku, true);
+    if (!sku) return;
+    if (!PREVIEW_ON) { if (findItem(sku)) setTimeout(function () { goBook(sku); }, 300); return; }
+    if (findItem(sku) && pageCount(sku)) openPreview(sku, true);
+  }
+  // 12/28：跳到書目裡的某一本（書牆、舊的試閱連結用）。被分類篩掉的話先切回「全部」，到了之後閃一下框線
+  function goBook(sku) {
+    var grid = $('#catalogGrid');
+    if (!grid || !sku) return;
+    function find() {
+      var hit = null;
+      $$('[data-card]', grid).forEach(function (el) {
+        var k = el.getAttribute('data-card');
+        if (!hit && (k === sku || (/G$/.test(k) && sku.indexOf(k) === 0))) hit = el;   // 文法專題的某一冊 → 系列卡
+      });
+      return hit;
+    }
+    var card = find();
+    if (!card && activeCat !== 'ALL') {
+      activeCat = 'ALL';
+      $$('#filterBar .chip').forEach(function (c) { c.setAttribute('aria-pressed', String(c.getAttribute('data-cat') === 'ALL')); });
+      renderCatalog();
+      card = find();
+    }
+    if (!card) { var cat = $('#catalog'); if (cat) cat.scrollIntoView({ block: 'start', behavior: RM ? 'auto' : 'smooth' }); return; }
+    card.scrollIntoView({ block: 'center', behavior: RM ? 'auto' : 'smooth' });
+    card.classList.remove('is-flash');
+    void card.offsetWidth;
+    card.classList.add('is-flash');
+    setTimeout(function () { card.classList.remove('is-flash'); }, 2400);
   }
 
   /* ---------- 10. 英文作文平庸字體檢機（全部在本機運算） ---------- */
@@ -1170,7 +1210,7 @@
     books.forEach(function (p) {
       lines.push('▸ ' + (p.stageLabel ? '【' + p.stageLabel + '】' : '') + '《' + p.title + '》' + (hasPrice(p) ? (notYet(p) ? '預計 ' : promoOn() ? promoTagText() + ' ' : '單本 ') + money(promoPrice(p.price)) : ''));
     });
-    lines.push('', '官網可以先免費試閱：' + SITE_URL, '', promoOn()
+    lines.push('', (PREVIEW_ON ? '官網可以先免費試閱：' : '每一本的內容和規格都在官網：') + SITE_URL, '', promoOn()
       ? PROMO.name + '：到 ' + mdw(PROMO.end) + '全面 ' + PROMO.zhe + '（上面已經是折扣後的價格）；團購湊滿 5 本免運、10 本以上主揪再送 1 本，用 7-11 賣貨便取貨付款。'
       : '團購優惠：湊滿 5 本免運、10 本以上打 9 折，用 7-11 賣貨便取貨付款。');
     if (PRESALE) lines.push('講義還在製作中，我先統計有興趣的人數，上架後再統一下單。', '有興趣的家長跟我說要哪一本、幾本喔！');
@@ -1198,8 +1238,8 @@
     for (var r = 1; r <= 20; r++) rows += '<tr><td class="ps-no">' + r + '</td><td></td>' + blanks + '<td></td><td></td></tr>';
     return '<div class="ps-page">' +
       '<header class="ps-head"><div class="ps-hl"><p class="ps-brand">琢學堂 CraftStudy</p><h1>英文講義團購登記表</h1>' +
-        '<p class="ps-site">官網可以先免費試閱 3 頁：' + esc(site) + '　｜　' + esc(EMAIL) + '</p></div>' +
-        (qr ? '<figure class="ps-qrbox">' + qr + '<figcaption>掃描免費試閱</figcaption></figure>' : '') + '</header>' +
+        '<p class="ps-site">' + (PREVIEW_ON ? '官網可以先免費試閱 3 頁：' : '官網看每一本的內容：') + esc(site) + '　｜　' + esc(EMAIL) + '</p></div>' +
+        (qr ? '<figure class="ps-qrbox">' + qr + '<figcaption>' + (PREVIEW_ON ? '掃描免費試閱' : '掃描看官網') + '</figcaption></figure>' : '') + '</header>' +
       '<table class="ps-books"><thead><tr><th class="ps-code">代號</th><th>書名</th><th>適用</th><th class="ps-price">' + (PRESALE ? '預計售價' : promoOn() ? promoTagText() : '單本特價') + '</th></tr></thead><tbody>' + bookRows + '</tbody></table>' +
       '<p class="ps-offer"><b>團購優惠</b>不同的書可以合起來算本數：' + (promoOn()
         ? PROMO.name + '到 ' + mdw(PROMO.end) + '全面 ' + PROMO.zhe + '（表上已經是折扣後的價格，不另打 9 折）；滿 5 本免運，10 本以上主揪再送 1 本。'
@@ -3803,7 +3843,7 @@
   function initWall() {
     var wall = $('#heroWall'), box = $('#heroWallCols'), btn = $('#wallPause');
     if (!wall || !box) return;
-    var ready = SHOWN.filter(function (p) { return !isSoon(p) && canPreview(p) && (p.format === 'print' || p.format === 'pdf' || isSeries(p)); });   // v53：電子檔也放
+    var ready = SHOWN.filter(function (p) { return !isSoon(p) && (PREVIEW_ON ? canPreview(p) : true) && (p.format === 'print' || p.format === 'pdf' || isSeries(p)); });   // v53：電子檔也放；12/28 不開試閱時不看有沒有試閱頁
     var soon = SHOWN.filter(function (p) { return isSoon(p) && p.format !== 'bundle' && p.format !== 'merch'; });
     var all = ready.concat(soon);
     if (!all.length) { wall.hidden = true; return; }
@@ -3812,6 +3852,9 @@
     // 書封一直在動，鍵盤停上去會看不到，所以不放進 Tab 順序（整個書牆對讀屏是隱藏的；同樣的書在下面的書目都有）
     function item(p) {
       var inner = '<span class="wb-in">' + miniBook(p) + '</span>';
+      if (!isSoon(p) && !PREVIEW_ON) {
+        return '<a class="wb" href="#catalog" tabindex="-1" data-go-book="' + esc(p.sku) + '">' + inner + '<span class="wb-hint">看這本書</span></a>';
+      }
       if (!isSoon(p)) {
         return '<button class="wb" type="button" tabindex="-1" data-preview="' + esc(p.sku) + '">' + inner + '<span class="wb-hint">試閱 3 頁</span></button>';
       }
@@ -4661,7 +4704,7 @@
       { el: $('#cap'), hashes: ['#cap'] },
       { el: HAS_PRINT ? $('#calc') : null, hashes: ['#calc'] },
       // v50：打開冊別一覽時才排內容，並先下載文法專題的試閱頁（點「試閱 3 頁」就不用等）
-      { el: SERIES.length ? $('#grammar') : null, hashes: ['#grammar'], prep: function () { renderSeries(); loadGPages(); } }
+      { el: SERIES.length ? $('#grammar') : null, hashes: ['#grammar'], prep: function () { renderSeries(); if (PREVIEW_ON) loadGPages(); } }
     ].filter(function (d) { return d.el && d.el.classList.contains('drawer'); });
     if (!SERIES.length) $$('a[href="#grammar"]').forEach(function (a) { (a.parentElement && a.parentElement.tagName === 'LI' ? a.parentElement : a).hidden = true; });
     if (!SIDES.length) return;
@@ -5029,7 +5072,7 @@
   function prefetchPlay() {
     setTimeout(function () {
       var ric = window.requestIdleCallback || function (cb) { return setTimeout(cb, 1); };
-      ric(function () { loadPages(); loadPlay(); }, { timeout: 3000 });
+      ric(function () { if (PREVIEW_ON) loadPages(); loadPlay(); }, { timeout: 3000 });
     }, 400);
   }
   if (document.readyState === 'complete') prefetchPlay(); else window.addEventListener('load', prefetchPlay);

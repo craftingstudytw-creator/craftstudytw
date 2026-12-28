@@ -25,6 +25,11 @@ const SITE_CONFIG = {
   //    想換圖：把新圖檔（例如 logo.png）放進同一個資料夾，再把這裡改成 'logo.png'
   logoImage: '',
 
+  // ④-2 免費試閱：false = 整個網站不放試閱（12/28 關閉：書會一直改版，試閱頁跟不上）。
+  //     關掉時：書封、書牆不能點開試閱，「翻開來看看」那一區和所有「試閱 3 頁」的按鈕、文字都不出現，點書牆的書會跳到書目裡那一本。
+  //     想再打開改成 true 就好（每本書的試閱頁還留在 pages.js、gpages.js，但要先換成最新版的內頁）。
+  previewOn: false,
+
   // ⑤ 首頁考試倒數：日期公布或改期時，改 start（第一天）和 end（最後一天），寫法 '西元年-月-日'。
   //    estimated: true 會在旁邊標「預估」；正式日期公布後改成 false。考完會自動不顯示。
   //    不想顯示某一項：在那一行最前面加上 //。
@@ -190,12 +195,12 @@ const PRODUCTS = [
     sku: 'CS-EL-EN-W03',   // 12/12 暫編（原檔沒有書號）；12/21 逐句校對 300 句後重排，預計 12/25（五）蝦皮上架
     title: '國小英文中翻英 300 句特訓本',
     category: 'EL', stageLabel: '國小', subject: '英文寫作',
-    format: 'pdf', status: '即將上架', spec: 'PDF 電子檔',
+    format: 'pdf', status: '現貨', spec: 'PDF 電子檔',
     points: '從 Be 動詞到連接詞，12 個句型單元各 20 句，加上 2 回總複習。每個單元開頭整理句型骨架和常見錯誤，先做 8 題關鍵字填空，再做 12 題整句翻譯；總複習 B 是 6 篇生活情境短文。書末附 300 句參考解答。',
     facts: [['適用', '國小中高年級'], ['內容', '12 個句型單元＋2 回總複習・300 句'], ['練習', '關鍵字填空→整句翻譯・6 篇短文翻譯'], ['規格', 'PDF 電子檔・A4 黑白・38 頁・附參考解答']],
     priceOriginal: null, price: 199,   // 12/19 使用者：電子檔一律 199
     paperPrice: 249,   // 紙本暫停（紙本售價）；要恢復見上面的欄位說明
-    buy: 'shopee', buyUrl: '',   // 上架後填蝦皮連結，status 改 '現貨'
+    buy: 'shopee', buyUrl: 'https://shopee.tw/product/338019070/24549617171',   // 12/23 蝦皮商品 ID 24549617171
     preview: true,
     cover: { en: 'Elementary Translation Drills', lines: ['國小英文', '中翻英 300 句特訓本'], band: '12 個句型・300 句', motif: 'lines', img: 'b/cs-el-en-w03/cover.webp' },
   },
@@ -230,11 +235,11 @@ const PRODUCTS = [
     sku: 'CS-EL-CS-G03',   // 12/22 新書；預計和其他新書一起在 12/25（五）蝦皮上架
     title: '小學生也能學的 Python',
     category: 'EL', stageLabel: '國小課外', subject: '資訊',
-    format: 'pdf', status: '即將上架', spec: 'PDF 電子檔・全彩',
+    format: 'pdf', status: '現貨', spec: 'PDF 電子檔・全彩',
     points: '和機器人 Karel 一起在方格小鎮闖關：從四個基本指令開始，學會 Python 的程式格式、def 函式、for 迴圈、while 迴圈和 if 判斷，最後挑戰跨欄、打掃教室和右手扶牆走迷宮。每單元都有圖解和「動手玩一玩」，紙上就能玩，也附電腦安裝教學、指令卡和闖關徽章。',
     facts: [['適用', '國小三到六年級・親子共讀'], ['內容', '8 個單元＋三個闖關挑戰＋解答'], ['附錄', '人體 Karel 遊戲・指令卡・闖關徽章'], ['規格', 'PDF 電子檔・全彩・38 頁・附解答']],
     priceOriginal: null, price: 199,   // 電子檔一律 199
-    buy: 'shopee', buyUrl: '',   // 上架後填蝦皮連結，status 改 '現貨'
+    buy: 'shopee', buyUrl: 'https://shopee.tw/product/338019070/45923612692',   // 12/23 蝦皮商品 ID 45923612692
     preview: true,
     cover: { en: 'Python for Kids', lines: ['小學生', '也能學的 Python'], band: '全彩・紙上就能玩', motif: 'dots', img: 'b/cs-el-cs-g03/cover.webp' },
   },
@@ -270,11 +275,11 @@ const PRODUCTS = [
     show: true,
     sku: 'CS-SH-CS-G01', title: '高中演算法入門：從想法到 Python 程式',   // 12/22 新書；預計和其他新書一起在 12/25（五）蝦皮上架
     category: 'SH', stageLabel: '高中資訊', subject: '演算法',
-    format: 'pdf', status: '即將上架', spec: 'PDF 電子檔',
+    format: 'pdf', status: '現貨', spec: 'PDF 電子檔',
     points: '寫給高中生的演算法入門：從時間複雜度開始，依序學資料結構、前綴和與雙指標、排序、二分搜尋、遞迴與分治、枚舉與回溯、貪心、動態規劃和圖論（BFS、DFS、拓撲排序、Dijkstra）。每個方法都有 Python 範例程式和執行結果，搭配步驟圖解；書末有 20 題程式識讀和 5 題實作練習，附詳解。',
     facts: [['適用', '高中生・資訊科技課延伸・APCS 準備'], ['內容', '11 章・44 段可執行範例・7 張步驟圖解'], ['練習', '20 題程式識讀・5 題實作・附詳解與參考程式'], ['規格', 'PDF 電子檔・A4 黑白・52 頁']],
     priceOriginal: null, price: 199,   // 電子檔一律 199
-    buy: 'shopee', buyUrl: '',   // 上架後填蝦皮連結，status 改 '現貨'
+    buy: 'shopee', buyUrl: 'https://shopee.tw/product/338019070/48323578887',   // 12/23 蝦皮商品 ID 48323578887
     preview: true,
     cover: { en: 'Algorithms in Python', lines: ['高中演算法入門', '從想法到 Python 程式'], band: '11 章・圖解＋可執行範例', motif: 'grid', img: 'b/cs-sh-cs-g01/cover.webp' },
   },
@@ -411,12 +416,12 @@ const PRODUCTS = [
       ['G20', '分詞形容詞', 'boring・bored・broken', '八～九年級', '詞類', '-ing 與 -ed、情緒形容詞與介系詞、分詞放在名詞前面、分詞放在名詞後面'],
       ['G21', '助動詞', 'can・must・should', '七～九年級', '動詞用法', 'can、could 與 be able to、may 與 might、must 與 have to、should、had better 與 would like'],
       ['G22', 'Wh- 問句', 'who・what・where・how', '七～九年級', '句型', 'What、Who、Whose、Which，Where、When、Why，How 與 How＋形容詞，疑問詞當主詞'],
-      ['G23', '冠詞', 'a・an・the', '七～九年級', '詞類', 'a 與 an、the 的用法、不加冠詞的情況、容易搞混的冠詞用法'],
-      ['G24', '現在簡單式與頻率副詞', 'always・usually・never', '七～九年級', '時態', '現在簡單式的用法、第三人稱單數、否定句與疑問句、頻率副詞的意思與位置'],
-      ['G25', '感嘆句', 'What a…!・How…!', '七～九年級', '句型', 'What＋a／an＋單數名詞、What＋複數與不可數名詞、How＋形容詞與副詞、感嘆句的改寫與常用說法'],
-      ['G26', '條件句 if', 'if・unless・will', '八～九年級', '句型', 'if 條件句的時態、if 子句的位置與逗號、unless 的用法、條件的 if 與「是否」的 if'],
-      ['G27', 'There is／are 句型', 'is・are・was・were', '七～九年級', '句型', 'There is 與 There are、否定句與疑問句、How many／How much 與 There be、過去式與未來式'],
-      ['G28', '祈使句與 Let’s', 'Be・Don’t・Let’s', '七～九年級', '句型', '肯定祈使句、否定祈使句與 No＋V-ing、Let’s 的用法、祈使句＋and／or 與附加問句'],
+      ['G23', '冠詞', 'a・an・the', '七～九年級', '詞類', 'a 與 an、the 的用法、不加冠詞的情況、容易搞混的冠詞用法', 'https://shopee.tw/product/338019070/50573612270'],
+      ['G24', '現在簡單式與頻率副詞', 'always・usually・never', '七～九年級', '時態', '現在簡單式的用法、第三人稱單數、否定句與疑問句、頻率副詞的意思與位置', 'https://shopee.tw/product/338019070/57923532667'],
+      ['G25', '感嘆句', 'What a…!・How…!', '七～九年級', '句型', 'What＋a／an＋單數名詞、What＋複數與不可數名詞、How＋形容詞與副詞、感嘆句的改寫與常用說法', 'https://shopee.tw/product/338019070/50323586481'],
+      ['G26', '條件句 if', 'if・unless・will', '八～九年級', '句型', 'if 條件句的時態、if 子句的位置與逗號、unless 的用法、條件的 if 與「是否」的 if', 'https://shopee.tw/product/338019070/26797313641'],
+      ['G27', 'There is／are 句型', 'is・are・was・were', '七～九年級', '句型', 'There is 與 There are、否定句與疑問句、How many／How much 與 There be、過去式與未來式', 'https://shopee.tw/product/338019070/57173577562'],
+      ['G28', '祈使句與 Let’s', 'Be・Don’t・Let’s', '七～九年級', '句型', '肯定祈使句、否定祈使句與 No＋V-ing、Let’s 的用法、祈使句＋and／or 與附加問句', 'https://shopee.tw/product/338019070/54623555840'],
     ],
   },
 
@@ -507,11 +512,11 @@ const PRODUCTS = [
     show: true,
     sku: 'CS-JH-PC-G01', title: '國中理化雙語全範圍重點',   // 12/21 使用者交付草稿，驗算查證後重寫；預計 12/25（五）蝦皮上架
     category: 'JH', stageLabel: '國中會考', subject: '理化',
-    format: 'pdf', status: '即將上架', spec: 'PDF 電子檔',
+    format: 'pdf', status: '現貨', spec: 'PDF 電子檔',
     points: '國中八、九年級理化重點一次整理，重要名詞都附英文：測量與物質、水溶液與氣體、波動與光、熱學、原子與週期表、化學反應、有機化合物、力與浮力、運動與牛頓定律、功與能、電學與電磁。公式都有例題逐步解，另有圖解、20 個易錯觀念和 20 題自我檢測。',
     facts: [['適用', '國中八、九年級・會考自然科'], ['內容', '10 章・中英術語對照・例題逐步解'], ['練習', '20 個易錯觀念・20 題自我檢測・附詳解'], ['規格', 'PDF 電子檔・A4 黑白・39 頁']],
     priceOriginal: null, price: 199,   // 電子檔一律 199
-    buy: 'shopee', buyUrl: '',   // 上架後填蝦皮連結，status 改 '現貨'
+    buy: 'shopee', buyUrl: 'https://shopee.tw/product/338019070/54123533225',   // 12/23 蝦皮商品 ID 54123533225
     preview: true,
     cover: { en: 'Physical Science · Bilingual', lines: ['國中理化', '雙語全範圍重點'], band: '10 章・中英術語對照・40 題練習', motif: 'grid', img: 'b/cs-jh-pc-g01/cover.webp' },
   },
@@ -519,11 +524,11 @@ const PRODUCTS = [
     show: true,
     sku: 'CS-JH-ES-G01', title: '國中地球科學雙語全範圍重點',   // 12/23 新書；課本檔只用來確認範圍，內容與圖全部自編；預計 12/25（五）蝦皮上架
     category: 'JH', stageLabel: '國中會考', subject: '地球科學',
-    format: 'pdf', status: '即將上架', spec: 'PDF 電子檔',
+    format: 'pdf', status: '現貨', spec: 'PDF 電子檔',
     points: '國中九年級地球科學重點一次整理，重要名詞都附英文：地球環境與水循環、地表變化、岩石與礦物、板塊與斷層、地層與化石、宇宙與太陽系、晝夜與四季、月相與潮汐、大氣與天氣、鋒面與颱風、洋流與全球暖化。19 張自繪圖解和例題，另有 20 個易錯觀念和 30 題自我檢測。',
     facts: [['適用', '國中九年級・會考自然科'], ['內容', '12 章・19 張圖解・中英術語對照'], ['練習', '20 個易錯觀念・30 題自我檢測・附詳解'], ['規格', 'PDF 電子檔・A4 黑白・54 頁']],
     priceOriginal: null, price: 199,   // 電子檔 199
-    buy: 'shopee', buyUrl: '',   // 上架後填蝦皮連結，status 改 '現貨'
+    buy: 'shopee', buyUrl: 'https://shopee.tw/product/338019070/45573643938',   // 12/23 蝦皮商品 ID 45573643938
     preview: true,
     cover: { en: 'Earth Science · Bilingual', lines: ['國中地球科學', '雙語全範圍重點'], band: '12 章・19 張圖解・50 題練習', motif: 'dots', img: 'b/cs-jh-es-g01/cover.webp' },
   },

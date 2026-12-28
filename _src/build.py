@@ -43,6 +43,25 @@ play = (B / 'play.js').read_text(encoding='utf-8').rstrip()
 logo = (A / 'logo_inline.png.b64').read_text().strip()
 fav = (A / 'favicon.png.b64').read_text().strip()
 
+# 12/28：設定區 previewOn: false → 整站不放試閱。body.html / head.html 裡 <!--pv-->…<!--/pv--> 是只有開試閱才放的內容，
+# <!--nopv-->…<!--/nopv--> 是關掉時換上的文字；關掉時另外拿掉所有寫死的「試閱」按鈕（data-preview）
+_m = re.search(r'^\s*previewOn:\s*(true|false)', config, re.M)
+PREVIEW_ON = not (_m and _m.group(1) == 'false')
+
+
+def pv_blocks(text):
+    keep, drop = ('pv', 'nopv') if PREVIEW_ON else ('nopv', 'pv')
+    text = re.sub(r'<!--%s-->.*?<!--/%s-->' % (drop, drop), '', text, flags=re.S)
+    text = text.replace('<!--%s-->' % keep, '').replace('<!--/%s-->' % keep, '')
+    if not PREVIEW_ON:
+        text = re.sub(r'[ \t]*<button[^>]*\sdata-preview="[^"]*"[^>]*>.*?</button>[ \t]*\n?', '', text, flags=re.S)
+    if re.search(r'<!--/?(no)?pv-->', text):
+        sys.exit('unbalanced <!--pv--> / <!--nopv--> markers')
+    return text
+
+
+head, body = pv_blocks(head), pv_blocks(body)
+
 for name, chunk in [('config', config), ('app', app)]:
     if re.search(r'</script', chunk, re.I):
         sys.exit(f'{name} contains </script')
@@ -165,7 +184,7 @@ SHARE_PAGE = """<!DOCTYPE html>
   <style>body{{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;box-sizing:border-box;background:#F9F9F8;color:#2C2C2C;font:16px/1.8 -apple-system,BlinkMacSystemFont,"PingFang TC","Microsoft JhengHei","Noto Sans TC",sans-serif;text-align:center}}a{{color:#161616}}</style>
 </head>
 <body>
-  <p>正在打開《{name}》的免費試閱…<br /><a href="/?book={sku}">沒有自動打開的話，請點這裡</a></p>
+  <p>正在打開《{name}》的{opening}…<br /><a href="/?book={sku}">沒有自動打開的話，請點這裡</a></p>
 </body>
 </html>
 """
@@ -180,15 +199,16 @@ for p in share:
     else:
         og = f'{site}/og-image.png?v=8'
         print(f'note: {slug} has no og.png yet (run og_share.py); using the site image')
-    title = f'《{p["title"]}》免費試閱 {n} 頁'
+    title = f'《{p["title"]}》免費試閱 {n} 頁' if PREVIEW_ON else f'《{p["title"]}》'
     (d / 'index.html').write_text(SHARE_PAGE.format(
         title=_h.escape(title), desc=_h.escape(p.get('points') or ''), url=f'{site}/b/{slug}/', img=og,
-        alt=_h.escape(f'《{p["title"]}》書封'), sku=sku, name=_h.escape(p['title'])), encoding='utf-8')
+        alt=_h.escape(f'《{p["title"]}》書封'), sku=sku, name=_h.escape(p['title']),
+        opening='免費試閱' if PREVIEW_ON else '介紹'), encoding='utf-8')
     facts = p.get('facts') or []
     if p.get('format') == 'series' and p.get('volumes'):
         facts = [[k, f"{len(p['volumes'])} 冊・{v}" if k == '內容' else v] for k, v in facts]
     made.append({'sku': sku, 'slug': slug, 'title': p['title'], 'stage': p.get('stageLabel') or '', 'subject': p.get('subject') or '',
-                 'facts': facts, 'includes': p.get('includes') or [], 'format': p.get('format'), 'pages': n})
+                 'facts': facts, 'includes': p.get('includes') or [], 'format': p.get('format'), 'pages': n, 'preview_on': PREVIEW_ON})
 (B / '_check').mkdir(exist_ok=True)
 (B / '_check' / 'share.json').write_text(json.dumps(made, ensure_ascii=False, indent=1), encoding='utf-8')
 

@@ -143,7 +143,10 @@ def draw_card(item, covers):
         d.text((x0, y), content, font=SANS(28), fill=CHAR)
         y += 44
     y += 34
-    pill = f'免費試閱 {item["pages"]} 頁' if item['format'] != 'bundle' else '免費翻閱兩本的內頁'
+    if item.get('preview_on', True):
+        pill = f'免費試閱 {item["pages"]} 頁' if item['format'] != 'bundle' else '免費翻閱兩本的內頁'
+    else:   # 12/28 不開試閱
+        pill = 'PDF 電子檔・蝦皮販售' if item['format'] != 'bundle' else '兩本合購'
     pf = SANS_B(28)
     tw = d.textlength(pill, font=pf)
     d.rounded_rectangle([x0, y, x0 + tw + 56, y + 60], radius=30, fill=(255, 255, 255), outline=INK, width=2)
@@ -168,7 +171,7 @@ async def grab_covers(port, skus):
         await pg.wait_for_timeout(1500)
         await pg.add_style_tag(content='.card-badge,.cover-hint{display:none!important}.card,.card-cover,.mini-book{transform:none!important;animation:none!important;transition:none!important;box-shadow:none!important}')
         for sku in skus:
-            el = await pg.query_selector(f'#catalog .card-cover[data-preview="{sku}"] .mini-book')
+            el = await pg.query_selector(f'#catalog [data-card="{sku}"] .card-cover .mini-book')   # 12/28：不開試閱時書封不是按鈕，改用卡片的書號找
             if not el:
                 raise SystemExit(f'no cover on the page for {sku}')
             await el.scroll_into_view_if_needed()
