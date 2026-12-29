@@ -534,6 +534,39 @@ const PRODUCTS = [
   },
   {
     show: true,
+    sku: 'CS-JH-ZH-W01', title: '國中會考寫作測驗：審題、取材、結構與範文講評',   // 12/29 新書；範文、練習題全部自編
+    category: 'JH', stageLabel: '國中會考', subject: '國文寫作',
+    format: 'pdf', status: '即將上架', spec: 'PDF 電子檔',
+    points: '國中會考寫作測驗一本整理：考試規格與一到六級分的差別、103～115 年的題目和出題方向，再一步步學審題、取材、結構、開頭結尾、遣詞造句和標點格式。附 3 篇自寫範文與逐段講評，以及 20 題自編題目、寫作規劃表和練習紀錄表。',
+    facts: [['適用', '國中七～九年級・會考寫作測驗'], ['內容', '10 章・103～115 年題目整理・3 篇範文講評'], ['練習', '20 題自編題目・規劃表・練習紀錄表'], ['規格', 'PDF 電子檔・A4 黑白・40 頁']],
+    priceOriginal: null, price: 199,   // 電子檔 199
+    buy: 'shopee',
+    cover: { en: 'CAP Chinese Writing Test', lines: ['國中會考', '寫作測驗'], band: '審題・取材・結構・3 篇範文・20 題練習', motif: 'lines', img: 'b/cs-jh-zh-w01/cover.webp' },
+  },
+  {
+    show: true,
+    sku: 'CS-JH-ZH-V01', title: '國中小常用成語 300：意思、例句、易誤用與易錯字',   // 12/29 新書；意思和讀音依教育部《重編國語辭典修訂本》，例句與練習題自編
+    category: 'JH', stageLabel: '國小高年級～國中', subject: '國文',
+    format: 'pdf', status: '即將上架', spec: 'PDF 電子檔',
+    points: '國小高年級到國中最常用的 300 個成語：依主題分成十章，每個成語都有白話的意思、褒貶和例句，難唸的字附注音；另整理 30 個容易誤用、30 個容易寫錯字的成語，附 50 題練習與詳解和注音索引。',
+    facts: [['適用', '國小五年級～國中九年級・作文與會考國文'], ['內容', '10 大主題 240 個・易誤用 30 個・易錯字 30 個'], ['練習', '50 題・附詳解・注音索引'], ['規格', 'PDF 電子檔・A4 黑白・42 頁']],
+    priceOriginal: null, price: 199,   // 電子檔 199
+    buy: 'shopee',
+    cover: { en: 'Chinese Idioms 300', lines: ['國中小常用', '成語 300'], band: '10 大主題・易誤用 30・易錯字 30・練習 50 題', motif: 'grid', img: 'b/cs-jh-zh-v01/cover.webp' },
+  },
+  {
+    show: true,
+    sku: 'CS-MS-EN-V02', title: '英文字首字根字尾：拆開單字，看懂字義',   // 12/29 新書；字源依常見英文字典整理，練習題自編
+    category: 'MS', stageLabel: '國中～高中', subject: '英文字彙',
+    format: 'pdf', status: '即將上架', spec: 'PDF 電子檔',
+    points: '國中到高中最常用的 50 組字首、79 組字根、35 組字尾，711 個例字都附拆解和中文意思。另整理字首的變形、動詞變名詞的規律、加字尾的拼字規則和拆字的陷阱，附 60 題練習與詳解和索引。',
+    facts: [['適用', '國中八年級～高中・會考與學測閱讀'], ['內容', '164 組字首字根字尾・711 個例字拆解'], ['練習', '60 題・附詳解・索引'], ['規格', 'PDF 電子檔・A4 黑白・61 頁']],
+    priceOriginal: null, price: 199,   // 電子檔 199
+    buy: 'shopee',
+    cover: { en: 'Prefixes, Roots & Suffixes', lines: ['英文字首', '字根字尾'], band: '164 組字首字根字尾・711 個例字拆解・60 題練習', motif: 'dots', img: 'b/cs-ms-en-v02/cover.webp' },
+  },
+  {
+    show: true,
     sku: 'CS-EX-EN-G01', title: '全民英檢初級終極通關聖經',
     category: 'EXAM', stageLabel: '語言檢定', subject: '英文',
     format: 'pdf', status: '籌備中', spec: 'PDF 電子檔',
