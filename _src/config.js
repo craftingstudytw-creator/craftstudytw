@@ -69,7 +69,7 @@ const SITE_CONFIG = {
      show          true 顯示；false 隱藏
      sku           書號（CS-階段-科目-書種編號）
      title         完整書名
-     category      分類：'EL' 國小｜'JH' 國中｜'MS' 國高中｜'SH' 高中｜'UNI' 大學｜'EXAM' 語言檢定｜'CERT' 檢定與理財
+     category      分類：'EL' 國小｜'JH' 國中｜'MS' 國高中｜'SH' 高中｜'UNI' 大學｜'EXAM' 語言檢定｜'CERT' 檢定與理財｜'ZH' 外國人學中文
      stageLabel    卡片上的分類文字
      subject       科目
      format        'print' 實體書｜'pdf' 電子檔｜'bundle' 套組｜'merch' 選物｜'series' 系列（一筆代表很多冊，見下方「國中英文文法專題」）
@@ -164,11 +164,11 @@ const PRODUCTS = [
     sku: 'CS-MS-CH-G01',   // 12/21 使用者交付草稿，查證後重寫；預計 12/25（五）蝦皮上架
     title: '國文《三國》重點專題',
     category: 'MS', stageLabel: '國中～高中', subject: '國文',
-    format: 'pdf', status: '即將上架', spec: 'PDF 電子檔',
+    format: 'pdf', status: '現貨', spec: 'PDF 電子檔',
     points: '分清楚陳壽《三國志》和羅貫中《三國演義》，每個典故都標出出自正史還是小說。整理時間軸與官渡、赤壁、夷陵三大戰役，蜀漢、曹魏、東吳人物典故，〈出師表〉逐句字詞，曹操、杜甫、陸游、蘇軾、杜牧、辛棄疾的詠三國詩詞，以及成語 40 則、歇後語 30 則和寫作素材。',
     facts: [['適用', '國中會考・高中學測與分科測驗國文'], ['內容', '7 個模組・成語 40 則・歇後語 30 則'], ['練習', '5 道例題・20 題自我檢測・附詳解'], ['規格', 'PDF 電子檔・A4 黑白・40 頁']],
     priceOriginal: null, price: 199,   // 電子檔一律 199
-    buy: 'shopee', buyUrl: '',   // 上架後填蝦皮連結，status 改 '現貨'
+    buy: 'shopee', buyUrl: 'https://shopee.tw/product/338019070/55673601035',   // 上架後填蝦皮連結，status 改 '現貨'
     preview: true,
     cover: { en: 'The Three Kingdoms', lines: ['國文《三國》', '重點專題'], band: '7 個模組・成語 40 則・25 題練習', motif: 'lines', img: 'b/cs-ms-ch-g01/cover.webp' },
   },
@@ -385,7 +385,7 @@ const PRODUCTS = [
     sku: 'CS-JH-EN-G',   // 系列代號；每一冊的書號是 CS-JH-EN-G01、G02……（印在書封上）
     title: '國中英文文法專題',
     category: 'JH', stageLabel: '國中段考', subject: '英文文法',
-    format: 'series', status: '現貨',   // 12/21 G01–G17 已上架蝦皮
+    format: 'series', status: '現貨',   // 1/1 依蝦皮在架清單：G09、G11、G12、G16、G19、G20 沒有在架
     points: '一冊只講一個文法點：段考考哪個文法，就挑那一冊。每冊從學前診斷、核心句型、用法詳解和易錯辨析開始，再練選擇、改錯、句型轉換、中譯英、克漏字和閱讀題組，書末附逐題詳解和錯題紀錄表。',
     facts: [['適用', '國中七～九年級・段考複習'], ['內容', '一冊一個文法點'], ['題型', '選擇・改錯・句型轉換・中譯英・克漏字・閱讀'], ['規格', 'PDF 電子檔・A4 黑白・每冊 36 頁・附詳解']],
     priceOriginal: null, price: 89,   // 每冊電子檔；12/19 使用者：文法專題每冊 89
@@ -402,20 +402,20 @@ const PRODUCTS = [
       ['G06', '比較級與最高級', 'as…as・-er・-est', '七～九年級', '詞類', '原級比較、比較級、最高級、比較的常用句型', 'https://shopee.tw/product/338019070/47423442723'],
       ['G07', '關係代名詞', 'who・which・that・whose', '八～九年級', '句型', '主格、受格、所有格、that 的用法與限制', 'https://shopee.tw/product/338019070/57373422231'],
       ['G08', '間接問句', 'wh-＋S＋V', '八～九年級', '句型', 'Wh- 間接問句的語序、be 動詞與助動詞、do／does／did 的處理、if／whether', 'https://shopee.tw/product/338019070/26197294652'],
-      ['G09', '使役與感官動詞', 'make・let・have＋O＋V', '八～九年級', '動詞用法', 'make／let／have、get 與 help、感官動詞、被動與其他常見用法', 'https://shopee.tw/product/338019070/57123387155'],
+      ['G09', '使役與感官動詞', 'make・let・have＋O＋V', '八～九年級', '動詞用法', 'make／let／have、get 與 help、感官動詞、被動與其他常見用法'],
       ['G10', '不定詞與動名詞', 'to V・V-ing', '八～九年級', '動詞用法', '不定詞的用法、動名詞的用法、動詞後面接什麼、意思不同的動詞', 'https://shopee.tw/product/338019070/42137598274'],
-      ['G11', '連接詞', 'and・but・so・because', '七～九年級', '句型', '對等連接詞、原因與讓步、時間與條件、相關連接詞', 'https://shopee.tw/product/338019070/48523442236'],
-      ['G12', 'too…to 與 so…that', 'enough to・such…that', '八～九年級', '句型', 'too…to、so…that、enough to、such…that 與 so that', 'https://shopee.tw/product/338019070/46973494012'],
+      ['G11', '連接詞', 'and・but・so・because', '七～九年級', '句型', '對等連接詞、原因與讓步、時間與條件、相關連接詞'],
+      ['G12', 'too…to 與 so…that', 'enough to・such…that', '八～九年級', '句型', 'too…to、so…that、enough to、such…that 與 so that'],
       ['G13', '進行式', 'be＋V-ing', '七～九年級', '時態', '現在進行式、現在進行式與現在簡單式、過去進行式、when 與 while', 'https://shopee.tw/product/338019070/46023464089'],
       ['G14', '授與動詞', 'give・send・buy・make', '七～九年級', '動詞用法', '兩種句型、用 to 的動詞、用 for 的動詞、代名詞與常見片語', 'https://shopee.tw/product/338019070/41037602560'],
       ['G15', '連綴動詞', 'look・sound・feel', '七～九年級', '動詞用法', '感官連綴動詞、變化與狀態、look like 與 feel like、形容詞還是副詞', 'https://shopee.tw/product/338019070/56573419237'],
-      ['G16', '附加問句', 'isn’t it?・don’t you?', '八～九年級', '句型', 'be 動詞與助動詞、一般動詞、特殊的附加問句、回答與語調', 'https://shopee.tw/product/338019070/56523379249'],
+      ['G16', '附加問句', 'isn’t it?・don’t you?', '八～九年級', '句型', 'be 動詞與助動詞、一般動詞、特殊的附加問句、回答與語調'],
       ['G17', '代名詞', 'it・one・mine・myself', '七～九年級', '詞類', '人稱代名詞、反身代名詞、one 與 the other、不定代名詞', 'https://shopee.tw/product/338019070/57673407645'],
-      ['G18', '可數與不可數名詞', 'many・much・a piece of', '七～九年級', '詞類', '名詞複數的變化、可數與不可數名詞、單位詞、數量詞'],
+      ['G18', '可數與不可數名詞', 'many・much・a piece of', '七～九年級', '詞類', '名詞複數的變化、可數與不可數名詞、單位詞、數量詞', 'https://shopee.tw/product/338019070/56323382884'],
       ['G19', '介系詞', 'at・on・in・by', '七～九年級', '詞類', '時間介系詞、地點與位置、方向與交通、常見的介系詞搭配'],
       ['G20', '分詞形容詞', 'boring・bored・broken', '八～九年級', '詞類', '-ing 與 -ed、情緒形容詞與介系詞、分詞放在名詞前面、分詞放在名詞後面'],
-      ['G21', '助動詞', 'can・must・should', '七～九年級', '動詞用法', 'can、could 與 be able to、may 與 might、must 與 have to、should、had better 與 would like'],
-      ['G22', 'Wh- 問句', 'who・what・where・how', '七～九年級', '句型', 'What、Who、Whose、Which，Where、When、Why，How 與 How＋形容詞，疑問詞當主詞'],
+      ['G21', '助動詞', 'can・must・should', '七～九年級', '動詞用法', 'can、could 與 be able to、may 與 might、must 與 have to、should、had better 與 would like', 'https://shopee.tw/product/338019070/56023541826'],
+      ['G22', 'Wh- 問句', 'who・what・where・how', '七～九年級', '句型', 'What、Who、Whose、Which，Where、When、Why，How 與 How＋形容詞，疑問詞當主詞', 'https://shopee.tw/product/338019070/46973652788'],
       ['G23', '冠詞', 'a・an・the', '七～九年級', '詞類', 'a 與 an、the 的用法、不加冠詞的情況、容易搞混的冠詞用法', 'https://shopee.tw/product/338019070/50573612270'],
       ['G24', '現在簡單式與頻率副詞', 'always・usually・never', '七～九年級', '時態', '現在簡單式的用法、第三人稱單數、否定句與疑問句、頻率副詞的意思與位置', 'https://shopee.tw/product/338019070/57923532667'],
       ['G25', '感嘆句', 'What a…!・How…!', '七～九年級', '句型', 'What＋a／an＋單數名詞、What＋複數與不可數名詞、How＋形容詞與副詞、感嘆句的改寫與常用說法', 'https://shopee.tw/product/338019070/50323586481'],
@@ -534,6 +534,193 @@ const PRODUCTS = [
   },
   {
     show: true,
+    sku: 'CS-JH-MA-G01', title: '國中會考數學重點整理與模擬題',   // 1/1 依蝦皮在架清單加入
+    category: 'JH', stageLabel: '國中會考', subject: '數學',
+    format: 'pdf', status: '現貨', spec: 'PDF 電子檔',
+    points: '國中會考數學八大主題重點整理：數與式、方程式與不等式、坐標與函數、數列統計與機率、三角形與四邊形、相似形、圓與三心、立體與尺規作圖，並說明非選擇題的評分標準和寫法。附 48 題章末練習、3 回模擬題（每回選擇 25 題＋非選 2 題）和逐題詳解。',
+    facts: [['適用', '國中八、九年級・會考數學'], ['內容', '8 章重點・16 個常失分的地方・公式速查'], ['練習', '48 題練習・3 回模擬題・非選附評分參考'], ['規格', 'PDF 電子檔・A4 黑白・73 頁']],
+    priceOriginal: null, price: 199,   // 電子檔 199（1/1 蝦皮售價未確認）
+    buy: 'shopee', buyUrl: 'https://shopee.tw/product/338019070/57023846500',
+    cover: { en: 'CAP Math', lines: ['國中會考數學', '重點整理與模擬題'], band: '8 章重點・48 題練習・3 回模擬', motif: 'grid' },
+  },
+  {
+    show: true,
+    sku: 'CS-JH-ZH-R01', title: '國中文言文閱讀 40 篇',   // 1/1 依蝦皮在架清單加入
+    category: 'JH', stageLabel: '國中會考', subject: '國文',
+    format: 'pdf', status: '現貨', spec: 'PDF 電子檔',
+    points: '40 篇國中常見的文言短文，依寓言、笑話、機智對答、讀書、品格、推理、人生選擇分成八個單元，每篇有逐句語譯和字詞重點。讀前先整理虛字、古今異義和選擇題做法，書末有 2 回會考式小測驗、字詞索引和成語表。',
+    facts: [['適用', '國中七～九年級・會考國文'], ['內容', '40 篇短文・逐句語譯・字詞重點'], ['練習', '146 題會考式題目・附解析'], ['規格', 'PDF 電子檔・A4 黑白・106 頁']],
+    priceOriginal: null, price: 199,   // 電子檔 199（1/1 蝦皮售價未確認）
+    buy: 'shopee', buyUrl: 'https://shopee.tw/product/338019070/49874165811',
+    cover: { en: 'Classical Chinese Reading', lines: ['國中文言文', '閱讀 40 篇'], band: '逐句語譯・字詞重點・146 題', motif: 'lines' },
+  },
+  {
+    show: true,
+    sku: 'CS-EL-MA-G01', title: '私中入學考數學重點整理與模擬題',   // 1/1 依蝦皮在架清單加入
+    category: 'EL', stageLabel: '私中入學考', subject: '數學',
+    format: 'pdf', status: '現貨', spec: 'PDF 電子檔',
+    points: '準備私立國中入學考的數學講義，全書用國小學過的方法解題，不需要方程式。八章整理計算、因數倍數、比與百分率、典型應用題、速率與工程、平面與立體圖形、規律與推理，附 48 題章末練習、3 回模擬題和逐題詳解。',
+    facts: [['適用', '國小五、六年級・私中入學考'], ['內容', '8 章重點・20 項公式速查'], ['練習', '48 題練習・3 回模擬題 75 題・附詳解'], ['規格', 'PDF 電子檔・A4 黑白・63 頁']],
+    priceOriginal: null, price: 199,   // 電子檔 199（1/1 蝦皮售價未確認）
+    buy: 'shopee', buyUrl: 'https://shopee.tw/product/338019070/44337805756',
+    cover: { en: 'Entrance Exam Math', lines: ['私中入學考', '數學'], band: '8 章重點・48 題練習・3 回模擬', motif: 'grid' },
+  },
+  {
+    show: true,
+    sku: 'CS-KD-ZH-W02', title: '國字練習本：140 個常用字',   // 1/1 依蝦皮在架清單加入；大班～小二
+    category: 'EL', stageLabel: '大班～國小二年級', subject: '國語',
+    format: 'pdf', status: '現貨', spec: 'PDF 電子檔',
+    points: '學完注音的大班到國小二年級，一天練 10～15 分鐘。140 個常用字分成 14 個主題單元，每個字有筆順、部首、造詞和朗讀，每單元附複習頁；另有 3 回小測驗、筆畫數索引和 140 張可剪下的字卡。',
+    facts: [['適用', '大班～國小二年級・親子練寫'], ['內容', '140 個常用字・14 個單元・筆順與部首'], ['練習', '複習頁・3 回小測驗・140 張字卡'], ['規格', 'PDF 電子檔・A4 黑白・105 頁']],
+    priceOriginal: null, price: 199,   // 電子檔 199（1/1 蝦皮售價未確認）
+    buy: 'shopee', buyUrl: 'https://shopee.tw/product/338019070/48724121678',
+    cover: { en: 'Chinese Characters Workbook', lines: ['國字練習本', '140 個常用字'], band: '筆順・部首・造詞・140 張字卡', motif: 'grid' },
+  },
+  {
+    show: true,
+    sku: 'CS-KD-EN-W02', title: '自然發音練習本',   // 1/1 依蝦皮在架清單加入
+    category: 'EL', stageLabel: '國小一～三年級', subject: '英文發音',
+    format: 'pdf', status: '現貨', spec: 'PDF 電子檔',
+    points: '認得 26 個字母以後，一步步學拼讀：短母音、兩個字母一個音、子音連音、不出聲的 e、母音組合、r 的聲音和其他規則，每個部分附複習。另有 48 個常見字、5 篇短文、4 回小測驗和可剪下的拼讀卡。',
+    facts: [['適用', '國小一～三年級・親子共讀'], ['內容', '自然發音規則・48 個常見字・5 篇短文'], ['練習', '7 回複習・4 回小測驗・拼讀卡'], ['規格', 'PDF 電子檔・A4 黑白・82 頁']],
+    priceOriginal: null, price: 199,   // 電子檔 199（1/1 蝦皮售價未確認）
+    buy: 'shopee', buyUrl: 'https://shopee.tw/product/338019070/54923913210',
+    cover: { en: 'Phonics Workbook', lines: ['自然發音', '練習本'], band: '短母音到母音組合・拼讀卡・短文', motif: 'dots' },
+  },
+  {
+    show: true,
+    sku: 'CS-EX-EN-G03', title: '統測英文重點整理與模擬題',   // 1/1 依蝦皮在架清單加入
+    category: 'SH', stageLabel: '高職統測', subject: '英文',
+    format: 'pdf', status: '現貨', spec: 'PDF 電子檔',
+    points: '四技二專統測英文一本整理：字彙、對話、文法、綜合測驗、閱讀、填充與重組、中譯英，再加上 240 個統測常用單字。每章有練習，書末有 3 回模擬題（每回選擇 42 題＋非選，100 分鐘）和逐題詳解。',
+    facts: [['適用', '高職、綜合高中・四技二專統測'], ['內容', '8 章重點・240 個常用單字'], ['練習', '149 題章末練習・3 回模擬題・附詳解'], ['規格', 'PDF 電子檔・A4 黑白・104 頁']],
+    priceOriginal: null, price: 199,   // 電子檔 199（1/1 蝦皮售價未確認）
+    buy: 'shopee', buyUrl: 'https://shopee.tw/product/338019070/48124113470',
+    cover: { en: 'TVE Joint Exam English', lines: ['統測英文', '重點整理與模擬題'], band: '8 章重點・149 題練習・3 回模擬', motif: 'lines' },
+  },
+  {
+    show: true,
+    sku: 'CS-EX-CS-G01', title: 'iPAS AI 應用規劃師（初級）重點整理與模擬題',   // 1/1 依蝦皮在架清單加入；蝦皮有兩個商品頁（52373915496、51923818912），先接這一個；模擬題自編，非官方
+    category: 'CERT', stageLabel: 'iPAS 證照', subject: 'AI 應用規劃師',
+    format: 'pdf', status: '現貨', spec: 'PDF 電子檔',
+    points: '依 115.06 版評鑑範圍整理 iPAS AI 應用規劃師初級兩科七章：AI 概念與治理、資料處理、機器學習、鑑別式與生成式 AI、No Code、生成式 AI 工具、導入評估與風險。附兩科各 50 題模擬題、逐題詳解和易混淆名詞對照。',
+    facts: [['適用', '學生與上班族・不需程式背景'], ['內容', '7 章重點・法規整理至 2026 年 12 月'], ['練習', '兩科各 50 題模擬題・附詳解'], ['規格', 'PDF 電子檔・A4 黑白・42 頁']],
+    priceOriginal: null, price: 199,   // 電子檔 199（1/1 蝦皮售價未確認）
+    buy: 'shopee', buyUrl: 'https://shopee.tw/product/338019070/52373915496',
+    cover: { en: 'iPAS AI Planner · Basic', lines: ['iPAS AI 應用規劃師', '初級重點整理'], band: '7 章重點・兩科 100 題模擬', motif: 'dots' },
+  },
+  {
+    show: true,
+    sku: 'CS-EX-CS-W01', title: 'iPAS AI 應用規劃師（初級）模擬題本 200 題',   // 1/1 依蝦皮在架清單加入；模擬題自編，非官方
+    category: 'CERT', stageLabel: 'iPAS 證照', subject: 'AI 應用規劃師',
+    format: 'pdf', status: '現貨', spec: 'PDF 電子檔',
+    points: '讀完重點以後的計時演練：科目一、科目二各兩回，每回 50 題、75 分鐘，共 200 題。詳解標出官方範圍代碼和考點，另有弱點紀錄表、14 種計算公式速查和錯題紀錄表。',
+    facts: [['適用', '讀過一遍重點・考前演練'], ['內容', '兩科各 2 回・每回 50 題'], ['練習', '200 題・附詳解與弱點紀錄表'], ['規格', 'PDF 電子檔・A4 黑白・38 頁']],
+    priceOriginal: null, price: 199,   // 電子檔 199（1/1 蝦皮售價未確認）
+    buy: 'shopee', buyUrl: 'https://shopee.tw/product/338019070/45173962237',
+    cover: { en: 'iPAS AI Planner · Mock Tests', lines: ['iPAS AI 應用規劃師', '模擬題本 200 題'], band: '兩科各兩回・逐題詳解・弱點表', motif: 'lines' },
+  },
+  {
+    show: true,
+    sku: 'CS-EX-CS-G02', title: 'APCS 程式識讀（C 語言）重點整理與模擬題',   // 1/1 依蝦皮在架清單加入
+    category: 'CERT', stageLabel: 'APCS', subject: '程式識讀',
+    format: 'pdf', status: '現貨', spec: 'PDF 電子檔',
+    points: 'APCS 程式識讀（C 語言）六章重點：運算與條件、迴圈、陣列與字串、函式與遞迴、資料結構與演算法、填空與除錯，重點放在追蹤程式的方法。附 2 回模擬題（各 30 題、90 分鐘）、逐題追蹤解析和空白追蹤表。',
+    facts: [['適用', '學過 C 語言基本語法的國高中生'], ['內容', '6 章重點・考前速查表'], ['練習', '2 回模擬題 60 題・附逐題解析'], ['規格', 'PDF 電子檔・A4 黑白・41 頁']],
+    priceOriginal: null, price: 199,   // 電子檔 199（1/1 蝦皮售價未確認）
+    buy: 'shopee', buyUrl: 'https://shopee.tw/product/338019070/56123820552',
+    cover: { en: 'APCS · C Reading', lines: ['APCS 程式識讀', 'C 語言'], band: '6 章重點・2 回 60 題模擬', motif: 'grid' },
+  },
+  {
+    show: true,
+    sku: 'CS-EX-MA-W01', title: 'AMC 8 模擬試題本',   // 1/1 依蝦皮在架清單加入
+    category: 'CERT', stageLabel: '數學競賽', subject: 'AMC 8',
+    format: 'pdf', status: '現貨', spec: 'PDF 電子檔',
+    points: '五回 AMC 8 模擬試題，每回 25 題、40 分鐘，共 125 題，題目全英文。詳解有中文翻譯和逐題解法，附考點分布表、可列印的答案卡和錯題紀錄表。',
+    facts: [['適用', '國小高年級～國中八年級・AMC 8'], ['內容', '5 回 125 題・全英文題目'], ['練習', '中文翻譯・逐題詳解・答案卡'], ['規格', 'PDF 電子檔・A4 黑白・38 頁']],
+    priceOriginal: null, price: 199,   // 電子檔 199（1/1 蝦皮售價未確認）
+    buy: 'shopee', buyUrl: 'https://shopee.tw/product/338019070/50173883350',
+    cover: { en: 'AMC 8 Mock Tests', lines: ['AMC 8', '模擬試題本'], band: '五回 125 題・中譯詳解・答案卡', motif: 'dots' },
+  },
+  {
+    show: true,
+    sku: 'CS-ZH-W02', title: '外國人學注音 Bopomofo Workbook',   // 1/1 依蝦皮在架清單加入；全英文解說
+    category: 'ZH', stageLabel: '外國人學中文', subject: '注音',
+    format: 'pdf', status: '現貨', spec: 'PDF 電子檔',
+    points: '給外國人的注音課本，全英文解說：37 個符號分成 9 課，每 3 課一次複習，再練形近和音近的符號、生活閱讀和注音打字。附 50 分期末測驗、400 個音節總表、拼音轉注音查表和 48 張字卡。',
+    facts: [['適用', '外國人・零基礎或會漢語拼音'], ['內容', '37 個符號・9 課・注音打字'], ['練習', '3 回複習・期末測驗・48 張字卡'], ['規格', 'PDF 電子檔・A4 黑白・88 頁']],
+    priceOriginal: null, price: 199,   // 電子檔 199（1/1 蝦皮售價未確認）
+    buy: 'shopee', buyUrl: 'https://shopee.tw/product/338019070/45374186708',
+    cover: { en: 'Bopomofo Workbook', lines: ['外國人學注音', 'Bopomofo'], band: '37 個符號・注音打字・48 張字卡', motif: 'grid' },
+  },
+  {
+    show: true,
+    sku: 'CS-ZH-W01', title: '台灣生活漢字 120 字 Chinese Characters',   // 1/1 依蝦皮在架清單加入；全英文解說
+    category: 'ZH', stageLabel: '外國人學中文', subject: '漢字',
+    format: 'pdf', status: '現貨', spec: 'PDF 電子檔',
+    points: '給零基礎外國人的繁體字練習本，全英文解說：120 個台灣生活常用字分成 12 個單元，學筆畫、筆順和部首，每單元附複習頁，再讀招牌、菜單和生活短訊。附 3 回測驗、繁簡對照、拼音總表和 120 張字卡。',
+    facts: [['適用', '外國人・零中文基礎'], ['內容', '120 個常用字・12 個單元・筆順與部首'], ['練習', '複習頁・3 回測驗・120 張字卡'], ['規格', 'PDF 電子檔・A4 黑白・100 頁']],
+    priceOriginal: null, price: 199,   // 電子檔 199（1/1 蝦皮售價未確認）
+    buy: 'shopee', buyUrl: 'https://shopee.tw/product/338019070/51524068967',
+    cover: { en: 'Chinese Characters', lines: ['台灣生活漢字', '120 字'], band: '筆順・部首・招牌菜單・120 張字卡', motif: 'grid' },
+  },
+  {
+    show: true,
+    sku: 'CS-ZH-G01', title: '外國人初級繁體中文文法 50 講 Chinese Grammar',   // 1/1 依蝦皮在架清單加入；全英文解說
+    category: 'ZH', stageLabel: '外國人學中文', subject: '文法',
+    format: 'pdf', status: '現貨', spec: 'PDF 電子檔',
+    points: '給外國初學者的繁體中文文法，全英文解說，全書標注拼音：50 個文法點一頁一個，從「是」「很」、問句、量詞與時間，到「了」「過」、把字句和被字句，分成 8 個部分，每部分附複習。書末有全書詳解、量詞表和 526 詞總表。',
+    facts: [['適用', '外國人・華語初學者'], ['內容', '50 個文法點・8 個部分・全書拼音'], ['練習', '8 回複習・附詳解'], ['規格', 'PDF 電子檔・A4 黑白・75 頁']],
+    priceOriginal: null, price: 199,   // 電子檔 199（1/1 蝦皮售價未確認）
+    buy: 'shopee', buyUrl: 'https://shopee.tw/product/338019070/48424109531',
+    cover: { en: 'Chinese Grammar', lines: ['初級繁體中文', '文法 50 講'], band: '一頁一重點・全書拼音・練習解答', motif: 'lines' },
+  },
+  {
+    show: true,
+    sku: 'CS-ZH-R01', title: '台灣生活短篇故事 20 篇 Short Stories',   // 1/1 依蝦皮在架清單加入；全英文解說
+    category: 'ZH', stageLabel: '外國人學中文', subject: '閱讀',
+    format: 'pdf', status: '現貨', spec: 'PDF 電子檔',
+    points: '20 篇台灣生活短篇故事，依難度分成三級，讓學過基礎中文的外國人練習讀繁體字，全英文解說。每篇有練習題，書末有 20 篇英文翻譯、解答和 513 個詞的拼音總表。',
+    facts: [['適用', '外國人・華語初～中級'], ['內容', '20 篇故事・3 個等級'], ['練習', '每篇練習・英文翻譯・解答'], ['規格', 'PDF 電子檔・A4 黑白・69 頁']],
+    priceOriginal: null, price: 199,   // 電子檔 199（1/1 蝦皮售價未確認）
+    buy: 'shopee', buyUrl: 'https://shopee.tw/product/338019070/49274173546',
+    cover: { en: 'Short Stories', lines: ['台灣生活', '短篇故事 20 篇'], band: '三級分級・拼音詞表・英文翻譯', motif: 'dots' },
+  },
+  {
+    show: true,
+    sku: 'CS-ZH-R02', title: '台灣日常繁體中文閱讀：菜單、招牌、表單 48 篇',   // 1/1 依蝦皮在架清單加入；全英文解說
+    category: 'ZH', stageLabel: '外國人學中文', subject: '閱讀',
+    format: 'pdf', status: '現貨', spec: 'PDF 電子檔',
+    points: '看懂台灣生活裡真的會遇到的中文：飲料店菜單、早餐店、發票、捷運站、公車站牌、租屋廣告、垃圾回收、診所掛號、藥袋、ATM 等 48 篇，分成五大類，全英文解說。附高頻關鍵字表、全文逐行拼音與英譯、解答和 570 個生活詞彙。',
+    facts: [['適用', '在台灣生活的外國人・華語初～中級'], ['內容', '24 個單元・48 篇生活文本'], ['練習', '每單元練習・逐行拼音英譯・解答'], ['規格', 'PDF 電子檔・A4 黑白・101 頁']],
+    priceOriginal: null, price: 199,   // 電子檔 199（1/1 蝦皮售價未確認）
+    buy: 'shopee', buyUrl: 'https://shopee.tw/product/338019070/57774078981',
+    cover: { en: 'Menus, Signs & Forms', lines: ['台灣日常', '繁體中文閱讀'], band: '菜單・招牌・表單 48 篇', motif: 'grid' },
+  },
+  {
+    show: true,
+    sku: 'CS-ZH-T02', title: '越南人學台灣中文 Tiếng Trung',   // 1/1 依蝦皮在架清單加入；全越南語解說
+    category: 'ZH', stageLabel: '外國人學中文', subject: '越南語解說',
+    format: 'pdf', status: '現貨', spec: 'PDF 電子檔',
+    points: '給在台灣生活、讀書和工作的越南朋友，全越南語解說，中文附拼音、注音和漢越音。先學發音和聲調，再練 16 個生活情境：打招呼、便利商店、點餐、搭車、租屋、看醫生、緊急狀況、打工等，附萬用句型、常見招牌、8 張溝通卡和 303 個單字總表。',
+    facts: [['適用', '越南朋友・華語初學者'], ['內容', '16 個生活情境・越南語解說'], ['練習', '每課練習・溝通卡・解答'], ['規格', 'PDF 電子檔・A4 黑白・72 頁']],
+    priceOriginal: null, price: 199,   // 電子檔 199（1/1 蝦皮售價未確認）
+    buy: 'shopee', buyUrl: 'https://shopee.tw/product/338019070/48474169400',
+    cover: { en: 'Tiếng Trung Đài Loan', lines: ['越南人學', '台灣中文'], band: '16 個情境・注音拼音漢越音・溝通卡', motif: 'lines' },
+  },
+  {
+    show: true,
+    sku: 'CS-EX-ZH-G01', title: 'TOCFL Band A 華語文能力測驗閱讀',   // 1/1 依蝦皮在架清單加入；題目自編，非官方出版品
+    category: 'ZH', stageLabel: 'TOCFL 華語測驗', subject: '閱讀',
+    format: 'pdf', status: '現貨', spec: 'PDF 電子檔',
+    points: '準備華語文能力測驗 TOCFL Band A（入門級、基礎級）閱讀，全英文解說。五章對應五種題型：單句理解、看圖釋義、完成段落、選詞填空、閱讀理解，每章有例題和練習；附 2 回模擬考（各 40 題、60 分鐘）、232 題拼音英譯詳解和 644 個單字總表。不含聽力。',
+    facts: [['適用', '外國考生・TOCFL Band A 閱讀'], ['內容', '5 種題型・6 週讀書計畫'], ['練習', '232 題・2 回模擬考・附詳解'], ['規格', 'PDF 電子檔・A4 黑白・75 頁']],
+    priceOriginal: null, price: 199,   // 電子檔 199（1/1 蝦皮售價未確認）
+    buy: 'shopee', buyUrl: 'https://shopee.tw/product/338019070/56974098894',
+    cover: { en: 'TOCFL Band A Reading', lines: ['TOCFL Band A', '華語文能力測驗閱讀'], band: '五大題型・232 題詳解・2 回模擬', motif: 'dots' },
+  },
+  {
+    show: true,
     sku: 'CS-JH-ZH-W01', title: '國中會考寫作測驗：審題、取材、結構與範文講評',   // 12/29 新書；範文、練習題全部自編
     category: 'JH', stageLabel: '國中會考', subject: '國文寫作',
     format: 'pdf', status: '即將上架', spec: 'PDF 電子檔',
@@ -567,21 +754,25 @@ const PRODUCTS = [
   },
   {
     show: true,
-    sku: 'CS-EX-EN-G01', title: '全民英檢初級終極通關聖經',
-    category: 'EXAM', stageLabel: '語言檢定', subject: '英文',
-    format: 'pdf', status: '籌備中', spec: 'PDF 電子檔',
-    points: '初試聽讀、複試寫說 9 大單元，36 張整理表。',
-    priceOriginal: null, price: null, buy: 'line', buyUrl: '', preview: false,
-    cover: { en: 'GEPT Elementary', lines: ['全民英檢初級', '終極通關聖經'], band: '籌備中', motif: 'lines' },
+    sku: 'CS-EX-EN-G01', title: '全民英檢初級閱讀與寫作',   // 1/1 依蝦皮在架清單改寫（原為籌備中的舊書名）
+    category: 'EXAM', stageLabel: '全民英檢初級', subject: '閱讀與寫作',
+    format: 'pdf', status: '現貨', spec: 'PDF 電子檔',
+    points: '準備全民英檢初級的閱讀與寫作：詞彙、基礎文法、段落填空、閱讀理解，以及句子改寫、合併、重組和看圖寫作。每章有練習，書末有 3 回模擬題（閱讀 30 題＋寫作 16 題）、詳解與參考範文。',
+    facts: [['適用', '國中以上・全民英檢初級'], ['內容', '8 章重點・閱讀與寫作'], ['練習', '章末練習・3 回模擬題・附詳解與範文'], ['規格', 'PDF 電子檔・A4 黑白・111 頁']],
+    priceOriginal: null, price: 199,   // 電子檔 199（1/1 蝦皮售價未確認）
+    buy: 'shopee', buyUrl: 'https://shopee.tw/product/338019070/42737914512',
+    cover: { en: 'GEPT Elementary', lines: ['全民英檢初級', '閱讀與寫作'], band: '8 章重點・3 回模擬・詳解範文', motif: 'lines' },
   },
   {
     show: true,
-    sku: 'CS-EX-EN-G02', title: '商用英文與多益 990 滿分聖經',
-    category: 'EXAM', stageLabel: '語言檢定', subject: '英文',
-    format: 'pdf', status: '籌備中', spec: 'PDF 電子檔',   // 預計 Portaly，之後也可上 Readmoo／Kobo
-    points: '商務情境搭配詞、書信改寫與多益題型拆解。',
-    priceOriginal: null, price: null, buy: 'line', buyUrl: '', preview: false,
-    cover: { en: 'Business English & TOEIC', lines: ['商用英文與', '多益 990 滿分聖經'], band: '籌備中', motif: 'dots' },
+    sku: 'CS-EX-EN-G02', title: '多益閱讀重點整理與模擬題',   // 1/1 依蝦皮在架清單改寫（原為籌備中的舊書名）
+    category: 'EXAM', stageLabel: '多益 TOEIC', subject: '英文閱讀',
+    format: 'pdf', status: '現貨', spec: 'PDF 電子檔',
+    points: '多益閱讀測驗一本整理：詞性、動詞、連接詞與介系詞、單字搭配，Part 6 段落填空、Part 7 單篇與多篇閱讀，以及 12 種職場場合的 240 個單字。附 112 題章末練習、2 回模擬題（各 100 題、75 分鐘）和詳解。',
+    facts: [['適用', '高中以上・多益閱讀'], ['內容', '8 章重點・240 個職場單字'], ['練習', '112 題練習・2 回模擬題 200 題・附詳解'], ['規格', 'PDF 電子檔・A4 黑白・120 頁']],
+    priceOriginal: null, price: 199,   // 電子檔 199（1/1 蝦皮售價未確認）
+    buy: 'shopee', buyUrl: 'https://shopee.tw/product/338019070/53674119334',
+    cover: { en: 'TOEIC Reading', lines: ['多益閱讀', '重點整理與模擬題'], band: '8 章重點・112 題練習・2 回模擬', motif: 'grid' },
   },
 
   // ── 暫時不顯示（之後要放上網站，把 show 改成 true）──────────────

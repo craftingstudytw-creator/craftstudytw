@@ -108,6 +108,7 @@
     { id: 'UNI', label: '大學', always: true },
     { id: 'EXAM', label: '語言檢定', always: true },
     { id: 'CERT', label: '檢定與理財', always: true },
+    { id: 'ZH', label: '外國人學中文' },
     { id: 'SHOP', label: '品牌選物' }
   ];
   var activeCat = 'ALL';
